@@ -2219,6 +2219,10 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
     background: var(--color-bg-grid-edit);   /* 기본 = row-alt · OOTB는 bg-muted (DS-ADR-071) */
 }
 .grid-table--edit td > :is(.input, .select) { min-height: var(--size-grid-row); }   /* 편집 칸 상자 = 읽기 줄 높이(기본 30, DS-ADR-047) */
+/* 편집 표에서 내가 고친 행 .is-edited (DS-ADR-089): 첫 칸 왼쪽 3px 브랜드 띠 + 첫 칸 숨김 글자 「 수정됨」(.sr-only).
+ *   바탕은 바꾸지 않는다: 올림 · 선택 · 짝수 줄 바탕과 겹쳐도 띠만으로 구분. 저장하면 바뀐 행만 보내고 표시를 지운다
+ *   <tr class="is-edited"><td>2<span class="sr-only"> 수정됨</span></td>…</tr> */
+.grid-table--edit tbody tr.is-edited td:first-child { box-shadow: inset 3px 0 0 var(--color-border-brand); }
 /* 검색 페이지에서만 .list 가 .table_list 의 남은 공간 차지 (그리드 화면 가득) */
 .searchLayout .table_list .list {
     flex: 1;

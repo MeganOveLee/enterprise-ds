@@ -226,3 +226,9 @@
 .scr-play { display: grid; gap: var(--spacing-8); }
 .scr-play__bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-12); }
 .scr-play__note { font-size: var(--body-sm); color: var(--color-text-muted); }
+
+/* 설계 변경 요청 편집 (TD-239): 화면 배치만. 수정한 행 표시는 DS(components.css .grid-table--edit tr.is-edited, DS-ADR-089) */
+.scr-req-content { display: flex; flex-direction: column; min-height: 0; }
+.scr-req-content > .alert--banner { flex: none; }
+.scr-req__meta { margin: 0 0 var(--spacing-8); }
+.scr-modal { position: absolute; z-index: 6; }

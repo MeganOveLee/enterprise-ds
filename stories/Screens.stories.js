@@ -584,3 +584,67 @@ export const 프로젝트_상세 = {
   parameters: src(detailBody()),
   render: () => frame(detailScreen()),
 };
+
+// ── 설계 변경 요청 편집: 동시 편집 · 저장 충돌 (TD-239, DS-ADR-089) ── 가상 데이터
+// 상태 셋: locked = 다른 사람이 편집 중(읽기 전용으로 열림) · conflict = 저장하려는데 다른 사람이 먼저 저장함 · edited = 내가 고친 행 표시(저장은 바뀐 행만)
+// 막는 일은 서버가 한다(열 때 받은 버전을 저장 때 비교). 화면은 그 결과를 알려 주고, 사용자가 고를 길(새로 불러오기 · 내 변경 다시 넣기)을 준다
+const REQS = [
+  ['BRK-20417', '캘리퍼 하우징', '체결 볼트 규격 M10 → M12 변경 검토', '박서연', '검토'],
+  ['BRK-20418', '피스톤 씰', '고온 시험 조건 150℃ 추가', '이준호', '검토'],
+  ['BRK-20421', '패드 클립', '소음 개선용 형상 변경', '박서연', '작성'],
+  ['BRK-20425', '브리더 스크루', '조임 토크 표기 단위 통일', '최민지', '작성'],
+  ['BRK-20430', '더스트 부트', '재질 EPDM 대체 가능 여부 회신', '이준호', '작성'],
+];
+const REQ_EDIT = { 1: '고온 시험 조건 150℃ · 200℃ 추가', 3: '조임 토크 표기 단위 N·m로 통일' };   // 내가 고친 행(0부터) → 고친 값
+const reqHead = (state) => {
+  const who = state === 'locked' ? '<span class="scr-lock" id="req-lock">' + svg(LOCK, 14) + '김도윤 님이 편집 중 · 10:24부터</span>' : '';
+  const acts = state === 'locked'
+    ? '<button type="button" class="btn btn--secondary btn--outlined" aria-disabled="true" aria-describedby="req-lock">편집</button>' + btn('새로 고침', 'btn--secondary btn--transparent')
+    : btn('취소', 'btn--secondary btn--transparent') + btn('저장 (' + Object.keys(REQ_EDIT).length + '행)', 'btn--primary btn--filled');
+  return '<div class="detail-header"><div class="detail-header__title"><span class="detail-icon">' + svg(I.doc, 24) + '</span>' +
+    '<h2>변경 요청 · 캘리퍼 체결 사양 변경</h2><span class="detail-code">ECR-2026-031</span>' + who + '</div>' +
+    '<div class="detail-header__actions">' + acts + '</div></div>';
+};
+const reqBanner = (state) => state === 'locked'
+  ? '<div class="alert alert--banner alert--neutral" role="status"><span class="alert__icon">' + svg(LOCK, 20) + '</span><div class="alert__body">' +
+    '<span class="alert__title">읽기 전용으로 열었습니다</span><span class="alert__desc">김도윤 님이 이 문서를 편집하고 있습니다. 편집이 끝나면 [새로 고침]으로 최신 내용을 불러와 편집할 수 있습니다.</span></div></div>'
+  : '';
+const reqRow = (r, i, edit) => {
+  const mine = edit && REQ_EDIT[i] !== undefined;
+  const cell = (v, label) => edit ? '<input class="input" aria-label="' + (i + 1) + '행 ' + label + '" value="' + v + '">' : v;
+  return '<tr' + (mine ? ' class="is-edited"' : '') + '><td>' + (i + 1) + (mine ? '<span class="sr-only"> 수정됨</span>' : '') + '</td>' +
+    '<td>' + r[0] + '</td><td class="is-left">' + r[1] + '</td>' +
+    '<td class="is-left">' + cell(mine ? REQ_EDIT[i] : r[2], '변경 내용') + '</td>' +
+    '<td>' + r[3] + '</td><td><span class="status-chip status-chip--' + (r[4] === '검토' ? 'info' : 'neutral') + '">' + r[4] + '</span></td></tr>';
+};
+const reqTable = (state) => {
+  const edit = state !== 'locked';
+  return '<div class="table_list scr-req"><div class="list"><table class="grid-table' + (edit ? ' grid-table--edit' : '') + '"><colgroup>' +
+    '<col style="width:56px"><col style="width:120px"><col style="width:160px"><col><col style="width:96px"><col style="width:96px"></colgroup>' +
+    '<thead><tr><th>No.</th><th>품목 번호</th><th>품목 명</th><th>변경 내용</th><th>담당자</th><th>상태</th></tr></thead><tbody>' +
+    REQS.map((r, i) => reqRow(r, i, edit)).join('') + '</tbody></table></div></div>';
+};
+const reqConflict = () =>
+  '<div class="modal scr-modal"><div class="modal__dialog" role="alertdialog" aria-modal="true" aria-labelledby="req-conflict-title" aria-describedby="req-conflict-desc">' +
+  '<div class="modal__header"><h2 class="modal__title" id="req-conflict-title">다른 사람이 먼저 저장했습니다</h2></div>' +
+  '<div class="modal__body"><p id="req-conflict-desc">김도윤 님이 10:41에 이 문서를 저장했습니다. 내가 고친 2행은 아직 저장되지 않았습니다. 최신 내용을 불러오거나, 최신 내용 위에 내 변경을 다시 넣을 수 있습니다.</p></div>' +
+  '<div class="modal__footer">' + btn('새로 불러오기', 'btn--secondary btn--outlined') + btn('내 변경 다시 넣기', 'btn--primary btn--filled') + '</div></div></div>';
+const reqBody = (state) =>
+  reqBanner(state) + '<div class="right-panel scr-detail">' + reqHead(state) +
+  '<p class="section-meta scr-req__meta">' + (state === 'locked' ? '영향 품목 ' + REQS.length + '건' : '영향 품목 ' + REQS.length + '건 · 수정한 행 <b>' + Object.keys(REQ_EDIT).length + '</b> · 저장하면 바뀐 행만 보냅니다') + '</p>' +
+  reqTable(state) + '</div>';
+const reqScreen = (state = 'edited') =>
+  '<div style="display:flex;height:100%">' + lnb('설계 변경') +
+  '<div class="main-layout"><div class="main-body"><div class="main-nav-layout"><div class="main-area">' + gnb(['Home', '설계 변경', '변경 요청']) +
+  '<div class="main-content scr-req-content">' + reqBody(state) + '</div>' +
+  '</div></div></div></div>' + (state === 'conflict' ? reqConflict() : '') + '</div>';
+const REQ_STATES = { locked: '① 다른 사람이 편집 중', conflict: '② 저장 때 버전이 바뀜', edited: '③ 수정한 행 표시' };
+// 크게 보기에서 컨트롤로 세 상태를 바꿔 봄
+export const 변경요청_편집 = {
+  args: { state: 'edited' },
+  argTypes: { state: { control: 'inline-radio', options: Object.keys(REQ_STATES), labels: REQ_STATES, description: '동시 편집 상태' } },
+  parameters: { docs: { source: { language: 'html', code: reqBody('edited') } } },
+  render: (a) => frame(reqScreen(a.state)),
+};
+export const 변경요청_잠김 = { parameters: src(reqBody('locked')), render: () => frame(reqScreen('locked')) };
+export const 변경요청_충돌 = { parameters: src(reqConflict()), render: () => frame(reqScreen('conflict')) };

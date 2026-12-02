@@ -49,6 +49,15 @@ import * as S from './Screens.stories.js';
 </Card>
 <Card of={S.상세_머리_상태} title="보기 · 편집 중 · 잠김 상태의 상세 헤더" en="Header states" desc="같은 헤더에서 버튼만 바뀝니다. 편집 중에는 [취소] · [저장]만 두고, 다른 사람이 수정 중이면 편집 버튼을 막고 누가 · 언제부터 수정 중인지 헤더에 표시합니다." />
 </Section>
+<Section title="동시 편집 · 저장 충돌" en="Concurrent edit" desc="여러 사람이 같은 문서를 새 창으로 열어 고칠 때, 나중에 저장한 사람이 앞사람 작업을 덮어쓰지 않게 하는 패턴입니다. 막는 일은 서버가 합니다(열 때 받은 버전을 저장할 때 비교). 화면은 그 결과를 알려 주고 사용자가 고를 길을 줍니다. 크게 보기의 컨트롤에서 세 상태를 바꿔 볼 수 있습니다.">
+<Card of={S.변경요청_편집} title="수정한 행 표시" en="Edited rows" desc="편집 표에서 내가 고친 행은 첫 칸 왼쪽에 브랜드 띠가 생기고, 화면 읽기 프로그램에는 「수정됨」으로 읽힙니다. 저장 버튼에 바뀐 행 수를 적고, 저장할 때 바뀐 행만 보냅니다.">
+<p className="ds-uses"><span><b>컴포넌트</b><a className="ds-link" href="./?path=/docs/data-display-table--docs" target="_top">Table</a> · <a className="ds-link" href="./?path=/docs/form-input--docs" target="_top">Input</a> · <a className="ds-link" href="./?path=/docs/form-button--docs" target="_top">Button</a></span></p>
+<p className="ds-card__more">크게 보기: <a className="ds-link" href="./iframe.html?id=screens-plm-화면--변경요청-편집&viewMode=story&args=state:locked" target="_blank" rel="noreferrer">① 편집 중</a> · <a className="ds-link" href="./iframe.html?id=screens-plm-화면--변경요청-편집&viewMode=story&args=state:conflict" target="_blank" rel="noreferrer">② 충돌</a> · <a className="ds-link" href="./iframe.html?id=screens-plm-화면--변경요청-편집&viewMode=story&args=state:edited" target="_blank" rel="noreferrer">③ 수정한 행</a></p>
+</Card>
+<Card of={S.변경요청_잠김} title="다른 사람이 편집 중" en="Locked" desc="문서를 열 때 다른 사람이 편집 중이면 읽기 전용으로 엽니다. 화면 위 배너로 알리고, 헤더에 누가 언제부터 편집 중인지 적고, [편집]을 막습니다." />
+<Card of={S.변경요청_충돌} title="저장할 때 버전이 바뀜" en="Conflict" desc="편집하는 사이 다른 사람이 먼저 저장했으면 저장을 멈추고 확인 창을 띄웁니다. 내 변경은 지우지 않고 남겨 둡니다." />
+<table className="ds-table ds-props ds-props--wrap"><thead><tr><th>상황</th><th>띄우는 것</th><th>문구</th><th>쓰는 부품</th></tr></thead><tbody><tr><td>열 때 다른 사람이 편집 중</td><td>화면 위 배너 + 헤더 표시, [편집] 막음</td><td>읽기 전용으로 열었습니다 · OOO 님이 편집 중 · 시각부터</td><td>Alert C 배너(neutral) · 상세 헤더 잠김</td></tr><tr><td>저장할 때 서버 버전이 더 새로움</td><td>확인 창, 내 변경은 남김</td><td>다른 사람이 먼저 저장했습니다 · [새로 불러오기] · [내 변경 다시 넣기]</td><td>Modal(alertdialog)</td></tr><tr><td>편집 중 내가 고친 행</td><td>행 표시 + 저장 버튼에 바뀐 행 수</td><td>저장 (N행) · 숨김 글자 「수정됨」</td><td>편집 표 .is-edited(DS-ADR-089)</td></tr></tbody></table>
+</Section>
 <p className="ds-note">데이터는 가상입니다. 브랜드를 바꾸면 마크업은 바뀌지 않고, 브랜드 파일의 색 · 형태 값만으로 화면 모양이 바뀝니다.</p>
 </div>
 </Unstyled>

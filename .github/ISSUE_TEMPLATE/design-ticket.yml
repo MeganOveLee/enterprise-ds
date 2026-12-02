@@ -1,0 +1,37 @@
+name: 디자인 티켓
+description: 화면 하나 · 요청 하나를 고칠 때. 요청 원문과 고객사 이름은 쓰지 않습니다(가짜 데이터)
+labels: ["디자인 티켓"]
+body:
+  - type: input
+    id: scope
+    attributes:
+      label: 범위
+      description: 브랜드 · 화면 이름
+      placeholder: "Default · 고객 요청사항 편집"
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: 요청
+      description: 무엇이 불편한지, 어디서 나왔는지(요청 묶음 · 건수)
+    validations:
+      required: true
+  - type: textarea
+    id: asis
+    attributes:
+      label: AS-IS
+      description: 지금 화면 그림 · 문제 설명
+  - type: textarea
+    id: tobe
+    attributes:
+      label: TO-BE
+      description: 바꿀 화면 그림 · 규칙
+  - type: input
+    id: figma
+    attributes:
+      label: Figma 링크
+  - type: input
+    id: storybook
+    attributes:
+      label: 스토리북 확인 경로
