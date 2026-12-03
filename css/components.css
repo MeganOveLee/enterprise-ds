@@ -2182,7 +2182,7 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
     font-weight: var(--font-weight-semibold);
     text-align: center;
     white-space: nowrap;
-    border-right: 1px solid var(--color-border-grid-cell);
+    border-right: 1px solid var(--color-border-grid-header-cell);   /* 머리 칸 세로선(DS-ADR-091): 기본 = grid-cell */
     border-bottom: 2px solid var(--color-border-grid-header-bottom);   /* 머리 아래선 2 = Figma Header(B2)와 같음. 구: 1 */
 }
 .grid-table td {
@@ -2190,7 +2190,7 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
     padding: 0 var(--spacing-12);
     text-align: center;
     background: var(--color-bg-base);
-    border-right: 1px solid var(--color-border-grid-cell);
+    border-right: 1px solid var(--color-border-grid-column);   /* 내용 칸 세로선(DS-ADR-091): 기본 = grid-cell */
     border-bottom: 1px solid var(--color-border-grid-cell);
     white-space: nowrap;
     overflow: hidden;
@@ -2200,6 +2200,9 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
 .grid-table .is-left { text-align: left; }
 .grid-table tbody tr:nth-child(even) td { background: var(--color-bg-row-alt); }
 .grid-table--edit tbody tr:nth-child(even) td { background: var(--color-bg-grid-edit-alt); }   /* 편집 표 짝수 줄. 올림 · 선택 규칙보다 앞에 둠: 뒤에 두면 짝수 줄에서 올림 · 선택 바탕을 덮음 (DS-ADR-071) */
+/* 앞 열 .is-lead(No. · 체크 열): 얼룩 없이 흰 바탕, 올린 줄 · 고른 줄 바탕은 따름(줄이 한 덩어리로 읽히게, DS-ADR-091).
+ *   마지막 앞 열에 .is-lead-end: 옅은 머리 표에서 오른쪽 두 줄 선 */
+.grid-table tbody tr td.is-lead { background: var(--color-bg-base); }
 .grid-table tbody tr:hover td { background: var(--color-bg-grid-row-hover); }
 .grid-table tbody :is(tr.is-selected, tr[aria-selected="true"]) td { background: var(--color-bg-grid-row-selected); }
 .grid-table .checkbox { margin: 0; gap: 0; vertical-align: middle; }   /* 칸 가운데 체크만: 글자 없는 체크박스 */
@@ -5781,7 +5784,7 @@ body.dark-mode .filter-pop { background-color: var(--color-bg-muted); }   /* 떠
 /* Table 머리와 정렬 2: 옅은 머리 · 글 왼쪽 정렬. 열 경계는 머리에만 두고 줄은 가로선과 얼룩 줄로 따라감
  *   머리 = 옅은 바탕 + 굵고 흐린 글자, 머리 칸 사이에 칸 높이 절반의 짧은 세로선. 내용 칸은 세로선 없음
  *   체크박스 칸만 가운데. 수량 · 금액처럼 자릿수를 견주는 칸은 .is-right */
-.grid-table--subtle th { background: var(--color-bg-subtle); color: var(--color-text-muted); font-weight: var(--font-weight-bold); }
+.grid-table--subtle th { background: var(--color-bg-subtle); color: var(--color-text-muted); font-weight: var(--font-weight-bold); border-bottom-color: var(--color-border-base); }   /* 옅은 머리 아래선은 회색 그대로: 브랜드 짙은 머리 아래선(--color-border-grid-header-bottom)을 받지 않음 (DS-ADR-091) */
 .grid-table--subtle :is(th, td) { text-align: left; border-right: 0; }
 .grid-table--subtle th + th { background-image: linear-gradient(var(--color-border-strong), var(--color-border-strong)); background-size: 1px 50%; background-position: left center; background-repeat: no-repeat; }
 .grid-table--subtle :is(th, td):has(> .checkbox) { padding: 0; text-align: center; }
@@ -6248,9 +6251,36 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
  *   <th class="is-highlight">최종 수정 날짜</th> … <td class="is-highlight">2026-11-11</td>  (머리와 그 열의 칸마다)
  * 값 = Figma OOTB 시안 업데이트 표 「최종 수정 날짜」: 머리 --color-bg-warning · 글자 --color-text-base, 칸 --color-bg-warning-subtle.
  * 칸은 얼룩 줄 · 마우스 올린 줄에서도 노랑 그대로(시안과 같음), 고른 줄만 선택 바탕이 이김.
- * 다크 = 노랑이 밝아져 머리 글자는 진한 글자(노랑 채운 상태 칩과 같은 규칙). 올림 = 옅은 머리 올림과 같이 글자색을 조금 섞음 */
-.grid-table th.is-highlight { background-color: var(--color-bg-warning); color: var(--color-text-base); }
-.grid-table th.is-highlight:is(.is-sortable, :has(.grid-col-menu)):hover { background-color: color-mix(in srgb, currentColor 8%, var(--color-bg-warning)); }
-body.dark-mode .grid-table th.is-highlight { color: var(--color-text-inverse); }
-.grid-table tbody tr td.is-highlight { background: var(--color-bg-warning-subtle); }
+ * 다크 = 노랑이 밝아져 머리 글자는 진한 글자(노랑 채운 상태 칩과 같은 규칙). 올림 = 옅은 머리 올림과 같이 글자색을 조금 섞음
+ * 색은 강조 열 토큰 넷(DS-ADR-091): 기본 = 위 노랑, 브랜드가 덮음(Default = 브랜드 면 머리 · 옅은 브랜드 칸) */
+.grid-table th.is-highlight { background-color: var(--color-bg-grid-highlight-header); color: var(--color-text-grid-highlight-header); }
+.grid-table th.is-highlight:is(.is-sortable, :has(.grid-col-menu)):hover { background-color: var(--color-bg-grid-highlight-header-hover); }
+.grid-table tbody tr td.is-highlight { background: var(--color-bg-grid-highlight); }
 .grid-table tbody :is(tr.is-selected, tr[aria-selected="true"]) td.is-highlight { background: var(--color-bg-grid-row-selected); }
+
+/* ── 정렬 열 밑줄 · 머리 칸 배치 .grid-th · 옅은 머리 .grid-table--light (DS-ADR-091) ──────────
+ * 정렬 열 밑줄: 짙은 머리는 --shadow-grid-header-sorted(기본 없음, Default = 옅은 브랜드 밑줄)
+ * 머리 칸 배치: 머리 글자는 왼쪽(넘치면 말줄임, 전체 글자는 title), 아이콘은 오른쪽. 이 마크업을 쓴 머리만 바뀜
+ *   <th class="is-sortable" aria-sort="descending" tabindex="0" title="결재일"><span class="grid-th"><span class="grid-th__label">결재일</span>
+ *     <span class="grid-th__icons"><span class="grid-sort" aria-hidden="true"><svg …arrow-down/></span><button type="button" class="grid-col-menu" aria-label="결재일 열 메뉴" aria-haspopup="menu"><svg …more-vertical/></button></span></span></th>
+ *   정렬 화살표는 늘 보이고 정렬하지 않은 열은 흐리게(올리면 또렷), 열 메뉴는 머리에 올리거나 초점이 들어올 때만
+ * 옅은 머리: 흰 머리 + 표 맨 위 브랜드 선 + 굵은 브랜드 글자 + 회색 머리 아래선. 팝업 · 상세 탭 · 폼 안 표처럼 주 목록이 아닌 표
+ *   앞 열 오른쪽(.is-lead-end)에 브랜드 두 줄 선, 정렬 열은 머리 아래 브랜드 밑줄 */
+.grid-table th:is([aria-sort="ascending"], [aria-sort="descending"]) { box-shadow: var(--shadow-grid-header-sorted); }
+.grid-table th:has(> .grid-th) { padding: 0 var(--spacing-8); text-align: left; }
+.grid-th { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4); min-width: 0; }
+.grid-th__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.grid-th__icons { display: inline-flex; align-items: center; flex: none; }
+.grid-th .grid-sort { width: 14px; height: 14px; margin-left: 0; }
+.grid-table th:not([aria-sort="ascending"], [aria-sort="descending"]) .grid-th .grid-sort { visibility: visible; color: color-mix(in srgb, currentColor 60%, transparent); }   /* 흐린 화살표도 머리 바탕과 3:1 이상(짙은 머리 5.16 · 옅은 머리 4.0) */
+.grid-table th:not([aria-sort="ascending"], [aria-sort="descending"]):hover .grid-th .grid-sort { color: inherit; }
+.grid-th .grid-col-menu { width: var(--spacing-16); height: var(--size-btn-sm); margin-left: var(--spacing-2); opacity: 0; }
+.grid-th .grid-col-menu svg { width: 14px; height: 14px; }
+.grid-table th:is(:hover, :focus-within) .grid-th .grid-col-menu,
+.grid-th .grid-col-menu[aria-expanded="true"] { opacity: 1; }
+
+.grid-table--light { border-top: 3px solid var(--color-border-grid-accent); }
+.grid-table--light th { background: var(--color-bg-base); color: var(--color-text-grid-header-light); font-weight: var(--font-weight-bold); border-right-color: var(--color-border-subtle); border-bottom-color: var(--color-border-base); }
+.grid-table--light th:is(.is-sortable, :has(.grid-col-menu)):hover { background-color: var(--color-bg-brand-subtle); }
+.grid-table--light th:is([aria-sort="ascending"], [aria-sort="descending"]) { box-shadow: inset 0 -3px 0 var(--color-border-grid-accent); }
+.grid-table--light :is(th, td).is-lead-end { border-right: 3px double var(--color-border-grid-accent); }

@@ -190,7 +190,7 @@ export const 머리_정렬과_열_메뉴 = {
     return el;
   },
 };
-// 강조 열: 꼭 봐야 하는 열 하나(최종 수정 날짜)의 머리 · 칸에 .is-highlight. 얼룩 줄 · 마우스 올린 줄에서도 칸은 노랑 그대로
+// 강조 열: 꼭 봐야 하는 열 하나(최종 수정 날짜)의 머리 · 칸에 .is-highlight. 얼룩 줄 · 마우스 올린 줄에서도 칸은 강조 색 그대로(기본 노랑, Default 브랜드 색)
 const hlTh = (t) => '<th class="is-highlight is-sortable" tabindex="0" aria-sort="descending">' + t + '<span class="grid-sort" aria-hidden="true">' + ARROW_DOWN + '</span><button type="button" class="grid-col-menu" aria-label="' + t + ' 열 메뉴" aria-haspopup="menu">' + CHEVRON_DOWN + '</button></th>';
 const HL_COLS = '<colgroup><col style="width:150px"><col><col style="width:84px"><col style="width:170px"><col style="width:110px"></colgroup>';
 const hlTable = () => '<div class="table_list"><div class="list"><table class="grid-table">' + HL_COLS +
@@ -267,3 +267,27 @@ const PANEL_PICKED = '<section class="table-panel"><header class="table-panel__h
   table(ROWS.map((r, i) => srow(r, i, i === 1 || i === 2)).join('')).replace('class="grid-table"', 'class="grid-table grid-table--subtle"') +
   '<footer class="table-panel__footer is-selected" aria-live="polite">2개 선택됨</footer></section>';
 export const 바닥_선택_개수 = { parameters: optSrc(PANEL_PICKED), render: () => '<div class="sb-field--table">' + PANEL_PICKED + '</div>' };
+
+// ── 머리 두 가지와 앞 열 (DS-ADR-091): 짙은 머리 = 목록 화면의 주 표 · 옅은 머리(.grid-table--light) = 팝업 · 상세 탭 · 폼 안 표 ──
+// 머리 칸 .grid-th: 글자 왼쪽 · 아이콘 오른쪽. 정렬 화살표는 늘 보이고(정렬 안 한 열은 흐리게), 열 메뉴는 머리에 올릴 때만
+// 앞 열 .is-lead(No. · 체크): 얼룩 없이 흰 바탕. 옅은 머리 표는 마지막 앞 열(.is-lead-end) 오른쪽에 브랜드 두 줄 선
+const SORT_IDLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>';
+const MORE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';
+const gth = (t, sort) => '<th class="is-sortable" tabindex="0" title="' + t + '"' + (sort ? ' aria-sort="' + sort + '"' : '') + '><span class="grid-th"><span class="grid-th__label">' + t + '</span><span class="grid-th__icons">' +
+  '<span class="grid-sort" aria-hidden="true">' + (sort ? ARROW_DOWN : SORT_IDLE) + '</span><button type="button" class="grid-col-menu" aria-label="' + t + ' 열 메뉴" aria-haspopup="menu">' + MORE + '</button></span></span></th>';
+const APPR = [
+  ['기안', '김도윤', '설계 1팀', 'dykim', '2026-11-27 09:12', ['success', '기안'], ''],
+  ['합의', '박지호', '품질보증팀', 'jhpark', '2026-11-27 14:40', ['success', '합의'], '도면 치수 확인했습니다.'],
+  ['합의', '최하린', '생산기술팀', 'hrchoi', '2026-11-28 10:05', ['warning', '이의'], '금형형번 M-2231 수정 이력이 빠졌습니다.'],
+  ['승인', '이서연', '설계 1팀', 'sylee', '2026-11-28 16:22', ['danger', '반려'], '이의 내용을 반영한 뒤 다시 올려 주세요.'],
+  ['기안', '김도윤', '설계 1팀', 'dykim', '2026-12-01 11:30', ['success', '재기안'], '수정 이력을 추가했습니다.'],
+  ['승인', '이서연', '설계 1팀', 'sylee', '', ['', '대기'], ''],
+];
+const APPR_COLS = '<colgroup><col style="width:48px"><col style="width:44px"><col style="width:96px"><col style="width:104px"><col style="width:120px"><col style="width:104px"><col style="width:150px"><col style="width:96px"><col></colgroup>';
+const apprTable = (cls) => '<div class="table_list"><div class="list"><table class="grid-table' + (cls ? ' ' + cls : '') + '">' + APPR_COLS +
+  '<thead><tr><th class="is-lead">No.</th><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th>' + gth('구분') + gth('이름') + gth('부서') + gth('아이디') + gth('결재일', 'descending') + gth('결재') + gth('결재 의견') + '</tr></thead><tbody>' +
+  APPR.map((r, i) => '<tr' + (i === 2 ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead">' + (i + 1) + '</td><td class="is-lead is-lead-end">' + ck(r[1] + ' ' + r[0] + ' 선택', i === 2) + '</td>' +
+    '<td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td><span class="status-chip' + (r[5][0] ? ' status-chip--' + r[5][0] : '') + '">' + r[5][1] + '</span></td><td class="is-left">' + r[6] + '</td></tr>').join('') +
+  '</tbody></table></div></div>';
+export const 머리_짙게_앞_열 = { parameters: optSrc(apprTable('')), render: () => '<div class="sb-field--table">' + apprTable('') + '</div>' };
+export const 머리_옅게_브랜드_선 = { parameters: optSrc(apprTable('grid-table--light')), render: () => '<div class="sb-field--table">' + apprTable('grid-table--light') + '</div>' };

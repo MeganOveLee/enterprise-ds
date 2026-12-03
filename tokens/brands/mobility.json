@@ -212,5 +212,42 @@
   },
   "art-line": {
     "$value": "block"
+  },
+  "color-bg-grid-header": {
+    "$value": "{neutral-800}",
+    "$extensions": {
+      "eds": {
+        "before": [
+          "/* --- 표 (DS-ADR-091): Default 브랜드 파일의 표 값이 :root 로 물려 내려오지 않게 기본값을 다시 적음. 다크는 tokens.css 다크 값 그대로 ---------- */"
+        ]
+      }
+    }
+  },
+  "color-bg-grid-header-hover": {
+    "$value": "{neutral-750}"
+  },
+  "color-border-grid-header-bottom": {
+    "$value": "{color-border-base}"
+  },
+  "color-border-grid-header-cell": {
+    "$value": "{color-border-grid-cell}"
+  },
+  "color-border-grid-column": {
+    "$value": "{color-border-grid-cell}"
+  },
+  "shadow-grid-header-sorted": {
+    "$value": "none"
+  },
+  "color-bg-grid-highlight-header": {
+    "$value": "{color-bg-warning}"
+  },
+  "color-bg-grid-highlight-header-hover": {
+    "$value": "color-mix(in srgb, {color-text-base} 8%, {color-bg-warning})"
+  },
+  "color-text-grid-highlight-header": {
+    "$value": "{color-text-base}"
+  },
+  "color-bg-grid-highlight": {
+    "$value": "{color-bg-warning-subtle}"
   }
 }

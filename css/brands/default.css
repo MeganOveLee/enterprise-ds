@@ -4,7 +4,8 @@
  * 브랜드: Default (기본 브랜드)
  *
  * 선택자: :root (클래스 없음 = 기본값) + :root.theme-default
- * 이 파일이 여는 토큰 = 색(--brand-50~900 · --accent-500) + 그림 자산 모양(--art-solid · --art-line = 솔리드, DS-ADR-037).
+ * 이 파일이 여는 토큰 = 색(--brand-50~900 · --accent-500) + 그림 자산 모양(--art-solid · --art-line = 솔리드, DS-ADR-037)
+ *   + 표 머리 · 칸 세로선 · 정렬 밑줄 · 강조 열(DS-ADR-091).
  *   형태는 덮지 않음 = tokens.css 기본값 (DS-ADR-003 · 020). 목록은 _template.css
  * 50~600 은 tokens.css 의 --blue-* 램프를 참조: 블루 램프를 고치면 브랜드도 따라옴.
  *   (주석의 hex 는 참조 당시 값. 기록용)
@@ -39,4 +40,16 @@
   /* --- 그림 자산 (DS-ADR-037): 빈 상태 일러스트 · 폴더 · 파일 형식 아이콘의 모양. 하나만 block ---------- */
   --art-solid: block;                         /* 솔리드 = 채운 일러스트 · 채운 폴더 · 색 종이 파일 */
   --art-line: none;                           /* 라인   = 선 픽토그램 · 선 폴더 · 파일 윤곽 */
+
+  /* --- 표 (DS-ADR-091): 짙은 브랜드 머리 · 정렬 열 밑줄 · 옅은 칸 세로선 · 브랜드 강조 열. 다크는 tokens.css 다크 값 그대로 ---------- */
+  --color-bg-grid-header: var(--brand-700);   /* 짙은 파랑 머리에 흰 글자 */
+  --color-bg-grid-header-hover: var(--brand-600); /* 머리 올림: 한 단계 밝게 */
+  --color-border-grid-header-bottom: var(--brand-800);
+  --color-border-grid-header-cell: var(--brand-600); /* 머리 칸 사이 세로선 */
+  --color-border-grid-column: var(--color-border-subtle); /* 내용 칸 세로선은 옅게, 가로선은 기본 그대로 */
+  --shadow-grid-header-sorted: inset 0 -3px 0 var(--brand-300); /* 정렬한 열 머리 아래 밑줄 */
+  --color-bg-grid-highlight-header: var(--color-bg-brand); /* 강조 열 머리 = 브랜드 면 */
+  --color-bg-grid-highlight-header-hover: var(--brand-600);
+  --color-text-grid-highlight-header: var(--color-text-on-color);
+  --color-bg-grid-highlight: var(--color-bg-brand-subtle); /* 강조 열 칸 = 옅은 브랜드 바탕 */
 }

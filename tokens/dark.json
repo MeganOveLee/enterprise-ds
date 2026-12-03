@@ -334,6 +334,14 @@
     "$value": "{color-text-on-color}",
     "$description": "다크 머리 바탕은 모든 브랜드가 어두운 값이라 흰 글자로 되돌림(OOTB 라이트의 진한 글자가 물려 내려오지 않게, DS-ADR-057)"
   },
+  "color-text-grid-header-light": {
+    "$value": "{color-text-brand}",
+    "$description": "다크 옅은 머리 글자: 다크 브랜드 글자(4.5:1)"
+  },
+  "color-text-grid-highlight-header": {
+    "$value": "{color-text-inverse}",
+    "$description": "다크 강조 머리: 노랑이 밝아져 진한 글자(세 브랜드 같은 값, 다크 표는 브랜드 덮어쓰기를 받지 않음)"
+  },
   "color-bg-row-alt": {
     "$value": "{neutral-850}",
     "$description": "짝수행: 카드보다 살짝 가라앉게.\n구 #15151A 는 줄무늬가 너무 셌고, 실제로는 components.css 가\n#1E2822(옅은 그린)로 덮고 있어 트리 짝수행이 초록으로 떴음"
@@ -356,6 +364,15 @@
   "color-bg-grid-row-selected": {
     "$value": "color-mix(in srgb, {brand-500} 14%, {neutral-800})",
     "$description": "선택만 브랜드 틴트: 호버와 구분되고 인풋과도 분리.\n구 #243044 하드코딩 → 브랜드 추종 (DS-ADR-003). Default 에서 rgb(30,48,68) ≈ 구 값 rgb(36,48,68)"
+  },
+  "color-bg-grid-highlight-header": {
+    "$value": "{color-bg-warning}"
+  },
+  "color-bg-grid-highlight-header-hover": {
+    "$value": "color-mix(in srgb, {color-text-inverse} 8%, {color-bg-warning})"
+  },
+  "color-bg-grid-highlight": {
+    "$value": "{color-bg-warning-subtle}"
   },
   "color-bg-lnb-hover": {
     "$value": "{neutral-750}",
@@ -549,6 +566,16 @@
   },
   "color-border-grid-header-bottom": {
     "$value": "{neutral-950}"
+  },
+  "color-border-grid-header-cell": {
+    "$value": "{color-border-grid-cell}"
+  },
+  "color-border-grid-column": {
+    "$value": "{color-border-grid-cell}"
+  },
+  "color-border-grid-accent": {
+    "$value": "{color-border-brand}",
+    "$description": "다크 옅은 머리 표의 선: 다크 브랜드 테두리"
   },
   "shadow-core": {
     "$value": "0 1px 2px  rgba(0, 0, 0, 0.4)",

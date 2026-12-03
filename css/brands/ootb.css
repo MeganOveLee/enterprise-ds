@@ -80,4 +80,14 @@
   --color-icon-gnb: var(--color-icon-inverse);
   --color-bg-gnb-count: var(--color-bg-base); /* 어두운 띠 위 흰 알약 */
   --color-text-gnb-count: var(--color-text-base);
+
+  /* --- 표 (DS-ADR-091): Default 브랜드 파일의 표 값이 :root 로 물려 내려오지 않게 기본값을 다시 적음. 다크는 tokens.css 다크 값 그대로 ---------- */
+  --color-border-grid-header-bottom: var(--color-border-base);
+  --color-border-grid-header-cell: var(--color-border-grid-cell);
+  --color-border-grid-column: var(--color-border-grid-cell);
+  --shadow-grid-header-sorted: none;
+  --color-bg-grid-highlight-header: var(--color-bg-warning);
+  --color-bg-grid-highlight-header-hover: color-mix(in srgb, var(--color-text-base) 8%, var(--color-bg-warning));
+  --color-text-grid-highlight-header: var(--color-text-base);
+  --color-bg-grid-highlight: var(--color-bg-warning-subtle);
 }

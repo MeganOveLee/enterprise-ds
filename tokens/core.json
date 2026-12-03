@@ -1293,6 +1293,14 @@
     "$value": "{color-text-on-color}",
     "$description": "표 머리 글자: 머리 바탕(--color-bg-grid-header) 위 4.5:1 이상 (DS-ADR-047)"
   },
+  "color-text-grid-header-light": {
+    "$value": "{brand-800}",
+    "$description": "옅은 머리(.grid-table--light) 글자: 흰 머리 바탕 위 4.5:1 이상 (DS-ADR-091)"
+  },
+  "color-text-grid-highlight-header": {
+    "$value": "{color-text-base}",
+    "$description": "강조 열 머리 글자: 강조 머리 바탕 위 4.5:1 이상. 브랜드가 덮을 수 있음 (DS-ADR-088 · 091)"
+  },
   "color-icon-on-color": {
     "$value": "{white}"
   },
@@ -1368,6 +1376,18 @@
   "color-bg-grid-row-selected": {
     "$value": "{brand-100}",
     "$description": "행 선택·체크: 브랜드 역할 (DS-ADR-005)"
+  },
+  "color-bg-grid-highlight-header": {
+    "$value": "{color-bg-warning}",
+    "$description": "강조 열 머리 바탕. 기본 = 노랑(DS-ADR-088). 브랜드가 덮을 수 있음 (DS-ADR-091)"
+  },
+  "color-bg-grid-highlight-header-hover": {
+    "$value": "color-mix(in srgb, {color-text-base} 8%, {color-bg-warning})",
+    "$description": "강조 열 머리 올림: 머리 바탕에 머리 글자색을 조금 섞어 한 단계 진하게 (DS-ADR-091)"
+  },
+  "color-bg-grid-highlight": {
+    "$value": "{color-bg-warning-subtle}",
+    "$description": "강조 열 칸 바탕: 얼룩 줄 · 올린 줄에서도 한 색, 고른 줄만 선택 바탕이 이김 (DS-ADR-088 · 091)"
   },
   "color-bg-lnb-hover": {
     "$value": "{brand-50}",
@@ -1582,6 +1602,22 @@
   },
   "color-border-grid-header-bottom": {
     "$value": "{color-border-base}"
+  },
+  "color-border-grid-header-cell": {
+    "$value": "{color-border-grid-cell}",
+    "$description": "표 머리 칸 사이 세로선. 브랜드가 덮을 수 있음 (DS-ADR-091)"
+  },
+  "color-border-grid-column": {
+    "$value": "{color-border-grid-cell}",
+    "$description": "내용 칸 사이 세로선(가로선은 --color-border-grid-cell). 브랜드가 덮을 수 있음 (DS-ADR-091)"
+  },
+  "color-border-grid-accent": {
+    "$value": "{brand-600}",
+    "$description": "옅은 머리(.grid-table--light) 표의 맨 위 선 · 정렬한 열 밑줄 · 앞 열 오른쪽 두 줄 선 (DS-ADR-091)"
+  },
+  "shadow-grid-header-sorted": {
+    "$value": "none",
+    "$description": "짙은 머리에서 정렬한 열 머리 아래 밑줄(안쪽 그림자 한 줄). 기본 = 없음, 브랜드가 덮을 수 있음 (DS-ADR-091)"
   },
   "chart-1": {
     "$value": "{brand-500}",
