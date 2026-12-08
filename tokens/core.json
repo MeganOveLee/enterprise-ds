@@ -1338,6 +1338,21 @@
   "color-icon-on-inverse-danger": {
     "$value": "{red-400}"
   },
+  "color-scrollbar-thumb": {
+    "$value": "{neutral-500}",
+    "$extensions": {
+      "eds": {
+        "before": [
+          "/* 스크롤 막대 (DS-ADR-092): 길 없이 둥근 막대. 평소 옅게 늘 보이고, 마우스를 올리면 진해짐 */"
+        ]
+      }
+    },
+    "$description": "평소 막대: 흰 바탕 4.77:1 · 다크 바탕 3.15:1 (경계 3:1, DS-ADR-013)"
+  },
+  "color-scrollbar-thumb-hover": {
+    "$value": "{neutral-700}",
+    "$description": "마우스 올린 막대"
+  },
   "color-bg-grid-header": {
     "$value": "{neutral-800}",
     "$extensions": {

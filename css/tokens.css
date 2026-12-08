@@ -435,6 +435,10 @@
   --color-icon-on-inverse-warning: var(--yellow-400);
   --color-icon-on-inverse-danger: var(--red-400);
 
+  /* 스크롤 막대 (DS-ADR-092): 길 없이 둥근 막대. 평소 옅게 늘 보이고, 마우스를 올리면 진해짐 */
+  --color-scrollbar-thumb: var(--neutral-500); /* 평소 막대: 흰 바탕 4.77:1 · 다크 바탕 3.15:1 (경계 3:1, DS-ADR-013) */
+  --color-scrollbar-thumb-hover: var(--neutral-700); /* 마우스 올린 막대 */
+
   /* AUI Grid */
   --color-bg-grid-header: var(--neutral-800); /* 헤더 */
   --color-bg-grid-header-hover: var(--neutral-750); /* 표 머리 올림: 정렬하는 머리 · 열 메뉴가 든 머리. 머리 바탕보다 한 단계 밝게, 머리 글자 4.5:1 이상. 브랜드가 덮을 수 있음 */
@@ -779,6 +783,8 @@ body.dark-mode,
   --color-icon-brand: var(--brand-400);
   --color-icon-link-visited: var(--neutral-500);
   --color-icon-danger: var(--red-400);
+  --color-scrollbar-thumb: var(--neutral-500);
+  --color-scrollbar-thumb-hover: var(--neutral-300);
   --color-icon-info: var(--blue-400);
   --color-icon-success: var(--green-400);
   --color-icon-warning: var(--yellow-400);

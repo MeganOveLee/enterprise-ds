@@ -299,6 +299,12 @@
   "color-icon-danger": {
     "$value": "{red-400}"
   },
+  "color-scrollbar-thumb": {
+    "$value": "{neutral-500}"
+  },
+  "color-scrollbar-thumb-hover": {
+    "$value": "{neutral-300}"
+  },
   "color-icon-info": {
     "$value": "{blue-400}"
   },

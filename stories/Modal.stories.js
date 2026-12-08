@@ -189,12 +189,36 @@ export const 시안_아래_시트 = {
   parameters: { docs: { source: { code: sheetModal('confirm-sheet').replace('class="modal modal--sheet"', 'class="modal modal--sheet" id="confirm-sheet" hidden').replace('role="dialog"', 'role="dialog" aria-modal="true"') } } },
   render: () => phone(body('') + sheetModal(next()), 'sb-phone--tall'),
 };
-const WARN = '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>';
-const dangerDialog = (id) => '<div class="modal__dialog modal__dialog--danger" role="alertdialog" aria-labelledby="' + id + '-title" aria-describedby="' + id + '-desc">' +
-  '<div class="modal__header"><span class="modal__icon" aria-hidden="true">' + svg(WARN, 20) + '</span><h2 class="modal__title" id="' + id + '-title">문서를 삭제할까요?</h2>' + CLOSE() + '</div>' +
-  '<div class="modal__body"><p id="' + id + '-desc">DOC-2610-0013 브레이크 캘리퍼 조립 사양서와 첨부 파일 3개가 삭제됩니다. 삭제한 문서는 되돌릴 수 없습니다.</p></div>' +
-  '<div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent', ' data-modal-close="cancel" data-modal-initial') + btn('삭제', 'btn--destructive btn--filled', ' data-modal-close="delete"') + '</div></div>';
+// 위험 · 오류 아이콘: 채운 모양 + 흰 표시(Figma 작은 창 시안과 같음). 색은 .modal__icon(--color-icon-danger)
+const MARK = ' style="stroke:var(--color-icon-on-color)" stroke-width="2.2"';
+const WARN_FILL = '<path d="M12 3.5l9.5 16.5h-19z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01"' + MARK + '/>';
+const ALERT = '<circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="M12 7.5v5.5M12 16.5h.01"' + MARK + '/>';
+// 작은 창 셋 (DS-ADR-092): 제목 16 반굵게 · 오른쪽 닫기 · 머리와 본문 사이 선 없음 · 취소 · 닫기는 글자 버튼
+// 위험 · 오류 = 제목 앞 빨간 아이콘 20(타일 없음). 해결 버튼(최신 내용 불러오기)은 닫기 뒤 맨 오른쪽
+const iconDialog = (id, { icon, title, desc, foot }) => '<div class="modal__dialog modal__dialog--danger" role="alertdialog" aria-labelledby="' + id + '-title" aria-describedby="' + id + '-desc">' +
+  '<div class="modal__header"><span class="modal__icon" aria-hidden="true">' + svg(icon, 20) + '</span><h2 class="modal__title" id="' + id + '-title">' + title + '</h2>' + CLOSE() + '</div>' +
+  '<div class="modal__body"><p id="' + id + '-desc">' + desc + '</p></div>' +
+  '<div class="modal__footer">' + foot + '</div></div>';
+const dangerDialog = (id) => iconDialog(id, { icon: WARN_FILL, title: '결재선 템플릿 삭제',
+  desc: '「설계 변경 기본 결재선」을 삭제합니다. 삭제하면 되돌릴 수 없습니다.',
+  foot: btn('취소', 'btn--secondary btn--transparent', ' data-modal-close="cancel" data-modal-initial') + btn('삭제', 'btn--destructive btn--filled', ' data-modal-close="delete"') });
+const errorDialog = (id) => iconDialog(id, { icon: ALERT, title: '저장하지 못했습니다',
+  desc: '다른 사람이 먼저 저장했습니다. 최신 내용을 불러온 뒤 다시 저장하세요.',
+  foot: btn('닫기', 'btn--secondary btn--transparent', ' data-modal-close="cancel" data-modal-initial') + btn('최신 내용 불러오기', 'btn--primary btn--filled', ' data-modal-close="reload"') });
+const inputDialog = (id) => '<div class="modal__dialog" role="dialog" aria-labelledby="' + id + '-title">' +
+  '<div class="modal__header"><h2 class="modal__title" id="' + id + '-title">결재 라인 이름 입력</h2>' + CLOSE() + '</div>' +
+  '<div class="modal__body"><div class="ff-field"><label class="search-label" for="' + id + '-name">결재 라인 이름<span class="required" aria-hidden="true"></span></label>' +
+  '<div class="td"><input class="input" id="' + id + '-name" aria-required="true" value="설계 변경 기본 결재선"></div></div></div>' +
+  '<div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent', ' data-modal-close="cancel"') + btn('저장', 'btn--primary btn--filled', ' data-modal-close="save"') + '</div></div>';
 export const 시안_위험_동작_확인 = {
-  parameters: { docs: { source: { code: '<div class="modal" id="delete-doc" hidden>\n  ' + dangerDialog('delete-doc').replace('role="alertdialog"', 'role="alertdialog" aria-modal="true"') + '\n</div>' } } },
+  parameters: { docs: { source: { code: '<div class="modal" id="delete-template" hidden>\n  ' + dangerDialog('delete-template').replace('role="alertdialog"', 'role="alertdialog" aria-modal="true"') + '\n</div>' } } },
   render: () => '<div class="sb-frame"><div class="modal">' + dangerDialog(next()) + '</div></div>',
+};
+export const 작은_창_입력 = {
+  parameters: { docs: { source: { code: '<div class="modal" id="line-name" hidden>\n  ' + inputDialog('line-name').replace('role="dialog"', 'role="dialog" aria-modal="true"') + '\n</div>' } } },
+  render: () => '<div class="sb-frame"><div class="modal">' + inputDialog(next()) + '</div></div>',
+};
+export const 작은_창_오류 = {
+  parameters: { docs: { source: { code: '<div class="modal" id="save-error" hidden>\n  ' + errorDialog('save-error').replace('role="alertdialog"', 'role="alertdialog" aria-modal="true"') + '\n</div>' } } },
+  render: () => '<div class="sb-frame"><div class="modal">' + errorDialog(next()) + '</div></div>',
 };
