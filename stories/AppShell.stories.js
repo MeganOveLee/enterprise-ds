@@ -4,7 +4,7 @@ import { matrix } from './_matrix.js';
 import { enablePseudo } from './_pseudo.js';
 import { folderIcon } from './_fileicon.js';
 import { doDont } from './_dodont.js';
-import { lnbMask, lnbSvg, lnbLogo } from './_lnbicons.js';
+import { lnbMask, lnbSvg, lnbLogo, lnbColor } from './_lnbicons.js';
 
 const svg = (d, s = 16) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const I = {
@@ -85,8 +85,8 @@ export const 바닥 = { render: () => frame('<footer class="gnb-footer">© 2026 
 // 아이콘 = Figma 「LNB/Rail」 아이콘(./_lnbicons.js, Screens 와 같음). mask 그림: 제품은 메뉴마다 그림 파일 경로를 --lnb-icon 에 넣음
 // 사용자 메뉴 행 아이콘도 같은 mask 방식(--row-icon)
 const railIcon = (d) => "url('data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>') + "')";
-const railItem = (ic, t, { current = false, liX = '', aX = '', spanStyle = '' } = {}) =>
-  '<li class="' + liX.trim() + '"><div class="menu_icon_box"><div class="menu_icon" style="--lnb-icon:' + lnbMask(ic) + '"><a href="#" class="' + aX.trim() + '" aria-label="' + t + '"' + (current ? ' aria-current="page"' : '') + '></a></div></div><span aria-hidden="true"' + (spanStyle ? ' style="' + spanStyle + '"' : '') + '>' + t + '</span></li>';
+const railItem = (ic, t, { current = false, liX = '', aX = '', spanStyle = '', color = false } = {}) =>
+  '<li class="' + liX.trim() + '"><div class="menu_icon_box"><div class="menu_icon" style="--lnb-icon:' + (color ? lnbColor(ic) : lnbMask(ic)) + '"><a href="#" class="' + aX.trim() + '" aria-label="' + t + '"' + (current ? ' aria-current="page"' : '') + '></a></div></div><span aria-hidden="true"' + (spanStyle ? ' style="' + spanStyle + '"' : '') + '>' + t + '</span></li>';
 // 메뉴 이름이 길면 띄어쓰기에서 두 줄(「벤치마킹 관리」)
 const rail = (cls = '', h = 520) =>
   '<aside class="main-menu' + cls + '" style="height:' + h + 'px"><a class="lnb-logo" href="#">' + lnbLogo('홈') + '</a><nav aria-label="주 메뉴"><ul>' +
@@ -101,6 +101,13 @@ const lnbStory = (railCls, subCls) => ({ parameters: { docs: { source: { code: l
 export const 시안_떨어진_칸 = lnbStory('', '');
 export const 시안_이어진_칸 = lnbStory(' lnb--joined', '');
 export const 시안_어두운_틀 = lnbStory(' lnb--dark', ' lnb--dark');
+// 컬러 아이콘 레일 (DS-ADR-095): .main-menu.lnb--color-icon + 메뉴마다 컬러 그림을 --lnb-icon 에
+const railColor = (h = 440) =>
+  '<aside class="main-menu lnb--color-icon" style="height:' + h + 'px"><a class="lnb-logo" href="#">' + lnbLogo('홈') + '</a><nav aria-label="주 메뉴"><ul>' +
+  railItem('work', '업무 관리', { color: true }) + railItem('doc', '문서 관리', { current: true, color: true }) + railItem('drawing', '도면 관리', { color: true }) + railItem('part', '부품 관리', { color: true }) +
+  railItem('change', '설계 변경', { color: true }) + railItem('project', '프로젝트', { color: true }) +
+  '</ul><ul>' + railItem('user', '관리자', { color: true }) + railItem('sitemap', '사이트맵', { color: true }) + '</ul></nav></aside>';
+export const 시안_컬러_아이콘 = { parameters: { docs: { source: { code: railColor() } } }, render: () => '<div style="display:flex">' + railColor() + panel('', '', 440) + '</div>' };
 
 const subMenu = () =>
   '<div class="ui-submenu"><ul>' +

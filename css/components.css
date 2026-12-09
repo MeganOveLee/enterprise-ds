@@ -297,6 +297,7 @@
 /* LNB 시안 (DS-ADR-087): 고른 메뉴를 보이는 방식 셋. 변형 클래스가 없으면 시안 1 떨어진 칸(위 규칙)
  *   .lnb--joined (.main-menu) = 시안 2 이어진 칸: 고른 칸을 서브 패널 바탕으로 칠해 패널과 잇는다. 레일 선을 안쪽 그림자로 옮겨 고른 칸이 선을 덮는다.
  *     레일과 패널 바탕이 달라야 책갈피가 보여 레일이 어두운 OOTB에서만 쓴다(Default · Mobility 레일은 패널과 같은 흰색)
+ *   .lnb--color-icon (.main-menu) = 컬러 아이콘 레일: 메뉴 아이콘을 글자색 mask 대신 자기 색 그림으로 (DS-ADR-095). 위 셋과 함께 쓸 수 있다
  *   .lnb--dark (.main-menu · .main-sub) = 시안 3 어두운 틀: 다크 토큰 묶음을 두 영역에 건다(tokens.css). 규칙은 다크 모드와 같아 따로 쓰지 않는다 */
 .main-menu.lnb--joined { border-right: 0; box-shadow: inset -1px 0 0 var(--color-border-lnb); }
 .main-menu.lnb--joined > nav > ul > li:has(a.active, a[aria-current="page"]) { background: var(--color-bg-base); color: var(--color-text-brand); }
@@ -309,6 +310,11 @@
     background-color: currentColor;
     -webkit-mask: var(--lnb-icon) center / contain no-repeat;
             mask: var(--lnb-icon) center / contain no-repeat;
+}
+.main-menu.lnb--color-icon .menu_icon::before {   /* 컬러 아이콘 레일 (DS-ADR-095): --lnb-icon 그림을 mask 가 아니라 그림 그대로 보인다. 그림 20 = Figma color/* 아이콘 크기, 고른 칸 · 올린 칸에서도 색이 바뀌지 않는다 */
+    background: var(--lnb-icon) center / 20px 20px no-repeat;
+    -webkit-mask: none;
+            mask: none;
 }
 .main-menu .menu_icon a { position: absolute; inset: 0; display: block; border-radius: 0; }
 .main-menu .menu_icon a:focus-visible { outline: 2px solid transparent; outline-offset: -2px; box-shadow: inset 0 0 0 1px var(--color-border-focus), inset 0 0 0 4px var(--color-focus-ring); }   /* 세로로 붙은 메뉴 줄 = 안쪽 글로우 */
@@ -417,7 +423,7 @@
 .tree__item[aria-selected="true"] { background: var(--color-bg-brand-subtle); font-weight: var(--font-weight-semibold); }
 .tree__item:focus-visible { outline: 2px solid transparent; box-shadow: inset 0 0 0 1px var(--color-border-focus), inset 0 0 0 4px var(--color-focus-ring); }   /* 스크롤 상자 안: 안쪽 글로우 (DS-ADR-023 예외와 같음) */
 .tree__caret { width: 12px; flex-shrink: 0; display: inline-flex; color: var(--color-icon-base); }   /* 꺾쇠 = Figma icon-base (구 icon-muted) */
-.tree__icon { flex-shrink: 0; display: inline-flex; color: var(--color-icon-warning); }   /* 폴더 = 그림 자산(.ds-art: 솔리드 Figma solid/folder · folder-open, 라인 Figma Icons folder). 두 모양 같은 색 (DS-ADR-037) */
+.tree__icon { flex-shrink: 0; display: inline-flex; color: var(--color-icon-warning); }   /* 폴더 = 그림 자산(.ds-art: 솔리드 = 컬러 폴더 Figma color/file-folder · open-file-folder, 라인 Figma Icons folder). 이 색은 라인 폴더에만 닿고 컬러 폴더는 자기 색 (DS-ADR-037 · 095) */
 
 /* ============================================================
  * 상단 GNB 헤더 (모든 페이지 공통)
