@@ -9,7 +9,7 @@ import { wireSearchDetail, EXPAND_LABEL } from './_search.js';
 import './_flow.css';   // .flow-mark: 카드 제목이 가리키는 곳 점선
 import { fileIcon, folderIcon } from './_fileicon.js';
 import { emptyArt } from './_illustrations.js';
-import { lnbMask, lnbSvg, lnbLogo } from './_lnbicons.js';
+import { lnbMask, lnbSvg, lnbLogo, lnbColor } from './_lnbicons.js';
 
 const W = 1440;
 const H = 900;
@@ -87,9 +87,10 @@ const LNB = [['work', '업무 관리'], ['doc', '문서 관리'], ['drawing', '�
 const LOGO = lnbLogo('Enterprise PLM', 'scr-logo');
 const LOGO_ON_DARK = lnbLogo('Enterprise PLM', 'scr-logo', 'dark');   // 로그인 브랜드 패널(어두운 면)
 // active = 지금 메뉴 이름. 홈(대시보드)은 로고가 홈이라 켜진 메뉴 없음
-// LNB 레일 = 제품 마크업 그대로(li › .menu_icon_box › .menu_icon › a + span). 아이콘은 mask 그림(--lnb-icon) 한 장을 글자색으로 칠함
+// LNB 레일 = 제품 마크업 그대로(li › .menu_icon_box › .menu_icon › a + span). 아이콘은 mask 그림(--lnb-icon)을 글자색으로 칠하고,
+// Default 는 레일에 .lnb--color-icon 이 붙어 컬러 그림(--lnb-icon-color)을 그대로 보인다(아래 decorators, DS-ADR-095)
 // 링크 이름은 a 의 aria-label, 화면에 보이는 이름(span)은 읽기에서 뺌(두 번 읽지 않게)
-const lnbItem = ([ic, t], active) => '<li><div class="menu_icon_box"><div class="menu_icon" style="--lnb-icon:' + lnbMask(ic) + '"><a href="#" aria-label="' + t + '"' + (t === active ? ' aria-current="page"' : '') + '></a></div></div><span aria-hidden="true">' + t + '</span></li>';
+const lnbItem = ([ic, t], active) => '<li><div class="menu_icon_box"><div class="menu_icon" style="--lnb-icon:' + lnbMask(ic) + ';--lnb-icon-color:' + lnbColor(ic) + '"><a href="#" aria-label="' + t + '"' + (t === active ? ' aria-current="page"' : '') + '></a></div></div><span aria-hidden="true">' + t + '</span></li>';
 const lnb = (active = '문서 관리') =>
   '<aside class="main-menu"><a class="lnb-logo" href="#" aria-label="홈">' + LOGO + '</a>' +
   '<nav aria-label="주 메뉴"><ul>' + LNB.map((x) => lnbItem(x, active)).join('') + '</ul><ul>' + lnbItem(['user', '관리자'], active) + '</ul></nav></aside>';
@@ -470,9 +471,16 @@ export default {
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 Screens.mdx
   parameters: { layout: 'fullscreen' },
   // OOTB 화면 = LNB 시안 3 어두운 틀(레일 · 서브 패널에 .lnb--dark, DS-ADR-087). Default · Mobility = 시안 1
+  // Default 화면 = 컬러 아이콘 레일(레일에 .lnb--color-icon, DS-ADR-095). OOTB · Mobility 는 단색 아이콘
   decorators: [(story, ctx) => {
     const out = story();
-    if (ctx.globals.brand !== 'ootb') return out;
+    const brand = ctx.globals.brand;
+    if (brand === 'default') {
+      if (typeof out === 'string') return out.replace(/class="main-menu"/g, 'class="main-menu lnb--color-icon"');
+      out.querySelectorAll?.('.main-menu').forEach((el) => el.classList.add('lnb--color-icon'));
+      return out;
+    }
+    if (brand !== 'ootb') return out;
     if (typeof out === 'string') return out.replace(/class="main-(menu|sub)"/g, 'class="main-$1 lnb--dark"');
     out.querySelectorAll?.('.main-menu, .main-sub').forEach((el) => el.classList.add('lnb--dark'));
     return out;
