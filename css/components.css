@@ -311,8 +311,8 @@
     -webkit-mask: var(--lnb-icon) center / contain no-repeat;
             mask: var(--lnb-icon) center / contain no-repeat;
 }
-.main-menu.lnb--color-icon .menu_icon::before {   /* 컬러 아이콘 레일 (DS-ADR-095): --lnb-icon 그림을 mask 가 아니라 그림 그대로 보인다. 그림 20 = Figma color/* 아이콘 크기, 고른 칸 · 올린 칸에서도 색이 바뀌지 않는다 */
-    background: var(--lnb-icon) center / 20px 20px no-repeat;
+.main-menu.lnb--color-icon .menu_icon::before {   /* 컬러 아이콘 레일 (DS-ADR-095): --lnb-icon 그림을 mask 가 아니라 그림 그대로 보인다. 크기는 아이콘 칸 그대로(Figma LNB/Rail Icons=Color), 고른 칸 · 올린 칸에서도 색이 바뀌지 않는다 */
+    background: var(--lnb-icon) center / contain no-repeat;
     -webkit-mask: none;
             mask: none;
 }
