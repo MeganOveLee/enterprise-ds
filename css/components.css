@@ -274,9 +274,26 @@
     background: var(--color-bg-lnb-active);
     color: var(--color-text-lnb-active);   /* 이전 버전 brand-500 → DS 는 바탕 위 대비로 600 */
     font-weight: var(--font-weight-semibold);
-    box-shadow: inset 3px 0 0 var(--color-border-brand);
 }
 .main-menu > nav > ul > li:has(a.active, a[aria-current="page"]) > span { color: inherit; }
+/* 지금 위치 막대 (DS-ADR-094): 레일 · 2단계 · 3단계 메뉴의 지금 화면 줄 왼쪽 끝에 붙는 짧은 막대. 폭 --size-indicator-width · 길이 줄 높이의 --size-indicator-length · 오른쪽 모서리 radius-sm.
+ *   구: 줄 높이 꽉 찬 안쪽 선(레일 3 · 3단계 2). 드롭다운 목록의 가리킨 줄 · 고른 줄 막대는 줄 높이 꽉 찬 각진 선 그대로(.ui-select__option) */
+.main-menu > nav > ul > li:has(a.active, a[aria-current="page"])::before,
+.ui-submenu-flat > h4 > a:is(.in, .active, [aria-current="page"])::before,
+.ui-submenu-flat > a:is(.in, .active, [aria-current="page"])::before,
+.ui-submenu-list > li > a:is(.in, .active, [aria-current="page"])::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: var(--size-indicator-width);
+    height: var(--size-indicator-length);
+    transform: translateY(-50%);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--color-border-brand);
+    pointer-events: none;
+}
+.ui-submenu-list > li > a:is(.in, .active, [aria-current="page"])::before { left: calc(-1 * var(--border-width-sm)); }   /* 3단계 = 목록 왼쪽 선 위에 겹침 */
 /* LNB 시안 (DS-ADR-087): 고른 메뉴를 보이는 방식 셋. 변형 클래스가 없으면 시안 1 떨어진 칸(위 규칙)
  *   .lnb--joined (.main-menu) = 시안 2 이어진 칸: 고른 칸을 서브 패널 바탕으로 칠해 패널과 잇는다. 레일 선을 안쪽 그림자로 옮겨 고른 칸이 선을 덮는다.
  *     레일과 패널 바탕이 달라야 책갈피가 보여 레일이 어두운 OOTB에서만 쓴다(Default · Mobility 레일은 패널과 같은 흰색)
@@ -382,7 +399,8 @@
  *     <li class="tree__item" role="treeitem" aria-selected="true" style="--tree-level:1">…</li>
  *   단계 = --tree-level(0부터) × 16 들여쓰기. 끝 항목도 꺾쇠 칸(.tree__caret, 비워 둠)을 둬서 폴더 아이콘이 같은 줄에 선다(이전 버전 잎 왼쪽 여백 = 꺾쇠 폭)
  *   줄 26 = 이전 버전 폴더 트리 줄(그리드 위젯 기본 줄, 행 26). 꺾쇠 · 폴더 사이 4 = 이전 버전 아이콘 여백
- *   올림 = 옅은 회색, 고른 폴더 = 옅은 브랜드 + 반굵게(굵게는 고른 폴더만:  S1), 행 아래 1px 선 · 모서리 0 (Figma App Shell 「LNB/Sub panel」 › Folder tree) */
+ *   올림 = 옅은 회색, 고른 폴더 = 옅은 브랜드 + 반굵게(굵게는 고른 폴더만:  S1), 모서리 0 (Figma App Shell 「LNB/Sub panel」 › Folder tree)
+ *   줄 사이 선 · 줄무늬 없음: 고른 바탕과 겹치지 않게 (DS-ADR-093). 메뉴(둥근 칸 + 지금 위치 막대)와 달리 줄이 양끝까지 닿는 각진 모양 · 막대 없음. 구: 행 아래 1px 선 */
 .tree { list-style: none; margin: 0; padding: 0; font-size: var(--body-sm); color: var(--color-text-base); }
 .tree__item {
     display: flex;
@@ -391,7 +409,6 @@
     height: 26px;
     padding-left: calc(var(--spacing-8) + var(--tree-level, 0) * 16px);
     padding-right: var(--spacing-8);
-    border-bottom: 1px solid var(--color-border-subtle);   /* 행 구분선 = Figma Folder tree 행 (구 없음) */
     border-radius: 0;   /* 선택 · 올림 바탕도 모서리 0 = Figma (구 --radius-item) */
     white-space: nowrap;
     cursor: pointer;
@@ -852,7 +869,9 @@
 .ui-submenu { padding: var(--spacing-4) 0 0; }   /* 패널 안쪽 8 + 4 = 머리 아래 12 (이전 버전 화면) */
 .ui-submenu > ul, .ui-submenu-list { list-style: none; margin: 0; padding: 0; }
 .ui-submenu h4 { margin: 0; padding: 0; border: none; background: transparent; font: inherit; }
+.ui-submenu-flat + .ui-submenu-flat { margin-top: var(--spacing-4); }   /* 2단계 메뉴 칸 사이 4: 고른 칸 · 올린 칸이 이웃 칸과 붙지 않게 (DS-ADR-094) */
 .ui-submenu-flat > h4 > a, .ui-submenu-flat > a {
+    position: relative;
     display: block;
     padding: var(--spacing-8) var(--spacing-12);
     border-radius: var(--radius-item);
@@ -904,12 +923,12 @@
     transition: transform var(--duration-base);
 }
 .ui-submenu-title:has(+ .ui-submenu-list:is(.hide, [hidden])) > a::after { transform: rotate(-45deg); }
-/* 3단계 목록: 왼쪽 16 들여 · 왼쪽 1px 선, 지금 화면 줄은 2px 브랜드 선 */
+/* 3단계 목록: 왼쪽 16 들여 · 왼쪽 1px 선, 지금 화면 줄은 지금 위치 막대(위 DS-ADR-094). 구: 줄 높이 꽉 찬 2px 브랜드 선 */
 .ui-submenu-list { margin-left: var(--spacing-16); padding: var(--spacing-4) 0; }
 .ui-submenu-list:is(.hide, [hidden]) { display: none; }
 .ui-submenu-list > li { border-left: 1px solid var(--color-border-base); }
-.ui-submenu-list > li:has(> a:is(.in, .active, [aria-current="page"])) { border-left: 2px solid var(--color-border-brand); margin-left: -1px; }
 .ui-submenu-list > li > a {
+    position: relative;
     display: block;
     padding: var(--spacing-8) var(--spacing-12);
     margin: 0 var(--spacing-8) 0 0;
@@ -4040,7 +4059,7 @@ body.dark-mode .checkSelect .search-text {   /* = --color-icon-muted 다크 값.
 .checkSelect .option input[type="checkbox"]:focus-visible { box-shadow: none; border-color: var(--color-border-input); }   /* 포커스 표시는 줄 왼쪽 선 하나로(아래): 체크박스 링과 겹치지 않게 */
 .checkSelect .option input[type="checkbox"]:checked:focus-visible { border-color: var(--color-bg-checked); }
 /* 마우스 올림 = 스크립트가 없을 때 바탕만. 구: brand-subtle(고른 항목과 같은 바탕이라 헷갈림)
- * 지금 가리키는 항목 = 드롭다운 메뉴 .ui-menu__item.is-current · 선택 목록 .ui-select__option.is-active 와 같은 모양(DS-ADR-084).
+ * 지금 가리키는 항목 = 옅은 바탕 + 왼쪽 선(DS-ADR-084). 선택 목록 .ui-select__option 과 드롭다운 메뉴 .ui-menu__item 은 DS-ADR-094에서 바탕을 회색으로 바꿨고, 여기는 그대로다.
  * multiselect.js 가 마우스를 올린 항목과 키보드로 옮긴 항목 하나에 단다. 키보드 포커스도 같은 왼쪽 선(구: 줄 안쪽 글로우).
  * 고른 항목 = 옅은 브랜드 바탕 + 켠 체크박스 + 반굵게(Figma Option). 고른 항목을 가리키면 바탕은 두고 왼쪽 선만 더한다 */
 .checkSelect .option:hover { background-color: var(--color-bg-grid-row-hover); }
@@ -4138,13 +4157,13 @@ body.dark-mode .checkSelect .search-text {   /* = --color-icon-muted 다크 값.
     white-space: nowrap;
     cursor: pointer;
 }
-.ui-select__option:hover { background-color: var(--color-bg-grid-row-hover); }   /* 스크립트가 없을 때 = 바탕만. 구: brand-subtle(고른 항목과 같은 바탕이라 헷갈림) */
-/* 지금 가리키는 항목 = 드롭다운 메뉴 .ui-menu__item.is-current 와 같은 모양(DS-ADR-084). select.js 가 마우스를 올린 항목과 키보드로 옮긴 항목 하나에 단다.
- * 고른 항목 위에서는 바탕은 고른 모양(brand-subtle)을 두고 왼쪽 선만 더한다. 구: brand-subtle + 안쪽 1 border-focus */
-.ui-select__option.is-active { background-color: var(--color-bg-grid-row-hover); box-shadow: inset var(--border-width-md) 0 0 var(--color-border-brand); }
+.ui-select__option:hover { background-color: var(--color-bg-interactive-secondary-hover); }   /* 스크립트가 없을 때 = 바탕만. 구: grid-row-hover(라이트에서 고른 항목과 같은 옅은 브랜드라 헷갈림) */
+/* 지금 가리키는 항목 = 회색 바탕 + 줄 높이 꽉 찬 왼쪽 선 (DS-ADR-094, DS-ADR-084 고침). select.js 가 마우스를 올린 항목과 키보드로 옮긴 항목 하나에 단다.
+ * 고른 항목 = 옅은 브랜드 바탕 + 같은 왼쪽 선 + ✓. 고른 항목을 가리킬 때는 고른 모양 그대로. 구: 가리킨 줄 · 고른 줄 바탕이 같은 옅은 브랜드, 선은 가리킨 줄에만 */
+.ui-select__option.is-active { background-color: var(--color-bg-interactive-secondary-hover); box-shadow: inset var(--border-width-md) 0 0 var(--color-border-brand); }
 .ui-select__option:active { background-color: var(--color-bg-interactive-secondary-pressed); color: var(--color-text-interactive-secondary-pressed); }   /* 누르는 동안 = Figma Option Pressed. 글자는 바탕의 짝 토큰: 다크 덮개 층(누름 500) 위에서도 4.5 */
 /* 고른 항목 = 옅은 브랜드 바탕 + 브랜드 반굵은 글자 + 오른쪽 ✓: Figma Option Type=Text · Selected=True(text/brand). 구: 글자 text-base */
-.ui-select__option.is-selected { background-color: var(--color-bg-brand-subtle); color: var(--color-text-on-brand-subtle); font-weight: var(--font-weight-semibold); }   /* 글자 = 옅은 브랜드 바탕의 짝 토큰: 라이트는 text-brand 와 같은 brand-500, 다크는 대비 4.5 넘는 brand-200 */
+.ui-select__option.is-selected { background-color: var(--color-bg-brand-subtle); color: var(--color-text-on-brand-subtle); font-weight: var(--font-weight-semibold); box-shadow: inset var(--border-width-md) 0 0 var(--color-border-brand); }   /* 글자 = 옅은 브랜드 바탕의 짝 토큰: 라이트는 text-brand 와 같은 brand-500, 다크는 대비 4.5 넘는 brand-200 */
 .ui-select__option.is-selected::after {
     content: "";
     flex: none;
@@ -4155,7 +4174,7 @@ body.dark-mode .checkSelect .search-text {   /* = --color-icon-muted 다크 값.
             mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>") center / contain no-repeat;
 }
 .ui-select__option[aria-disabled="true"] { color: var(--color-text-disabled); cursor: not-allowed; }
-.ui-select__option[aria-disabled="true"]:is(:hover, :active, .is-selected) { background-color: transparent; }   /* 고른 채 막힌 항목 = 바탕 없음 · 흐린 글자 · 흐린 ✓ (Figma Selected=True · Disabled) */
+.ui-select__option[aria-disabled="true"]:is(:hover, :active, .is-selected) { background-color: transparent; box-shadow: none; }   /* 고른 채 막힌 항목 = 바탕 없음 · 흐린 글자 · 흐린 ✓ (Figma Selected=True · Disabled) */
 .ui-select__option.is-selected[aria-disabled="true"]::after { background-color: var(--color-icon-disabled); }
 /* 목록 묶음 제목: <optgroup label> 을 js/select.js 가 .ui-select__group(role=group) › .ui-select__group-label 로 그림. 누르지 않음 (DS-ADR-056)
  * 제목 줄 높이 28 = 옵션 행과 같음, 보조 글자색 · 반굵게. 묶음 사이는 위 테두리 한 줄 */
@@ -6196,14 +6215,15 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
     cursor: pointer;
 }
 .ui-menu__item > svg { flex: none; width: 16px; height: 16px; color: var(--color-icon-base); }
-/* 지금 가리키는 항목 (DS-ADR-084): 마우스를 올린 항목과 키보드로 옮긴 항목이 한 모양 = 바탕 grid-row-hover + 왼쪽 선 border-width-md · border-brand.
+/* 지금 가리키는 항목 (DS-ADR-084 · 094): 마우스를 올린 항목과 키보드로 옮긴 항목이 한 모양 = 회색 바탕 interactive-secondary-hover. 동작 메뉴는 고른 값이 없어 왼쪽 선을 두지 않는다(구: grid-row-hover + 왼쪽 선).
  * js/menu.js가 .is-current를 한 항목에만 달고(키보드 포커스가 간 항목도 같은 클래스), 마우스가 목록 밖으로 나가도 남긴다(닫으면 지움). 스크립트가 없으면 :hover 바탕만. 구: 키보드 포커스 = 안쪽 1 border-focus 테두리 */
-.ui-menu__item:hover { background-color: var(--color-bg-grid-row-hover); }
-.ui-menu__item.is-current { background-color: var(--color-bg-grid-row-hover); box-shadow: inset var(--border-width-md) 0 0 var(--color-border-brand); outline: none; }
+.ui-menu__item:hover { background-color: var(--color-bg-interactive-secondary-hover); }
+.ui-menu__item.is-current { background-color: var(--color-bg-interactive-secondary-hover); outline: none; }
 .ui-menu__item[aria-disabled="true"] { color: var(--color-text-disabled); cursor: not-allowed; }
 .ui-menu__item[aria-disabled="true"]:hover { background-color: transparent; }
 .ui-menu__item[aria-disabled="true"] > svg { color: var(--color-icon-disabled); }
 .ui-menu__item--danger { color: var(--color-text-danger); }
+.ui-menu__item--danger:is(:hover, .is-current) { color: var(--color-text-danger-bold); }   /* 회색 바탕 위에서 text-danger 는 4.5에 못 미쳐 한 단계 진한 짝 (DS-ADR-094) */
 .ui-menu__item--danger > svg { color: currentColor; }
 .ui-menu__divider { height: 1px; margin: var(--spacing-4) 0; background: var(--color-border-subtle); flex-shrink: 0; }
 @media (forced-colors: active) { .ui-menu__item:focus-visible { outline: 2px solid Highlight; } }

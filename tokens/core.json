@@ -615,6 +615,16 @@
     "$type": "dimension",
     "$description": "굵은 표시 선: 상태 막대"
   },
+  "size-indicator-width": {
+    "$value": "3px",
+    "$type": "dimension",
+    "$description": "지금 위치 막대 폭: LNB 레일 · 서브 메뉴 (DS-ADR-094)"
+  },
+  "size-indicator-length": {
+    "$value": "69%",
+    "$type": "dimension",
+    "$description": "지금 위치 막대 길이: 줄 높이에 대한 비율 (DS-ADR-094)"
+  },
   "z-index-sticky": {
     "$value": "20",
     "$type": "number",
