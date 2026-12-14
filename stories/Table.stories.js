@@ -190,7 +190,7 @@ export const 머리_정렬과_열_메뉴 = {
     return el;
   },
 };
-// 강조 열: 꼭 봐야 하는 열 하나(최종 수정 날짜)의 머리 · 칸에 .is-highlight. 얼룩 줄 · 마우스 올린 줄에서도 칸은 강조 색 그대로(기본 노랑, Default 브랜드 색)
+// 강조 열: 꼭 봐야 하는 열 하나(최종 수정 날짜)의 머리 · 칸에 .is-highlight. 얼룩 줄 · 마우스 올린 줄에서도 칸은 강조 색 그대로(Default · OOTB 모두 노랑, DS-ADR-096)
 const hlTh = (t) => '<th class="is-highlight is-sortable" tabindex="0" aria-sort="descending">' + t + '<span class="grid-sort" aria-hidden="true">' + ARROW_DOWN + '</span><button type="button" class="grid-col-menu" aria-label="' + t + ' 열 메뉴" aria-haspopup="menu">' + CHEVRON_DOWN + '</button></th>';
 const HL_COLS = '<colgroup><col style="width:150px"><col><col style="width:84px"><col style="width:170px"><col style="width:110px"></colgroup>';
 const hlTable = () => '<div class="table_list"><div class="list"><table class="grid-table">' + HL_COLS +

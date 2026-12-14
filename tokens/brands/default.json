@@ -97,19 +97,5 @@
   "shadow-grid-header-sorted": {
     "$value": "inset 0 -3px 0 {brand-300}",
     "$description": "정렬한 열 머리 아래 밑줄"
-  },
-  "color-bg-grid-highlight-header": {
-    "$value": "{color-bg-brand}",
-    "$description": "강조 열 머리 = 브랜드 면"
-  },
-  "color-bg-grid-highlight-header-hover": {
-    "$value": "{brand-600}"
-  },
-  "color-text-grid-highlight-header": {
-    "$value": "{color-text-on-color}"
-  },
-  "color-bg-grid-highlight": {
-    "$value": "{color-bg-brand-subtle}",
-    "$description": "강조 열 칸 = 옅은 브랜드 바탕"
   }
 }

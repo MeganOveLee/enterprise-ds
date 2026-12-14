@@ -6440,7 +6440,7 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
  * 값 = Figma OOTB 시안 업데이트 표 「최종 수정 날짜」: 머리 --color-bg-warning · 글자 --color-text-base, 칸 --color-bg-warning-subtle.
  * 칸은 얼룩 줄 · 마우스 올린 줄에서도 노랑 그대로(시안과 같음), 고른 줄만 선택 바탕이 이김.
  * 다크 = 노랑이 밝아져 머리 글자는 진한 글자(노랑 채운 상태 칩과 같은 규칙). 올림 = 옅은 머리 올림과 같이 글자색을 조금 섞음
- * 색은 강조 열 토큰 넷(DS-ADR-091): 기본 = 위 노랑, 브랜드가 덮음(Default = 브랜드 면 머리 · 옅은 브랜드 칸) */
+ * 색은 강조 열 토큰 넷(DS-ADR-091): 기본 = 위 노랑. Default · OOTB 모두 노랑(DS-ADR-096: 브랜드 면 머리는 짙은 브랜드 표 머리와 구분이 약함) */
 .grid-table th.is-highlight { background-color: var(--color-bg-grid-highlight-header); color: var(--color-text-grid-highlight-header); }
 .grid-table th.is-highlight:is(.is-sortable, :has(.grid-col-menu)):hover { background-color: var(--color-bg-grid-highlight-header-hover); }
 .grid-table tbody tr td.is-highlight { background: var(--color-bg-grid-highlight); }

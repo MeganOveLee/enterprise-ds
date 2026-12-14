@@ -48,8 +48,4 @@
   --color-border-grid-header-cell: var(--brand-600); /* 머리 칸 사이 세로선 */
   --color-border-grid-column: var(--color-border-subtle); /* 내용 칸 세로선은 옅게, 가로선은 기본 그대로 */
   --shadow-grid-header-sorted: inset 0 -3px 0 var(--brand-300); /* 정렬한 열 머리 아래 밑줄 */
-  --color-bg-grid-highlight-header: var(--color-bg-brand); /* 강조 열 머리 = 브랜드 면 */
-  --color-bg-grid-highlight-header-hover: var(--brand-600);
-  --color-text-grid-highlight-header: var(--color-text-on-color);
-  --color-bg-grid-highlight: var(--color-bg-brand-subtle); /* 강조 열 칸 = 옅은 브랜드 바탕 */
 }
