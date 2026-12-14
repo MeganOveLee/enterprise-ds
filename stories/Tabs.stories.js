@@ -149,7 +149,7 @@ export const 사용_지침 = {
   },
 };
 
-// ── 시안: A 밑줄 탭(추천, 위 「팝업 탭」) · B 알약 탭 ──
+// ── 시안: A 밑줄 탭(추천, 위 「팝업 탭」) · B 세그먼트 탭(모서리 = --radius-btn) ──
 const PILL = ['<div class="tab tab--pill">', '  <ul role="tablist" aria-label="이용 내역">',
   ...['전체', '이번 달', '취소한 이용'].map((t, i) => '    <li role="tab" tabindex="' + (i ? -1 : 0) + '" aria-selected="' + !i + '"' + (i ? '' : ' class="is-active"') + '>' + t + '</li>'),
   '  </ul>', '</div>'];
