@@ -13,7 +13,7 @@ import * as S from './MultiSelect.stories.js';
 <thead><tr><th>항목</th><th>A · 첫 값 외 N</th><th>B · 칸 아래 칩</th><th>C · 조건 단추</th></tr></thead>
 <tbody>
 <tr><td><b>언제 쓰나</b></td><td>검색 조건처럼 칸 높이를 한 줄로 지켜야 할 때입니다.</td><td>결재선 · 권한처럼 고른 값을 보며 하나씩 뺄 때입니다.</td><td>검색 조건을 한 줄 바에 늘어놓을 때입니다.</td></tr>
-<tr><td><b>브랜드 기본</b></td><td>Default</td><td>OOTB</td><td>세 브랜드의 검색 조건 한 줄 바</td></tr>
+<tr><td><b>브랜드 기본</b></td><td>Default</td><td>OOTB</td><td>모든 브랜드의 검색 조건 한 줄 바</td></tr>
 </tbody>
 </table>
 </Card>
@@ -42,7 +42,7 @@ import * as S from './MultiSelect.stories.js';
 <tr><td><b>비활성</b></td><td><code>disabled</code><span className="ds-muted">원래 select · option에</span></td><td>select에 붙이면 트리거가 비활성 모양(<code>aria-disabled="true"</code>)이 되고 열리지 않습니다. option에 붙이면 해당 행의 체크박스만 비활성입니다.</td></tr>
 <tr><td><b>원래 select</b></td><td><code>{'<select class="checkSelect" multiple>'}</code></td><td>스크립트가 원래 select를 트리거와 체크박스 목록으로 바꿉니다. 값 · 이름 · 폼 제출은 숨긴 원래 select가 맡고, 목록을 닫을 때 값이 바뀌었으면 change를 한 번 보냅니다.</td></tr>
 <tr><td><b>접근성</b></td><td><code>role="button"</code> · <code>aria-expanded</code> · <code>aria-label</code> · <code>title</code></td><td>트리거의 이름은 보이는 글자에 나머지 값을 괄호로 붙입니다(「작업현황: 작업 중 외 2 (검토 중, 승인)」). 선택한 값 전체는 <code>title</code>에도 넣어 마우스를 올리면 보입니다.</td></tr>
-<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-input</code> · <code>--radius-input</code> · <code>--radius-chip</code> · 글자 · 색 토큰</td><td>칸 높이 · 모서리 · 칩 모서리 · 글자 크기 · 색입니다. 시안은 Default = A 첫 값 외 N, OOTB = B 칸 아래 칩입니다. C 조건 단추는 세 브랜드가 검색 조건 한 줄 바에서 씁니다.</td></tr>
+<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-input</code> · <code>--radius-input</code> · <code>--radius-chip</code> · 글자 · 색 토큰</td><td>칸 높이 · 모서리 · 칩 모서리 · 글자 크기 · 색입니다. 시안은 Default = A 첫 값 외 N, OOTB = B 칸 아래 칩입니다. C 조건 단추는 모든 브랜드가 검색 조건 한 줄 바에서 씁니다.</td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 「Option」(행) · 「Option group」(옵션 목록)과 짝입니다.</p>

@@ -14,9 +14,9 @@ export default {
 export const Brand = {
   parameters: css([
     '/* 브랜드 파일 css/brands/{브랜드}.css 가 바꾸는 색은 이 램프와 accent (형태는 Foundation › Spacing · Radius · Size) */',
-    ':root.theme-mobility {',
-    '  --brand-50: #F3F6FF;  /* … */  --brand-500: #3661EE;  /* … */  --brand-900: #142150;',
-    '  --accent-500: #4F9444;',
+    ':root.theme-ootb {',
+    '  --brand-50: #EDF9FA;  /* … */  --brand-500: #007380;  /* … */  --brand-900: #00292D;',
+    '  --accent-500: #D369A5;',
     '}',
     '/* 화면 코드는 원색 대신 의미 토큰을 쓴다 */',
     '.badge { background: var(--color-bg-brand-subtle); color: var(--color-text-brand); }',

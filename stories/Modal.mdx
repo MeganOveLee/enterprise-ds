@@ -13,7 +13,7 @@ import * as S from './Modal.stories.js';
 <thead><tr><th>항목</th><th>A · 가운데 창</th><th>B · 아래 시트</th><th>C · 위험 동작 확인</th></tr></thead>
 <tbody>
 <tr><td><b>언제 쓰나</b></td><td>하던 일을 멈추고 답을 받아야 할 때입니다.</td><td>버튼을 손가락이 닿기 쉬운 아래에 두는 모바일 화면입니다.</td><td>지우기처럼 되돌릴 수 없는 동작을 확인할 때입니다.</td></tr>
-<tr><td><b>브랜드 기본</b></td><td>Default · OOTB</td><td>Mobility</td><td>모든 브랜드의 지우기 확인</td></tr>
+<tr><td><b>브랜드 기본</b></td><td>Default · OOTB</td><td>필요한 화면에서 고름</td><td>모든 브랜드의 지우기 확인</td></tr>
 </tbody>
 </table>
 </Card>
@@ -45,7 +45,7 @@ import * as S from './Modal.stories.js';
 <tr><td><b>버튼</b></td><td><span className="ds-muted">[저장 안 함] · [취소] · [저장]</span></td><td>저장하지 않고 나가기 확인 창의 버튼입니다. [저장 안 함] = <code>.btn--destructive.btn--outlined</code>(바뀐 내용이 사라집니다), [취소] = <code>.btn--secondary.btn--transparent</code>, [저장] = <code>.btn--primary.btn--filled</code>로, <a className="ds-link" href="./?path=/docs/form-button--docs" target="_top">Button</a> 「업무 동작별 버튼」과 같습니다.</td></tr>
 <tr><td><b>스크립트</b></td><td><code>js/modal.js</code><span className="ds-muted">페이지에 한 번</span><span className="ds-muted">data-modal-open · data-modal-close · data-modal-initial</span></td><td>여는 버튼에 <code>data-modal-open="창 id"</code>를 두거나 화면 스크립트에서 <code>modalOpen(창 id, 연 버튼)</code>을 부릅니다. <code>data-modal-close="값"</code> 버튼을 누르면 창을 닫고 <code>modal:close</code> 이벤트(<code>detail.action</code> = discard · cancel · save)를 보냅니다.</td></tr>
 <tr><td><b>여는 때</b></td><td><span className="ds-muted">화면 스크립트</span></td><td>바뀐 내용이 있을 때만, 바뀐 양과 관계없이 엽니다. 바뀐 내용이 없으면 확인 없이 닫습니다. 브라우저 창 닫기 · 새로고침은 브라우저 기본 경고(<code>beforeunload</code>)가 맡습니다.</td></tr>
-<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--radius-popover</code> · <code>--shadow-modal</code> · 글자 · 색 토큰</td><td>창 모서리 · 그림자 · 글자 크기 · 색입니다. 버튼 순서와 포커스 규칙은 모든 브랜드가 같습니다. 시안은 Default · OOTB = A 가운데 창, Mobility = B 아래 시트이고, 지우기 확인은 브랜드와 관계없이 C를 씁니다.</td></tr>
+<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--radius-popover</code> · <code>--shadow-modal</code> · 글자 · 색 토큰</td><td>창 모서리 · 그림자 · 글자 크기 · 색입니다. 버튼 순서와 포커스 규칙은 모든 브랜드가 같습니다. 시안은 Default · OOTB = A 가운데 창이고, 지우기 확인은 브랜드와 관계없이 C를 씁니다.</td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 Modal과 짝입니다. 화면 한 장이 필요한 내용(등록 · 상세)은 새 창 <a className="ds-link" href="./?path=/docs/overlay-popup-window--docs" target="_top">Popup Window</a>를 씁니다.</p>

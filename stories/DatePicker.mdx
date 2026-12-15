@@ -13,7 +13,7 @@ import * as S from './DatePicker.stories.js';
 <thead><tr><th>항목</th><th>A · 칸 + 펼침 달력</th><th>B · 아래 시트 달력</th><th>C · 연 · 월 · 일 세 칸</th></tr></thead>
 <tbody>
 <tr><td><b>언제 쓰나</b></td><td>업무 화면의 납기일 · 검색 기간입니다.</td><td>칸 아래에 달력을 펼칠 자리가 없는 모바일 화면입니다.</td><td>생년월일처럼 이미 아는 날짜입니다.</td></tr>
-<tr><td><b>브랜드</b></td><td colSpan={3}>Default · OOTB = A, Mobility = B입니다. 생년월일처럼 아는 날짜는 브랜드와 관계없이 C를 씁니다.</td></tr>
+<tr><td><b>브랜드</b></td><td colSpan={3}>Default · OOTB = A입니다. 생년월일처럼 아는 날짜는 브랜드와 관계없이 C를 씁니다.</td></tr>
 </tbody>
 </table>
 </Card>
@@ -46,7 +46,7 @@ import * as S from './DatePicker.stories.js';
 <tr><td><b>언어</b></td><td><code>lang="ko"</code><span className="ds-muted">입력칸이나 감싸는 요소에</span></td><td>달력 머리가 한국어가 됩니다. 연 · 월 순서로 「2026년」 「10월」을 보이고, 요일은 월 ∼ 일, 오늘 버튼은 「오늘」입니다. lang이 없거나 ko가 아니면 영어(「October」 「2026」, Mon ∼ Sun, Today)입니다. 날짜 칸의 낭독 이름(「2026년 10월 6일 화요일」)은 언어와 관계없이 한국어입니다.</td></tr>
 <tr><td><b>스크립트</b></td><td><code>js/datepicker.js</code><span className="ds-muted">페이지에 한 번</span></td><td>불러오면 <code>.ui-datepicker__input</code>마다 달력이 연결됩니다. 화면을 나중에 그렸다면 <code>datepickerInit()</code>을 호출합니다.</td></tr>
 <tr><td><b>동작</b></td><td><span className="ds-muted">열기 · 선택 · 닫기</span></td><td>필드를 누르면 달력이 열리고 포커스는 필드에 남아 키보드로 입력할 수 있습니다. 날짜를 누르면 값이 입력되고 달력이 닫힙니다(취소 · 적용 버튼은 없습니다).</td></tr>
-<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-input</code> · <code>--radius-input</code> · 글자 · 색 토큰</td><td>칸 높이 · 모서리 · 글자 크기 · 색입니다. 달력의 날짜 칸 크기는 모든 브랜드가 같습니다. 시안은 Default · OOTB = A 칸 + 펼침 달력, Mobility = B 아래 시트 달력입니다. 생년월일처럼 아는 날짜는 브랜드와 관계없이 C 세 칸을 씁니다.</td></tr>
+<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-input</code> · <code>--radius-input</code> · 글자 · 색 토큰</td><td>칸 높이 · 모서리 · 글자 크기 · 색입니다. 달력의 날짜 칸 크기는 모든 브랜드가 같습니다. 시안은 Default · OOTB = A 칸 + 펼침 달력입니다. 생년월일처럼 아는 날짜는 브랜드와 관계없이 C 세 칸을 씁니다.</td></tr>
 </tbody>
 </table>
 </Section>

@@ -125,8 +125,7 @@ const DECO = {
 };
 const deco = (k) => h('span', { key: k, className: 'ds-tb__ico' }, h('svg', { width: 14, height: 14, viewBox: '0 0 14 14', fill: 'none' }, DECO[k].map((d, i) => h('path', { key: i, fillRule: 'evenodd', clipRule: 'evenodd', d, fill: 'currentColor' }))));
 const TOOLS = [   // 글자 = .storybook/manager.js 도구 막대와 같게(DS-ADR-055: 기기가 맨 앞, 브랜드 목록은 기기를 따름)
-  { key: 'device', label: '기기', items: [['web', 'PLM 웹', 'web'], ['mobile', '모바일 앱', 'mobile']] },   // 세 번째 = 쓰는 기기 아이콘
-  { key: 'brand', label: '브랜드', byDevice: { web: [['default', 'Default'], ['ootb', 'OOTB · Windchill 화면 리디자인']], mobile: [['mobility', 'Mobility']] } },
+  { key: 'brand', label: '브랜드', byDevice: { web: [['default', 'Default'], ['ootb', 'OOTB · Windchill 화면 리디자인']] } },   // 모바일 앱(Mobility)은 닫아 둠
   { key: 'mode', label: '화면 모드', items: [['light', '라이트'], ['dark', '다크']] },
 ];
 const BRAND_DEVICE = { default: 'web', ootb: 'web', mobility: 'mobile' };

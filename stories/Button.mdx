@@ -21,7 +21,7 @@ import * as S from './Button.stories.js';
 <tr><td><b>움직임</b></td><td><code>.is-done</code> · <code>dsMotion.done</code><span className="ds-muted">누름은 클래스 추가 없음</span></td><td>누르는 동안 버튼이 96%로 작아집니다. 누른 자리에서 결과를 알려야 하는 동작(저장)은 처리 중 뒤 같은 버튼 자리에 「✓ 저장됨」을 잠깐 보이고 원래 글자로 돌아가며, 결과 문장은 화면 읽기 프로그램에도 알립니다. <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a></td></tr>
 <tr><td><b>토글</b></td><td><code>aria-pressed</code> · <code>aria-expanded</code><span className="ds-muted">true · false</span></td><td>켜고 끄는 버튼 · 접고 펴는 버튼의 현재 상태입니다. 클래스가 아니라 속성이라 스크립트가 값만 바꿉니다. 즐겨찾기 별은 <code>.btn--favorite</code>를 더해, 켜지면 바탕 대신 별 안이 노랑(<code>--color-icon-favorite</code>)으로 채워집니다. 노랑은 흰 바탕 대비가 낮아 진한 선은 남겨 둡니다.</td></tr>
 <tr><td><b>특수</b></td><td><code>.btn--excel</code><span className="ds-muted">엑셀 다운로드</span></td><td>엑셀 내려받기 전용입니다. 브랜드와 상관없이 고정된 초록이라, 브랜드가 바뀌어도 엑셀 파일을 받는 버튼임을 알아볼 수 있습니다. 아이콘은 다른 버튼과 같은 14입니다.</td></tr>
-<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-btn</code> · <code>--size-btn-lg</code> · <code>--radius-btn</code> · 글자 · 색 토큰</td><td>높이 · 모서리 · 글자 크기 · 색입니다. 중요도와 모양의 짝은 모든 브랜드가 같습니다. 타일 버튼은 세 브랜드 공통입니다.</td></tr>
+<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-btn</code> · <code>--size-btn-lg</code> · <code>--radius-btn</code> · 글자 · 색 토큰</td><td>높이 · 모서리 · 글자 크기 · 색입니다. 중요도와 모양의 짝은 모든 브랜드가 같습니다. 타일 버튼은 모든 브랜드 공통입니다.</td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">중요도 × 모양 9가지는 Figma와 CSS 양쪽에 있지만, 업무 동작에는 아래 「업무 동작별 버튼」의 조합만 씁니다. primary outlined · primary transparent · secondary filled · destructive filled는 업무 동작에 쓰지 않습니다.</p>

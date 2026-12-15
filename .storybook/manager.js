@@ -36,12 +36,12 @@ const DEVICES = [
 ];
 const BRANDS = {
   web: [{ value: 'default', title: 'Default' }, { value: 'ootb', title: 'OOTB · Windchill 화면 리디자인' }],
-  mobile: [{ value: 'mobility', title: 'Mobility' }],
+  mobile: [{ value: 'default', title: 'Default' }],   // 모바일 앱은 닫아 둠
 };
 const MODES = [{ value: 'light', title: '라이트' }, { value: 'dark', title: '다크' }];
 const DEVICE_BRAND = { web: 'default', mobile: 'mobility' };   // 기기를 바꾸면 그 기기의 대표 브랜드로
 const BRAND_DEVICE = { default: 'web', ootb: 'web', mobility: 'mobile' };
-const deviceOf = (g) => (g.device === 'mobile' ? 'mobile' : 'web');
+const deviceOf = () => 'web';   // 모바일 앱은 닫아 둠: 늘 PLM 웹
 
 const pick = (label, options, value, onSelect, Icon) => h(Select, {
   key: label + value,   // 고른 값이 바뀌면 다시 그려 지금 값을 보인다
@@ -54,10 +54,9 @@ const GlobalsTool = () => {
   const device = deviceOf(globals);
   const brands = BRANDS[device];
   const brand = brands.some((b) => b.value === globals.brand) ? globals.brand : DEVICE_BRAND[device];
-  const setDevice = (v) => updateGlobals({ device: v, brand: BRANDS[v].some((b) => b.value === globals.brand) ? globals.brand : DEVICE_BRAND[v] });
+  // 모바일 앱(Mobility)은 공개 스토리북에서 닫아 둠: 기기 칸을 그리지 않고 PLM 웹 브랜드만 고른다. 브랜드 파일 · 부품은 저장소에 남김
   return h(React.Fragment, null,
     h(Separator),   // Figma 링크와 고르는 칸 사이 선(기본 도구 막대와 같은 자리)
-    pick('기기', DEVICES.map((d) => ({ value: d.value, title: d.title, icon: h(d.icon) })), device, setDevice, device === 'mobile' ? MobileIcon : BrowserIcon),
     brands.length > 1
       ? pick('브랜드', brands, brand, (v) => updateGlobals({ brand: v }), PaintBrushIcon)
       : h('span', {
@@ -89,6 +88,7 @@ addons.register('ds-device-filter', (api) => {
   let currentBrand;
   const apply = ({ globals } = {}) => {
     if (!globals) return;
+    if (globals.device === 'mobile' || globals.brand === 'mobility') { api.updateGlobals({ device: 'web', brand: 'default' }); return; }   // 예전 주소로 와도 PLM 웹 Default로
     const device = deviceOf(globals);
     const first = currentBrand === undefined;
     const brandChanged = !first && globals.brand !== currentBrand;
