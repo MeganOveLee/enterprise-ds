@@ -6495,3 +6495,61 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .grid-table--light th:is(.is-sortable, :has(.grid-col-menu)):hover { background-color: var(--color-bg-brand-subtle); }
 .grid-table--light th:is([aria-sort="ascending"], [aria-sort="descending"]) { box-shadow: inset 0 -3px 0 var(--color-border-grid-accent); }
 .grid-table--light :is(th, td).is-lead-end { border-right: 3px double var(--color-border-grid-accent); }
+
+/* ─── LNB 글자 탭 레일 · 사이드 패널 (Figma 「LNB/Rail」 글자 탭 배치 · 「Side panel/Search」) ───
+ *   <aside class="main-menu main-menu--tabs"> 위 도구(.rail-tool) · 세로 글자 탭(.rail-tab, 눌린 탭 aria-expanded="true") · 탭 사이 선(.rail-tab-sep) · 맨 아래 탭
+ *   <aside class="browse-panel"> 레일 옆에 펼쳐지는 패널 = 상자 탭(.tab--box) + 아이콘 줄(.browse-panel__tools) + 카드(.side-card › .ui-submenu-list)
+ *   브랜드 분기 없음: 레일 바탕 · 글자는 시맨틱 토큰(--color-bg-rail · --color-text-gnb)이라 브랜드가 바꾼다 */
+.main-menu--tabs {
+    width: auto;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: var(--spacing-8) var(--spacing-4);
+    border-right: var(--border-width-md) solid var(--color-border-brand);   /* Figma: 레일 오른쪽 선 2, 브랜드색 */
+}
+.main-menu--tabs .rail-tool {
+    display: flex; align-items: center; justify-content: center;
+    width: calc(var(--size-btn-sm) + var(--spacing-2)); height: calc(var(--size-btn-sm) + var(--spacing-2));   /* 28 = Figma 레일 도구 칸 */
+    padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text-gnb); cursor: pointer;
+}
+.main-menu--tabs .rail-tool svg { width: 16px; height: 16px; }
+.main-menu--tabs .rail-tab {
+    display: flex; align-items: center; justify-content: center;
+    padding: var(--spacing-4) 1px; border: 0; border-radius: var(--radius-sm); background: transparent; cursor: pointer;
+    color: var(--color-text-gnb);
+    font-family: var(--font-family-base); font-size: var(--body-sm); font-weight: var(--font-weight-medium); line-height: var(--line-height-base);
+    writing-mode: vertical-rl; text-orientation: sideways; white-space: nowrap;   /* 글자를 위에서 아래로 눕혀 읽는 탭 (Figma: 90도 돌린 글자) */
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+.main-menu--tabs .rail-tool:hover, .main-menu--tabs .rail-tab:hover { background: var(--color-bg-lnb-hover); color: var(--color-text-brand); }
+.main-menu--tabs .rail-tab[aria-expanded="true"] { background: var(--color-bg-lnb-active); color: var(--color-text-lnb-active); font-weight: var(--font-weight-semibold); }   /* 펼친 탭 = 아이콘 레일 고른 칸과 같은 면 · 글자 (색만으로 구분하지 않게 굵게) */
+.main-menu--tabs .rail-tool:focus-visible, .main-menu--tabs .rail-tab:focus-visible { outline: 2px solid transparent; outline-offset: -2px; box-shadow: inset 0 0 0 1px var(--color-border-focus), inset 0 0 0 4px var(--color-focus-ring); }
+.main-menu--tabs .rail-tab-sep { width: var(--spacing-16); height: 0; border-top: var(--border-width-sm) solid var(--color-border-lnb); }
+.main-menu--tabs .rail-fill { flex: 1 1 0; min-height: 0; }
+
+.browse-panel {
+    display: flex; flex-direction: column; flex-shrink: 0;
+    width: 100%; height: 100%; max-width: 100%; min-height: 0;
+    padding: calc(var(--spacing-8) + var(--spacing-2)) 0 calc(var(--spacing-8) + var(--spacing-2)) calc(var(--spacing-8) + var(--spacing-2));   /* 10 = Figma 바깥 여백 */
+    background: var(--color-bg-subtle);
+}
+.browse-panel__frame {
+    display: flex; flex: 1 1 0; flex-direction: column; min-height: 0;
+    background: var(--color-bg-base);
+    border: var(--border-width-sm) solid var(--color-border-base); border-right: 0;
+}
+.browse-panel__body { display: flex; flex-direction: column; gap: var(--spacing-8); padding: var(--spacing-8); overflow-y: auto; }
+.browse-panel__tools {
+    display: flex; align-items: center; gap: var(--spacing-4);
+    background: var(--color-bg-header); border: var(--border-width-sm) solid var(--color-border-subtle);
+}
+.browse-panel__tools .btn--icon { width: calc(var(--size-btn-sm) + var(--spacing-2)); height: calc(var(--size-btn-sm) + var(--spacing-2)); border-radius: 0; }
+.browse-panel__tools .btn--icon[aria-pressed="true"] { background: var(--color-bg-base); color: var(--color-icon-base); }   /* 고른 도구 = 흰 칸 (Figma: 첫 칸 흰 바탕) */
+.side-card { display: flex; flex-direction: column; background: var(--color-bg-base); }
+.side-card__head {
+    margin: 0; padding: var(--spacing-8) var(--spacing-12);
+    background: var(--color-bg-panel-header); border: var(--border-width-sm) solid var(--color-border-base);
+    font-size: var(--heading-xs); font-weight: var(--font-weight-semibold); line-height: var(--line-height-base); color: var(--color-text-base);
+}
+.side-card__body { border: var(--border-width-sm) solid var(--color-border-base); border-top: 0; }
+.side-card__body .ui-submenu-list { margin: 0; padding: 0; }

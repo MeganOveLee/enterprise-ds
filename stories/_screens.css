@@ -232,3 +232,17 @@
 .scr-req-content > .alert--banner { flex: none; }
 .scr-req__meta { margin: 0 0 var(--spacing-8); }
 .scr-modal { position: absolute; z-index: 6; }
+
+/* OOTB 배치 화면(OOTB 홈 · OOTB 사이드바): 레일 · 패널 · 본문을 가로로 */
+.scr-ootb { display: flex; height: 100%; }
+.scr-ootb__side { display: flex; flex-direction: column; flex-shrink: 0; width: 360px; }
+.scr-ootb__content { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.scr-ootb__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.scr-ootb__crumb { display: flex; align-items: center; gap: 8px; font-size: var(--body-sm); color: var(--color-text-muted); }
+.scr-ootb__crumb b { color: var(--color-text-base); font-weight: var(--font-weight-semibold); }
+.scr-ootb__crumb > * { white-space: nowrap; }
+.scr-ootb__bar .ui-select { width: 240px; flex-shrink: 0; }
+.scr-ootb .table-panel__head .ui-select { width: 160px; flex-shrink: 0; }
+.scr-ootb .table-panel__title, .scr-ootb .table-panel__actions { white-space: nowrap; }
+.scr-ootb .table-panel__toolbar { justify-content: flex-end; }
+.scr-ootb .table-panel__toolbar .input { width: 240px; }

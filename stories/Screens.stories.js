@@ -470,19 +470,13 @@ export default {
   title: 'Screens/PLM 화면',
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 Screens.mdx
   parameters: { layout: 'fullscreen' },
-  // OOTB 화면 = LNB 시안 3 어두운 틀(레일 · 서브 패널에 .lnb--dark, DS-ADR-087). Default · Mobility = 시안 1
   // Default 화면 = 컬러 아이콘 레일(레일에 .lnb--color-icon, DS-ADR-095). OOTB · Mobility 는 단색 아이콘
+  // OOTB 의 어두운 곳은 GNB · 레일 띠뿐이고 서브 패널은 밝다(--color-bg-rail 이 브랜드 토큰이라 클래스를 붙이지 않음). OOTB 전용 화면은 아래 「OOTB 홈」 · 「OOTB 사이드바」
   decorators: [(story, ctx) => {
     const out = story();
-    const brand = ctx.globals.brand;
-    if (brand === 'default') {
-      if (typeof out === 'string') return out.replace(/class="main-menu"/g, 'class="main-menu lnb--color-icon"');
-      out.querySelectorAll?.('.main-menu').forEach((el) => el.classList.add('lnb--color-icon'));
-      return out;
-    }
-    if (brand !== 'ootb') return out;
-    if (typeof out === 'string') return out.replace(/class="main-(menu|sub)"/g, 'class="main-$1 lnb--dark"');
-    out.querySelectorAll?.('.main-menu, .main-sub').forEach((el) => el.classList.add('lnb--dark'));
+    if (ctx.globals.brand !== 'default') return out;
+    if (typeof out === 'string') return out.replace(/class="main-menu"/g, 'class="main-menu lnb--color-icon"');
+    out.querySelectorAll?.('.main-menu').forEach((el) => el.classList.add('lnb--color-icon'));
     return out;
   }],
 };
@@ -656,3 +650,75 @@ export const 변경요청_편집 = {
 };
 export const 변경요청_잠김 = { parameters: src(reqBody('locked')), render: () => frame(reqScreen('locked')) };
 export const 변경요청_충돌 = { parameters: src(reqConflict()), render: () => frame(reqScreen('conflict')) };
+
+
+// ── OOTB 배치 화면 ── 글자 탭 레일(.main-menu--tabs) · 사이드 패널(.browse-panel) · 표가 쌓인 홈. Figma OOTB TO-BE 홈 · 사이드 패널을 DS 부품으로 다시 그림(가상 데이터)
+const OOTB_ICON = {
+  sidebar: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
+  pin: '<path d="M12 17v5M9 10.8V6h6v4.8l2 2.2V15H7v-2z"/>',
+  files: '<path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/>',
+  box: '<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+  folderOpen: '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.2 10H20a2 2 0 0 1 1.9 2.5l-1.5 6a2 2 0 0 1-1.9 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/>',
+  more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+};
+const railTab = (t, open) => '<button type="button" class="rail-tab" aria-expanded="' + !!open + '">' + t + '</button>';
+const ootbRail = (open = '') =>
+  '<aside class="main-menu main-menu--tabs" aria-label="사이드바 탭">' +
+  '<button type="button" class="rail-tool" aria-label="사이드바 펼치기">' + svg(OOTB_ICON.sidebar, 16) + '</button>' +
+  '<button type="button" class="rail-tool" aria-label="레일 고정">' + svg(OOTB_ICON.pin, 16) + '</button>' +
+  railTab('검색(S)', open === '검색') + '<span class="rail-tab-sep" aria-hidden="true"></span>' + railTab('찾아보기(W)', open === '찾아보기') +
+  '<span class="rail-fill"></span>' + railTab('탐색기', open === '탐색기') + '</aside>';
+const SIDE_TOOLS = [[I.clock, '최근'], [I.list, '목록'], [OOTB_ICON.files, '사본'], [I.doc, '문서'], [OOTB_ICON.box, '부품'], [I.folder, '폴더'], [OOTB_ICON.folderOpen, '열린 폴더'], [I.star, '즐겨찾기'], [lnbSvg('part', 16), '설정'], [OOTB_ICON.more, '더 보기']];
+const browsePanel = () =>
+  '<aside class="browse-panel" aria-label="찾아보기"><div class="browse-panel__frame">' +
+  '<div class="tab tab--box"><ul role="tablist" aria-label="사이드바"><li role="tab" aria-selected="false">검색(S)</li><li role="tab" aria-selected="true" class="is-active">찾아보기(W)</li></ul></div>' +
+  '<div class="browse-panel__body"><div class="browse-panel__tools">' +
+  SIDE_TOOLS.map(([ic, t], i) => '<button type="button" class="btn btn--secondary btn--transparent btn--icon btn--sm"' + (i === 0 ? ' aria-pressed="true"' : '') + ' aria-label="' + t + '">' + (ic.startsWith('<svg') ? ic : svg(ic, 16)) + '</button>').join('') +
+  '</div><section class="side-card"><h4 class="side-card__head">바로가기</h4><div class="side-card__body"><ul class="ui-submenu-list">' +
+  ['공지사항', '내 작업', '체크 아웃된 작업', '최근 수정한 문서', '부품 목록', '문서 목록'].map((t, i) => '<li><a href="#"' + (i === 1 ? ' aria-current="page"' : '') + '>' + t + '</a></li>').join('') +
+  '</ul></div></section></div></div></aside>';
+const ootbGnb = () =>
+  '<header class="gnb"><div class="logo-container">' + lnbLogo('', 'brand-logo') + '<span class="logo-text">Enterprise PLM</span><span class="logo-version">v1.0</span></div>' +
+  '<div class="header-actions">' +
+  '<div class="menu-container"><button type="button" class="menu-toggle" aria-label="알림">' + svg(OOTB_ICON.bell, 20) + '<span class="count">1</span></button></div>' +
+  '<div class="menu-container">' + sel('작업 범위', ['브레이크 캘리퍼 외 2', '전장 부품 외 1']) + '</div>' +
+  '<div class="menu-container"><input class="input" aria-label="검색" placeholder="검색..."></div>' +
+  '<div class="menu-container"><button type="button" class="menu-toggle"><span class="title">빠른 링크</span>' + svg(I.down, 14) + '</button></div>' +
+  '</div></header>';
+const wcTable = (heads, rows) =>
+  '<div class="table_list"><div class="list"><table class="grid-table"><thead><tr>' + heads.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+  rows.map((r) => '<tr>' + r.map((c, i) => '<td' + (i === 0 || i === 1 ? ' class="is-left"' : '') + '>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></div>';
+const wcSection = (title, count, filter, table) =>
+  '<section class="table-panel"><div class="table-panel__head"><button type="button" class="section-toggle section-toggle--chevron" aria-expanded="true" aria-label="' + title + ' 접기">' + svg(I.down, 16) + '</button>' +
+  '<h3 class="table-panel__title">' + title + '</h3>' + filter + '<span class="table-panel__actions">' + count + '개 객체</span></div>' +
+  '<div class="table-panel__toolbar"><input class="input" aria-label="' + title + ' 표에서 검색" placeholder="표에서 검색"></div>' + table + '</section>';
+const ootbBody = () =>
+  '<div class="scr-ootb__bar"><nav class="scr-ootb__crumb" aria-label="현재 위치"><span>Home</span><span aria-hidden="true">&gt;</span><span>문서 관리</span><span aria-hidden="true">&gt;</span><b>문서 검색</b></nav>' +
+  sel('최근 항목', ['최근에 열어 본 항목', '즐겨찾기']) + '</div>' +
+  '<section class="tab-box"><div class="tab tab--box"><ul role="tablist" aria-label="홈 보기"><li role="tab" aria-selected="true" class="is-active">비공개</li><li role="tab" aria-selected="false">공개</li></ul></div>' +
+  '<div class="tab-box__panel" role="tabpanel">' +
+  wcSection('공지사항', 2, '', wcTable(['중요', '이름', '컨텍스트', '게시 시작일', '게시 종료일'], [
+    ['예', '설계 변경 절차 개정 안내', '전사 공지', '2026-10-10', '2026-10-14'],
+    ['아니요', '10월 정기 점검 일정', '전사 공지', '2026-10-11', '2026-10-13']])) +
+  wcSection('내 작업', 2, sel('내 작업 보기', ['미결', '완료']), wcTable(['이름', '제목', '상태', '마감일', '배정', '컨텍스트', '역할'], [
+    ['변경 요청 검토', 'ECR-2610-0004 캘리퍼 하우징 변경', chip('검토'), '2026-10-16', '2026-10-13 13:52', '브레이크 캘리퍼', '검토자'],
+    ['설계 승인', 'ECO-2610-0002 체결 볼트 규격 변경', chip('작업'), '2026-10-14', '2026-10-12 19:26', '브레이크 캘리퍼', '승인자']])) +
+  wcSection('업데이트', 4, sel('업데이트 보기', ['최신', '이번 주']), wcTable(['이름', '번호', '버전', '상태', '최종 수정일', '컨텍스트'],
+    ROWS.slice(0, 4).map((r) => [r[1], r[0], r[2], chip(r[3]), r[7], '브레이크 캘리퍼']))) +
+  '</div></section>';
+const ootbScreen = (open = '') =>
+  '<div class="scr-ootb">' + ootbRail(open) + (open ? '<div class="scr-ootb__side">' + browsePanel() + '</div>' : '') +
+  '<div class="main-layout"><div class="main-body"><div class="main-nav-layout"><div class="main-area">' + ootbGnb() +
+  '<div class="main-content scr-ootb__content">' + ootbBody() + '</div></div></div></div></div></div>';
+
+// OOTB 홈: 위 GNB(어두운 띠) · 왼쪽 글자 탭 레일 · 탭 상자 안에 표 패널이 쌓임
+export const OOTB_홈 = {
+  parameters: src(ootbBody()),
+  render: () => frame(ootbScreen()),
+};
+// OOTB 사이드바: 레일의 「찾아보기」 탭을 눌러 사이드 패널(상자 탭 · 아이콘 줄 · 바로가기 카드)이 펼쳐진 모습. 패널은 밝은 면
+export const OOTB_사이드바 = {
+  parameters: src(browsePanel()),
+  render: () => frame(ootbScreen('찾아보기')),
+};
