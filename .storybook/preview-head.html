@@ -141,6 +141,16 @@
   .ds-card__code > summary::-webkit-details-marker { display: none; }
   .ds-card__code > summary::before { content: ''; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
   .ds-card__code[open] > summary::before { transform: rotate(45deg); }
+  .ds-fold { margin: 0 0 8px; border: 1px solid #e1e4e8; border-radius: 6px; background: #fff; overflow: hidden; }   /* 접는 예시(Fold): 한 줄 제목 띠 + 펼치면 설명 · 카드 */
+  .ds-fold__sum { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #f6f8fa; font-size: 15px; line-height: 1.5; font-weight: 600; color: #111418; cursor: pointer; list-style: none; user-select: none; }
+  .ds-fold__sum::-webkit-details-marker { display: none; }
+  .ds-fold__sum::before { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+  .ds-fold[open] > .ds-fold__sum { border-bottom: 1px solid #e1e4e8; }
+  .ds-fold[open] > .ds-fold__sum::before { transform: rotate(45deg); }
+  .ds-fold__title { margin: 0; }
+  .ds-fold__body { padding: 12px 16px 4px; }
+  .ds-fold__body > .ds-card { border: 0; margin: 0 0 8px; }
+  .ds-fold__desc { margin: 0 0 10px; }
   .ds-card__code .docblock-source { margin: 0 !important; border: 0 !important; border-top: 1px solid #e1e4e8 !important; border-radius: 0 !important; box-shadow: none !important; }
   .ds-card__code--css .docblock-source { max-height: 480px; overflow: auto; }   /* 고른 규칙이 길어도 카드가 한없이 늘지 않게 */
   /* 개요 · 참고 표 */

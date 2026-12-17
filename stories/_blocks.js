@@ -25,6 +25,14 @@ export const Section = ({ title, desc, children }) =>
       desc ? h('p', { className: 'ds-sec__desc' }, desc) : null),
     h('div', { className: 'ds-sec__body' }, children));
 
+// 접는 예시: 한 줄 제목만 보이고 눌러야 펼쳐진다(처음엔 닫힘). 안에는 설명 + 카드(제목 없는 Card)를 둔다
+export const Fold = ({ title, desc, children }) =>
+  h('details', { className: 'ds-fold' },
+    h('summary', { className: 'ds-fold__sum' }, h('span', { className: 'ds-fold__title' }, title)),
+    h('div', { className: 'ds-fold__body' },
+      desc ? h('p', { className: 'ds-card__desc ds-fold__desc' }, desc) : null,
+      children));
+
 // tag = 제목 옆 표시(「추천」), basis = 시안 근거 한 줄(디자인 필수 가이드 7장)
 // why = 「추천」 카드에서 추천하는 이유: Do 판정과 같은 초록 원 체크 + 굵은 「추천하는 이유」, 옅은 초록 바탕 칸(.ds-card__why)
 const WHY_ICON = h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true }, h('circle', { cx: 12, cy: 12, r: 11, fill: 'currentColor' }),
