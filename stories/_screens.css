@@ -246,3 +246,13 @@
 .scr-ootb .table-panel__title, .scr-ootb .table-panel__actions { white-space: nowrap; }
 .scr-ootb .table-panel__toolbar { justify-content: flex-end; }
 .scr-ootb .table-panel__toolbar .input { width: 240px; }
+
+/* OOTB 등록 팝업(Figma TOBE-A03): 단계 안내 띠와 아래 버튼 줄. 단계 모양 자체는 .approval-flow--label 부품 */
+.scr-window--narrow { top: 72px; width: 767px; height: 780px; }   /* 높이를 정해 두어야 내용 칸이 줄고 아래 버튼 줄이 창 안에 남음 */
+.scr-ootb-pop { display: flex; flex-direction: column; }
+.scr-ootb-pop .contents { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.scr-ootb-pop__steps { flex-shrink: 0; padding: var(--spacing-12) var(--spacing-16); background-color: var(--color-bg-brand-subtle); }
+.scr-ootb-pop__steps .approval-flow { justify-content: flex-start; }
+.scr-ootb-pop__foot { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-12); padding: var(--spacing-12) var(--spacing-16); border-top: var(--border-width-sm) solid var(--color-border-base); background-color: var(--color-bg-base); }
+.scr-ootb-pop__note { display: inline-flex; align-items: center; gap: var(--spacing-4); font-size: var(--body-sm); color: var(--color-text-muted); }
+.scr-ootb-pop__btns { display: inline-flex; align-items: center; gap: var(--spacing-8); }

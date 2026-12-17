@@ -411,6 +411,9 @@ const loginScreen = () =>
   '<button type="button" class="btn btn--primary btn--filled btn--lg scr-login__submit">로그인</button>' +   // 예시 화면: 제출 없음
   '</div><p class="scr-login__copy">© 2026 Enterprise PLM · 가상 화면</p></div></main></div>';
 
+// 브랜드가 OOTB이면 Figma OOTB TO-BE 구조로 그린다(분기는 이 파일에만 둠, DS-ADR 기록은 TD-344). 짝이 없는 화면은 기존 구조 그대로
+const byBrand = (ctx, plm, ootb) => (ctx && ctx.globals && ctx.globals.brand === 'ootb' ? ootb() : plm());
+
 // 실제 크기로 그린 화면을 칸 너비에 맞게 줄여 보여 준다 (1보다 크게 키우지 않음)
 const frame = (inner) => {
   const el = document.createElement('div');
@@ -555,9 +558,10 @@ export const 로그인 = {
   render: () => frame(loginScreen()),
 };
 
+// OOTB = Figma TOBE-A01 OOTB 홈(아래 OOTB_홈과 같은 화면)
 export const 홈 = {
   parameters: src(homeBody()),
-  render: () => frame(homeScreen()),
+  render: (args, ctx) => frame(byBrand(ctx, homeScreen, ootbScreen)),
 };
 
 export const 문서_검색 = {
@@ -577,9 +581,12 @@ export const 문서_검색_시안_2 = {
   render: () => wireSearchDetail(frame(listScreen({ paging: true, mark: true }))),
 };
 
+// OOTB = Figma TOBE-A03 등록 팝업(제목 줄 · 단계 안내 · 접는 섹션 폼 · 아래 버튼 줄 「뒤로 · 다음 · 마침 · 취소」). 1단계 속성 설정만 그림
 export const 문서_등록 = {
   parameters: src(registerPop()),
-  render: () => playable(wireSearchDetail(frame(listScreen() + '<div class="scr-dim"></div><div class="scr-window">' + registerPop() + '</div>')), playSave, '임시 저장', '[임시 저장]을 누르면 처리 중을 거쳐 「✓ 저장됨」으로 바뀝니다'),
+  render: (args, ctx) => byBrand(ctx,
+    () => playable(wireSearchDetail(frame(listScreen() + '<div class="scr-dim"></div><div class="scr-window">' + registerPop() + '</div>')), playSave, '임시 저장', '[임시 저장]을 누르면 처리 중을 거쳐 「✓ 저장됨」으로 바뀝니다'),
+    () => frame(ootbScreen() + '<div class="scr-dim"></div><div class="scr-window scr-window--narrow">' + ootbRegisterPop() + '</div>')),
 };
 
 export const 프로젝트_상세 = {
@@ -711,6 +718,30 @@ const ootbScreen = (open = '') =>
   '<div class="scr-ootb">' + ootbRail(open) + (open ? '<div class="scr-ootb__side">' + browsePanel() + '</div>' : '') +
   '<div class="main-layout"><div class="main-body"><div class="main-nav-layout"><div class="main-area">' + ootbGnb() +
   '<div class="main-content scr-ootb__content">' + ootbBody() + '</div></div></div></div></div></div>';
+
+// OOTB 등록 팝업(TOBE-A03): 단계 안내는 등록 마법사 부품(.approval-flow--label)을 그대로 쓰고, 띠 · 아래 줄 배치만 화면 클래스(.scr-ootb-pop)
+const ootbRegisterPop = () =>
+  '<div class="pop scr-ootb-pop"><div class="top"><div class="top-title-area"><h3>문서 등록</h3></div>' +
+  '<div class="top-btn-area"><button type="button" class="pop-close" aria-label="닫기">' + svg(I.close, 14) + '</button></div></div>' +
+  '<div class="scr-ootb-pop__steps"><ol class="approval-flow approval-flow--label" aria-label="등록 단계">' +
+  '<li class="approval-flow__step is-current" aria-current="step"><span class="approval-flow__mark" aria-hidden="true"></span><span class="approval-flow__name">속성 설정</span></li>' +
+  '<li class="approval-flow__step"><span class="approval-flow__mark" aria-hidden="true"></span><span class="approval-flow__name">첨부 파일 설정</span></li></ol></div>' +
+  '<div class="contents"><div class="pro_table"><div class="form-grid-2">' +
+  field('제품', '<div class="ff-readonly">브레이크 캘리퍼</div>') +
+  field('유형', '<div class="ff-readonly">설계 문서</div>', { req: true }) +
+  '</div></div>' +
+  section('문서 정보') +
+  '<div class="pro_table"><div class="form-grid-2">' +
+  field('문서 명', '<input class="input" id="scr-ootb-docname" placeholder="문서 명 입력">', { req: true, id: 'scr-ootb-docname' }) +
+  field('작업현황', sel('작업현황', ['작업 중', '검토 중'])) +
+  field('담당자', '<input class="input" aria-label="담당자" value="김도윤 · 설계1팀">', { req: true }) +
+  field('완료 예정일', dp('완료 예정일', '2026-10-27'), { req: true }) +
+  '<div class="ff-field col-2"><label class="search-label" for="scr-ootb-desc">설명</label><div class="td">' +
+  '<textarea class="textarea" id="scr-ootb-desc" rows="3" placeholder="문서의 목적 · 변경 내용 입력"></textarea></div></div>' +
+  '</div></div></div>' +
+  '<div class="scr-ootb-pop__foot"><span class="scr-ootb-pop__note"><span class="required" aria-hidden="true"></span> 필수 필드를 나타냅니다.</span>' +
+  '<span class="scr-ootb-pop__btns"><button type="button" class="btn btn--secondary btn--outlined" disabled>뒤로</button>' +
+  btn('다음', 'btn--secondary btn--outlined') + btn('마침', 'btn--primary btn--filled') + btn('취소', 'btn--secondary btn--transparent') + '</span></div></div>';
 
 // OOTB 홈: 위 GNB(어두운 띠) · 왼쪽 글자 탭 레일 · 탭 상자 안에 표 패널이 쌓임
 export const OOTB_홈 = {
