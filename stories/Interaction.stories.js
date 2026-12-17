@@ -1,4 +1,5 @@
 // Foundation/Interaction: 문서 화면은 Interaction.mdx. 누른 결과 · 바뀐 곳을 알려 주는 한 번짜리 움직임 (DS-ADR-041 · DS-ADR-053)
+// 개요 격자(개요_격자)만 이 문서 안에서 비교하기 쉽게 되풀이하는 미리보기다. 제품 화면의 움직임은 그대로 한 번만
 // 견본마다 실제 컴포넌트 마크업 + 누르면 움직이는 짧은 스크립트(제품은 화면 스크립트가 dsMotion 을 부름)
 // 동작 줄이기 설정이면 움직이지 않고 결과만 보임(js/motion.js · components.css 「인터랙션」). 시간 · 곡선 토큰은 Foundation › Motion
 import { emptyArt } from './_illustrations.js';
@@ -201,4 +202,91 @@ export const 사용_지침 = {
       do: [row('<span class="status-chip status-chip--success">승인</span><span style="font-size:var(--body-sm);color:var(--color-text-muted)">칩이 한 번 튀고 글자가 바뀝니다</span>'), '움직임은 시선만 모읍니다. 바뀐 상태는 칩 글자가 알리고, 화면 읽기 프로그램에도 같은 글자가 읽힙니다.'],
       dont: [row('<span class="status-chip status-chip--success" aria-hidden="true">&nbsp;</span><span style="font-size:var(--body-sm);color:var(--color-text-muted)">색만 바뀝니다</span>'), '색과 움직임만으로 알리면 색을 구분하기 어렵거나 동작 줄이기를 켠 사용자는 바뀐 것을 알 수 없습니다.'] },
   ]),
+};
+
+// ── 개요 격자 ─────────────────────────────────────────────
+// 위 10가지를 한 화면에 비교하는 타일 격자. 타일마다 이름 · 알려 주는 것 · 사용처와 실제 컴포넌트가 계속 되풀이해 움직인다(타일마다 어긋나게 시작).
+// 미리보기일 뿐이라 화면 읽기 프로그램에는 숨기고(aria-hidden · inert) 뜻은 타일 글자가 전달한다. [움직임 멈춤]으로 멈출 수 있고,
+// 「동작 줄이기」 설정이면 처음부터 움직이지 않고 결과 모양만 보인다. 알림 자리(announce)를 부르지 않게 dsMotion.done · 되돌리기 시간 밖의 것은 클래스로 직접 그린다.
+const CHECK_SVG = '<svg class="ds-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg>';
+const miniTable = (rows) => '<div class="table_list"><div class="list"><table class="grid-table" aria-label="미리보기"><tbody>' + rows + '</tbody></table></div></div>';
+const later = (x, fn, ms) => { x.timers.push(setTimeout(fn, ms)); };
+
+const IX = [
+  { name: '숫자 굴러가기', kind: '바뀐 곳', tells: '업무 개수가 방금 바뀌었습니다.', use: '대시보드 카드 숫자 · 결재 배지 · 검색 결과 건수', code: 'dsMotion.roll(요소, 값)',
+    html: '<div class="sb-ix__pair"><span class="sb-ix__label">결재 대기</span><b class="sb-ix__num" data-n></b></div>',
+    make: (s) => { const n = s.querySelector('[data-n]'); let v = 12; return { init: () => M().roll(n, 12), play: () => { v = v <= 9 ? 12 : v - 1; M().roll(n, v); }, end: () => M().roll(n, 11) }; } },
+  { name: '방금 바뀐 행', kind: '바뀐 곳', tells: '저장 · 추가한 행이 어디인지입니다. 옅은 브랜드 바탕이 한 번 떴다 사라집니다.', use: '목록 표 · 편집 표 · 결재선 표', code: '.is-flash · dsMotion.flash(행)',
+    html: miniTable(DOCS.map(([n, t, v]) => '<tr><td class="is-left">' + t + '</td><td>' + v + '</td></tr>').join('')),
+    make: (s) => { const tr = s.querySelectorAll('tr')[1]; let rev = 3; const bump = () => { rev += 1; tr.lastElementChild.textContent = 'A.' + rev; }; return { play: () => { bump(); M().flash(tr); }, end: bump }; } },
+  { name: '상태 칩 전환', kind: '바뀐 곳', tells: '상태가 바뀌었습니다. 칩이 한 번 튀며 새 색이 됩니다.', use: 'Status Chip: 결재 · 승인 · 반려 직후', code: '.status-chip.is-changed · dsMotion.pop(칩)',
+    html: '<span class="status-chip status-chip--warning">검토</span>',
+    make: (s) => { const chip = s.querySelector('.status-chip'); let ok = false; const set = (on) => { ok = on; chip.className = 'status-chip status-chip--' + (on ? 'success' : 'warning'); chip.textContent = on ? '승인' : '검토'; };
+      return { play: () => { set(!ok); M().pop(chip); }, end: () => set(true) }; } },
+  { name: '누르기', kind: '조작 반응', tells: '눌렸습니다. 누르는 동안 96%로 작아집니다.', use: 'Button · 페이지 번호', code: '클래스 추가 없음 · --scale-press',
+    html: btn('등록', 'btn--primary btn--filled'),
+    make: (s, x) => { const b = s.querySelector('.btn'); return { play: () => { b.classList.add('is-pressed'); later(x, () => b.classList.remove('is-pressed'), 420); } }; } },
+  { name: '탭 밑줄', kind: '조작 반응', tells: '어느 탭에서 어느 탭으로 왔는지입니다. 밑줄이 다음 탭으로 미끄러집니다.', use: 'Tabs: 팝업 탭 · 패널 탭', code: '.tab-indicator (js/tabs.js)',
+    html: '<div class="pop">' + popTabs + '</div>',
+    make: (s) => { const tabs = [...s.querySelectorAll('[role="tab"]')]; let at = 0;
+      const pick = (i) => { at = i; tabs.forEach((t, k) => { const on = k === i; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; }); };
+      return { init: () => { if (window.dsTabsInit) window.dsTabsInit(s); }, play: () => pick((at + 1) % tabs.length), end: () => pick(2) }; } },
+  { name: '처리 끝 체크', kind: '조작 반응', tells: '누른 동작이 끝났습니다. 버튼 자리에 「✓ 저장됨」이 잠깐 보입니다.', use: '등록 창 [저장] · [결재 요청]', code: '.btn.is-done · dsMotion.done(버튼)',
+    html: btn('저장', 'btn--primary btn--filled'),
+    make: (s, x) => { const b = s.querySelector('.btn'); const back = () => { b.className = 'btn btn--primary btn--filled'; b.removeAttribute('aria-busy'); b.textContent = '저장'; };
+      const fin = () => { b.classList.remove('is-loading'); b.removeAttribute('aria-busy'); b.classList.add('is-done'); b.innerHTML = CHECK_SVG + '저장됨'; };
+      return { play: () => { back(); b.classList.add('is-loading'); b.setAttribute('aria-busy', 'true'); b.innerHTML = '<span class="spinner" aria-hidden="true"></span>저장 중'; later(x, fin, 800); later(x, back, 2400); }, end: fin }; } },
+  { name: '다음 차이', kind: '길 안내', tells: '다음 차이가 있는 줄입니다. 내려간 줄이 한 번 테두리로 깜빡이고 포커스가 해당 줄로 갑니다.', use: 'BOM Compare · 개정 비교', code: '[data-ds-next-diff] · dsMotion.nextDiff(표)',
+    html: miniTable([PARTS[3], PARTS[5], PARTS[8], PARTS[9]].map(([, t, a, b]) => { const one = a === '없음' || b === '없음'; const cls = a === b ? '' : one ? ' class="compare-row--unassigned"' : ' class="compare-row--similar"'; return '<tr' + cls + '><td class="is-left">' + t + '</td><td>' + a + ' → ' + b + '</td><td class="compare-cell">' + (a === b ? '' : one ? '한쪽에만' : '수량 다름') + '</td></tr>'; }).join('')) + '<span class="sb-ix__pos" data-pos>차이 1 / 2</span>',
+    make: (s, x) => { const diffs = [...s.querySelectorAll('.compare-row--similar, .compare-row--unassigned')]; const pos = s.querySelector('[data-pos]'); let at = -1;
+      return { play: () => { at = (at + 1) % diffs.length; const r = diffs[at]; diffs.forEach((d) => d.classList.remove('is-hit')); void r.offsetWidth; r.classList.add('is-hit'); pos.textContent = '차이 ' + (at + 1) + ' / ' + diffs.length; later(x, () => r.classList.remove('is-hit'), 1700); } }; } },
+  { name: '끌어 순서 바꾸기', kind: '길 안내', tells: '놓을 자리입니다. 선이 생기고 나머지 줄이 비켜 줍니다. 키보드는 손잡이에서 Alt + ↑ ↓입니다.', use: 'Approval Line 결재선 · 편집 표 행 순서', code: '[data-ds-reorder] · .reorder-handle',
+    html: miniTable(APPROVERS.slice(0, 3).map(lineRow).join('')),
+    make: (s) => { const body = s.querySelector('tbody'); let n = 0;
+      const renum = () => [...body.children].forEach((tr, i) => { tr.children[1].textContent = i + 1; });
+      const move = (animate) => { const rows = [...body.children]; const before = new Map(rows.map((r) => [r, r.getBoundingClientRect().top]));
+        const hit = n % 2 === 0 ? rows[0] : rows[rows.length - 1];
+        if (n % 2 === 0) body.insertBefore(rows[0], rows[1].nextSibling); else body.insertBefore(rows[rows.length - 1], rows[0]);
+        n += 1; renum();
+        if (!animate) return;
+        [...body.children].forEach((r) => { const d = before.get(r) - r.getBoundingClientRect().top; if (Math.abs(d) >= 1 && r.animate) r.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 240, easing: 'ease-out' }); });
+        M().flash(hit); };
+      return { play: () => move(true), end: () => move(false) }; } },
+  { name: '되돌리기 시간', kind: '길 안내', tells: '삭제를 되돌릴 수 있는 남은 시간입니다. 확인 창 대신 토스트의 막대가 줄어듭니다.', use: 'Toast: 첨부 · 관련 객체 · 결재선 행 삭제', code: '.toast--undo · dsMotion.undoToast()', period: 3800,
+    html: '<div class="toast-region" data-region></div>',
+    make: (s) => { const region = s.querySelector('[data-region]'); const show = (ms) => M().undoToast({ region, message: '첨부 1건이 삭제되었습니다.', ms }); return { play: () => show(2800), end: () => show(600000) }; } },
+  { name: '빈 상태 배지', kind: '빈 상태', tells: '비어 있는 이유입니다. 나타날 때 이유 배지만 한 번 흔들립니다.', use: 'Empty: 솔리드 일러스트의 검색 · 네트워크 · 오류 배지', code: '클래스 추가 없음 · .empty-illo__mark',
+    html: '<div data-empty></div>',
+    make: (s) => { const box = s.querySelector('[data-empty]'); const draw = () => { box.innerHTML = emptyBox('search', '검색 결과가 없습니다', '조건을 바꿔 다시 검색해 주십시오.'); }; return { init: draw, play: draw, end: draw }; } },
+];
+
+export const 개요_격자 = {
+  parameters: html('<!-- 이 문서 개요 전용 미리보기: 제품 화면의 움직임은 한 번만 일어나고 멈춥니다 -->'),
+  render: () => {
+    const reduced = !!(M() && M().reducedMotion());
+    const d = document.createElement('div');
+    d.className = 'sb-ix';
+    d.innerHTML = '<div class="sb-ix__bar"><button type="button" class="btn btn--secondary btn--outlined sb-ix__toggle"' + (reduced ? ' hidden' : '') + '>움직임 멈춤</button>' +
+      '<span class="sb-ix__note">' + (reduced ? '운영체제의 「동작 줄이기」가 켜져 있어 움직이지 않고 결과 모양만 보입니다.' : '이 개요만 비교하기 쉽게 계속 되풀이합니다. 제품 화면에서는 한 번 움직이고 멈춥니다.') + '</span></div>' +
+      '<div class="sb-ix__grid">' + IX.map((t) => '<article class="sb-ix__tile"><div class="sb-ix__stage" aria-hidden="true" inert>' + t.html + '</div><div class="sb-ix__info">' +
+        '<div class="sb-ix__head"><h4 class="sb-ix__name">' + t.name + '</h4><span class="sb-ix__kind">' + t.kind + '</span></div>' +
+        '<p class="sb-ix__desc">' + t.tells + '</p><p class="sb-ix__use"><b>사용처</b> ' + t.use + '</p><p class="sb-ix__code"><code>' + t.code + '</code></p></div></article>').join('') + '</div>';
+    const stages = d.querySelectorAll('.sb-ix__stage');
+    const tiles = IX.map((t, i) => { const x = { timers: [], loop: null, period: t.period || 2800 }; x.api = t.make(stages[i], x); return x; });
+    let paused = false, visible = true, dead = false;
+    const stopAll = () => { dead = true; tiles.forEach((x) => { clearTimeout(x.loop); x.timers.forEach(clearTimeout); }); };
+    const tick = (x) => { x.loop = setTimeout(() => { if (dead) return; if (!d.isConnected) { stopAll(); return; } if (!paused && visible) x.api.play(); tick(x); }, x.period); };
+    const toggle = d.querySelector('.sb-ix__toggle');
+    toggle.addEventListener('click', () => { paused = !paused; toggle.textContent = paused ? '움직임 재생' : '움직임 멈춤'; });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; }).observe(d);
+    let tries = 0;
+    const start = () => {
+      if (!d.isConnected) { if (++tries < 30) requestAnimationFrame(start); return; }
+      tiles.forEach((x) => { if (x.api.init) x.api.init(); });
+      if (reduced) { tiles.forEach((x) => { if (x.api.end) x.api.end(); }); return; }
+      tiles.forEach((x, i) => { x.timers.push(setTimeout(() => { if (dead) return; x.api.play(); tick(x); }, 300 + i * 320)); });
+    };
+    requestAnimationFrame(start);
+    return d;
+  },
 };
