@@ -4674,7 +4674,7 @@ body.dark-mode .empty-illo__badge  { fill: var(--color-bg-muted); }
 /* ── Tooltip .tooltip ──────────────────────────────────────────────────────
  * 아이콘 버튼처럼 글자 없는 컨트롤의 짧은 설명. 어두운 바탕(bg-inverse) · 글자 12 medium · 여백 4 / 8 · 모서리 4 · 화살표 6
  *   글자 · 여백 · 모서리는 이 값을 기준으로 둠: Figma Tooltip(글자 16 · 여백 12 · 모서리 8)을 이 값으로 고침
- * 감싸는 .has-tooltip 에 마우스가 오거나 키보드 포커스가 오면 보임. 기본 = 위, .tooltip--bottom = 아래, 가로 맞춤 .tooltip--start · --end
+ * 감싸는 .has-tooltip 에 마우스가 오거나 키보드 포커스가 오면 보임. 기본 = 위, .tooltip--bottom = 아래, .tooltip--left · --right = 옆, 맞춤 .tooltip--start · --end
  * 접근성: 툴팁에 role="tooltip" + id, 컨트롤에 aria-describedby. 아이콘 버튼 이름은 aria-label 이 따로 맡음
  *   마우스를 툴팁 위로 옮겨도 사라지지 않음(아래 다리) · Esc 로 닫기는 화면 스크립트(.is-hidden): WCAG 1.4.13
  *   이전 버전 도움말 툴팁(초록 바탕 · 옆 화살표)은 그 전 버전 값이라 쓰지 않음 */
@@ -4727,6 +4727,20 @@ body.dark-mode .empty-illo__badge  { fill: var(--color-bg-muted); }
 .tooltip--end { left: auto; right: 0; }
 .tooltip--start::after { left: calc(var(--size-btn) / 2); }
 .tooltip--end::after { left: auto; right: calc(var(--size-btn) / 2); transform: translateX(50%); }
+/* 옆에 두기: .tooltip--left · --right = 컨트롤 왼쪽 · 오른쪽에 뜸. 세로 맞춤 기본 = 가운데, .tooltip--start = 위 끝, .tooltip--end = 아래 끝을 컨트롤에 맞춤 */
+.tooltip--left, .tooltip--right { top: 50%; bottom: auto; transform: translateY(-50%); }
+.tooltip--left, .tooltip--left.tooltip--start, .tooltip--left.tooltip--end { left: auto; right: calc(100% + 8px); }
+.tooltip--right, .tooltip--right.tooltip--start, .tooltip--right.tooltip--end { left: calc(100% + 8px); right: auto; }
+.tooltip--left.tooltip--start, .tooltip--right.tooltip--start { top: 0; transform: none; }
+.tooltip--left.tooltip--end, .tooltip--right.tooltip--end { top: auto; bottom: 0; transform: none; }
+.tooltip--left::after, .tooltip--right::after { top: 50%; bottom: auto; transform: translateY(-50%); border-top-color: transparent; border-bottom-color: transparent; }
+.tooltip--left::after { left: 100%; right: auto; border-left-color: var(--color-bg-inverse); }
+.tooltip--right::after { left: auto; right: 100%; border-right-color: var(--color-bg-inverse); }
+.tooltip--left.tooltip--start::after, .tooltip--right.tooltip--start::after { top: calc(var(--size-btn) / 2); }
+.tooltip--left.tooltip--end::after, .tooltip--right.tooltip--end::after { top: auto; bottom: calc(var(--size-btn) / 2); transform: translateY(50%); }
+.tooltip--left::before, .tooltip--right::before { top: 0; bottom: 0; height: auto; width: 8px; }
+.tooltip--left::before { left: 100%; right: auto; }
+.tooltip--right::before { left: auto; right: 100%; }
 .has-tooltip:hover > .tooltip,
 .has-tooltip:focus-within > .tooltip,
 .tooltip.is-open { opacity: 1; visibility: visible; pointer-events: auto; }

@@ -1,5 +1,5 @@
 // 문서(MDX) 블록: 페이지 머리 · 섹션 · 예시 카드. 모양은 .storybook/preview-head.html 의 .ds-* 규칙
-// 카드 = 머리(제목 · 설명) + 미리보기(스토리) + 코드 보기 · 이 예시가 쓰는 CSS(둘 다 접힘). 제목이 없으면 머리를 그리지 않는다
+// 카드 = 머리(제목 · 설명) + 미리보기(스토리) + 「코드 · CSS」 한 줄(접힘). 제목이 없으면 머리를 그리지 않는다
 import React from 'react';
 import { Story, Source } from '@storybook/addon-docs/blocks';
 import { addons } from 'storybook/preview-api';
@@ -76,7 +76,7 @@ const pickRules = (rules, used, pad) => {
   });
   return out;
 };
-const UsedCss = ({ cardRef }) => {
+const CodeCss = ({ of, cardRef }) => {   // 「코드 · CSS」 한 줄: 펼치면 코드(HTML)와 이 예시가 쓰는 CSS가 함께 나온다
   const [code, setCode] = React.useState('');
   const onToggle = (e) => {
     if (!e.currentTarget.open || code) return;
@@ -89,7 +89,9 @@ const UsedCss = ({ cardRef }) => {
     }).filter(Boolean);
     setCode(parts.length ? parts.join('\n\n') : '/* 이 예시는 컴포넌트 CSS 규칙을 쓰지 않습니다 */');
   };
-  return h('details', { className: 'ds-card__code ds-card__code--css', onToggle }, h('summary', null, '이 예시가 쓰는 CSS'),
+  return h('details', { className: 'ds-card__code ds-card__code--css', onToggle }, h('summary', null, '코드 · CSS'),
+    h('p', { className: 'ds-card__code-label' }, '코드'), h(Source, { of }),
+    h('p', { className: 'ds-card__code-label' }, '이 예시가 쓰는 CSS'),
     code ? h(Source, { code, language: 'css', dark: false }) : null);
 };
 export const Card = ({ of, title, desc, tag, why, basis, brands, code = true, children }) => {
@@ -104,8 +106,7 @@ export const Card = ({ of, title, desc, tag, why, basis, brands, code = true, ch
       basis ? h('p', { className: 'ds-card__basis' }, h('b', null, '근거'), ' ', basis) : null) : null,
     of ? h('div', { className: 'ds-card__body' }, h(Story, { of })) : null,
     children ? h('div', { className: 'ds-card__extra' }, children) : null,
-    of && code ? h('details', { className: 'ds-card__code' }, h('summary', null, '코드 보기'), h(Source, { of })) : null,
-    of && code ? h(UsedCss, { cardRef: ref }) : null);
+    of && code ? h(CodeCss, { of, cardRef: ref }) : null);
 };
 
 // 문서 안 도구 막대: 화면 맨 위 Storybook 도구 막대와 같은 모양 · 같은 아이콘 · 같은 글자 · 같은 열림 목록.

@@ -8,7 +8,6 @@ import * as S from './Tooltip.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Feedback" title="Tooltip" lead="포인터를 올리거나 포커스가 갔을 때 나타나는 짧은 보조 설명입니다. 라벨 없는 아이콘 버튼에 씁니다." />
 <Section title="고르는 기준" en="Which to use" desc="알릴 글의 길이와 바탕에 따라 고릅니다.">
-<Card title="A · 어두운 바탕, B · 밝은 바탕, C · 제목 + 본문" code={false}>
 <table className="ds-table ds-props ds-props--wrap">
 <thead><tr><th>항목</th><th>A · 어두운 바탕</th><th>B · 밝은 바탕</th><th>C · 제목 + 본문</th></tr></thead>
 <tbody>
@@ -16,41 +15,34 @@ import * as S from './Tooltip.stories.js';
 <tr><td><b>브랜드 기본</b></td><td>모든 브랜드</td><td>다크 화면</td><td>필요한 화면에서 고름</td></tr>
 </tbody>
 </table>
-</Card>
 </Section>
-<Section title="A · 어두운 바탕" en="Plain" desc="첫 번째만 열어 둔 채로 그렸습니다. 나머지는 마우스를 올리거나 Tab으로 포커스를 옮기면 열립니다.">
-<Card of={S.아이콘_버튼_설명} title="기본" tag="추천" why="어두운 면과 흰 글자로 어느 바탕에서도 떠 보입니다." desc="아이콘만 있는 버튼(받기 · 인쇄 · 초기화)에 이름을 보입니다." basis="Material 3 Plain tooltip" />
-<Card of={S.도움말} title="도움말" en="Help" desc="물음표 아이콘 옆에 조금 긴 설명을 둡니다." />
-<Card of={S.끝_맞춤} title="끝 맞춤" en="Start · End" desc="점선은 칸 경계입니다. 칸 양 끝의 도움말은 툴팁을 컨트롤 쪽 끝에 맞춥니다." />
-<Card of={S.아래쪽} title="아래쪽" en="Bottom" desc="위 자리가 좁은 화면 맨 위 · 머리 줄에서는 툴팁을 아래에 둡니다." />
+<Section title="시안" en="Options" desc="첫 번째만 열어 둔 채로 그렸습니다. 나머지는 마우스를 올리거나 Tab으로 포커스를 옮기면 열립니다.">
+<Card of={S.아이콘_버튼_설명} title="A · 어두운 바탕" tag="추천" why="어두운 면과 흰 글자로 어느 바탕에서도 떠 보입니다." desc="아이콘만 있는 버튼의 이름입니다." basis="Material 3 Plain tooltip" />
+<Card of={S.도움말} title="A · 도움말" desc="물음표 아이콘 옆에 조금 긴 설명을 둡니다." />
+<Card of={S.시안_밝은_바탕} title="B · 밝은 바탕" desc="흰 면 · 테두리 · 떠 있는 층 그림자입니다." />
+<Card of={S.시안_제목_본문} title="C · 제목 + 본문" desc="마우스가 떠나면 닫히므로 링크 · 버튼은 넣지 않습니다." basis="Material 3 Rich tooltip" />
 </Section>
-<Section title="B · 밝은 바탕" en="Light">
-<Card of={S.시안_밝은_바탕} title="기본" desc="흰 면 · 테두리 · 떠 있는 층 그림자입니다." />
-</Section>
-<Section title="C · 제목 + 본문" en="Rich">
-<Card of={S.시안_제목_본문} title="기본" desc="한두 문장 설명을 둡니다. 마우스가 떠나면 닫히므로 링크 · 버튼은 넣지 않습니다." basis="Material 3 Rich tooltip" />
+<Section title="위치" en="Placement" desc="놓이는 곳(위 · 아래 · 왼쪽 · 오른쪽)과 맞춤(시작 · 가운데 · 끝) 열두 곳입니다. 기본은 위 · 가운데입니다.">
+<Card of={S.위치} />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
 <tr><td><b>구조</b></td><td><code>.has-tooltip</code> › 컨트롤 + <code>.tooltip</code></td><td>컨트롤과 툴팁을 한 묶음으로 감쌉니다. 어두운 바탕에 12px 글자, 컨트롤 쪽으로 작은 화살표가 붙습니다. 최대 폭은 240이고, 넘으면 줄을 바꿉니다.</td></tr>
-<tr><td><b>위치</b></td><td><code>.tooltip--bottom</code><span className="ds-muted">클래스가 없는 것이 기본(위)입니다</span></td><td>보통은 컨트롤 위에 뜹니다. 위가 좁은 곳(예: 화면 맨 위)에서는 아래에 둡니다.</td></tr>
-<tr><td><b>가로 맞춤</b></td><td><code>.tooltip--start</code> · <code>.tooltip--end</code><span className="ds-muted">클래스가 없는 것이 기본(가운데)입니다</span></td><td>보통은 컨트롤 가운데에 맞춥니다. 셀 왼쪽 끝 컨트롤은 툴팁 왼쪽 끝을, 오른쪽 끝 컨트롤은 오른쪽 끝을 컨트롤에 맞춰 셀 밖으로 잘리지 않게 합니다. 화살표는 컨트롤 가운데를 가리킵니다.</td></tr>
+<tr><td><b>위치</b></td><td><code>.tooltip--bottom</code> · <code>.tooltip--left</code> · <code>.tooltip--right</code><span className="ds-muted">클래스가 없는 것이 기본(위)입니다</span></td><td>보통은 컨트롤 위에 뜹니다. 위가 좁은 곳(예: 화면 맨 위)에서는 아래에, 옆에 둘 곳이 있으면 왼쪽 · 오른쪽에 둡니다.</td></tr>
+<tr><td><b>맞춤</b></td><td><code>.tooltip--start</code> · <code>.tooltip--end</code><span className="ds-muted">클래스가 없는 것이 기본(가운데)입니다</span></td><td>보통은 컨트롤 가운데에 맞춥니다. 위 · 아래에서는 툴팁 왼쪽 끝(시작) · 오른쪽 끝(끝)을, 옆에서는 위 끝(시작) · 아래 끝(끝)을 컨트롤에 맞춰 셀 밖으로 잘리지 않게 합니다. 화살표는 컨트롤 가운데를 가리킵니다.</td></tr>
 <tr><td><b>열림</b></td><td><code>:hover</code> · <code>:focus-within</code><span className="ds-muted">.is-open · .is-hidden</span></td><td>마우스를 올리거나(<code>:hover</code>) 키보드 포커스가 오면(<code>:focus-within</code>) 열립니다. 툴팁 위로 마우스를 옮겨도 닫히지 않아 긴 글도 읽을 수 있습니다. <code>.is-open</code> = 열어 둔 상태(문서 예시용), <code>.is-hidden</code> = Esc로 닫은 상태로, 화면 스크립트가 붙이고 마우스 · 포커스가 떠나면 뗍니다.</td></tr>
 <tr><td><b>접근성</b></td><td><code>role="tooltip"</code> · <code>aria-describedby</code></td><td>툴팁에 <code>id</code>를 주고 컨트롤의 <code>aria-describedby</code>로 잇습니다. 아이콘 버튼의 이름은 <code>aria-label</code>이 맡습니다.</td></tr>
 <tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--radius-popover</code> · 글자 · 색 토큰</td><td>모서리 · 글자 크기 · 색입니다. 여는 · 닫는 규칙은 모든 브랜드가 같습니다. 시안은 모든 브랜드 공통 A이고, 다크 화면 위 밝은 툴팁은 B를 씁니다.</td></tr>
 </tbody>
 </table>
-<p className="ds-sec__desc ds-after">Figma UI Kit의 Tooltip(까만 툴팁)과 짝입니다. 툴팁에는 모르면 작업이 막히는 내용을 넣지 않습니다: 마우스를 올려야만 보이기 때문입니다.</p>
+<p className="ds-sec__desc ds-after">Figma UI Kit의 Tooltip(까만 툴팁)과 짝입니다. Figma 변형 이름은 화살표가 있는 쪽을 가리켜서 놓이는 곳과 반대입니다: Above = 아래(<code>.tooltip--bottom</code>), Below = 위(기본), Start = 오른쪽(<code>.tooltip--right</code>), End = 왼쪽(<code>.tooltip--left</code>). 툴팁에는 모르면 작업이 막히는 내용을 넣지 않습니다: 마우스를 올려야만 보이기 때문입니다.</p>
 </Section>
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
 </Section>
-<Section title="전체 상태" en="States" desc="위치(위 · 아래) × 가로 맞춤(가운데 · 시작 · 끝)을 모았습니다.">
-<Card of={S.전체_상태} title="위치 × 가로 맞춤" />
-</Section>
-<Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 보기」가 함께 바뀝니다.">
+<Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>
 <Controls of={S.Playground} />
 </Card>

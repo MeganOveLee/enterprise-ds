@@ -1,6 +1,5 @@
 // Feedback/Tooltip: 문서 화면은 Tooltip.mdx. 여기 스토리는 MDX 카드 안에 들어가는 예시 · 전체 상태 · Playground
 // 문서에서는 마우스 없이도 보이게 .is-open 으로 열어 둔 예시가 있음: 제품에서는 마우스 · 키보드 포커스가 오면 열림
-import { matrix } from './_matrix.js';
 import { doDont } from './_dodont.js';
 
 const svg = (d, s = 16) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
@@ -34,15 +33,17 @@ export const 도움말 = {
   // 셀 가운데에 둠: 왼쪽 끝에 두면 폭 240 툴팁이 셀 밖으로 나가 왼쪽이 잘렸음
   render: () => stage(tip({ icon: 'help', label: '행 높이 도움말', text: '관련 객체 그리드는 행 높이 30을 씁니다. 편집 셀이 있는 그리드만 40입니다.', open: true }), 120, 'end', true),
 };
-// 셀 왼쪽 · 오른쪽 끝: 가운데 맞춤이면 폭 240 툴팁이 셀 밖으로 잘림 → .tooltip--start · --end
-const edge = (inner, justify) => '<div style="display:flex;align-items:end;justify-content:' + justify + ';min-height:120px;padding:8px 0;border-inline:1px dashed var(--color-border-strong);width:300px">' + inner + '</div>';
-export const 끝_맞춤 = {
-  render: () => '<div class="sb-row" style="gap:24px;padding:8px 24px">' +
-    edge(tip({ icon: 'help', label: '행 높이 도움말', text: '관련 객체 그리드는 행 높이 30을 씁니다. 편집 셀이 있는 그리드만 40입니다.', open: true, side: 'start' }), 'flex-start') +
-    edge(tip({ icon: 'help', label: '행 높이 도움말', text: '관련 객체 그리드는 행 높이 30을 씁니다. 편집 셀이 있는 그리드만 40입니다.', open: true, side: 'end' }), 'flex-end') + '</div>',
-};
-export const 아래쪽 = {
-  render: () => stage(tip({ icon: 'down', label: '첨부 받기', text: '첨부 받기', bottom: true, open: true }), 80, 'start'),
+// 위치: 대상 하나의 둘레에 열두 곳. 위치 클래스(기본 = 위 · .tooltip--bottom · --left · --right) × 맞춤 클래스(기본 = 가운데 · --start · --end)
+const POS = [
+  ['위 · 시작', 'tooltip--start'], ['위 · 가운데', ''], ['위 · 끝', 'tooltip--end'],
+  ['아래 · 시작', 'tooltip--bottom tooltip--start'], ['아래 · 가운데', 'tooltip--bottom'], ['아래 · 끝', 'tooltip--bottom tooltip--end'],
+  ['왼쪽 · 위', 'tooltip--left tooltip--start'], ['왼쪽 · 가운데', 'tooltip--left'], ['왼쪽 · 아래', 'tooltip--left tooltip--end'],
+  ['오른쪽 · 위', 'tooltip--right tooltip--start'], ['오른쪽 · 가운데', 'tooltip--right'], ['오른쪽 · 아래', 'tooltip--right tooltip--end'],
+];
+export const 위치 = {
+  parameters: { controls: { disable: true } },
+  render: () => '<div class="sb-tipmap"><span class="has-tooltip sb-tipmap__target">대상 (컨트롤 · 칸 · 행)' +
+    POS.map(([t, c]) => '<span class="tooltip' + (c ? ' ' + c : '') + ' is-open" role="tooltip">' + t + '</span>').join('') + '</span></div>',
 };
 
 // ── Do · Don't (① ②) ── 미리보기만, 코드는 위 예시 카드에
@@ -69,18 +70,8 @@ export const 사용_지침 = {
   ]),
 };
 
-// ── 전체 상태: 행 = 가로 맞춤, 열 = 위치. 점선 = 셀 경계(시작 · 끝 맞춤은 컨트롤을 셀 끝에) ──
-const LONG = '관련 객체 그리드는 행 높이 30을 씁니다. 편집 셀이 있는 그리드만 40입니다.';
-const cell = (inner, justify, bottom) => '<div style="display:flex;align-items:' + (bottom ? 'start' : 'end') + ';justify-content:' + justify + ';min-height:110px;width:300px;padding:8px 0;border-inline:1px dashed var(--color-border-strong)">' + inner + '</div>';
-const SIDES = [['가운데 (기본)', '', 'center'], ['시작 (.tooltip--start)', 'start', 'flex-start'], ['끝 (.tooltip--end)', 'end', 'flex-end']];
-export const 전체_상태 = {
-  render: () => matrix(['위 (기본)', '아래 (.tooltip--bottom)'],
-    SIDES.map(([name, side, justify]) => [name, [false, true].map((bottom) =>
-      cell(tip({ icon: 'help', label: '도움말', text: LONG, bottom, side, open: true }), justify, bottom))]),
-  { wide: true }),
-};
-
 // ── Playground ──
+const cell = (inner, justify, bottom) => '<div style="display:flex;align-items:' + (bottom ? 'start' : 'end') + ';justify-content:' + justify + ';min-height:110px;width:300px;padding:8px 0;border-inline:1px dashed var(--color-border-strong)">' + inner + '</div>';
 export const Playground = {
   argTypes: {
     text: { control: 'text', description: '설명: `.tooltip` (role="tooltip", 폭 240까지)' },

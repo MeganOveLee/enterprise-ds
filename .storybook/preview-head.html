@@ -82,8 +82,8 @@
   /* Do · Don't (stories/_dodont.js): 두 칸 한 줄. 판정 선은 그림과 설명 사이, 설명 칸은 판정 색 옅은 바탕, 머리 = 원형 아이콘 + 판정 글자(색만으로 구분하지 않음).
    * 레퍼런스 = Atlassian 사용법 문서의 Do · Don't 카드 */
   .sb-dd { display: grid; gap: 16px; }
-  .sb-dd__row { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 12px; padding: 0 16px 16px; border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-card); background: var(--color-bg-base); }   /* 주제 하나 = 상자 하나 */
-  .sb-dd__title { grid-column: 1 / -1; margin: 0 -16px 16px; padding: 10px 16px; background: var(--color-bg-panel-header); border-bottom: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-card) var(--radius-card) 0 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--color-text-base); }   /* 중제목 = 상자 머리 띠 */
+  .sb-dd__row { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 12px; }   /* 주제 하나 = 제목 한 줄 + 두 칸(상자는 Do · Don't 칸만) */
+  .sb-dd__title { grid-column: 1 / -1; margin: 0 0 8px; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--color-text-base); }   /* 중제목: 띠 없이 칸 위에 */
   .sb-dd__pane { display: grid; grid-row: 2 / span 2; grid-template-rows: subgrid; border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-card); overflow: hidden; background: var(--color-bg-base); }   /* subgrid: 두 칸의 판정 선 높이를 맞춤 */
   .sb-dd__view { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 8px; min-height: 72px; padding: 20px 16px; background: var(--color-bg-base); }   /* 미리보기 = 실제 카드와 같은 바탕 */
   .sb-dd__text { margin: 0; padding: 12px 16px 14px; border-top: var(--border-width-lg) solid; font-size: 12px; line-height: 1.6; color: var(--color-text-base); }
@@ -115,15 +115,16 @@
    *   중제목 h3 = 예시 카드 · 묶음 상자 머리 띠: 15 · 600, 바탕 #f6f8fa + 아래 선(.ds-card__head · .ds-subhead · Do · Don't 주제 .sb-dd__title)
    *   소제목 h4 = 칸 안 첫 줄 라벨: 14 · 700, 아이콘이 있으면 앞에(Do · Don't 판정 .sb-dd__verdict)
    * 페이지 제목 h1(.ds-head)은 페이지 맨 위 한 번만 */
-  .ds-sec { margin-top: 32px; border: 1px solid #d0d7de; border-radius: 8px; background: #fff; }
-  .ds-sec__head { padding: 14px 20px; background: #eaeef2; border-bottom: 1px solid #d0d7de; border-radius: 7px 7px 0 0; }
+  .ds-sec { margin-top: 48px; padding-top: 28px; border-top: 1px solid #d0d7de; }   /* 섹션 = 상자 없이 위쪽 선 하나(TD-344: 상자 안 상자 줄이기) */
+  .ds-sec__head { padding: 0 0 12px; }
+  .ds-head + .ds-sec { margin-top: 24px; padding-top: 0; border-top: 0; }   /* 페이지 머리 아래 선과 겹치지 않게 */
   .ds-sec__head h2 { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 700; color: #111418; }
-  .ds-sec__body { padding: 20px; }
+  .ds-sec__body { padding: 0; }
   .ds-sec__body > :last-child { margin-bottom: 0; }
   .ds-en { margin-left: 8px; font-size: .75em; font-weight: 500; color: #656d76; }
   .ds-sec__desc { margin: 4px 0 0; color: #57606a; }
-  .ds-card { margin: 0 0 16px; border: 1px solid #e1e4e8; border-radius: 6px; background: #fff; overflow: hidden; }
-  .ds-card__head { padding: 12px 16px; background: #f6f8fa; border-bottom: 1px solid #e1e4e8; }
+  .ds-card { margin: 0 0 24px; }   /* 카드 = 제목 · 설명은 위에 놓고, 상자는 미리보기 하나 */
+  .ds-card__head { padding: 0 0 8px; }
   .ds-card__title { margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: #111418; }   /* 중제목 */
   .ds-card__desc { margin: 2px 0 0; font-size: 12px; line-height: 1.6; color: #57606a; }
   .ds-card__tag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 10px; background: #ddf4ff; color: #0550ae; font-size: 11px; line-height: 18px; font-weight: 600; vertical-align: 1px; }   /* 시안 「추천」 (디자인 필수 가이드 7장) */
@@ -132,15 +133,19 @@
   .ds-card__why-head svg { flex: none; width: 18px; height: 18px; }
   .ds-card__basis { margin: 2px 0 0; font-size: 12px; line-height: 1.6; color: #656d76; }
   .ds-card__basis > b { font-weight: 600; color: #424a53; }
+  .ds-card__body { border: 1px solid #e1e4e8; border-radius: 8px; background: #fff; overflow: hidden; }
   .ds-card__body > * { margin: 0 !important; }
-  .ds-card__extra { border-top: 1px solid #e1e4e8; padding: 4px 16px 12px; }
+  .ds-card__extra { padding: 8px 0 0; }
   .ds-card__extra > .ds-uses { margin: 8px 0 4px; }
   .ds-card__more { margin: 0; font-size: 13px; color: #57606a; }   /* 카드 꼬리: 크게 보기 링크(카드 밖에 떠 있지 않게) */
-  .ds-card__code { border-top: 1px solid #e1e4e8; background: #f6f8fa; }
-  .ds-card__code > summary { display: flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: 12px; font-weight: 500; color: #424a53; cursor: pointer; list-style: none; user-select: none; }
+  .ds-card__code { margin-top: 4px; }
+  .ds-card__code > summary { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 12px; font-weight: 500; color: #424a53; cursor: pointer; list-style: none; user-select: none; }
   .ds-card__code > summary::-webkit-details-marker { display: none; }
   .ds-card__code > summary::before { content: ''; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
   .ds-card__code[open] > summary::before { transform: rotate(45deg); }
+  .ds-card__body:has(.sb-dd) { border: 0; background: none; border-radius: 0; overflow: visible; }   /* Do · Don't는 주제마다 상자가 있어 바깥 상자를 겹치지 않는다 */
+  .sb-tipmap { display: flex; justify-content: center; padding: 72px 24px; }   /* Tooltip 위치: 대상 하나의 둘레에 열두 곳 */
+  .sb-tipmap__target { align-items: center; justify-content: center; width: 260px; height: 140px; border: 1px solid var(--color-border-subtle); border-radius: 6px; background: var(--color-bg-muted); color: var(--color-text-muted); font-size: 13px; }
   .ds-fold { margin: 0 0 8px; border: 1px solid #e1e4e8; border-radius: 6px; background: #fff; overflow: hidden; }   /* 접는 예시(Fold): 한 줄 제목 띠 + 펼치면 설명 · 카드 */
   .ds-fold__sum { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #f6f8fa; font-size: 15px; line-height: 1.5; font-weight: 600; color: #111418; cursor: pointer; list-style: none; user-select: none; }
   .ds-fold__sum::-webkit-details-marker { display: none; }
@@ -151,7 +156,8 @@
   .ds-fold__body { padding: 12px 16px 4px; }
   .ds-fold__body > .ds-card { border: 0; margin: 0 0 8px; }
   .ds-fold__desc { margin: 0 0 10px; }
-  .ds-card__code .docblock-source { margin: 0 !important; border: 0 !important; border-top: 1px solid #e1e4e8 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .ds-card__code .docblock-source { margin: 0 0 8px !important; border: 1px solid #e1e4e8 !important; border-radius: 6px !important; box-shadow: none !important; }
+  .ds-card__code-label { margin: 8px 0 4px; font-size: 12px; font-weight: 600; color: #57606a; }
   .ds-card__code--css .docblock-source { max-height: 480px; overflow: auto; }   /* 고른 규칙이 길어도 카드가 한없이 늘지 않게 */
   /* 개요 · 참고 표 */
   .ds-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #e1e4e8; border-radius: 6px; overflow: hidden; font-size: 13px; background: #fff; color: #1f2328; }   /* 문서 표는 다크 미리보기 안에서도 밝은 문서 색 */
@@ -216,7 +222,7 @@
   /* 소개 맨 위 「바로 보기」: 처음 보는 사람이 Figma 원본부터 열게 */
   /* 문서 안 도구 막대(Toolbar 블록): 화면 맨 위 Storybook 도구 막대에서 잰 값 그대로 */
   .ds-tbrow { margin: 0; }
-  .ds-tbrow + .ds-card { border-top: 0; border-radius: 0 0 6px 6px; }   /* 막대 아래에 미리보기가 붙음: 실제 화면처럼 막대 + 캔버스 한 덩어리 */
+  .ds-tbrow + .ds-card > .ds-card__body { border-top: 0; border-radius: 0 0 8px 8px; }   /* 막대 아래에 미리보기가 붙음: 실제 화면처럼 막대 + 캔버스 한 덩어리 */
   .ds-tb { display: flex; align-items: center; gap: 6px; box-sizing: border-box; width: 100%; height: 40px; padding: 0 10px; border: 1px solid #e1e4e8; border-bottom: 0; border-radius: 6px 6px 0 0; background: #fff; box-shadow: inset 0 -1px 0 rgba(38, 74, 115, .15); font-family: "Nunito Sans", -apple-system, ".SFNSText-Regular", "San Francisco", BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1; vertical-align: middle; }
   .ds-tb__figma { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 6px; border-radius: 6px; background: #161616; color: #fff !important; font-weight: 600; text-decoration: none !important; white-space: nowrap; }
   .ds-tb__figma img { display: block; border-radius: 4px; }
