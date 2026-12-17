@@ -1692,7 +1692,7 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
     align-items: flex-start;
     gap: var(--spacing-12) var(--spacing-16);
     word-break: keep-all;
-    padding: var(--spacing-24) var(--spacing-24) var(--spacing-16);
+    padding: var(--spacing-16) var(--spacing-24) var(--spacing-16);
 }
 .doc-head__main { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-8); }
 .doc-head__title {
