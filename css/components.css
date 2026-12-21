@@ -1217,7 +1217,7 @@
 .required {
     color: var(--color-text-danger);
     margin-left: var(--spacing-4);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-label);
 }
 .required::before { content: "*"; }
 .seach_arm:has(.section-toggle) .required,
@@ -1444,7 +1444,7 @@ body.dark-mode .pop .pro_table { background: var(--color-bg-base); box-shadow: n
 /* 상세 값 보기 .detail-dl: 이전 버전 팝업 상세(세부 내용 탭)와 같은 모양 (이전 버전 캡쳐 「08_문서 상세 팝업」 · 덮어쓰기 551 ~ 565줄)
  *   줄(.detail-dl__row = dl) 하나에 칸 한두 개. 칸 = 라벨(dt) 위 · 값(dd) 아래. 칸이 하나뿐인 줄은 줄 전체 폭
  *   줄마다 위아래 8 + 아래 1px 선, 마지막으로 보이는 줄은 선 없음. 칸 사이 24
- *   라벨 = 12 · 반굵게 · 라벨색(--color-text-label), 값 = 12 · 기본 글자색
+ *   라벨 = 12 · 라벨 굵기(--font-weight-label) · 라벨색(--color-text-label), 값 = 12 · 기본 글자색
  *   구: 라벨 왼쪽 · 값 오른쪽 4칸: 이전 버전 화면과 비교 없이 만든 모양 */
 .detail-dl { display: flex; flex-direction: column; }
 .detail-dl__row {
@@ -1462,7 +1462,7 @@ body.dark-mode .pop .pro_table { background: var(--color-bg-base); box-shadow: n
 .detail-dl dt {
     padding: 0 0 var(--spacing-4);
     font-size: var(--body-sm);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-label);
     color: var(--color-text-label);
     letter-spacing: .01em;
 }
@@ -1899,7 +1899,7 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
     .form-grid-2.form-grid--label-side > .ff-field.span-2 > .td:has(> .ui-datepicker-range) { display: block; }
     .form-grid-2.form-grid--label-side > .ff-field.span-2 > .td > .ui-datepicker-range { display: inline-flex; }
 }
-.form-grid-2 .ff-field > .search-label { margin: 0; display: block; font-size: var(--body-sm); font-weight: var(--font-weight-semibold); color: var(--color-text-label); }   /* 라벨 = 작은 브랜드색 굵은 글자(이전 버전 검색 라벨 값). 구: Screens 에만 있던 값(medium)을 DS 로 */
+.form-grid-2 .ff-field > .search-label { margin: 0; display: block; font-size: var(--body-sm); font-weight: var(--font-weight-label); color: var(--color-text-label); }   /* 라벨 = 작은 글자, 색 · 굵기는 라벨 토큰(DS-ADR-099) */
 .form-grid-2 .ff-field .td { width: 100%; display: block; padding: 0; }
 .form-grid-2 .ff-field .checkSelect { width: 100%; }
 .form-grid-2 .ff-field input[type="file"] { font-size: var(--body-sm); color: var(--color-text-muted); }

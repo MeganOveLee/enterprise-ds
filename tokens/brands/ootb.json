@@ -257,5 +257,9 @@
   },
   "color-bg-grid-highlight": {
     "$value": "{color-bg-warning-subtle}"
+  },
+  "font-weight-label": {
+    "$value": "{font-weight-semibold}",
+    "$description": "라벨 굵기(DS-ADR-099)"
   }
 }
