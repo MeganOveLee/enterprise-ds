@@ -252,5 +252,13 @@
   },
   "color-bg-grid-highlight": {
     "$value": "{color-bg-warning-subtle}"
+  },
+  "color-text-label": {
+    "$value": "{brand-600}",
+    "$description": "라벨 = 브랜드 진한 색(DS-ADR-099)"
+  },
+  "font-weight-label": {
+    "$value": "{font-weight-semibold}",
+    "$description": "라벨 굵기(DS-ADR-099)"
   }
 }

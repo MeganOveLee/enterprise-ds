@@ -90,4 +90,5 @@
   --color-bg-grid-highlight-header-hover: color-mix(in srgb, var(--color-text-base) 8%, var(--color-bg-warning));
   --color-text-grid-highlight-header: var(--color-text-base);
   --color-bg-grid-highlight: var(--color-bg-warning-subtle);
+  --font-weight-label: var(--font-weight-semibold); /* 라벨 굵기(DS-ADR-099) */
 }
