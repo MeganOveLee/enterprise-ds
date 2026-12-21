@@ -152,7 +152,7 @@ const area = (u = 'al') => {
   const tplId = u + '-tpl-' + (++uid);
   const right = '<span id="' + tplId + '">결재선 Template</span><select class="select" aria-labelledby="' + tplId + '"><option>선택</option><option>설계 문서 기본</option></select>' +
     btn('행 추가', 'btn--secondary btn--outlined') + btn('행 삭제', 'btn--destructive btn--outlined') + btn('결재선 지정', 'btn--secondary btn--outlined ' + MARK);
-  const body = (id, open) => '<div class="table_list" id="' + id + '"' + (open ? '' : ' hidden') + '><div class="list"><table class="grid-table" aria-label="결재선">' + cols(['check', 'no', 'wide', 'wide', '']) +
+  const body = (id, open) => '<div class="table_list" id="' + id + '"' + (open ? '' : ' hidden') + '><div class="list"><table class="grid-table grid-table--light" aria-label="결재선">' + cols(['check', 'no', 'wide', 'wide', '']) +
     '<thead><tr><th>' + ck('전체 선택') + '</th><th>No.</th><th>구분</th><th>이름</th><th>부서</th></tr></thead><tbody>' +
     AREA.map(([r, n, d], i) => '<tr><td>' + ck((i + 1) + '행 선택') + '</td><td>' + (i + 1) + '</td><td>' + r + '</td><td>' + n + '</td><td class="is-left">' + d + '</td></tr>').join('') + '</tbody></table></div></div>';
   return '<div class="pop"><div class="top"><div class="top-title-area"><span class="doc-type-badge">' + svg(I.doc) + '</span><h3>문서 등록</h3></div>' +
