@@ -310,7 +310,7 @@ const LOCK_CELLS = [
 const LOCK_CODE = LOCK_CELLS.map((c) => c.replace(' ps-focus', ''));
 const lockTable = (bg, dark) => matrix(['빈 칸', '값을 넣은 칸', '입력 중', '읽기 전용', '비활성 칸', '비활성 셀렉트'], [
   ['미리보기', LOCK_CELLS],
-  ['바탕', [code('--color-bg-input'), code('--color-bg-input'), code('--color-bg-input'), code('--color-bg-readonly'), code(bg) + (dark ? '<br>' + note('다크 ' + code(dark)) : ''), code(bg) + (dark ? '<br>' + note('다크 ' + code(dark)) : '')]],
+  ['바탕', [code('--color-bg-input'), code('--color-bg-input'), code('--color-bg-input'), '없음 · 아래선과 자물쇠', code(bg) + (dark ? '<br>' + note('다크 ' + code(dark)) : ''), code(bg) + (dark ? '<br>' + note('다크 ' + code(dark)) : '')]],
 ], { full: true });
 const LOCK_2 = ['<form class="form-disabled--subtle">', ...LOCK_CODE.map((c) => '  ' + c), '</form>'];
 export const 잠긴_위계_짙게 = { parameters: html(LOCK_CODE), render: () => { enablePseudo(); return lockTable('--color-bg-disabled'); } };
