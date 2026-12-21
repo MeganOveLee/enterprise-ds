@@ -1731,10 +1731,79 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 .pop-section__actions { display: flex; align-items: center; gap: var(--spacing-4); margin-left: auto; }
 .pop-section__body { padding-bottom: var(--spacing-24); }
 .pop-section__body[hidden] { display: none; }
+
+/* 제목 뒤 개수 .heading-count (TD-345): 제목과 같은 크기 · 보통 굵기 · 옅은 글자, 괄호는 CSS가 붙임. 「검색 결과 (14/16)」
+ *   <h4 class="pop-section__title">검색 결과<span class="heading-count">14/16</span></h4>
+ *   .heading-count--folded = 접혔을 때만 보임(펼치면 칸이 다 보여 숨김). 「검색 조건 (1)」 = 패널에만 있는 걸린 조건 수(열 필터는 칩 줄에 보여 안 셈)
+ *   버튼 안 개수([필터] · [상세 검색 펼치기])는 알약(.filter-trigger__count · .search-detail__count) 그대로 */
+.heading-count { margin-left: var(--spacing-4); font-weight: var(--font-weight-regular); color: var(--color-text-muted); white-space: nowrap; }
+.heading-count::before { content: "("; }
+.heading-count::after { content: ")"; }
+.heading-count[hidden],
+:is(.pop-section__head, .seach_arm):has(.section-toggle[aria-expanded="true"]) .heading-count--folded { display: none; }
+
+/* 구역 머리 아이콘 · 머리 오른쪽 줄 수 고르기 (TD-345 품목 선택 창) */
+.pop-section__icon { display: inline-flex; flex: none; color: var(--color-icon-base); }
+.pop-section__actions > .select { width: 72px; }
+/* 칸 + 버튼 한 줄(읽기 전용 값 + [선택]) */
+.form-grid-2 .ff-field > .td.td--action { display: flex; align-items: center; gap: var(--spacing-4); }
+.td--action > .input { flex: 1; min-width: 0; }
+
+/* 열 필터 줄 .grid-filter-row (TD-345): 표 머리 바로 아래 줄에 열마다 입력칸 · 선택 상자. 건 칸 = 옅은 브랜드 바탕 · 브랜드 테두리(DS-ADR-085): 입력칸은 .is-applied, 선택 상자는 <select data-ds-filter>
+ *   <thead><tr>…머리…</tr><tr class="grid-filter-row"><th></th><th><input class="input" aria-label="부품 번호 필터" placeholder="번호"></th>…</tr></thead>
+ * 가로로 넘치는 표 = .table_list--scroll-x(표는 내용 폭, 틀 안 가로 스크롤만) */
+.grid-table thead tr.grid-filter-row th { padding: var(--spacing-8); background: var(--color-bg-base); font-weight: var(--font-weight-regular); }
+.grid-filter-row :is(.input, .select) { width: 100%; min-width: 0; font-size: var(--body-sm); }
+.grid-filter-row .input.is-applied { border-color: var(--color-border-brand); background-color: var(--color-bg-brand-subtle); }   /* 선택 상자는 select.js data-ds-filter 가 .ui-select__trigger.is-applied 로 같은 모양 */
+.table_list--scroll-x > .list { height: auto; overflow-x: auto; overflow-y: hidden; }
+.table_list--scroll-x .grid-table { table-layout: fixed; width: max-content; min-width: 100%; }
+.pick-col--data { width: 132px; }
+
+/* 걸린 조건 줄 .applied-filters (TD-345): 표 위 한 줄. 열 필터 · 조건 패널에서 건 값을 칩으로 모으고 끝에 [모두 해제]
+ *   바탕 · 테두리 없이 한 줄(칩만 옅은 브랜드 바탕). 칩 = 「항목: 값」 + 어디서 걸었나(열 · 조건) + 빼기 ×
+ *   <div class="applied-filters" aria-label="걸린 조건"><ul class="applied-filters__list">
+ *     <li class="applied-filters__chip">작업현황: 배포됨<span class="applied-filters__src">열</span><button type="button" class="applied-filters__remove" aria-label="작업현황: 배포됨 조건 빼기">×</button></li></ul>
+ *     <button type="button" class="btn btn--secondary btn--transparent btn--sm">모두 해제</button></div>
+ *   걸린 조건이 없으면 줄을 숨김(hidden) */
+.applied-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-8); margin-bottom: var(--spacing-8); }
+.applied-filters[hidden] { display: none; }
+.applied-filters__list { display: contents; margin: 0; padding: 0; list-style: none; }
+.applied-filters__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    min-height: var(--size-btn);
+    padding: 0 var(--spacing-2) 0 var(--spacing-12);
+    box-sizing: border-box;
+    border-radius: var(--radius-chip);
+    background: var(--color-bg-brand-subtle);
+    font-size: var(--body-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-base);
+}
+.applied-filters__src { font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
+.applied-filters__remove {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;   /* 누름 영역 24: 다중 선택 칩 빼기와 같음 */
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background: transparent;
+    color: var(--color-icon-base);
+    cursor: pointer;
+}
+.applied-filters__remove:hover { background: var(--color-bg-base); }
+.applied-filters__remove:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-focus-ring); }
+.applied-filters__remove svg { width: 14px; height: 14px; }
 .pop-section__body:has(> .form-grid-2:not(.form-grid--4):not(.form-grid--6)) { padding-bottom: 0; }   /* 2열 폼은 칸마다 아래에 오류 문구 자리(28)가 있어 그 자리가 구역 아래 여백을 맡음 */
 .pop-section__body > .grid-table { width: 100%; }   /* 표는 본문 좌우 끝까지 */
 
-/* 아래 버튼 줄: 편집 창에만. 아래 고정 · 오른쪽 정렬 · 채운 버튼은 주 동작 하나 · 평면 */
+/* 아래 버튼 줄: 편집 창 · 선택 창. 아래 고정 · 오른쪽 정렬 · 채운 버튼은 주 동작 하나 · 평면
+ *   선택 창(품목 선택 등)은 왼쪽에 고른 개수, 오른쪽에 채운 [선택] 하나 (TD-345)
+ *   <div class="pop-foot"><span class="pop-foot__count" aria-live="polite">2개 선택됨</span><button class="btn btn--primary btn--filled">선택</button></div>
+ *   하나도 안 고르면 .is-empty(옅은 글자 「0개 선택됨」) */
 .pop-foot {
     position: sticky;
     bottom: 0;
@@ -1747,6 +1816,8 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
     background: var(--color-bg-base);
     border-top: var(--border-width-sm) solid var(--color-border-base);
 }
+.pop-foot__count { margin-right: auto; align-self: center; font-size: var(--body-md); font-weight: var(--font-weight-semibold); color: var(--color-text-base); }
+.pop-foot__count.is-empty { font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
 
 /* 스크롤 막대: 길 없이 둥근 막대가 창 오른쪽 테두리에 붙는다. 평소 6 옅게, 마우스를 올리면 8 진하게.
  *   크롬 · 사파리 = ::-webkit-scrollbar(테두리 투명 2 → 1 로 폭이 바뀜), 파이어폭스 = scrollbar-color(폭은 thin 하나) */
@@ -2340,7 +2411,7 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
     padding: 0;
     background: var(--color-bg-base);
     border: 1px solid var(--color-border-base);
-    border-radius: var(--radius-panel);
+    border-radius: var(--radius-table);   /* 표 틀 = 각진 틀(Default 0, TD-345) */
     overflow: hidden;
 }
 /* 검색 페이지 (04/08/09) 의 그리드만 main-content 남은 공간 차지 */
@@ -2354,7 +2425,7 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
     overflow-y: auto;
     overflow-x: hidden;    /* AUI Grid 내부 hscrollbar (aui-hscrollbar) sub-pixel 초과 폭 차단 */
     min-height: 0;         /* 페이지별 inline height 가 자유롭게 잡히도록 */
-    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+    border-radius: 0 0 var(--radius-table) var(--radius-table);
 }
 /* 그리드 외곽선은 카드(.table_list)가 그린다 = 벤더 .aui-grid{border:1px #bdbdbd} 를 끔.
  * 안 끄면 카드 보더 + 그리드 보더가 1px 간격으로 두 줄이 됨.
@@ -3186,7 +3257,7 @@ body.dark-mode .seach_arm:has(.section-toggle) .section-toggle[aria-expanded="tr
 .section-box > .seach_arm, .pop .section-box > .seach_arm { margin: 0 calc(-1 * var(--spacing-16)) var(--spacing-16); padding: var(--spacing-12) var(--spacing-16); min-height: 52px; box-sizing: border-box; background: var(--color-bg-panel-header); border: 0; border-bottom: var(--border-width-sm) solid var(--color-border-base); }   /* 머리는 상자 폭 끝까지 + 아래 선, 내용과 16 띄움 */
 .section-box > .seach_arm + .table_list { margin-top: 0; }
 body.dark-mode .section-box { background: var(--color-bg-base); }
-.seach_arm:has(.section-toggle) + .table_list > .list { background: var(--color-bg-base); border: 1px solid var(--color-border-grid-outer); border-radius: var(--radius-panel); overflow: hidden; }
+.seach_arm:has(.section-toggle) + .table_list > .list { background: var(--color-bg-base); border: 1px solid var(--color-border-grid-outer); border-radius: var(--radius-table); overflow: hidden; }
 /* 제목줄(접기 없음) 바로 아래 표: 간격 8. .product · .searchLayout 은 이미 flex gap 12 라 빼고 (: 결과 0건 · 결재선 영역에서 머리와 표가 붙어 있던 것) */
 :not(.product):not(.searchLayout) > .seach_arm:not(:has(.section-toggle)) + .table_list { margin-top: var(--spacing-8); }
 
@@ -3564,7 +3635,7 @@ body.dark-mode .searchLayout .table_list {
 body.dark-mode .searchLayout .table_list .list {
     background: var(--color-bg-base) !important;   /* L1: 검색조건 카드와 동일 톤으로 통일 */
     border: 1px solid var(--color-border-base) !important;
-    border-radius: var(--radius-panel) !important;
+    border-radius: var(--radius-table) !important;
 }
 body.dark-mode .searchLayout .table_list .aui-grid {
     border-color: transparent !important;
@@ -6098,6 +6169,78 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
     .skeleton--pulse :is(.skeleton-line, .skeleton-title, .skeleton-block) { animation: none; }
 }
 
+/* ── 골라 담는 창 .pick-* (TD-345 · Approval Line A 결재선 지정 창): 왼쪽에서 고르고 가운데 버튼 · 끌기로 오른쪽 표에 담음 ─────
+ *   <div class="contents pick-window"><div class="pick-grid">
+ *     <section class="pick-panel">(조직도) · <section class="pick-panel">(담당자) · <div class="pick-move">(→ ←) · <section class="pick-panel">(결재선)
+ *   </div><section class="pick-panel pick-process">(업무별 결재 프로세스, 접힘)</section></div>
+ * 구역 = 상자 없이 머리(굵은 글자) + 테두리 내용 칸 하나(승인된 창 구역과 같음). 표는 옅은 머리(.grid-table--light)라 칸 위 끝은 표의 브랜드 선 한 줄
+ * 결재 단계 = 나란한 탭(.step-tabs, 세영 12/10 B안) + 사람 수(.step-tabs__count, 알림 배지와 다른 회색)
+ * 끌기 = 받는 칸 전체 테두리(.is-drop-target) · 끌고 있는 줄 흐림(tr.is-drag-source) · 놓일 자리 빈 줄(tr.is-drop-slot) · 다른 탭 위(.step-tabs li.is-dragover) · 끄는 미리보기(.pick-ghost)
+ * 빈 표 = 머리 아래 빈 자리 전체가 놓는 곳(.pick-dropzone, 평소 점선 없음, 끄는 동안 「여기에 놓으세요」) */
+.pop .contents.pick-window { gap: var(--spacing-12); padding: var(--spacing-16) var(--spacing-32) var(--spacing-24); }
+.pick-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) auto minmax(0, 1.45fr); gap: var(--spacing-12); align-items: stretch; }
+.pick-panel { display: flex; flex-direction: column; gap: var(--spacing-8); min-width: 0; min-height: 0; }
+.pick-panel__head { display: flex; align-items: center; gap: var(--spacing-8); min-height: 32px; flex-shrink: 0; }
+.pick-panel__title { margin: 0; font-size: var(--heading-xs); font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); color: var(--color-text-base); white-space: nowrap; }
+.pick-panel__head > :is(.step-tabs, .pick-search, .pick-panel__actions) { margin-left: auto; }
+.pick-panel__actions { display: flex; gap: var(--spacing-8); }
+.pick-panel__body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; background: var(--color-bg-base); border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-table); }
+.pick-panel__body:has(> .grid-table--light) { border-top: 0; }   /* 위 끝은 표의 브랜드 선 한 줄만 */
+.pick-panel__body > .tree { padding: var(--spacing-8) 0; }
+.pick-panel__body > .empty { flex: 0 0 auto; }
+.pick-panel__body.is-drop-target { border-color: var(--color-border-focus); outline: var(--border-width-sm) solid var(--color-border-focus); }   /* 굵기를 위아래 같게: outline은 줄 바탕에 가리지 않음 */
+.pick-panel .grid-table { width: 100%; }
+.pick-panel .grid-table :is(th, td):has(> .checkbox) { padding: 0; text-align: center; text-overflow: clip; }
+.pick-panel .grid-table td.pick-cell--icon { padding: 0; text-align: center; text-overflow: clip; }   /* 순서 손잡이 · 빼기 × 칸 */
+.pick-col--check { width: 40px; }
+.pick-col--handle { width: 32px; }
+.pick-col--no { width: 40px; }
+.pick-col--kind { width: 64px; }
+.pick-col--id { width: 72px; }
+.pick-col--x { width: 36px; }
+.pick-col--date { width: 104px; }
+.pick-col--wide { width: 160px; }
+.grid-table tbody tr.is-drag-source td { opacity: .4; }   /* 다른 칸 · 탭으로 끌고 있는 원래 줄은 제자리에서 흐리게(순서 바꾸기의 .is-dragging 과 다름: 그 줄은 떠오름) */
+.grid-table tbody tr.is-drop-slot td { background: var(--color-bg-selected); color: var(--color-text-muted); }   /* 놓일 자리 = 아래 줄을 밀고 연 빈 줄 */
+
+/* 이름 찾기: 돋보기를 칸 안에(.tree-search-wrap 과 같은 모양), 버튼 없이 테두리 하나 */
+.pick-search { display: flex; align-items: center; gap: var(--spacing-4); width: 55%; height: var(--size-input); padding: 0 var(--spacing-8); box-sizing: border-box; flex-shrink: 0; border: var(--border-width-sm) solid var(--color-border-input); border-radius: var(--radius-input); background: var(--color-bg-input); }
+.pick-search:focus-within { border-color: var(--color-border-focus); }
+.pick-search svg { flex-shrink: 0; color: var(--color-icon-base); }
+.pick-search input { flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; font: inherit; font-size: var(--body-sm); color: var(--color-text-base); outline: none; }
+.pick-search input::placeholder { color: var(--color-text-muted); }
+
+/* 가운데 넣기 → · 빼기 ← 한 쌍(세로). Template 탭에서는 자리만 남김(.is-hidden) */
+.pick-move { align-self: center; display: flex; flex-direction: column; gap: var(--spacing-8); }
+.pick-move.is-hidden { visibility: hidden; }
+
+/* 결재 단계 나란한 탭: 홈 radius-md + bg-subtle, 항목 radius-sm, 고른 항목 흰 바탕 + shadow-core */
+.step-tabs { display: inline-flex; gap: var(--spacing-2); margin: 0; padding: var(--spacing-2); list-style: none; border-radius: var(--radius-md); background: var(--color-bg-subtle); }
+.step-tabs > li { display: inline-flex; align-items: center; gap: var(--spacing-4); min-height: 26px; padding: 0 var(--spacing-8) 0 var(--spacing-12); border-radius: var(--radius-sm); font-size: var(--body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-muted); white-space: nowrap; cursor: pointer; }
+.step-tabs > li.is-active { background: var(--color-bg-base); box-shadow: var(--shadow-core); font-weight: var(--font-weight-semibold); color: var(--color-text-base); }
+.step-tabs > li.is-dragover { background: var(--color-bg-selected); box-shadow: inset 0 0 0 var(--border-width-sm) var(--color-border-focus); color: var(--color-text-base); }   /* 결재선 줄을 다른 단계 탭 위로 끌면 그 탭이 받음 */
+.step-tabs > li:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-focus-ring); }
+.step-tabs__count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 16px; padding: 0 var(--spacing-4); box-sizing: border-box; border-radius: var(--radius-rounded); background: var(--color-bg-muted); font-size: var(--body-xs); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+
+/* 빈 표 놓는 곳: 머리 아래 빈 자리 전체. 끄는 동안 그림 흐림 + 브랜드 글자 */
+.pick-dropzone { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; margin: var(--spacing-12); }
+.pick-dropzone.is-dragover .empty__icon { opacity: .45; }
+.pick-dropzone.is-dragover .empty__title { color: var(--color-text-brand); }
+
+/* 끄는 미리보기: 칩 하나에 글자만(떠 있는 층이라 그림자) */
+.pick-ghost { display: inline-flex; align-items: center; gap: var(--spacing-8); height: var(--size-grid-row); padding: 0 var(--spacing-12); background: var(--color-bg-base); border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-md); box-shadow: var(--shadow-popover); font-size: var(--body-sm); color: var(--color-text-base); white-space: nowrap; pointer-events: none; }
+.pick-ghost b { font-weight: var(--font-weight-semibold); }
+.pick-ghost span { color: var(--color-text-muted); }
+
+/* 아래 접는 안내 표(업무별 결재 프로세스): 펼치면 표 높이 고정, 넘치면 표 안 스크롤 */
+.pick-process { flex-shrink: 0; }
+.pick-process > .pick-panel__head { gap: var(--spacing-4); padding-top: var(--spacing-8); border-top: var(--border-width-sm) solid var(--color-border-base); }
+.pick-process > .pick-panel__body { flex: 0 0 auto; max-height: 168px; }
+.pick-process > .pick-panel__body[hidden] { display: none; }
+
+/* 결재선 Template 탭: 조직도 · 담당자 자리에 두 표를 위아래로 */
+.pick-tpl { grid-column: 1 / span 2; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: var(--spacing-16); }
+
 /* ============================================================
  * Blocks 시안 (묶음 4)
  *   Approval Line B .approval-flow · C .approval-flow--vertical
@@ -6490,7 +6633,7 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
  *     <span class="grid-th__icons"><span class="grid-sort" aria-hidden="true"><svg …arrow-down/></span><button type="button" class="grid-col-menu" aria-label="결재일 열 메뉴" aria-haspopup="menu"><svg …more-vertical/></button></span></span></th>
  *   정렬 화살표는 늘 보이고 정렬하지 않은 열은 흐리게(올리면 또렷), 열 메뉴는 머리에 올리거나 초점이 들어올 때만
  * 옅은 머리: 흰 머리 + 표 맨 위 브랜드 선 + 굵은 브랜드 글자 + 회색 머리 아래선. 팝업 · 상세 탭 · 폼 안 표처럼 주 목록이 아닌 표
- *   앞 열 오른쪽(.is-lead-end)에 브랜드 두 줄 선, 정렬 열은 머리 아래 브랜드 밑줄 */
+ *   앞 열 오른쪽(.is-lead-end)에 브랜드 두 줄 선, 정렬 열은 밑줄 없이 정렬 화살표만 브랜드색(올림은 옅은 브랜드 바탕과 구분, TD-345) */
 .grid-table th:is([aria-sort="ascending"], [aria-sort="descending"]) { box-shadow: var(--shadow-grid-header-sorted); }
 .grid-table th:has(> .grid-th) { padding: 0 var(--spacing-8); text-align: left; }
 .grid-th { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4); min-width: 0; }
@@ -6507,7 +6650,8 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .grid-table--light { border-top: 3px solid var(--color-border-grid-accent); }
 .grid-table--light th { background: var(--color-bg-base); color: var(--color-text-grid-header-light); font-weight: var(--font-weight-bold); border-right-color: var(--color-border-subtle); border-bottom-color: var(--color-border-base); }
 .grid-table--light th:is(.is-sortable, :has(.grid-col-menu)):hover { background-color: var(--color-bg-brand-subtle); }
-.grid-table--light th:is([aria-sort="ascending"], [aria-sort="descending"]) { box-shadow: inset 0 -3px 0 var(--color-border-grid-accent); }
+.grid-table--light th:is([aria-sort="ascending"], [aria-sort="descending"]) { box-shadow: none; }
+.grid-table--light th:is([aria-sort="ascending"], [aria-sort="descending"]) .grid-sort { color: var(--color-icon-brand); }
 .grid-table--light :is(th, td).is-lead-end { border-right: 3px double var(--color-border-grid-accent); }
 
 /* ─── LNB 글자 탭 레일 · 사이드 패널 (Figma 「LNB/Rail」 글자 탭 배치 · 「Side panel/Search」) ───

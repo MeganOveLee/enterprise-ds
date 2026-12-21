@@ -1,98 +1,147 @@
-// Blocks/Approval Line: 문서 화면은 ApprovalLine.mdx. 결재 받을 사람을 역할(합의 · 승인 · 수신)별로 지정하는 영역과 창 (Figma 🧱 Blocks 「Approval Line」과 같은 구성)
-// 등록 창 안 결재선 지정 섹션 → [결재선 지정] = 새 창(탭: 조직 · 결재선 Template). 담당자를 체크하고 가운데 열의 [합의 ›] · [승인 ›] · [수신 ›]로 넣거나 끌어다 놓음,
-// 넣은 사람은 줄 끝 ×로 뺌 (이전 버전 캡처 「10_결재선 지정 조직 탭」처럼 가운데 이동 버튼. 구: 역할 상자 머리 [추가]: 다른 Template 목록이 뜰 것처럼 읽힘)
-// 역할 상자 세 개는 너비 · 높이가 같고, 표 최소 높이 = 머리 + 데이터 3줄
-// 상자 = 접는 섹션 상자 · 섹션 상자(.section-box, 접기 없음). 두 칸 배치(왼쪽 | 역할 상자)만 이 블록의 inline grid
+// Blocks/Approval Line: 문서 화면은 ApprovalLine.mdx. 결재 받을 사람을 단계(합의 · 승인 · 수신)별로 지정하는 영역과 창 (Figma 02 TO-BE 「결재선 지정 창 · 상태」와 같은 구성, TD-345)
+// 등록 창 안 결재선 지정 섹션 → [결재선 지정] = 새 창(탭: 조직 · 결재선 Template)
+// 조직 탭 = 조직도 | 담당자 | 넣기 → · 빼기 ← | 결재선(단계 탭 합의 · 승인 · 수신 + 사람 수). 담당자를 체크하고 →로 넣거나 결재선 칸으로 끌어다 놓음
+// 결재선 줄은 줄 끝 ×(한 명) · 체크 + ←(여러 명)로 빼고, 손잡이로 순서를 바꾸고, 다른 단계 탭 위로 끌어 옮김. 결재선에 든 사람은 담당자 목록에서 빠짐
+// 구성 클래스 = .pick-*(components.css 「골라 담는 창」) · .step-tabs · .grid-table--light. 인라인 style 없음(트리 단계 --tree-level 만 DS 마크업 규칙대로)
 import { overlay, shot, MARK, wireSections, toggleIcon } from './_flow.js';
 import { doDont } from './_dodont.js';
+import { emptyArt } from './_illustrations.js';
 
 const svg = (d, s = 16) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const I = {
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   down: '<path d="M6 9l6 6 6-6"/>',
   next: '<path d="M9 6l6 6-6 6"/>',
+  prev: '<path d="M15 6l-6 6 6 6"/>',
   x: '<path d="M7 7l10 10M17 7L7 17"/>',
   doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
 };
+const GRIP = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="6" cy="4" r="1.2"/><circle cx="10" cy="4" r="1.2"/><circle cx="6" cy="8" r="1.2"/><circle cx="10" cy="8" r="1.2"/><circle cx="6" cy="12" r="1.2"/><circle cx="10" cy="12" r="1.2"/></svg>';
+const MORE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>';
+// 조직도 아이콘 = Fluent UI System Icons Color(MIT): 하위 조직이 있는 단위 = building, 팀 = people_community
+const ORG_ICON = { unit: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" viewBox=\"0 0 16 16\"><path fill=\"url(#ic_fluent_building_16_color__a)\" d=\"M5.5 2C4.67 2 4 2.67 4 3.5v10c0 .28.22.5.5.5h8a.5.5 0 0 0 .5-.5v-5c0-.83-.67-1.5-1.5-1.5H11V3.5c0-.83-.67-1.5-1.5-1.5z\"/><path fill=\"url(#ic_fluent_building_16_color__b)\" d=\"M8.5 14 8 12.5l.5-1.5h2c.28 0 .5.22.5.5V14z\"/><path fill=\"url(#ic_fluent_building_16_color__c)\" d=\"M6 14v-2.5c0-.28.22-.5.5-.5h2v3z\"/><path fill=\"url(#ic_fluent_building_16_color__d)\" d=\"M11 9.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0\"/><path fill=\"url(#ic_fluent_building_16_color__e)\" d=\"M9 9.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0\"/><path fill=\"url(#ic_fluent_building_16_color__f)\" d=\"M7 9.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0\"/><path fill=\"url(#ic_fluent_building_16_color__g)\" d=\"M9 7a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0\"/><path fill=\"url(#ic_fluent_building_16_color__h)\" d=\"M7 7a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0\"/><path fill=\"url(#ic_fluent_building_16_color__i)\" d=\"M9 4.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0\"/><path fill=\"url(#ic_fluent_building_16_color__j)\" d=\"M7 4.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0\"/><defs><linearGradient id=\"ic_fluent_building_16_color__a\" x1=\"4\" x2=\"15.44\" y1=\"2.38\" y2=\"13.36\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#29c3ff\"/><stop offset=\"1\" stop-color=\"#2764e7\"/></linearGradient><linearGradient id=\"ic_fluent_building_16_color__b\" x1=\"8.11\" x2=\"10.18\" y1=\"11.56\" y2=\"13.71\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#0067bf\"/><stop offset=\"1\" stop-color=\"#003580\"/></linearGradient><linearGradient id=\"ic_fluent_building_16_color__c\" x1=\"6.09\" x2=\"8.14\" y1=\"11.56\" y2=\"13.34\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#0067bf\"/><stop offset=\"1\" stop-color=\"#003580\"/></linearGradient><linearGradient id=\"ic_fluent_building_16_color__d\" x1=\"7.5\" x2=\"10.05\" y1=\"3.33\" y2=\"10.98\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fdfdfd\"/><stop offset=\"1\" stop-color=\"#b3e0ff\"/></linearGradient><linearGradient id=\"ic_fluent_building_16_color__e\" x1=\"7.5\" x2=\"10.05\" y1=\"3.33\" y2=\"10.98\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fdfdfd\"/><stop offset=\"1\" stop-color=\"#b3e0ff\"/></linearGradient><linearGradient id=\"ic_fluent_building_16_color__f\" x1=\"7.5\" x2=\"10.05\" y1=\"3.33\" y2=\"10.98\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fdfdfd\"/><stop offset=\"1\" stop-color=\"#b3e0ff\"/></linearGradient><linearGradient id=\"ic_fluent_building_16_color__g\" x1=\"7.5\" x2=\"10.05\" y1=\"3.33\" y2=\"10.98\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fdfdfd\"/><stop offset=\"1\" stop-color=\"#b3e0ff\"/></linearGradient><linearGradient id=\"ic_fluent_building_16_color__h\" x1=\"7.5\" x2=\"10.05\" y1=\"3.33\" y2=\"10.98\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fdfdfd\"/><stop offset=\"1\" stop-color=\"#b3e0ff\"/></linearGradient><linearGradient id=\"ic_fluent_building_16_color__i\" x1=\"7.5\" x2=\"10.05\" y1=\"3.33\" y2=\"10.98\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fdfdfd\"/><stop offset=\"1\" stop-color=\"#b3e0ff\"/></linearGradient><linearGradient id=\"ic_fluent_building_16_color__j\" x1=\"7.5\" x2=\"10.05\" y1=\"3.33\" y2=\"10.98\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fdfdfd\"/><stop offset=\"1\" stop-color=\"#b3e0ff\"/></linearGradient></defs></svg>", team: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" viewBox=\"0 0 16 16\"><path fill=\"url(#ic_fluent_people_community_16_color__a)\" d=\"M10.99 7.71a1.5 1.5 0 0 0-1.84 1.06l-.39 1.45a3 3 0 1 0 5.8 1.56l.39-1.45a1.5 1.5 0 0 0-1.06-1.84z\"/><path fill=\"url(#ic_fluent_people_community_16_color__b)\" d=\"M5.01 7.71a1.5 1.5 0 0 1 1.84 1.06l.39 1.45a3 3 0 1 1-5.8 1.56l-.39-1.45a1.5 1.5 0 0 1 1.06-1.84z\"/><path fill=\"url(#ic_fluent_people_community_16_color__c)\" d=\"M6.5 7C5.67 7 5 7.67 5 8.5V11a3 3 0 1 0 6 0V8.5c0-.83-.67-1.5-1.5-1.5z\"/><path fill=\"url(#ic_fluent_people_community_16_color__d)\" d=\"M8 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5\"/><path fill=\"url(#ic_fluent_people_community_16_color__e)\" d=\"M3 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4\"/><path fill=\"url(#ic_fluent_people_community_16_color__f)\" d=\"M13 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4\"/><defs><radialGradient id=\"ic_fluent_people_community_16_color__a\" cx=\"0\" cy=\"0\" r=\"1\" gradientTransform=\"rotate(78.84 -.34 11.3)scale(4.64914)\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#0078d4\"/><stop offset=\"1\" stop-color=\"#004695\"/></radialGradient><radialGradient id=\"ic_fluent_people_community_16_color__b\" cx=\"0\" cy=\"0\" r=\"1\" gradientTransform=\"rotate(61.06 -5.47 6.14)scale(6.90379 4.96937)\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#008ce2\"/><stop offset=\"1\" stop-color=\"#0068c6\"/></radialGradient><radialGradient id=\"ic_fluent_people_community_16_color__c\" cx=\"0\" cy=\"0\" r=\"1\" gradientTransform=\"rotate(63.6 -3.91 10.71)scale(4.22417 3.87907)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\".34\" stop-color=\"#3dcbff\"/><stop offset=\"1\" stop-color=\"#14b1ff\"/></radialGradient><radialGradient id=\"ic_fluent_people_community_16_color__d\" cx=\"0\" cy=\"0\" r=\"1\" gradientTransform=\"rotate(59.93 1.37 7.9)scale(3.12306)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\".34\" stop-color=\"#3dcbff\"/><stop offset=\"1\" stop-color=\"#14b1ff\"/></radialGradient><radialGradient id=\"ic_fluent_people_community_16_color__e\" cx=\"0\" cy=\"0\" r=\"1\" gradientTransform=\"rotate(47.57 -3.7 4.55)scale(3.27979)\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#008ce2\"/><stop offset=\"1\" stop-color=\"#0068c6\"/></radialGradient><radialGradient id=\"ic_fluent_people_community_16_color__f\" cx=\"0\" cy=\"0\" r=\"1\" gradientTransform=\"rotate(78.84 3.67 9.58)scale(2.93403)\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#0078d4\"/><stop offset=\"1\" stop-color=\"#004695\"/></radialGradient></defs></svg>" };
+const orgIcon = (k) => '<img class="tree__icon" width="16" height="16" alt="" src="data:image/svg+xml,' + encodeURIComponent(ORG_ICON[k]) + '">';
 const btn = (t, cls, label = '') => '<button type="button" class="btn ' + cls + '"' + (label ? ' aria-label="' + label + '"' : '') + '>' + t + '</button>';
-const ck = (label, on = false) => '<label class="checkbox"><input type="checkbox" aria-label="' + label + '"' + (on ? ' checked' : '') + '></label>';
-// 표: after = 표 아래(.list 안)에 붙는 것(빈 상태). Table 「결과 0건」과 같은 자리
-const tbl = (label, cols, head, rows, after = '', style = '') => '<div class="table_list"' + (style ? ' style="' + style + '"' : '') + '><div class="list"><table class="grid-table" aria-label="' + label + '"><colgroup>' + cols.map((w) => '<col' + (w ? ' style="width:' + w + '"' : '') + '>').join('') + '</colgroup>' +
-  '<thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' + after + '</div></div>';
+const ck = (label, on = false, off = false) => '<label class="checkbox"><input type="checkbox" aria-label="' + label + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '></label>';
+const th = (t, cls = '') => '<th' + (cls ? ' class="' + cls + '"' : '') + '><span class="grid-th"><span class="grid-th__label">' + t + '</span></span></th>';
+const cols = (list) => '<colgroup>' + list.map((c) => c ? '<col class="pick-col--' + c + '">' : '<col>').join('') + '</colgroup>';
+const table = (label, colList, head, rows) => '<table class="grid-table grid-table--light" aria-label="' + label + '">' + cols(colList) + '<thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table>';
+const panel = (title, body, { extra = '', cls = '', bodyCls = '' } = {}) => '<section class="pick-panel' + (cls ? ' ' + cls : '') + '"><div class="pick-panel__head"><h4 class="pick-panel__title">' + title + '</h4>' + extra + '</div>' +
+  '<div class="pick-panel__body' + (bodyCls ? ' ' + bodyCls : '') + '">' + body + '</div></section>';
 
-// ── 사람 · 결재선 (가상, Figma 블록과 같은 데이터) ──
-const USERS = [['김도윤', '설계1팀', true], ['정우진', '설계1팀'], ['이서연', '설계1팀', true], ['박지훈', '설계1팀'], ['최유진', '설계1팀'], ['윤서준', '설계1팀']];
-// 조직 탭 견본: 합의 2명 · 승인 4명(3줄 넘음 → 표 안 스크롤) · 수신 0명(빈 상태)
-const LINE = { DISCUSS: [['설계1팀', '김도윤', 'dykim'], ['품질팀', '박지훈', 'jhpark']], APPROVE: [['설계1팀', '정우진', 'wjjung'], ['설계1팀', '이서연', 'sylee'], ['기술연구소', '최유진', 'yjchoi'], ['생산본부', '윤서준', 'sjyoon']], RECEIVE: [] };
-const TPL_LINE = { DISCUSS: [['설계1팀', '김도윤', 'dykim']], APPROVE: [['설계1팀', '정우진', 'wjjung']], RECEIVE: [['설계1팀', '이서연', 'sylee']] };
-const ROLE = { DISCUSS: ['합의', '합의자'], APPROVE: ['승인', '승인자'], RECEIVE: ['수신', '수신자'] };
+// ── 사람 · 결재선 (가상, Figma 02 TO-BE와 같은 데이터) ──
+const USERS = [['김도윤', '설계1팀', true], ['정우진', '설계1팀'], ['이서연', '설계1팀', true], ['한지민', '설계1팀'], ['오세훈', '설계1팀'], ['윤서준', '설계1팀']];
+const LINE = {
+  합의: [['품질팀', '박지훈', 'jhpark'], ['기술연구소', '최유진', 'yjchoi']],
+  승인: [['설계1팀', '정우진', 'wjjung'], ['생산본부', '강민호', 'mhkang'], ['기술연구소', '송하늘', 'hnsong'], ['경영지원팀', '임재원', 'jwlim']],
+  수신: [],
+};
+const STAGES = ['합의', '승인', '수신'];
+const WHO = { 합의: '합의자', 승인: '승인자', 수신: '수신자' };
+const ORDERED = ['합의', '승인'];   // 순서가 뜻인 단계만 손잡이
 
 // ── 조직도: 부서 트리(.tree). 고른 부서의 담당자가 옆 목록에 나옴 ──
 const ORG = [[0, '대표이사', true], [1, '기술연구소', true], [2, '설계1팀', undefined, true], [2, '설계2팀'], [2, '품질팀'], [1, '생산본부', false], [1, '경영지원팀']];
-const org = () => '<div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="search-label">조직도</span><div class="left-panel" style="flex:1"><ul class="tree" role="tree" aria-label="조직도">' + ORG.map(([lv, t, open, on]) =>
+const org = () => panel('조직도', '<ul class="tree" role="tree" aria-label="조직도">' + ORG.map(([lv, t, open, on]) =>
   '<li class="tree__item" role="treeitem"' + (open !== undefined ? ' aria-expanded="' + open + '"' : '') + (on ? ' aria-selected="true"' : '') + ' style="--tree-level:' + lv + '">' +
-  '<span class="tree__caret">' + (open !== undefined ? svg(open ? I.down : I.next, 12) : '') + '</span>' + t + '</li>').join('') + '</ul></div></div>';
+  '<span class="tree__caret">' + (open !== undefined ? svg(open ? I.down : I.next, 12) : '') + '</span>' + orgIcon(open !== undefined ? 'unit' : 'team') + t + '</li>').join('') + '</ul>');
 
-// ── 담당자: 이름 찾기(.left-search) + 표. 체크한 사람을 역할 상자의 [추가]로 넣음 ──
-const users = () => '<div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="search-label">담당자</span>' +
-  '<div class="left-search"><input class="input" aria-label="담당자 이름" placeholder="이름 입력">' + btn(svg(I.search, 14) + '검색', 'btn--secondary btn--outlined left-search-btn') + '</div>' +
-  tbl('설계1팀 담당자', ['44px', '', ''], [ck('전체 선택'), '이름', '부서'],
-    USERS.map(([n, d, on]) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td>' + ck(n + ' 선택', !!on) + '</td><td>' + n + '</td><td>' + d + '</td></tr>').join(''), '', 'flex:1') + '</div>';
-
-// 왼쪽 상자: 안내 + 조직도 | 담당자. 오른쪽 역할 상자 끝까지 늘어남
-const GUIDE = '담당자를 체크하고 가운데 [합의 ›] · [승인 ›] · [수신 ›]를 누르거나, 역할 상자로 끌어다 놓아 주십시오.';
-const left = () => '<div class="section-box" style="padding-top:16px;gap:8px;grid-row:1 / span 3">' +
-  '<p class="section-meta" style="margin:0">' + GUIDE + '</p>' +
-  '<div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">' + org() + users() + '</div></div>';
-
-// ── 역할 상자: 섹션 상자(헤더 h4) + 표(No. · 부서 · 이름 · ID · 빼기 ×). 비어 있으면 표 안 빈 상태(카드 크기) ──
-// 표 최소 높이 = 머리 34 + 데이터 3줄(30 × 3): 세 상자는 줄 높이(1fr)가 같아 가장 큰 상자에 맞춰 같은 높이
-// add = 왼쪽에 이동 버튼을 붙인 견본(Do · Don't), blank = 빈 상태 안내(Do · Don't 견본만 끔)
-const ROW_MIN = '';   // 높이는 .table_list--rows(머리 + 3줄, 넘치면 스크롤)
-// 빈 역할 상자: 데이터 3줄 자리(90) 안에 들어가게 제목 + 설명만(그림 없음). 그림을 넣으면 이 상자만 커져 세 상자 높이가 같이 커짐
-const roleEmpty = (who, title) => '<div class="empty empty--card" role="status" style="padding:var(--spacing-16);gap:var(--spacing-4)"><p class="empty__title">지정한 ' + who + '가 없습니다</p>' +
-  '<p class="empty__desc">담당자를 체크하고 [' + title + ' ›]' + (title === '합의' ? '를' : '을') + ' 누르거나 여기로 끌어다 놓아 주십시오.</p></div>';
-// 이름은 보이는 글자로 시작(2.5.3): 「합의: 체크한 담당자 넣기」
-const moveBtn = (key) => { const [title] = ROLE[key]; return '<button type="button" class="btn btn--secondary btn--outlined" aria-label="' + title + ': 체크한 담당자 넣기">' + title + svg(I.next, 14) + '</button>'; };
-const roleBox = (key, list, { blank = true } = {}) => {
-  const [title, who] = ROLE[key];
-  const head = '<div class="seach_arm"><div class="leftbt"><h4>' + title + '</h4></div></div>';
-  const rows = list.map(([d, n, id], i) => '<tr><td>' + (i + 1) + '</td><td>' + d + '</td><td>' + n + '</td><td>' + id + '</td>' +
-    '<td style="padding:0;text-overflow:clip"><button type="button" class="btn btn--secondary btn--transparent btn--icon btn--sm" aria-label="' + n + ' 빼기">' + svg(I.x, 14) + '</button></td></tr>').join('');
-  return '<div class="section-box">' + head + tbl(who, ['52px', '', '', '96px', '52px'], ['No.', '부서', '이름', 'ID', '<span class="sr-only">빼기</span>'], rows,
-    list.length || !blank ? '' : roleEmpty(who, title), ROW_MIN).replace('<div class="table_list"', '<div class="table_list table_list--rows"') + '</div>';
+// ── 담당자: 이름 찾기(.pick-search) + 표. 결재선에 든 사람은 목록에서 뺌 ──
+const users = ({ query = '' } = {}) => {
+  const inLine = new Set(Object.values(LINE).flat().map((r) => r[1]));
+  const shown = query ? [] : USERS.filter(([n]) => !inLine.has(n));
+  const rows = shown.map(([n, d, on]) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead is-lead-end">' + ck(n + ' 선택', !!on) + '</td><td>' + n + '</td><td>' + d + '</td></tr>').join('');
+  const search = '<label class="pick-search">' + svg(I.search, 12) + '<input aria-label="담당자 이름 찾기" placeholder="이름 찾기"' + (query ? ' value="' + query + '"' : '') + '></label>';
+  const msg = query ? '<p class="empty__title">검색 결과가 없습니다</p><p class="empty__desc">이름을 확인하거나 다른 부서를 골라 주십시오</p>' : '<p class="empty__title">이 부서에 담당자가 없습니다</p>';
+  return panel('담당자', table('설계1팀 담당자', ['check', '', ''], '<th class="is-lead-end">' + ck('전체 선택') + '</th>' + th('이름') + th('부서'), rows) +
+    (shown.length ? '' : '<div class="empty" role="status">' + emptyArt(query ? 'search' : 'empty') + msg + '</div>'), { extra: search });
 };
-// 조직 탭: 왼쪽 상자(3줄을 걸침) | 가운데 이동 버튼(상자마다 가운데) | 역할 상자 3개. 줄 3개 높이가 같아 버튼이 상자 가운데에 옴
-const ORDER = ['DISCUSS', 'APPROVE', 'RECEIVE'];
-const pickGrid = (line) => '<div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:repeat(3,1fr);gap:12px 16px;align-items:stretch">' +
-  left() + ORDER.map((k, r) => '<div style="grid-column:2;grid-row:' + (r + 1) + ';align-self:center">' + moveBtn(k) + '</div>' +
-    '<div style="grid-column:3;grid-row:' + (r + 1) + ';display:flex;min-width:0">' + roleBox(k, line[k]).replace('<div class="section-box">', '<div class="section-box" style="flex:1">') + '</div>').join('') + '</div>';
-// Template 탭: 역할 상자 3개를 같은 높이로(1fr 줄)
-const roles = (line) => '<div style="display:grid;grid-auto-rows:1fr;gap:12px;min-width:0">' + ORDER.map((k) => roleBox(k, line[k])).join('') + '</div>';
 
-// ── 결재선 Template 탭: 저장해 둔 결재선 목록([삭제] · [적용]) + 고른 Template 상세 ──
-const TPLS = [['설계 문서 기본', true], ['품질 검토 포함']];
-const templates = () => '<div style="display:flex;flex-direction:column;gap:12px;min-width:0">' +
-  '<div class="section-box"><div class="seach_arm"><div class="leftbt"><h4>결재 Template</h4></div><div class="rightbt">' +
-  btn('삭제', 'btn--destructive btn--outlined', 'Template 삭제') + btn('적용', 'btn--secondary btn--outlined', 'Template 적용') + '</div></div>' +
-  tbl('결재 Template', ['44px', ''], [ck('전체 선택'), 'Template 이름'], TPLS.map(([n, on]) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td>' + ck(n + ' 선택', on) + '</td><td class="is-left">' + n + '</td></tr>').join('')) + '</div>' +
-  '<div class="section-box" style="flex:1"><div class="seach_arm"><div class="leftbt"><h4>Template 상세</h4></div></div>' +
-  tbl('설계 문서 기본 상세', ['80px', '', '', '100px'], ['구분', '부서', '이름', 'ID'],
-    ['DISCUSS', 'APPROVE', 'RECEIVE'].map((k) => TPL_LINE[k].map(([d, n, id]) => '<tr><td>' + ROLE[k][0] + '</td><td>' + d + '</td><td>' + n + '</td><td>' + id + '</td></tr>').join('')).join(''), '', 'flex:1') + '</div></div>';
+// ── 결재 단계 탭: 사람 수는 회색 둥근 숫자(알림 배지와 다름) ──
+const stepTabs = (active, over) => '<ul class="step-tabs" role="tablist" aria-label="결재 단계">' + STAGES.map((k) => {
+  const c = [k === active ? 'is-active' : '', k === over ? 'is-dragover' : ''].filter(Boolean).join(' ');
+  return '<li role="tab" tabindex="' + (k === active ? 0 : -1) + '" aria-selected="' + (k === active) + '"' + (c ? ' class="' + c + '"' : '') + '>' + k +
+    '<span class="step-tabs__count" aria-label="' + LINE[k].length + '명">' + LINE[k].length + '</span></li>';
+}).join('') + '</ul>';
 
-// 결재선 지정 창: 제목 줄(닫기) + 탭 줄(조직 · 결재선 Template | [결재선 적용] · [Template 저장]) + 내용(왼쪽 | 역할 상자, 높이 맞춤)
-const pop = ({ tab = 0 } = {}) =>
-  '<div class="pop"><div class="top"><div class="top-title-area"><h3>결재선 지정</h3></div><div class="top-btn-area">' +
-  '<button type="button" class="pop-close" aria-label="닫기">' + svg(I.close, 14) + '</button></div></div>' +
-  '<div class="tab"><ul role="tablist" aria-label="결재선 지정">' +
-  ['조직', '결재선 Template'].map((t, i) => '<li role="tab" tabindex="' + (i === tab ? 0 : -1) + '" aria-selected="' + (i === tab) + '"' + (i === tab ? ' class="is-active"' : '') + '>' + t + '</li>').join('') + '</ul>' +
-  '<div class="tab-actions">' + btn('결재선 적용', 'btn--primary btn--filled') + btn('Template 저장', 'btn--secondary btn--outlined') + '</div></div>' +
-  '<div class="contents">' + (tab === 0 ? pickGrid(LINE)
-    : '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch">' + templates() + roles(TPL_LINE) + '</div>') + '</div></div>';
+// ── 결재선 칸: drag = 'insert'(사이에 끼움) · 'append'(끝에 붙임) · 'empty'(빈 표에 놓음), checked = 체크한 줄, drow = 다른 탭으로 끌고 있는 줄 ──
+const slot = (no) => '<tr class="is-drop-slot" aria-hidden="true"><td class="is-lead"></td><td class="is-lead"></td><td class="is-lead is-lead-end">' + no + '</td><td colspan="4"></td></tr>';
+const line = (active, { drag = false, checked = [], over = null, drow = null } = {}) => {
+  const people = LINE[active];
+  const ordered = ORDERED.includes(active);
+  const head = '<th>' + ck('전체 선택', false, !people.length) + '</th>' + (ordered ? '<th><span class="sr-only">순서</span></th>' : '') +
+    th('No.', 'is-lead-end') + th('부서') + th('이름') + th('ID') + '<th><span class="sr-only">빼기</span></th>';
+  const colList = ['check', ...(ordered ? ['handle'] : []), 'no', '', '', 'id', 'x'];
+  let rows = '';
+  people.forEach(([d, n, id], i) => {
+    if (drag === 'insert' && ordered && i === 1) rows += slot(2) + slot(3);
+    const no = i + 1 + (drag === 'insert' && ordered && i >= 1 ? 2 : 0);
+    const on = checked.includes(i);
+    const cls = [on ? 'is-selected' : '', drow === i ? 'is-drag-source' : ''].filter(Boolean).join(' ');
+    rows += '<tr' + (cls ? ' class="' + cls + '"' : '') + (on ? ' aria-selected="true"' : '') + '><td class="is-lead">' + ck(n + ' 선택', on) + '</td>' +
+      (ordered ? '<td class="is-lead pick-cell--icon"><button type="button" class="reorder-handle" aria-label="' + n + ' 순서 바꾸기" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">' + GRIP + '</button></td>' : '') +
+      '<td class="is-lead is-lead-end">' + no + '</td><td>' + d + '</td><td>' + n + '</td><td>' + id + '</td>' +
+      '<td class="pick-cell--icon">' + btn(svg(I.x, 14), 'btn--secondary btn--transparent btn--icon btn--sm', n + ' 빼기') + '</td></tr>';
+  });
+  if (drag === 'append' && ordered) rows += slot(people.length + 1) + slot(people.length + 2);
+  let body = '<table class="grid-table grid-table--light" aria-label="' + WHO[active] + '">' + cols(colList) + '<thead><tr>' + head + '</tr></thead><tbody' + (ordered ? ' data-ds-reorder' : '') + '>' + rows + '</tbody></table>';
+  if (!people.length) {
+    const msg = drag ? '<p class="empty__title">여기에 놓으세요</p>'
+      : '<p class="empty__title">지정한 ' + WHO[active] + '가 없습니다</p><p class="empty__desc">끌어다 놓거나 가운데 버튼을 눌러 주십시오</p>';
+    body += '<div class="pick-dropzone' + (drag ? ' is-dragover' : '') + '" role="status"><div class="empty">' + emptyArt('empty') + msg + '</div></div>';
+  }
+  return panel('결재선', body, { extra: stepTabs(active, over), bodyCls: drag ? 'is-drop-target' : '' });
+};
+
+// ── 가운데 넣기 → · 빼기 ←: 지금 단계 탭 기준. 전체 비우기 = 머리 체크 + ← ──
+const move = (active, hidden = false) => '<div class="pick-move' + (hidden ? ' is-hidden" aria-hidden="true' : '') + '">' +
+  btn(svg(I.next, 16), 'btn--secondary btn--outlined btn--icon', active + '에 추가') + btn(svg(I.prev, 16), 'btn--secondary btn--outlined btn--icon', active + '에서 빼기') + '</div>';
+
+// ── 결재선 Template 탭: 저장한 결재선 목록([삭제] · [적용]) + 고른 Template 상세. 조직도 · 담당자 자리에 위아래로 ──
+const TPLS = [['설계 변경 기본', '2026-11-20'], ['품질 문제 보고', '2026-10-02', true], ['구매 요청', '2026-09-14']];
+const templates = () => '<div class="pick-tpl">' +
+  panel('결재 Template', table('결재 Template', ['', 'date'], th('이름') + th('등록일'),
+    TPLS.map(([n, d, on]) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td>' + n + '</td><td>' + d + '</td></tr>').join('')),
+  { extra: '<div class="pick-panel__actions">' + btn('삭제', 'btn--destructive btn--outlined btn--sm', 'Template 삭제') + btn('적용', 'btn--secondary btn--outlined btn--sm', 'Template 적용') + '</div>' }) +
+  panel('Template 상세보기', table('Template 상세보기', ['kind', '', '', 'id'], th('구분') + th('부서') + th('이름') + th('ID'),
+    STAGES.map((k) => LINE[k].map(([d, n, id]) => '<tr><td>' + k + '</td><td>' + d + '</td><td>' + n + '</td><td>' + id + '</td></tr>').join('')).join(''))) + '</div>';
+
+// ── 업무별 결재 프로세스: 접어 두는 안내 표(값은 예시, 제품에서는 서버가 줌). 열 메뉴 ⋮ = 열 필터 ──
+const PROC = [['설계 변경', '작성자 → 설계팀장 합의 → 기술연구소장 승인 → 생산본부 수신'], ['문서 등록', '작성자 → 팀장 승인'], ['품질 문제 보고', '작성자 → 품질팀 합의 → 생산본부장 승인 → 경영지원팀 수신']];
+const thMenu = (t) => '<th title="' + t + '"><span class="grid-th"><span class="grid-th__label">' + t + '</span><span class="grid-th__icons"><button type="button" class="grid-col-menu" aria-label="' + t + ' 열 메뉴" aria-haspopup="menu">' + MORE + '</button></span></span></th>';
+let uid = 0;
+const process = (open = false) => {
+  const id = 'al-proc-' + (++uid);
+  return '<section class="pick-panel pick-process"><div class="pick-panel__head"><button type="button" class="section-toggle" aria-expanded="' + open + '" aria-controls="' + id + '" aria-label="업무별 결재 프로세스 ' + (open ? '접기' : '펼치기') + '">' + toggleIcon(open) + '</button>' +
+    '<h4 class="pick-panel__title">업무별 결재 프로세스</h4></div><div class="pick-panel__body" id="' + id + '"' + (open ? '' : ' hidden') + '>' +
+    table('업무별 결재 프로세스', ['no', 'wide', ''], th('No.', 'is-lead-end') + thMenu('업무 구분') + thMenu('결재 프로세스'),
+      PROC.map(([k, v], i) => '<tr><td class="is-lead is-lead-end">' + (i + 1) + '</td><td>' + k + '</td><td class="is-left">' + v + '</td></tr>').join('')) + '</div></section>';
+};
+
+// ── Template 저장 이름 창: DS 확인 창(.modal). 3.0의 두 번 묻기(「저장 하시겠습니까?」)는 없앰 ──
+const nameModal = () => '<div class="modal"><div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="al-name-title">' +
+  '<div class="modal__header"><h2 class="modal__title" id="al-name-title">결재 라인 이름 입력</h2>' + btn(svg(I.close, 16), 'btn--secondary btn--transparent btn--icon', '닫기') + '</div>' +
+  '<div class="modal__body"><div class="ff-field"><label class="search-label" for="al-name">결재 라인 이름<span class="required" aria-hidden="true"></span></label>' +
+  '<div class="td"><input class="input" id="al-name" aria-required="true" value="생산 설비 변경 결재"></div></div></div>' +
+  '<div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent') + btn('확인', 'btn--primary btn--filled') + '</div></div></div>';
+
+// 결재선 지정 창: 제목 줄(닫기) + 탭 줄(조직 · 결재선 Template | [결재선 적용] · [Template 저장]) + 고르는 칸 + 접는 안내 표
+// opt = { active(단계 탭), tab: 'org' | 'tpl', drag, checked, over, drow, query, expand, ghost(끄는 미리보기 글자), modal }
+const pop = (opt = {}) => {
+  const { active = '승인', tab = 'org', expand = false, ghost = '', modal = false } = opt;
+  const orgOn = tab === 'org';
+  const left = orgOn ? org() + users(opt) + move(active) : templates() + move(active, true);
+  return '<div class="pop"><div class="top"><div class="top-title-area"><h3>결재선 지정</h3></div><div class="top-btn-area">' +
+    '<button type="button" class="pop-close" aria-label="닫기">' + svg(I.close, 14) + '</button></div></div>' +
+    '<div class="tab"><ul role="tablist" aria-label="결재선 지정">' +
+    ['조직', '결재선 Template'].map((t, i) => { const on = (i === 0) === orgOn; return '<li role="tab" tabindex="' + (on ? 0 : -1) + '" aria-selected="' + on + '"' + (on ? ' class="is-active"' : '') + '>' + t + '</li>'; }).join('') + '</ul>' +
+    '<div class="tab-actions">' + btn('결재선 적용', 'btn--primary btn--filled') + btn('Template 저장', 'btn--secondary btn--outlined') + '</div></div>' +
+    '<div class="contents pick-window"><div class="pick-grid">' + left + line(active, opt) + '</div>' + process(expand) + '</div></div>' +
+    (ghost ? '<div class="pick-ghost sb-ghost sb-ghost--' + (opt.drow != null ? 'tab' : opt.drag) + '">' + ghost + '</div>' : '') + (modal ? nameModal() : '');
+};
 
 // 기본 화면: 문서 등록 창 안 결재선 지정 섹션. 누르는 곳 = [결재선 지정]
-let uid = 0;
 const section = (u, title, body, { open = true, right = '' } = {}) => {
   const id = u + '-' + (++uid);
   return '<div class="seach_arm"><div class="leftbt"><button type="button" class="section-toggle" aria-expanded="' + open + '" aria-controls="' + id + '" aria-label="' + title + (open ? ' 접기' : ' 펼치기') + '">' +
@@ -103,15 +152,16 @@ const area = (u = 'al') => {
   const tplId = u + '-tpl-' + (++uid);
   const right = '<span id="' + tplId + '">결재선 Template</span><select class="select" aria-labelledby="' + tplId + '"><option>선택</option><option>설계 문서 기본</option></select>' +
     btn('행 추가', 'btn--secondary btn--outlined') + btn('행 삭제', 'btn--destructive btn--outlined') + btn('결재선 지정', 'btn--secondary btn--outlined ' + MARK);
-  const line = (id, open) => tbl('결재선', ['44px', '52px', '120px', '160px', ''], [ck('전체 선택'), 'No.', '구분', '이름', '부서'],
-    AREA.map(([r, n, d], i) => '<tr><td>' + ck((i + 1) + '행 선택') + '</td><td>' + (i + 1) + '</td><td>' + r + '</td><td>' + n + '</td><td class="is-left">' + d + '</td></tr>').join('')).replace('<div class="table_list">', '<div class="table_list" id="' + id + '"' + (open ? '' : ' hidden') + '>');
+  const body = (id, open) => '<div class="table_list" id="' + id + '"' + (open ? '' : ' hidden') + '><div class="list"><table class="grid-table" aria-label="결재선">' + cols(['check', 'no', 'wide', 'wide', '']) +
+    '<thead><tr><th>' + ck('전체 선택') + '</th><th>No.</th><th>구분</th><th>이름</th><th>부서</th></tr></thead><tbody>' +
+    AREA.map(([r, n, d], i) => '<tr><td>' + ck((i + 1) + '행 선택') + '</td><td>' + (i + 1) + '</td><td>' + r + '</td><td>' + n + '</td><td class="is-left">' + d + '</td></tr>').join('') + '</tbody></table></div></div>';
   return '<div class="pop"><div class="top"><div class="top-title-area"><span class="doc-type-badge">' + svg(I.doc) + '</span><h3>문서 등록</h3></div>' +
     '<div class="top-btn-area">' + btn('임시 저장', 'btn--secondary btn--outlined') + btn('등록', 'btn--primary btn--filled') +
     '<button type="button" class="pop-close" aria-label="닫기">' + svg(I.close, 14) + '</button></div></div>' +
     '<div class="contents">' +
     section(u, '기본 정보', (id) => '<div class="pro_table" id="' + id + '" hidden></div>', { open: false }) +
     section(u, '첨부 파일', (id) => '<div class="pro_table" id="' + id + '" hidden></div>', { open: false }) +
-    section(u, '결재선 지정', line, { right }) +
+    section(u, '결재선 지정', body, { right }) +
     '</div></div>';
 };
 
@@ -121,38 +171,45 @@ export default {
   parameters: { controls: { disable: true }, docs: { source: { language: 'html' } } },
 };
 
+const W = 1200, H = 800;
+const state = (opt) => ({ parameters: { docs: { source: { code: pop(opt) } } }, render: () => wireSections(shot(pop(opt), W, H)) });
 export const 결재선_지정 = {
-  parameters: { docs: { source: { code: area() + '\n\n<!-- [결재선 지정]을 누르면 여는 창 -->\n' + pop() } } },
+  parameters: { docs: { source: { code: area() + '\n\n<!-- [결재선 지정]을 누르면 여는 창 -->\n' + pop({ checked: [1, 2] }) } } },
   // 등록 창 위에 결재선 지정 창을 겹쳐 그림. [결재선 지정]을 누르면 열리고 ✕ · [결재선 적용]을 누르면 닫힘
   render: () => wireSections(overlay({
     base: area(),
-    open: { html: pop().replace('>결재선 적용<', ' data-flow-close>결재선 적용<'), w: 1200, h: 800 },
+    open: { html: pop({ checked: [1, 2] }).replace('>결재선 적용<', ' data-flow-close>결재선 적용<'), w: W, h: H },
     w: 1280, h: 880,
   })),
 };
-export const 저장한_결재선_불러오기 = {
-  parameters: { docs: { source: { code: pop({ tab: 1 }) } } },
-  render: () => shot(pop({ tab: 1 }), 1200, 760),
-};
+export const 빈_단계 = state({ active: '수신' });
+export const 빈_단계에_끌어_놓기 = state({ active: '수신', drag: 'empty', ghost: '<b>김도윤</b><span>외 1명</span>' });
+export const 사이에_끼우기 = state({ active: '합의', drag: 'insert', ghost: '<b>김도윤</b><span>외 1명</span>' });
+export const 끝에_붙이기 = state({ active: '합의', drag: 'append', ghost: '<b>김도윤</b><span>외 1명</span>' });
+export const 다른_단계로_옮기기 = state({ active: '승인', over: '합의', drow: 1, ghost: '<b>강민호</b><span>생산본부</span>' });
+export const 담당자_찾기_결과_없음 = state({ active: '승인', query: '홍길동' });
+export const 업무별_결재_프로세스_펼침 = state({ active: '승인', expand: true });
+export const 저장한_결재선_불러오기 = state({ active: '승인', tab: 'tpl' });
+export const Template_이름_입력 = state({ active: '승인', modal: true });
 
 // ── Do · Don't (① ② ③): 미리보기만 ──
-const mini = (inner) => '<div style="width:100%;display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--color-border-base);border-radius:var(--radius-card);background:var(--color-bg-base)">' + inner + '</div>';
-const guide = (t) => '<p class="section-meta" style="margin:0">' + t + '</p>';
-const ONE = [['설계1팀', '정우진', 'wjjung']];
+const mini = (inner) => '<div class="sb-mini">' + inner + '</div>';
+const ONE = { 승인: [['설계1팀', '정우진', 'wjjung']] };
+const lineOnly = (people, active = '승인') => { const keep = LINE[active]; LINE[active] = people; const h = line(active); LINE[active] = keep; return h; };
 // 결재선 지정 섹션 헤더 오른쪽 버튼: 색만 바꿔 비교
-const lineBtns = (del) => '<div class="seach_arm" style="margin:0"><div class="leftbt"><h4>결재선 지정</h4></div><div class="rightbt">' +
+const lineBtns = (del) => '<div class="seach_arm"><div class="leftbt"><h4>결재선 지정</h4></div><div class="rightbt">' +
   btn('행 추가', 'btn--secondary btn--outlined') + btn('행 삭제', del) + btn('결재선 지정', 'btn--secondary btn--outlined') + '</div></div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
-    { title: '끌어다 놓기와 이동 버튼을 함께 둡니다',
-      do: [mini(guide(GUIDE) + '<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">' + moveBtn('APPROVE') + roleBox('APPROVE', ONE) + '</div>'),
-        '목록과 역할 상자 사이에 역할별 이동 버튼을 두어, 체크한 담당자를 버튼으로도 넣게 합니다. 키보드로도 결재선을 지정할 수 있습니다.'],
-      dont: [mini(guide('담당자를 역할 상자로 끌어다 놓아 주십시오.') + roleBox('APPROVE', ONE)),
+    { title: '끌어다 놓기와 넣기 · 빼기 버튼을 함께 둡니다',
+      do: [mini('<div class="sb-pick-demo">' + move('승인') + lineOnly(ONE.승인) + '</div>'),
+        '목록과 결재선 칸 사이에 넣기 → · 빼기 ← 버튼을 두어, 체크한 담당자를 버튼으로도 넣고 뺍니다. 키보드로도 결재선을 지정할 수 있습니다.'],
+      dont: [mini(lineOnly(ONE.승인)),
         '끌어다 놓기만 되면 마우스를 쓰지 못하는 사용자는 결재선을 지정할 수 없습니다.'] },
-    { title: '빈 역할 상자에는 빈 상태 안내를 둡니다',
-      do: [mini(roleBox('RECEIVE', [])), '역할 상자가 비면 표 안에 빈 상태를 두어 무엇을 하면 되는지 안내합니다.'],
-      dont: [mini(roleBox('RECEIVE', [], { blank: false })), '헤더 행만 남기면 비어 있는 것인지 불러오는 중인지 알 수 없습니다.'] },
+    { title: '빈 단계에는 빈 상태 안내를 둡니다',
+      do: [mini(lineOnly([], '수신')), '단계가 비면 표 아래 빈 자리에 그림과 안내를 두어 무엇을 하면 되는지 알립니다. 이 자리가 그대로 놓는 곳입니다.'],
+      dont: [mini(lineOnly([], '수신').replace(/<div class="pick-dropzone[\s\S]*?<\/div><\/div>/, '')), '머리만 남기면 비어 있는 것인지 불러오는 중인지 알 수 없습니다.'] },
     { title: '버튼 색은 업무 동작에 맞춰 정합니다',
       do: [mini(lineBtns('btn--destructive btn--outlined')), '지우는 동작([행 삭제])은 destructive로 구분하고, [행 추가] · [결재선 지정]은 secondary로 둡니다.'],
       dont: [mini(lineBtns('btn--secondary btn--outlined')), '셋이 같은 색이면 지우는 버튼을 다른 버튼과 구분하기 어렵습니다.'] },

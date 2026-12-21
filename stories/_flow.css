@@ -48,3 +48,14 @@
 .flow__dim { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; background: var(--color-bg-overlay); }
 .flow__dim[hidden] { display: none; }
 .flow__popup { overflow: hidden; border-radius: var(--radius-card); box-shadow: var(--shadow-popover); }
+
+/* Do · Don't 미리보기 묶음(문서 전용): 상자 없이 세로로 쌓기만 */
+.sb-mini { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.sb-pick-demo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
+.sb-pick-demo > .pick-move { align-self: center; }
+/* 끄는 미리보기 자리(문서 전용, 1200 × 800 창 기준 좌표): 실제 제품에서는 마우스 위치를 따라감 */
+.flow__inner > .sb-ghost { position: absolute; z-index: 5; }
+.sb-ghost--tab { top: 140px; left: 975px; }
+.sb-ghost--insert { top: 240px; left: 800px; }
+.sb-ghost--append { top: 360px; left: 860px; }
+.sb-ghost--empty { top: 250px; left: 860px; }
