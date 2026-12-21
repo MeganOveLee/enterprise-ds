@@ -102,16 +102,23 @@ export const 로고_로더 = {
   render: () => '<div style="display:flex;padding:8px 0">' + LOADER_PIECES + '</div>',   // 이름 · 설명은 카드 머리에(그림 아래 같은 제목을 되풀이하지 않음)
 };
 
-// Do · Don't: 근거: 규칙 「Shimmer는 처리 중에만 사용합니다」 · 「한 자리에는 박자 하나만 둡니다」
-const delayRow = (name) => '<div class="progress-row" style="gap:var(--spacing-16)">' + status('delay') + '<span style="font-size:var(--body-sm)">' + name + '</span></div>';
+// Do · Don't: 근거: 규칙 「Shimmer는 처리 중에만 사용합니다」 · 「한 자리에는 박자 하나만 둡니다」. 한 쌍은 같은 화면에서 한 가지만 다르게
+const UP_DONE_LIGHT = [['BRK-20417_조립사양_B2.pdf', 100, '1.8 MB'], UP[1]];   // Don't: 다 올린 줄에도 막대와 빛이 남은 모습
+const PROJECTS = ['브레이크 캘리퍼 개발', '조향 칼럼 개발', '시트 프레임 개발'];
+const CHIP = '<span class="status-chip status-chip--danger">지연</span>';
+// 진행 현황 요약 + 지연 프로젝트 목록. 두 칸의 차이는 목록의 지연 표시뿐
+const wide = (h) => '<div style="width:100%">' + h + '</div>';
+const delayList = (mark) => '<div style="display:grid;gap:12px;width:100%">' + summary('delay', 58, 64) +
+  '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(--body-sm)">' +
+  PROJECTS.map((n) => '<li style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:32px;border-top:1px solid var(--color-border-subtle);padding-top:8px"><span>' + n + '</span>' + mark + '</li>').join('') + '</ul></div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
     { title: '빛(Shimmer)은 지금 처리 중인 곳에만 씁니다',
-      do: [uploader(UP), '올리는 중인 파일 막대에만 빛이 지나갑니다. 다 올린 파일 줄은 움직이지 않습니다.'],
-      dont: [row('<span class="status-chip status-chip--success"><span class="text-shimmer">승인</span></span><span style="font-size:var(--body-sm);color:var(--color-text-muted)">저장된 상태 값</span>'), '저장이 끝난 상태 값에 빛을 두면 아직 처리 중인 것으로 읽힙니다.'] },
+      do: [wide(uploader(UP)), '올리는 중인 파일 막대에만 빛이 지나갑니다. 다 올린 파일 줄은 움직이지 않습니다.'],
+      dont: [wide(uploader(UP_DONE_LIGHT)), '다 올린 파일 줄에도 빛이 지나가면 아직 올리는 중으로 읽힙니다.'] },
     { title: '경고 박동은 화면의 대표 막대 한 곳에서만 뜁니다',
-      do: [summary('delay', 58, 64), '프로젝트 전체 진행 현황 한 곳만 뜁니다. 표 안의 지연은 상태 칩 글자로 알립니다.'],
-      dont: ['<div style="display:grid;gap:8px">' + delayRow('설계 검토') + delayRow('시제품 제작') + delayRow('양산 준비') + '</div>', '여러 곳이 함께 뛰면 어디를 먼저 봐야 할지 알 수 없습니다.'] },
+      do: [delayList(CHIP), '전체 진행률 한 곳만 뜁니다. 목록의 지연은 상태 칩 글자로 알립니다.'],
+      dont: [delayList(status('delay')), '목록 줄마다 함께 뛰면 어디를 먼저 봐야 할지 알 수 없습니다.'] },
   ]),
 };
