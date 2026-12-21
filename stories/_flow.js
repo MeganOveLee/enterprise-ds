@@ -53,6 +53,8 @@ const PLUS = '<path d="M12 5v14M5 12h14"/>';
 const tg = (d) => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 export const toggleIcon = (open) => tg(open ? MINUS : PLUS);
 export const wireSections = (root) => {
+  // 부분 선택은 HTML 속성이 없어 스크립트로 켬
+  root.querySelectorAll('input[data-ind]').forEach((i) => { i.indeterminate = true; });
   root.querySelectorAll('.section-toggle[aria-controls]').forEach((b) => {
     b.addEventListener('click', () => {
       const open = b.getAttribute('aria-expanded') !== 'true';

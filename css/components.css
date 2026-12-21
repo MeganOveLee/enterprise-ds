@@ -6223,9 +6223,10 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .pick-panel .grid-table { width: 100%; }
 .pick-panel .grid-table :is(th, td):has(> .checkbox) { padding: 0; text-align: center; text-overflow: clip; }
 .pick-panel .grid-table td.pick-cell--icon { padding: 0; text-align: center; text-overflow: clip; }   /* 순서 손잡이 칸 */
-/* 선택 줄(.grid-selection): 줄을 체크하면 머리 줄이 고른 수 + 동작 버튼으로 바뀜. 머리 높이는 그대로 */
-.grid-table th.grid-selection { text-align: left; background: var(--color-bg-brand-subtle); }
-.grid-selection__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-8); min-width: 0; }
+/* 결재선 칸 제목 줄: 단계 탭은 제목 옆, 고른 수 + [빼기]는 오른쪽 끝(열 제목은 그대로) */
+.pick-line > .pick-panel__head > .step-tabs { margin-left: 0; }
+.pick-line > .pick-panel__head > .pick-panel__actions { align-items: center; }
+.pick-panel__count { font-size: var(--body-sm); color: var(--color-text-base); white-space: nowrap; }
 .pick-col--check { width: 40px; }
 .pick-col--handle { width: 32px; }
 .pick-col--no { width: 40px; }

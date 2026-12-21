@@ -1,7 +1,7 @@
 // Blocks/Approval Line: 문서 화면은 ApprovalLine.mdx. 결재 받을 사람을 단계(합의 · 승인 · 수신)별로 지정하는 영역과 창 (Figma 02 TO-BE 「결재선 지정 창 · 상태」와 같은 구성, TD-345)
 // 등록 창 안 결재선 지정 섹션 → [결재선 지정] = 새 창(탭: 조직 · 결재선 Template)
 // 조직 탭 = 조직도 | 담당자 | 넣기 → · 빼기 ← | 결재선(단계 탭 합의 · 승인 · 수신 + 사람 수). 담당자를 체크하고 →로 넣거나 결재선 칸으로 끌어다 놓음
-// 결재선 줄은 체크하면 머리 줄에 뜨는 [빼기]나 가운데 ←로 빼고, 손잡이로 순서를 바꾸고, 다른 단계 탭 위로 끌어 옮김. 결재선에 든 사람은 담당자 목록에서 빠짐
+// 결재선 줄은 체크하고 제목 줄의 [빼기]나 가운데 ←로 빼고, 손잡이로 순서를 바꾸고, 다른 단계 탭 위로 끌어 옮김. 결재선에 든 사람은 담당자 목록에서 빠짐
 // 구성 클래스 = .pick-*(components.css 「골라 담는 창」) · .step-tabs · .grid-table--light. 인라인 style 없음(트리 단계 --tree-level 만 DS 마크업 규칙대로)
 import { overlay, shot, MARK, wireSections, toggleIcon } from './_flow.js';
 import { doDont } from './_dodont.js';
@@ -70,11 +70,12 @@ const line = (active, { drag = false, checked = [], over = null, drow = null } =
   const people = LINE[active];
   const ordered = ORDERED.includes(active);
   const cells = (ordered ? '<th><span class="sr-only">순서</span></th>' : '') + th('No.', 'is-lead-end') + th('부서') + th('이름') + th('ID');
-  // 체크한 줄이 있으면 머리 줄이 선택 줄(.grid-selection)로 바뀜: 고른 사람 수 + [빼기]
-  const head = '<th>' + ck('전체 선택', false, !people.length) + '</th>' + (checked.length
-    ? '<th class="grid-selection" colspan="' + (ordered ? 5 : 4) + '"><div class="grid-selection__bar"><span class="grid-selection__count" role="status">' + checked.length + '명 선택</span>' +
-      btn('빼기', 'btn--secondary btn--outlined btn--sm', '선택한 ' + checked.length + '명을 ' + active + '에서 빼기') + '</div></th>'
-    : cells);
+  // 머리 체크: 모두 고르면 체크, 일부만 고르면 부분 선택(data-ind → wireSections)
+  const some = checked.length > 0 && checked.length < people.length;
+  const head = '<th>' + ck('전체 선택', checked.length > 0 && !some, !people.length).replace('<input', some ? '<input data-ind' : '<input') + '</th>' + cells;
+  // 제목 줄 오른쪽: 고른 사람 수 + [빼기]. 고른 줄이 없으면 버튼은 비활성
+  const remove = '<div class="pick-panel__actions">' + (checked.length ? '<span class="pick-panel__count" role="status">' + checked.length + '명 선택</span>' : '') +
+    '<button type="button" class="btn btn--secondary btn--outlined btn--sm"' + (checked.length ? ' aria-label="선택한 ' + checked.length + '명을 ' + active + '에서 빼기"' : ' disabled') + '>빼기</button></div>';
   const colList = ['check', ...(ordered ? ['handle'] : []), 'no', '', '', 'id'];
   let rows = '';
   people.forEach(([d, n, id], i) => {
@@ -93,7 +94,7 @@ const line = (active, { drag = false, checked = [], over = null, drow = null } =
       : '<p class="empty__title">지정한 ' + WHO[active] + '가 없습니다</p><p class="empty__desc">끌어다 놓거나 가운데 버튼을 눌러 주십시오</p>';
     body += '<div class="pick-dropzone' + (drag ? ' is-dragover' : '') + '" role="status"><div class="empty">' + emptyArt('empty') + msg + '</div></div>';
   }
-  return panel('결재선', body, { extra: stepTabs(active, over), bodyCls: drag ? 'is-drop-target' : '' });
+  return panel('결재선', body, { extra: stepTabs(active, over) + remove, cls: 'pick-line', bodyCls: drag ? 'is-drop-target' : '' });
 };
 
 // ── 가운데 넣기 → · 빼기 ←: 지금 단계 탭 기준. 전체 비우기 = 머리 체크 + ← ──
