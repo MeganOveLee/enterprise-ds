@@ -697,6 +697,10 @@
     "$value": "{radius-md}",
     "$description": "화면 안 영역 박스: 그리드 목록 · 검색 폼 · 왼쪽 패널 · 첨부 영역"
   },
+  "radius-table": {
+    "$value": "{radius-none}",
+    "$description": "표 틀(.table_list): 각진 틀 + 옅은 머리 표의 브랜드 윗선이 모서리까지 곧게 (TD-345)"
+  },
   "radius-popover": {
     "$value": "{radius-md}",
     "$description": "떠 있는 층: 달력 · 드롭다운 · GNB 메뉴 (다중 선택 펼침은 표시 상자에 붙어 아래 모서리만 radius-input)"
@@ -1638,7 +1642,7 @@
   },
   "color-border-grid-accent": {
     "$value": "{brand-600}",
-    "$description": "옅은 머리(.grid-table--light) 표의 맨 위 선 · 정렬한 열 밑줄 · 앞 열 오른쪽 두 줄 선 (DS-ADR-091)"
+    "$description": "옅은 머리(.grid-table--light) 표의 맨 위 선 · 앞 열 오른쪽 두 줄 선 (DS-ADR-091, 정렬 밑줄은 TD-345에서 뺌)"
   },
   "shadow-grid-header-sorted": {
     "$value": "none",

@@ -101,6 +101,9 @@
   "radius-panel": {
     "$value": "{radius-lg}"
   },
+  "radius-table": {
+    "$value": "{radius-lg}"
+  },
   "radius-popover": {
     "$value": "{radius-lg}"
   },

@@ -41,6 +41,7 @@
   --radius-item: var(--radius-md);
   --radius-card: var(--radius-lg);
   --radius-panel: var(--radius-lg);
+  --radius-table: var(--radius-lg);
   --radius-popover: var(--radius-lg);
   --radius-skeleton: var(--radius-md);
 
