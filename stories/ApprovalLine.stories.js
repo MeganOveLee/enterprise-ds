@@ -1,7 +1,7 @@
 // Blocks/Approval Line: 문서 화면은 ApprovalLine.mdx. 결재 받을 사람을 단계(합의 · 승인 · 수신)별로 지정하는 영역과 창 (Figma 02 TO-BE 「결재선 지정 창 · 상태」와 같은 구성, TD-345)
 // 등록 창 안 결재선 지정 섹션 → [결재선 지정] = 새 창(탭: 조직 · 결재선 Template)
 // 조직 탭 = 조직도 | 담당자 | 넣기 → · 빼기 ← | 결재선(단계 탭 합의 · 승인 · 수신 + 사람 수). 담당자를 체크하고 →로 넣거나 결재선 칸으로 끌어다 놓음
-// 결재선 줄은 줄 끝 ×(한 명) · 체크 + ←(여러 명)로 빼고, 손잡이로 순서를 바꾸고, 다른 단계 탭 위로 끌어 옮김. 결재선에 든 사람은 담당자 목록에서 빠짐
+// 결재선 줄은 줄 끝 ×(한 명, 줄에 올리거나 포커스가 가면 보임) · 체크 + ←(여러 명)로 빼고, 손잡이로 순서를 바꾸고, 다른 단계 탭 위로 끌어 옮김. 결재선에 든 사람은 담당자 목록에서 빠짐
 // 구성 클래스 = .pick-*(components.css 「골라 담는 창」) · .step-tabs · .grid-table--light. 인라인 style 없음(트리 단계 --tree-level 만 DS 마크업 규칙대로)
 import { overlay, shot, MARK, wireSections, toggleIcon } from './_flow.js';
 import { doDont } from './_dodont.js';
@@ -82,7 +82,7 @@ const line = (active, { drag = false, checked = [], over = null, drow = null } =
     rows += '<tr' + (cls ? ' class="' + cls + '"' : '') + (on ? ' aria-selected="true"' : '') + '><td class="is-lead">' + ck(n + ' 선택', on) + '</td>' +
       (ordered ? '<td class="is-lead pick-cell--icon"><button type="button" class="reorder-handle" aria-label="' + n + ' 순서 바꾸기" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">' + GRIP + '</button></td>' : '') +
       '<td class="is-lead is-lead-end">' + no + '</td><td>' + d + '</td><td>' + n + '</td><td>' + id + '</td>' +
-      '<td class="pick-cell--icon">' + btn(svg(I.x, 14), 'btn--secondary btn--transparent btn--icon btn--sm', n + ' 빼기') + '</td></tr>';
+      '<td class="pick-cell--icon">' + btn(svg(I.x, 14), 'btn--secondary btn--transparent btn--icon btn--sm row-action', n + ' 빼기') + '</td></tr>';
   });
   if (drag === 'append' && ordered) rows += slot(people.length + 1) + slot(people.length + 2);
   let body = '<table class="grid-table grid-table--light" aria-label="' + WHO[active] + '">' + cols(colList) + '<thead><tr>' + head + '</tr></thead><tbody' + (ordered ? ' data-ds-reorder' : '') + '>' + rows + '</tbody></table>';
