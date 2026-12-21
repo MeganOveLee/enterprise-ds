@@ -6222,17 +6222,15 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .pick-panel__body.is-drop-target { border-color: var(--color-border-focus); outline: var(--border-width-sm) solid var(--color-border-focus); }   /* 굵기를 위아래 같게: outline은 줄 바탕에 가리지 않음 */
 .pick-panel .grid-table { width: 100%; }
 .pick-panel .grid-table :is(th, td):has(> .checkbox) { padding: 0; text-align: center; text-overflow: clip; }
-.pick-panel .grid-table td.pick-cell--icon { padding: 0; text-align: center; text-overflow: clip; }   /* 순서 손잡이 · 빼기 × 칸 */
-/* 줄 끝 동작(.row-action): 평소에는 숨기고 줄에 올리거나 키보드 포커스가 가면 보임. 올릴 수 없는 화면(터치)은 늘 보임. 칸 폭은 그대로 */
-.grid-table tbody .row-action { opacity: 0; }
-.grid-table tbody tr:is(:hover, :focus-within) .row-action { opacity: 1; }
-@media (hover: none) { .grid-table tbody .row-action { opacity: 1; } }
+.pick-panel .grid-table td.pick-cell--icon { padding: 0; text-align: center; text-overflow: clip; }   /* 순서 손잡이 칸 */
+/* 선택 줄(.grid-selection): 줄을 체크하면 머리 줄이 고른 수 + 동작 버튼으로 바뀜. 머리 높이는 그대로 */
+.grid-table th.grid-selection { text-align: left; background: var(--color-bg-brand-subtle); }
+.grid-selection__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-8); min-width: 0; }
 .pick-col--check { width: 40px; }
 .pick-col--handle { width: 32px; }
 .pick-col--no { width: 40px; }
 .pick-col--kind { width: 64px; }
 .pick-col--id { width: 72px; }
-.pick-col--x { width: 36px; }
 .pick-col--date { width: 104px; }
 .pick-col--wide { width: 160px; }
 .grid-table tbody tr.is-drag-source td { opacity: .4; }   /* 다른 칸 · 탭으로 끌고 있는 원래 줄은 제자리에서 흐리게(순서 바꾸기의 .is-dragging 과 다름: 그 줄은 떠오름) */

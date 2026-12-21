@@ -1,7 +1,7 @@
 // Blocks/Approval Line: 문서 화면은 ApprovalLine.mdx. 결재 받을 사람을 단계(합의 · 승인 · 수신)별로 지정하는 영역과 창 (Figma 02 TO-BE 「결재선 지정 창 · 상태」와 같은 구성, TD-345)
 // 등록 창 안 결재선 지정 섹션 → [결재선 지정] = 새 창(탭: 조직 · 결재선 Template)
 // 조직 탭 = 조직도 | 담당자 | 넣기 → · 빼기 ← | 결재선(단계 탭 합의 · 승인 · 수신 + 사람 수). 담당자를 체크하고 →로 넣거나 결재선 칸으로 끌어다 놓음
-// 결재선 줄은 줄 끝 ×(한 명, 줄에 올리거나 포커스가 가면 보임) · 체크 + ←(여러 명)로 빼고, 손잡이로 순서를 바꾸고, 다른 단계 탭 위로 끌어 옮김. 결재선에 든 사람은 담당자 목록에서 빠짐
+// 결재선 줄은 체크하면 머리 줄에 뜨는 [빼기]나 가운데 ←로 빼고, 손잡이로 순서를 바꾸고, 다른 단계 탭 위로 끌어 옮김. 결재선에 든 사람은 담당자 목록에서 빠짐
 // 구성 클래스 = .pick-*(components.css 「골라 담는 창」) · .step-tabs · .grid-table--light. 인라인 style 없음(트리 단계 --tree-level 만 DS 마크업 규칙대로)
 import { overlay, shot, MARK, wireSections, toggleIcon } from './_flow.js';
 import { doDont } from './_dodont.js';
@@ -13,7 +13,6 @@ const I = {
   down: '<path d="M6 9l6 6 6-6"/>',
   next: '<path d="M9 6l6 6-6 6"/>',
   prev: '<path d="M15 6l-6 6 6 6"/>',
-  x: '<path d="M7 7l10 10M17 7L7 17"/>',
   doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
 };
@@ -66,13 +65,17 @@ const stepTabs = (active, over) => '<ul class="step-tabs" role="tablist" aria-la
 }).join('') + '</ul>';
 
 // ── 결재선 칸: drag = 'insert'(사이에 끼움) · 'append'(끝에 붙임) · 'empty'(빈 표에 놓음), checked = 체크한 줄, drow = 다른 탭으로 끌고 있는 줄 ──
-const slot = (no) => '<tr class="is-drop-slot" aria-hidden="true"><td class="is-lead"></td><td class="is-lead"></td><td class="is-lead is-lead-end">' + no + '</td><td colspan="4"></td></tr>';
+const slot = (no) => '<tr class="is-drop-slot" aria-hidden="true"><td class="is-lead"></td><td class="is-lead"></td><td class="is-lead is-lead-end">' + no + '</td><td colspan="3"></td></tr>';
 const line = (active, { drag = false, checked = [], over = null, drow = null } = {}) => {
   const people = LINE[active];
   const ordered = ORDERED.includes(active);
-  const head = '<th>' + ck('전체 선택', false, !people.length) + '</th>' + (ordered ? '<th><span class="sr-only">순서</span></th>' : '') +
-    th('No.', 'is-lead-end') + th('부서') + th('이름') + th('ID') + '<th><span class="sr-only">빼기</span></th>';
-  const colList = ['check', ...(ordered ? ['handle'] : []), 'no', '', '', 'id', 'x'];
+  const cells = (ordered ? '<th><span class="sr-only">순서</span></th>' : '') + th('No.', 'is-lead-end') + th('부서') + th('이름') + th('ID');
+  // 체크한 줄이 있으면 머리 줄이 선택 줄(.grid-selection)로 바뀜: 고른 사람 수 + [빼기]
+  const head = '<th>' + ck('전체 선택', false, !people.length) + '</th>' + (checked.length
+    ? '<th class="grid-selection" colspan="' + (ordered ? 5 : 4) + '"><div class="grid-selection__bar"><span class="grid-selection__count" role="status">' + checked.length + '명 선택</span>' +
+      btn('빼기', 'btn--secondary btn--outlined btn--sm', '선택한 ' + checked.length + '명을 ' + active + '에서 빼기') + '</div></th>'
+    : cells);
+  const colList = ['check', ...(ordered ? ['handle'] : []), 'no', '', '', 'id'];
   let rows = '';
   people.forEach(([d, n, id], i) => {
     if (drag === 'insert' && ordered && i === 1) rows += slot(2) + slot(3);
@@ -81,8 +84,7 @@ const line = (active, { drag = false, checked = [], over = null, drow = null } =
     const cls = [on ? 'is-selected' : '', drow === i ? 'is-drag-source' : ''].filter(Boolean).join(' ');
     rows += '<tr' + (cls ? ' class="' + cls + '"' : '') + (on ? ' aria-selected="true"' : '') + '><td class="is-lead">' + ck(n + ' 선택', on) + '</td>' +
       (ordered ? '<td class="is-lead pick-cell--icon"><button type="button" class="reorder-handle" aria-label="' + n + ' 순서 바꾸기" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">' + GRIP + '</button></td>' : '') +
-      '<td class="is-lead is-lead-end">' + no + '</td><td>' + d + '</td><td>' + n + '</td><td>' + id + '</td>' +
-      '<td class="pick-cell--icon">' + btn(svg(I.x, 14), 'btn--secondary btn--transparent btn--icon btn--sm row-action', n + ' 빼기') + '</td></tr>';
+      '<td class="is-lead is-lead-end">' + no + '</td><td>' + d + '</td><td>' + n + '</td><td>' + id + '</td></tr>';
   });
   if (drag === 'append' && ordered) rows += slot(people.length + 1) + slot(people.length + 2);
   let body = '<table class="grid-table grid-table--light" aria-label="' + WHO[active] + '">' + cols(colList) + '<thead><tr>' + head + '</tr></thead><tbody' + (ordered ? ' data-ds-reorder' : '') + '>' + rows + '</tbody></table>';
