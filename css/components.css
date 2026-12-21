@@ -6223,6 +6223,10 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .pick-panel .grid-table { width: 100%; }
 .pick-panel .grid-table :is(th, td):has(> .checkbox) { padding: 0; text-align: center; text-overflow: clip; }
 .pick-panel .grid-table td.pick-cell--icon { padding: 0; text-align: center; text-overflow: clip; }   /* 순서 손잡이 · 빼기 × 칸 */
+/* 줄 끝 동작(.row-action): 평소에는 숨기고 줄에 올리거나 키보드 포커스가 가면 보임. 올릴 수 없는 화면(터치)은 늘 보임. 칸 폭은 그대로 */
+.grid-table tbody .row-action { opacity: 0; }
+.grid-table tbody tr:is(:hover, :focus-within) .row-action { opacity: 1; }
+@media (hover: none) { .grid-table tbody .row-action { opacity: 1; } }
 .pick-col--check { width: 40px; }
 .pick-col--handle { width: 32px; }
 .pick-col--no { width: 40px; }
