@@ -4434,8 +4434,8 @@ input.onKeySearch2 { display: block; flex: 1 1 auto; min-width: 0; }
  * 페이지 전체를 처음 불러올 때(화면 전환 덮개 · 로그인 직후)만. 영역 · 버튼 안은 언제나 스피너
  * 움직임 = 조각이 맞춰짐(DS-ADR-043): 흩어진 심볼 조각 다섯이 바깥에서 차례로 모여 하나로 맞물린 뒤 흐려지며 되풀이.
  * 배경 네모 없이 마크만: 조각은 브랜드색(--color-bg-brand). 라이트 · 다크 모두 같은 토큰
- * 마크는 조각으로 나뉜 SVG(아래 마크업). 그림 한 장 로고를 왼쪽부터 채우던 .brand-loader--image는 쓰는 브랜드가 없어 뺐다(DS-ADR-069)
- * 브랜드 선택은 제품 설정: Default = 로고 로더 · Mobility · OOTB(공개 시연) = 스피너 --lg. 고객사 화면은 기존 로딩 이미지 유지
+ * 마크는 조각으로 나뉜 SVG(아래 마크업). 로고가 한 덩어리인 브랜드는 .brand-loader--image(같은 마크 두 장을 겹쳐 왼쪽부터 채움, OOTB). img · svg 모두 씀
+ * 브랜드 선택은 제품 설정: Default = 조각 로더 · OOTB = 채움 로더 · Mobility = 스피너 --lg. 고객사 화면은 기존 로딩 이미지 유지
  *   <div class="loading loading--overlay" role="status" aria-live="polite">
  *     <span class="brand-loader" aria-hidden="true">
  *       <svg viewBox="0 0 130 129"><path class="brand-loader__piece brand-loader__piece--1" d="…"/> … --2 · --3 · --4 · --5</svg>
@@ -4466,6 +4466,27 @@ input.onKeySearch2 { display: block; flex: 1 1 auto; min-width: 0; }
     0%       { transform: var(--piece-from); opacity: 0; }
     35%, 85% { transform: none; opacity: 1; }
     100%     { transform: none; opacity: 0; }
+}
+/* 채움 로더: 아래 = 흐린 마크, 위 = 같은 마크를 왼쪽부터 채움(마스크의 #000은 색이 아니라 보이는 영역) */
+.brand-loader img { display: block; width: 100%; height: auto; }
+.brand-loader--image path { fill: var(--color-bg-brand); }
+.brand-loader__base { filter: grayscale(1); opacity: .22; }
+.brand-loader__fill {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+            mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 250% 100%;
+            mask-size: 250% 100%;
+    -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+    animation: ds-brand-fill var(--brand-loader-duration) var(--ease-loop) infinite;
+}
+@keyframes ds-brand-fill {
+    0%   { -webkit-mask-position: 100% 0; mask-position: 100% 0; opacity: 1; }
+    65%  { -webkit-mask-position: 0 0;    mask-position: 0 0;    opacity: 1; }
+    85%  { opacity: 1; }
+    100% { -webkit-mask-position: 0 0;    mask-position: 0 0;    opacity: 0; }
 }
 
 /* ── 스켈레톤 .skeleton-* ───────────────────────────────────────────────────
@@ -6143,6 +6164,16 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 
 /* Tooltip B: 밝은 바탕: 흰 면 + 테두리. 어두운 화면 위나 다크 모드에서 툴팁이 너무 튈 때 */
 .tooltip.tooltip--light { background: var(--color-bg-base); color: var(--color-text-base); border: 1px solid var(--color-border-subtle); box-shadow: var(--shadow-popover); }
+/* 밝은 툴팁의 화살표: 같은 밝은 면 + 바깥 두 변에만 테두리를 둔 8 정사각형을 45도 돌림 */
+.tooltip.tooltip--light::after { width: 8px; height: 8px; border-style: solid; border-width: var(--border-width-sm); background: var(--color-bg-base); border-color: transparent var(--color-border-subtle) var(--color-border-subtle) transparent; transform: translate(-50%, -50%) rotate(45deg); }
+.tooltip.tooltip--light.tooltip--end::after { transform: translate(50%, -50%) rotate(45deg); }
+.tooltip.tooltip--light.tooltip--bottom::after { border-color: var(--color-border-subtle) transparent transparent var(--color-border-subtle); transform: translate(-50%, 50%) rotate(45deg); }
+.tooltip.tooltip--light.tooltip--bottom.tooltip--end::after { transform: translate(50%, 50%) rotate(45deg); }
+.tooltip.tooltip--light:is(.tooltip--left, .tooltip--right)::after { transform: translate(-50%, -50%) rotate(45deg); }
+.tooltip.tooltip--light.tooltip--left::after { border-color: var(--color-border-subtle) var(--color-border-subtle) transparent transparent; }
+.tooltip.tooltip--light.tooltip--right::after { border-color: transparent transparent var(--color-border-subtle) var(--color-border-subtle); transform: translate(50%, -50%) rotate(45deg); }
+.tooltip.tooltip--light.tooltip--left.tooltip--end::after { transform: translate(-50%, 50%) rotate(45deg); }
+.tooltip.tooltip--light.tooltip--right.tooltip--end::after { transform: translate(50%, 50%) rotate(45deg); }
 /* Tooltip C: 제목 + 본문: 아이콘 하나로 설명이 모자랄 때. 누를 것(링크)은 넣지 않음: 툴팁은 마우스가 떠나면 닫힘 */
 .tooltip.tooltip--rich { max-width: 280px; padding: var(--spacing-8) var(--spacing-12); word-break: keep-all; }
 .tooltip__title { display: block; margin-bottom: var(--spacing-2); font-weight: var(--font-weight-semibold); }

@@ -1,10 +1,12 @@
 // Feedback/Loading: 문서 화면은 Loading.mdx. 여기 스토리는 MDX 카드 안에 들어가는 예시 · Playground
-// 브랜드 로더: 브랜드(제품)에 로고 로더가 있으면 마크 조각이 맞춰지는 로더(DS-ADR-043), 없으면 스피너 --lg (Mobility · OOTB)
+// 브랜드 로더: Default = 마크 조각이 맞춰지는 로더(DS-ADR-043) · OOTB = 마크를 왼쪽부터 채우는 로더 · 그 밖 = 스피너 --lg
 // 마크 = 가상 제품 마크(Screens 레일과 같은 모양)의 심볼 조각 다섯(_lnbicons.js MARK_PATHS)
 import { MARK_PATHS } from './_lnbicons.js';
 const MARK_PIECES = '<svg viewBox="0 0 130 129">' + MARK_PATHS.map((d, i) => '<path class="brand-loader__piece brand-loader__piece--' + (i + 1) + '" d="' + d + '"/>').join('') + '</svg>';
-const LOGO = { default: true };
 const brandLoader = () => '<span class="brand-loader" aria-hidden="true">' + MARK_PIECES + '</span>';
+const markSvg = (cls) => '<svg class="' + cls + '" viewBox="0 0 130 129">' + MARK_PATHS.map((d) => '<path d="' + d + '"/>').join('') + '</svg>';
+const imageLoader = () => '<span class="brand-loader brand-loader--image" aria-hidden="true">' + markSvg('brand-loader__base') + markSvg('brand-loader__fill') + '</span>';
+const LOGO = { default: brandLoader, ootb: imageLoader };
 
 import { doDont } from './_dodont.js';
 
@@ -53,7 +55,7 @@ export const 영역_오버레이 = {
   </div>`,
 };
 
-// 스피너 ↔ 로고 로더: 쓰는 곳이 다름. 로고 로더는 로고가 있는 브랜드(Default) 모양으로 그림
+// 스피너 ↔ 로고 로더: 쓰는 곳이 다름. 로고 로더는 Default 모양으로 그림
 const fig = (inner, name, use) => `<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:8px">${inner}
   <p style="margin:0;font-size:var(--body-sm);color:var(--color-text-base)"><b>${name}</b></p><p class="sb-note" style="margin:0">${use}</p></div>`;
 export const 스피너와_로고_로더 = {
@@ -67,13 +69,13 @@ export const 스피너와_로고_로더 = {
 
 export const 페이지_로딩 = {
   render: (_, { globals }) => {
-    const logo = LOGO[globals.brand];
+    const logo = LOGO[globals.brand || 'default'];
     return `<div style="position:relative;height:240px;max-width:640px;border:1px solid var(--color-border-base);border-radius:var(--radius-card);overflow:hidden">
-      <div class="loading loading--overlay" role="status" aria-live="polite">${logo ? brandLoader() : spin('lg')}<p class="loading__text">화면을 불러오는 중입니다</p></div>
+      <div class="loading loading--overlay" role="status" aria-live="polite">${logo ? logo() : spin('lg')}<p class="loading__text">화면을 불러오는 중입니다</p></div>
     </div>`;
   },
   parameters: { docs: { description: { story:
-    '페이지 전체를 처음 불러올 때만 사용합니다. 브랜드에 로고 로더가 있으면 마크 조각이 하나로 맞물리고(Default), 없으면 스피너 `--lg`(OOTB). ' +
+    '페이지 전체를 처음 불러올 때만 사용합니다. 브랜드에 로고 로더가 있으면 마크 조각이 하나로 맞물리거나(Default) 마크가 왼쪽부터 채워지고(OOTB), 없으면 스피너 `--lg`. ' +
     '영역 · 버튼 안은 언제나 스피너를 사용합니다. 모션 줄이기 설정이면 멈추지 않고 느리게 돕니다.' } } },
 };
 
