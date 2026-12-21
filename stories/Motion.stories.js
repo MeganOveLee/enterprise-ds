@@ -104,13 +104,13 @@ export const 로고_로더 = {
 
 // Do · Don't: 근거: 규칙 「Shimmer는 처리 중에만 사용합니다」 · 「한 자리에는 박자 하나만 둡니다」. 한 쌍은 같은 화면에서 한 가지만 다르게
 const UP_DONE_LIGHT = [['BRK-20417_조립사양_B2.pdf', 100, '1.8 MB'], UP[1]];   // Don't: 다 올린 줄에도 막대와 빛이 남은 모습
-const PROJECTS = ['브레이크 캘리퍼 개발', '조향 칼럼 개발', '시트 프레임 개발'];
+// 지연 쌍: Screens › 프로젝트 상세의 전체 진행률 + 지연 태스크 두 줄. 두 칸의 차이는 태스크 줄의 지연 표시뿐
+const TASKS = [['설계 검토(DR) 자료 준비', 40], ['시작품 발주', 20]];
 const CHIP = '<span class="status-chip status-chip--danger">지연</span>';
-// 진행 현황 요약 + 지연 프로젝트 목록. 두 칸의 차이는 목록의 지연 표시뿐
 const wide = (h) => '<div style="width:100%">' + h + '</div>';
-const delayList = (mark) => '<div style="display:grid;gap:12px;width:100%">' + summary('delay', 58, 64) +
-  '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(--body-sm)">' +
-  PROJECTS.map((n) => '<li style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:32px;border-top:1px solid var(--color-border-subtle);padding-top:8px"><span>' + n + '</span>' + mark + '</li>').join('') + '</ul></div>';
+const delayDetail = (mark) => '<div class="sb-delay">' + summary('delay', 58, 64) +
+  '<p class="sb-delay__count">지연 태스크 <b>2건</b></p><ul class="sb-delay__list">' +
+  TASKS.map(([n, pct]) => '<li class="progress-row sb-delay__row"><span>' + n + '</span>' + bar('delay', pct, n) + mark + '</li>').join('') + '</ul></div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
@@ -118,7 +118,7 @@ export const 사용_지침 = {
       do: [wide(uploader(UP)), '올리는 중인 파일 막대에만 빛이 지나갑니다. 다 올린 파일 줄은 움직이지 않습니다.'],
       dont: [wide(uploader(UP_DONE_LIGHT)), '다 올린 파일 줄에도 빛이 지나가면 아직 올리는 중으로 읽힙니다.'] },
     { title: '경고 박동은 화면의 대표 막대 한 곳에서만 뜁니다',
-      do: [delayList(CHIP), '전체 진행률 한 곳만 뜁니다. 목록의 지연은 상태 칩 글자로 알립니다.'],
-      dont: [delayList(status('delay')), '목록 줄마다 함께 뛰면 어디를 먼저 봐야 할지 알 수 없습니다.'] },
+      do: [delayDetail(CHIP), '맨 위 전체 진행률만 뜁니다. 태스크 줄의 지연은 상태 칩으로 알립니다.'],
+      dont: [delayDetail(status('delay')), '태스크 줄까지 함께 뛰면 어디를 먼저 봐야 할지 알 수 없습니다.'] },
   ]),
 };
