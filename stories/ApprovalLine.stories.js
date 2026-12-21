@@ -53,7 +53,7 @@ const users = ({ query = '' } = {}) => {
   const rows = shown.map(([n, d, on]) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead is-lead-end">' + ck(n + ' 선택', !!on) + '</td><td>' + n + '</td><td>' + d + '</td></tr>').join('');
   const search = '<label class="pick-search">' + svg(I.search, 12) + '<input aria-label="담당자 이름 찾기" placeholder="이름 찾기"' + (query ? ' value="' + query + '"' : '') + '></label>';
   const msg = query ? '<p class="empty__title">검색 결과가 없습니다</p><p class="empty__desc">이름을 확인하거나 다른 부서를 골라 주십시오</p>' : '<p class="empty__title">이 부서에 담당자가 없습니다</p>';
-  return panel('담당자', table('설계1팀 담당자', ['check', '', ''], '<th class="is-lead-end">' + ck('전체 선택') + '</th>' + th('이름') + th('부서'), rows) +
+  return panel('담당자', table('설계1팀 담당자', ['check', '', ''], '<th class="is-lead-end">' + (shown.some((u) => u[2]) ? ck('전체 선택').replace('<input', '<input data-ind') : ck('전체 선택')) + '</th>' + th('이름') + th('부서'), rows) +
     (shown.length ? '' : '<div class="empty" role="status">' + emptyArt(query ? 'search' : 'empty') + msg + '</div>'), { extra: search });
 };
 
