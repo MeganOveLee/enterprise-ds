@@ -2,7 +2,6 @@
 // 개요 격자(개요_격자)만 이 문서 안에서 비교하기 쉽게 되풀이하는 미리보기다. 제품 화면의 움직임은 그대로 한 번만
 // 견본마다 실제 컴포넌트 마크업 + 누르면 움직이는 짧은 스크립트(제품은 화면 스크립트가 dsMotion 을 부름)
 // 동작 줄이기 설정이면 움직이지 않고 결과만 보임(js/motion.js · components.css 「인터랙션」). 시간 · 곡선 토큰은 Foundation › Motion
-import { emptyArt } from './_illustrations.js';
 import { doDont } from './_dodont.js';
 
 const html = (code) => ({ docs: { source: { language: 'html', code } } });
@@ -175,19 +174,6 @@ export const 되돌리기_시간 = {
   },
 };
 
-// 10 빈 상태 배지가 한 번 움직임: 솔리드 일러스트의 이유 배지만, 나타날 때 한 번
-const emptyBox = (type, t, desc) => '<div class="empty" role="status" style="padding:16px">' + emptyArt(type) + '<p class="empty__title">' + t + '</p><p class="empty__desc">' + desc + '</p></div>';
-const EMPTY2 = '<div style="display:flex;gap:24px;flex-wrap:wrap">' + emptyBox('search', '검색 결과가 없습니다', '조건을 바꿔 다시 검색해 주십시오.') + emptyBox('network', '연결이 끊겼습니다', '잠시 뒤 다시 시도해 주십시오.') + '</div>';
-export const 빈_상태_배지 = {
-  parameters: html('<!-- 클래스 추가 없음: 솔리드 일러스트(.empty-illo)의 배지가 나타날 때 한 번 -->\n' + emptyBox('search', '검색 결과가 없습니다', '조건을 바꿔 다시 검색해 주십시오.')),
-  render: () => {
-    const d = el('<div data-empty>' + EMPTY2 + '</div>' + row(btn('다시 보기', 'btn--secondary btn--outlined')));
-    d.style.display = 'grid'; d.style.gap = '12px';
-    d.querySelector('.btn').addEventListener('click', () => { d.querySelector('[data-empty]').innerHTML = EMPTY2; });
-    return d;
-  },
-};
-
 // Do · Don't: 근거: Toast 「되돌리기」 · Modal 시안 C(되돌릴 수 없는 동작만 확인 창) · 규칙 「뜻은 글자로 전달합니다」
 const UNDO_ICO = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5 3.5 8.5 7 12"/><path d="M3.5 8.5H12a4.5 4.5 0 0 1 0 9H9"/></svg>';
 const undoToast = '<div class="toast toast--undo" role="status" style="position:static;width:100%;box-shadow:none"><span class="toast__icon">' + UNDO_ICO + '</span><span class="toast__msg">첨부 1건이 삭제되었습니다.</span>' + btn('되돌리기', 'btn--secondary btn--transparent toast__action') + '</div>';
@@ -255,9 +241,6 @@ const IX = [
   { name: '되돌리기 시간', kind: '길 안내', tells: '삭제를 되돌릴 수 있는 남은 시간입니다. 확인 창 대신 토스트의 막대가 줄어듭니다.', use: 'Toast: 첨부 · 관련 객체 · 결재선 행 삭제', code: '.toast--undo · dsMotion.undoToast()', period: 3800,
     html: '<div class="toast-region" data-region></div>',
     make: (s) => { const region = s.querySelector('[data-region]'); const show = (ms) => M().undoToast({ region, message: '첨부 1건이 삭제되었습니다.', ms }); return { play: () => show(2800), end: () => show(600000) }; } },
-  { name: '빈 상태 배지', kind: '빈 상태', tells: '비어 있는 이유입니다. 나타날 때 이유 배지만 한 번 흔들립니다.', use: 'Empty: 솔리드 일러스트의 검색 · 네트워크 · 오류 배지', code: '클래스 추가 없음 · .empty-illo__mark',
-    html: '<div data-empty></div>',
-    make: (s) => { const box = s.querySelector('[data-empty]'); const draw = () => { box.innerHTML = emptyBox('search', '검색 결과가 없습니다', '조건을 바꿔 다시 검색해 주십시오.'); }; return { init: draw, play: draw, end: draw }; } },
 ];
 
 export const 개요_격자 = {

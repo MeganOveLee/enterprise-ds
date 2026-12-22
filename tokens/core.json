@@ -970,6 +970,40 @@
     "$value": "#6F7682",
     "$type": "color"
   },
+  "art-empty-base": {
+    "$value": "{white}",
+    "$extensions": {
+      "eds": {
+        "before": [
+          "/* 그림 자산: 빈 상태 키트 그림(솔리드)의 면 · 선 색. Figma UI Kit Feedback › Empty › Art/Empty kit 이 묶은 변수의 라이트 값과 같음.\n   그림 안 그라데이션 · 그림자가 밝은 값으로 고정돼 있어, 면 · 선도 라이트 · 다크에서 같은 값을 씀(dark.json에서 다시 정하지 않음). 강조색만 color-bg-brand 를 따름 */"
+        ]
+      }
+    }
+  },
+  "art-empty-muted": {
+    "$value": "{neutral-50}"
+  },
+  "art-empty-header": {
+    "$value": "{neutral-100}"
+  },
+  "art-empty-subtle": {
+    "$value": "{neutral-200}"
+  },
+  "art-empty-line": {
+    "$value": "{neutral-300}"
+  },
+  "art-empty-line-strong": {
+    "$value": "{neutral-400}"
+  },
+  "art-empty-ink": {
+    "$value": "{neutral-700}"
+  },
+  "art-empty-brand-subtle": {
+    "$value": "{brand-50}"
+  },
+  "art-empty-danger": {
+    "$value": "{red-700}"
+  },
   "color-bg-base": {
     "$value": "{white}",
     "$extensions": {

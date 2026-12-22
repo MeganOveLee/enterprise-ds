@@ -5,7 +5,7 @@ import { matrix } from './_matrix.js';
 import { doDont } from './_dodont.js';
 
 const btn = (t, k = 'secondary', s = 'outlined') => `<button type="button" class="btn btn--${k} btn--${s}">${t}</button>`;
-// type = 'empty'(데이터 없음) · 'search'(검색 결과 없음) · 'network'(네트워크 오류) · 'error'(서버 오류)
+// type = 'empty'(데이터 없음) · 'search'(검색 결과 없음) · 'file'(파일 없음) · 'network'(네트워크 오류) · 'error'(서버 오류)
 const empty = ({ type, title, desc, actions = '', code = '', mod = '' }) =>
   `<div class="empty${mod ? ' ' + mod : ''}" role="status">
     ${emptyArt(type)}
@@ -60,10 +60,10 @@ export const 사용_지침 = {
 };
 
 // ── 전체 상태: 두 모양 · 배치별 크기. 감싸는 .ds-art 없이 그려 브랜드와 상관없이 둘 다 보임 ──
-const TYPES = [['empty', '데이터 없음', ''], ['search', '검색 결과 없음', ''], ['network', '네트워크 오류', 'empty--error'], ['error', '서버 오류', 'empty--error']];
+const TYPES = [['empty', '데이터 없음', ''], ['search', '검색 결과 없음', ''], ['file', '파일 없음', ''], ['network', '네트워크 오류', 'empty--error'], ['error', '서버 오류', 'empty--error']];
 const cell = (mod, art, style = '') => `<div class="empty${mod ? ' ' + mod : ''}" style="padding:0;min-height:0${style}"><span class="empty__icon">${art}</span></div>`;
 export const 두_모양 = {
-  parameters: { controls: { disable: true }, docs: { source: { code: '<!-- 마크업은 늘 두 모양을 함께 둠: 브랜드 파일이 하나만 보이게 함 -->\n<span class="empty__icon ds-art">\n  <svg class="ds-art__solid empty-illo" …>…</svg>   <!-- 솔리드: 폴더 + 유형 배지 -->\n  <svg class="ds-art__line" …>…</svg>              <!-- 라인: 선 픽토그램 -->\n</span>' } } },
+  parameters: { controls: { disable: true }, docs: { source: { code: '<!-- 마크업은 늘 두 모양을 함께 둠: 브랜드 파일이 하나만 보이게 함 -->\n<span class="empty__icon ds-art">\n  <svg class="ds-art__solid empty-illo" …>…</svg>   <!-- 솔리드: 유형마다 다른 그림 -->\n  <svg class="ds-art__line" …>…</svg>              <!-- 라인: 선 픽토그램 -->\n</span>' } } },
   render: () => matrix(TYPES.map(([, label]) => label), [
     ['솔리드<span class="sb-note" style="display:block">Default</span>', TYPES.map(([k, , mod]) => cell(mod, emptyIllo(k)))],
     ['라인<span class="sb-note" style="display:block">OOTB</span>', TYPES.map(([k, , mod]) => cell(mod, emptyLine(k)))],
@@ -73,7 +73,7 @@ export const 두_모양 = {
 const PLACES = [['영역', '', '', '104 · 48'], ['표 아래', '', 'table', '56 · 48'], ['카드 안', 'empty--card', '', '40 · 32'], ['페이지', 'empty--page', '', '128 · 48']];
 const placed = ([, mod, tbl], art) => (tbl ? '<table class="grid-table" hidden></table>' : '') + cell(mod, art);
 export const 배치별_크기 = {
-  parameters: { controls: { disable: true }, docs: { source: { code: '/* 크기는 배치가 정함 (components.css): 솔리드 폭 · 라인 크기 */\n.empty                { --empty-solid-size: 104px; --empty-line-size: 48px; }\n.grid-table + .empty  { --empty-solid-size: 56px;  --empty-badge-scale: 1.25; }   /* 표 아래 */\n.empty--card          { --empty-solid-size: 40px;  --empty-line-size: 32px; --empty-badge-scale: 1.5; }\n.empty--page          { --empty-solid-size: 128px; }', language: 'css' } } },
+  parameters: { controls: { disable: true }, docs: { source: { code: '/* 크기는 배치가 정함 (components.css): 솔리드 폭 · 라인 크기 */\n.empty                { --empty-solid-size: 104px; --empty-line-size: 48px; }\n.grid-table + .empty  { --empty-solid-size: 56px; }   /* 표 아래 */\n.empty--card          { --empty-solid-size: 40px;  --empty-line-size: 32px; }\n.empty--page          { --empty-solid-size: 128px; }', language: 'css' } } },
   render: () => matrix(PLACES.map(([label, , , px]) => label + '<span class="sb-note" style="display:block;font-weight:400">' + px + '</span>'), [
     ['솔리드', PLACES.map((p) => placed(p, emptyIllo('search')))],
     ['라인', PLACES.map((p) => placed(p, emptyLine('search')))],
