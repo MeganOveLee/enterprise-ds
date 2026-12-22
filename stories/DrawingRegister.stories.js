@@ -2,7 +2,7 @@
 // 섹션 = 접는 섹션 상자(Accordion), 첨부 = 업로더(.resumable), 경로 = .ui-field-addon(읽기 전용 필드 + [선택])
 // 필드는 보여 주기용으로 5개만(경로 · 도면 명 영문/한글 · CAD 구분 · 제품군 + 설명)
 import { overlay, shot, MARK, wireSections, toggleIcon } from './_flow.js';
-import { fileIcon } from './_fileicon.js';
+import { fileIcon, dropZone } from './_fileicon.js';
 import { doDont } from './_dodont.js';
 import { emptyArt } from './_illustrations.js';
 
@@ -37,12 +37,12 @@ const field = (u, key, label, control, { req = false, col2 = false, err = '' } =
 const text = (value = '', ph = '') => (id, a) => '<input class="input" id="' + id + '"' + a + (value ? ' value="' + value + '"' : '') + (ph ? ' placeholder="' + ph + '"' : '') + '>';
 const pick = (opts, value = '') => (id, a) => '<select class="select" id="' + id + '"' + a + '><option value="">선택</option>' + opts.map((o) => '<option' + (o === value ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
 
-// ── 업로더: 바(안내 + [파일 선택]) + 끌어다 놓는 영역 + 파일 목록. one = 주 파일 하나(전체 삭제 없음) ──
+// ── 업로더: 바(안내 · 여러 개면 [전체 삭제]) + 놓는 자리([파일 선택] 포함) + 파일 목록. one = 주 파일 하나(전체 삭제 없음) ──
 const uploader = (id, open, files, { one = false, err = '' } = {}) =>
   '<div class="resumable' + (err ? ' is-error' : '') + '" id="' + id + '"' + (open ? '' : ' hidden') + (err ? ' aria-describedby="' + id + '-err"' : '') + '><div class="resumable-bar">' +
   '<span class="resumable-help">' + (one ? '도면 파일 1개 · 100 MB까지(dwg · dxf · pdf)' : '여러 개 · 파일당 100 MB까지') + '</span>' +
-  '<div class="resumable-bar__right">' + btn('파일 선택', 'btn--secondary btn--outlined') + (one ? '' : '<button type="button" class="btn btn--destructive btn--transparent" data-role="clear-all">전체 삭제</button>') + '</div></div>' +
-  '<div class="resumable-drop" role="button" tabindex="0"><span class="drop-cta">' + (one ? '도면 파일을 여기로 끌어다 놓거나 눌러서 선택해 주십시오' : '파일을 여기로 끌어다 놓거나 눌러서 선택해 주십시오') + '</span></div>' +
+  (one ? '' : '<div class="resumable-bar__right"><button type="button" class="btn btn--destructive btn--transparent" data-role="clear-all">전체 삭제</button></div>') + '</div>' +
+  dropZone(one ? '도면 파일을 끌어다 놓거나' : '파일을 끌어다 놓거나') +
   (files.length ? '<ul class="fileList">' + files.map(([n, ext, size]) => '<li class="file-item">' + fileIcon(ext) + '<a href="#" class="file-name">' + n + '</a><span class="file-size">' + size + '</span>' +
     '<button type="button" class="remove-btn" aria-label="' + n + ' 빼기">' + svg(I.close, 14) + '</button></li>').join('') + '</ul>' : '') +
   (err ? '<span class="field-error-msg" id="' + id + '-err">' + err + '</span>' : '') + '</div>';
