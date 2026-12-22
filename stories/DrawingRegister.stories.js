@@ -28,7 +28,7 @@ const section = (u, key, title, body, { open = true, right = '', req = false } =
     body(id, open);
 };
 
-// ── 필드: 라벨 위 · 필드 아래(.ff-field). err = 필드 아래 오류 문구(자리는 늘 비워 둠) ──
+// ── 필드: 라벨 위 · 필드 아래(.ff-field). err = 필드 아래 오류 문구(나타난 줄만 길어짐) ──
 const field = (u, key, label, control, { req = false, col2 = false, err = '' } = {}) => {
   const id = u + '-' + key;
   const ctl = control(id, (req ? ' aria-required="true"' : '') + (err ? ' aria-invalid="true" aria-describedby="' + id + '-err"' : '')) + (err ? '<span class="field-error-msg" id="' + id + '-err">' + err + '</span>' : '');
