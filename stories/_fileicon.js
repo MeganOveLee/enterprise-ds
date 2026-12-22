@@ -51,3 +51,8 @@ const folderLine = (open, s) => open
 
 /** 폴더 트리 행의 아이콘 자리: <span class="tree__icon ds-art"> + 솔리드 · 라인 */
 export const folderIcon = (open = false, s = 16) => '<span class="tree__icon ds-art">' + folderSolid(open, s) + folderLine(open, s) + '</span>';
+
+/** 놓는 자리(UI Kit Drop zone): 한 줄에 올리기 아이콘 · 안내 · [파일 선택]. 안에 버튼이 있어 상자에는 role · tabindex 를 주지 않음 */
+export const dropZone = (cta = '파일을 끌어다 놓거나') => '<div class="resumable-drop resumable-drop--action">' +
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>' +
+  '<span class="drop-cta">' + cta + '</span><button type="button" class="btn btn--secondary btn--outlined">파일 선택</button></div>';

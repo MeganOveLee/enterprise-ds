@@ -3,7 +3,7 @@
 // 여기서는 창 크기를 정해 둔 틀(win) 안에 .pop 을 그림. 높이만 틀에 맞추고(100vh → 100%) 나머지 규칙은 DS 그대로
 import { matrix } from './_matrix.js';
 import { enablePseudo } from './_pseudo.js';
-import { fileIcon } from './_fileicon.js';
+import { fileIcon, dropZone } from './_fileicon.js';
 import { docIcon } from './_docicon.js';
 import { doDont } from './_dodont.js';
 
@@ -70,9 +70,8 @@ const upFile = ([n, pct, size]) => '<li class="file-item">' + fileIcon(n) +
   '<span class="file-size">' + (pct === undefined ? size : pct + '% · ' + size) + '</span>' +
   '<button type="button" class="remove-btn" aria-label="' + n + ' 빼기">' + svg(I.close, 14) + '</button></li>';
 const attachSection = () => sectionHead('첨부 파일') +
-  '<div class="resumable"><div class="resumable-bar"><span class="resumable-help">여러 개 · 파일당 100 MB까지</span>' +
-  '<div class="resumable-bar__right">' + btn('파일 선택', 'btn--secondary btn--outlined') + '</div></div>' +
-  '<div class="resumable-drop" role="button" tabindex="0"><span class="drop-cta">파일을 여기로 끌어다 놓거나 눌러서 선택해 주십시오</span></div>' +
+  '<div class="resumable"><div class="resumable-bar"><span class="resumable-help">여러 개 · 파일당 100 MB까지</span></div>' +
+  dropZone() +
   '<ul class="fileList">' + UPLOADS.map(upFile).join('') + '</ul></div>';
 const registerPop = ({ title = '문서 등록' } = {}, u = 'pw' + (++uid)) =>
   top({ title, version: '', buttons: btn('임시 저장', 'btn--secondary btn--outlined') + btn('등록', 'btn--primary btn--filled') }) +
@@ -117,11 +116,8 @@ const dateField = (id, value) => '<div class="ui-datepicker"><button type="butto
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>' +
   '<input class="ui-datepicker__input" id="' + id + '" aria-required="true" placeholder="YYYY-MM-DD" value="' + value + '"></div>';
 // 첨부파일 구역: 놓는 자리 한 줄(안내 + [파일 선택]) + 파일 줄
-const UPLOAD = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/>';
 const EDIT_FILES = [['냉각팬브래킷_검토보고서.pdf', undefined, '1.8MB'], ['210-10345_B3.dwg', undefined, '4.2MB'], ['체결홀_측정값.xlsx', undefined, '86KB']];
-const attachBody = () => '<div class="resumable"><div class="resumable-drop resumable-drop--action">' +
-  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + UPLOAD + '</svg>' +
-  '<span class="drop-cta">파일을 끌어다 놓거나</span>' + btn('파일 선택', 'btn--secondary btn--outlined') + '</div>' +
+const attachBody = () => '<div class="resumable">' + dropZone() +
   '<ul class="fileList">' + EDIT_FILES.map(upFile).join('') + '</ul></div>';
 // 편집 창(ECR 등록 · 수정): 위 줄 고정 · 내용 스크롤 · 닫기 · 저장 아래 고정
 const editPop = ({ title = 'ECR 등록', editing = false } = {}, u = 'pw' + (++uid)) =>

@@ -1969,7 +1969,7 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 
 /* ── 첨부파일 업로더(.resumable): 시안 드롭존 (팝업→전역, 바 구조) ──────
  *   동작(resumable.js 업로드/저장) 그대로. 구조:
- *   .resumable > .resumable-bar(파일선택 좌/전체삭제 우) + .resumable-drop(드래그영역) + ul.fileList(파일카드)
+ *   .resumable > .resumable-bar(안내 좌/전체삭제 우) + .resumable-drop.resumable-drop--action(놓는 자리 · 파일선택) + ul.fileList(파일카드)
  *   파일선택·드롭존은 파일이 있어도 유지 → 계속 추가 가능. */
 .resumable:not(.center) {
     display: flex; flex-direction: column; gap: var(--spacing-8);
@@ -4614,13 +4614,12 @@ body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleto
  * 놓이는 자리(D-1 Placement): 기본 = 영역 안 · 표 아래(.grid-table + .empty) · .empty--card = 카드 안(여백 작게) · .empty--page = 페이지 전체
  * 빈 이유가 액션을 정한다(D-1 Empty ErrorVariant):
  *   아직 없음 → 만들기(primary) / 네트워크 오류 → 다시 시도 / 서버 오류 → 다시 시도 + 문의 + 오류 코드 / 일시적 오류 → 다시 시도 + 문의
- *   오류는 .empty--error: 일러스트(라인 픽토그램 · 솔리드 배지 글리프)를 위험 색으로, 밝은 느낌 없이. 서버 원문은 보이지 않고 코드만(.empty__code)
- * 일러스트 = 그림 자산(.empty__icon.ds-art, 위): 크기는 배치가 정한다(아래 --empty-* 세 값)
+ *   오류는 .empty--error: 라인 픽토그램을 위험 색으로(솔리드 오류 그림은 그림 안에 위험 색이 있음), 밝은 느낌 없이. 서버 원문은 보이지 않고 코드만(.empty__code)
+ * 일러스트 = 그림 자산(.empty__icon.ds-art, 위): 크기는 배치가 정한다(아래 --empty-* 두 값)
  */
 .empty {
     --empty-solid-size: 104px;   /* 솔리드 일러스트 폭(높이 = 폭 × 104/120) */
     --empty-line-size: 48px;     /* 라인 픽토그램 크기 */
-    --empty-badge-scale: 1;      /* 솔리드 유형 배지 배율: 작은 일러스트에서 배지를 키워 뭉개지지 않게 */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -4638,34 +4637,28 @@ body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleto
 .empty__code  { margin: 0; font-size: var(--body-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-8); margin-top: var(--spacing-8); }
 /* 배치별 크기: 솔리드 영역 104 · 표 아래 56(라인 48과 같은 높이) · 카드 40(라인 32 자리) · 페이지 128 / 라인 48 · 카드 32 (DS-ADR-037) */
-.grid-table + .empty { --empty-solid-size: 56px; --empty-badge-scale: 1.25; }
-.empty--card { --empty-solid-size: 40px; --empty-line-size: 32px; --empty-badge-scale: 1.5; padding: var(--spacing-24) var(--spacing-16); }
+.grid-table + .empty { --empty-solid-size: 56px; }
+.empty--card { --empty-solid-size: 40px; --empty-line-size: 32px; padding: var(--spacing-24) var(--spacing-16); }
 .empty--page { --empty-solid-size: 128px; min-height: 60vh; justify-content: center; }
 .empty--error .empty__icon { color: var(--color-icon-danger); }
 
-/* 솔리드 일러스트 .empty-illo: 폴더 + 이유 배지(검색 · 네트워크 · 오류). 색은 전부 토큰 → 브랜드 · 다크 따라감
- * 배지 글리프는 currentColor → .empty__icon 색(icon-muted, 오류는 icon-danger)을 따른다 */
-.empty-illo {
-    --empty-illo-edge: color-mix(in srgb, var(--color-border-brand) 30%, var(--color-border-base));
-    --empty-illo-shadow: rgb(0 0 0 / .08);
-    overflow: visible;
-}
-body.dark-mode .empty-illo { --empty-illo-shadow: rgb(0 0 0 / .2); }
-.empty-illo__shadow { fill: var(--empty-illo-shadow); }
-.empty-illo__paper  { fill: var(--color-border-base); }
-.empty-illo__line   { fill: none; stroke: var(--color-border-strong); stroke-width: 1.5; }
-.empty-illo__folder { fill: var(--color-bg-base); fill-opacity: .85; stroke: var(--empty-illo-edge); stroke-width: 1; }
-.empty-illo__tint   { fill: var(--color-bg-brand-subtle); fill-opacity: .8; }
-.empty-illo__mark   { transform-origin: 98px 77px; transform: scale(var(--empty-badge-scale, 1)); }   /* 배지 가운데(98, 77) 기준 */
-.empty-illo__badge  { fill: var(--color-bg-base); stroke: var(--empty-illo-edge); stroke-width: 1.5; }
-.empty-illo__glyph  { fill: none; stroke: currentColor; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
-/* 다크: 폴더를 bg-base(=카드와 같은 색) + 옅은 브랜드로 칠해 카드보다 어둡게 보이던 것(폴더 1.2:1 · 종이 1.5:1)을 카드보다 밝은 면으로.
- * 폴더 약 3:1 · 종이 2.1:1 · 종이 줄은 카드색으로 찍음. 라이트는 그대로 */
-body.dark-mode .empty-illo__paper  { fill: var(--color-border-strong); }
-body.dark-mode .empty-illo__line   { stroke: var(--color-bg-base); }
-body.dark-mode .empty-illo__folder { fill: color-mix(in srgb, var(--color-text-brand) 50%, var(--color-border-base)); fill-opacity: 1; }
-body.dark-mode .empty-illo__tint   { fill-opacity: 0; }
-body.dark-mode .empty-illo__badge  { fill: var(--color-bg-muted); }
+/* 솔리드 일러스트 .empty-illo: 키트 그림(UI Kit Feedback › Empty › Art/Empty kit). 유형 = empty · search · file · network · error
+ * UI Kit에서 변수에 묶인 칠(__f-*) · 선(__s-*)을 그림 자산 토큰(--art-empty-*)으로 칠함. 그림 안 그라데이션 · 그림자가 밝은 값으로 고정돼 있어
+ *   면 · 선도 라이트 · 다크에서 같은 값(파일 형식 아이콘과 같은 규칙). 강조색(__f-bg-brand)만 브랜드를 따름
+ * viewBox = 부품 틀 크기라 그림자가 틀 밖으로 나감 → overflow visible */
+.empty-illo { overflow: visible; }
+.empty-illo__f-bg-base         { fill: var(--art-empty-base); }
+.empty-illo__f-bg-muted        { fill: var(--art-empty-muted); }
+.empty-illo__f-bg-header       { fill: var(--art-empty-header); }
+.empty-illo__f-bg-subtle       { fill: var(--art-empty-subtle); }
+.empty-illo__f-bg-brand        { fill: var(--color-bg-brand); }
+.empty-illo__f-bg-brand-subtle { fill: var(--art-empty-brand-subtle); }
+.empty-illo__f-border-base     { fill: var(--art-empty-line); }
+.empty-illo__f-border-strong   { fill: var(--art-empty-line-strong); }
+.empty-illo__f-icon-muted      { fill: var(--art-empty-ink); }
+.empty-illo__f-icon-danger     { fill: var(--art-empty-danger); }
+.empty-illo__s-bg-base         { stroke: var(--art-empty-base); }
+.empty-illo__s-border-base     { stroke: var(--art-empty-line); }
 
 /* ── 상태 칩 .status-chip ─────────────────────────────────────────────────
  * 작업현황 · 진행 상태를 글자 + 색으로 보여 주는 칩(모서리 --radius-chip: Default · Mobility 알약, OOTB 직각). 이전 버전 값 그대로(덮어쓰기 1072 ~ 1079줄,  남은 넷)
@@ -5145,15 +5138,6 @@ body.dark-mode .empty-illo__badge  { fill: var(--color-bg-muted); }
 .toast--undo.is-paused .toast__timer { animation-play-state: paused; }
 @keyframes ds-timer { to { transform: scaleX(0); } }
 
-/* 12 빈 상태 배지가 한 번 움직임: 솔리드 일러스트의 이유 배지(검색 · 네트워크 · 오류)만 나타날 때 한 번 흔들림. 글을 읽기 전에 빈 이유를 먼저 봄
- *   배지가 없는 「아직 없음」과 라인 모양(Mobility · OOTB)은 움직이지 않음 */
-.empty-illo__mark { animation: ds-badge-nudge var(--duration-once) var(--ease-standard) .3s 1 both; }
-@keyframes ds-badge-nudge {
-    0%, 100% { rotate: 0deg; translate: 0 0; }
-    25% { rotate: -12deg; translate: -3px -2px; }
-    55% { rotate: 8deg; translate: 2px -1px; }
-}
-
 /* 강제 색 모드(고대비): 바탕 · 글자 그림이 시스템 색으로 바뀌어도 보이게 */
 @media (forced-colors: active) {
     .text-shimmer, .steps__item.is-current { background: none; -webkit-text-fill-color: CanvasText; animation: none; }
@@ -5169,7 +5153,7 @@ body.dark-mode .empty-illo__badge  { fill: var(--color-bg-muted); }
     .steps__item.is-done .steps__mark svg,
     .btn .ds-check path { animation: none; stroke-dashoffset: 0; }
     .steps__mark, .ds-roll__col, .status-chip, .tab-indicator.is-ready, .btn, .ui-pagination__btn { transition: none; }
-    .grid-table tbody tr.is-flash td, .is-flash:not(tr), .grid-table tbody tr.is-hit td, .status-chip.is-changed, .empty-illo__mark { animation: none; }
+    .grid-table tbody tr.is-flash td, .is-flash:not(tr), .grid-table tbody tr.is-hit td, .status-chip.is-changed { animation: none; }
     .btn, .ui-pagination__btn { --scale-press: 1; }   /* 누름 축소 끔 */
     .toast__timer { display: none; }   /* 시간은 그대로 흐르고(스크립트) 줄어드는 막대만 안 보임 */
 }

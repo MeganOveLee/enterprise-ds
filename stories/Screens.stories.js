@@ -7,7 +7,7 @@
 import './_screens.css';
 import { wireSearchDetail, EXPAND_LABEL } from './_search.js';
 import './_flow.css';   // .flow-mark: 카드 제목이 가리키는 곳 점선
-import { fileIcon, folderIcon } from './_fileicon.js';
+import { fileIcon, folderIcon, dropZone } from './_fileicon.js';
 import { emptyArt } from './_illustrations.js';
 import { lnbMask, lnbSvg, lnbLogo, lnbColor } from './_lnbicons.js';
 
@@ -199,9 +199,9 @@ const FILES = [
 ];
 const uploader = () =>
   '<div class="resumable"><div class="resumable-bar">' +
-  '<div class="resumable-label"><span class="resumable-label__name">' + FILES.length + '개 · 올리는 중 1개</span><a href="#" class="text-link no-arrow" download>(양식) 사양서 양식.docx</a></div>' +
-  '<div class="resumable-bar__right">' + btn('파일 선택', 'btn--secondary btn--outlined') + '<button type="button" class="btn btn--destructive btn--transparent" data-role="clear-all">전체 삭제</button></div></div>' +
-  '<div class="resumable-drop" role="button" tabindex="0"><span class="drop-cta">파일을 여기로 끌어다 놓거나 눌러서 선택해 주십시오 · 한 파일 100 MB까지</span></div>' +
+  '<div class="resumable-label"><span class="resumable-label__name">' + FILES.length + '개 · 올리는 중 1개</span><a href="#" class="text-link no-arrow" download>(양식) 사양서 양식.docx</a><span class="resumable-help">한 파일 100 MB까지</span></div>' +
+  '<div class="resumable-bar__right"><button type="button" class="btn btn--destructive btn--transparent" data-role="clear-all">전체 삭제</button></div></div>' +
+  dropZone() +
   '<ul class="fileList">' + FILES.map(([n, ext, size, pct]) =>
     '<li class="file-item">' + fileIcon(ext) +
     (pct === undefined ? '<a href="#" class="file-name">' + n + '</a>' : '<span class="file-name">' + n + '</span><progress max="100" value="' + pct + '" aria-label="' + n + ' 올리는 중">' + pct + '%</progress>') +
