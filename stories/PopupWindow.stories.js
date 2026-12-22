@@ -170,7 +170,7 @@ export default {
 // ── 예시 ──
 export const 편집_창 = {
   parameters: { docs: { source: { code: '<div class="pop">\n  ' + editPop() + '\n</div>' } } },
-  render: () => ko(win(editPop(), 900)),
+  render: () => ko(win(editPop(), 880)),
 };
 export const 편집_중_표시 = {
   parameters: { docs: { source: { code: '<div class="pop">\n  ' + editPop({ title: 'ECR 수정', editing: true }) + '\n</div>' } } },

@@ -1810,7 +1810,6 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 .applied-filters__remove:hover { background: var(--color-bg-base); }
 .applied-filters__remove:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-focus-ring); }
 .applied-filters__remove svg { width: 14px; height: 14px; }
-.pop-section__body:has(> .form-grid-2:not(.form-grid--4):not(.form-grid--6)) { padding-bottom: 0; }   /* 2열 폼은 칸마다 아래에 오류 문구 자리(28)가 있어 그 자리가 구역 아래 여백을 맡음 */
 .pop-section__body > .grid-table { width: 100%; }   /* 표는 본문 좌우 끝까지 */
 
 /* 아래 버튼 줄: 편집 창 · 선택 창. 아래 고정 · 오른쪽 정렬 · 채운 버튼은 주 동작 하나 · 평면
@@ -1864,12 +1863,9 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 }
 .form-grid-2 .ff-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .form-grid-2 .ff-field.col-2 { grid-column: 1 / -1; }
-/* 등록 폼(2열): 필드마다 오류 문구 자리 28(간격 4 + 문구 24)을 늘 비워 둔다. 문구가 나타나도 행 높이 · 정렬이 바뀌지 않음
- * (Figma: 필드의 Help message 를 켜 두고 평소에는 빈 글자 = 같은 높이). 4 · 6열(검색 조건 · 상세 값)은 오류 문구가 없어 그대로 */
-.form-grid-2:not(.form-grid--4):not(.form-grid--6) { row-gap: 0; }
-.form-grid-2:not(.form-grid--4):not(.form-grid--6) > .ff-field { padding-bottom: 28px; }
-.form-grid-2:not(.form-grid--4):not(.form-grid--6) > .ff-field > .td { position: relative; }
-.form-grid-2:not(.form-grid--4):not(.form-grid--6) > .ff-field > .td > .field-error-msg { position: absolute; top: 100%; left: 0; right: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 등록 폼(2열): 줄 사이 12. 오류 문구 자리를 미리 비우지 않고, 문구가 나타난 줄만 그만큼(간격 4 + 문구 24) 길어진다 (DS-ADR-102).
+ * 4 · 6열(검색 조건 · 상세 값)은 오류 문구가 없어 그대로 */
+.form-grid-2:not(.form-grid--4):not(.form-grid--6) { row-gap: var(--spacing-12); }
 /* 여러 열 (제안 H): 검색 조건(6열) · 상세 값(4열)처럼 라벨 위 · 칸 아래 짝을 한 줄에 더 많이. 칸 하나가 두 칸을 차지하면 .span-2
  * 이전 버전은 고객사 덮어쓰기 파일이 .mainTable(표)을 이 모양으로 바꾸던 자리 */
 .form-grid-2.form-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-12) var(--spacing-16); }
