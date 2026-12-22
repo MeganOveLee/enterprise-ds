@@ -7,25 +7,31 @@
  *
  * Enterprise DS v1.0 (DS-ADR-016): 이전 버전에서 직접 만든 달력에 접근성 · 키보드를 덧붙임
  *   - 팝업 role="dialog" + 날짜표 role="grid", 날짜 칸 aria-selected · aria-current="date" · aria-label("2026년 10월 6일 화요일")
- *   - 키보드(APG date picker dialog): ←→ 하루 · ↑↓ 일주일 · Home/End 주의 처음/끝 · PageUp/Down 한 달(Shift = 1년)
+ *   - 키보드(APG date picker dialog): ←→ 하루 · ↑↓ 일주일 · Home/End 주의 처음/끝(일 ∼ 토) · PageUp/Down 한 달(Shift = 1년)
  *     Enter/Space 선택 · Esc 닫고 입력칸으로 · Tab 은 달력 안에서만 돈다
  *   - 입력칸 직접 입력 허용(readonly 해제). 마우스 클릭은 달력을 열되 포커스는 입력칸에 둠.
  *     키보드로 열기 = 달력 아이콘 버튼(Tab 으로 도달) 또는 입력칸에서 Alt+↓
  *   - 고를 수 없는 날짜: input 의 min / max (YYYY-MM-DD). .ui-datepicker-range 안 두 칸은 서로의 min/max 를 자동으로 잡아
  *     기간이 뒤집히지 않게 하고, 그 사이 날짜를 .is-in-range, 다른 쪽 끝 날짜를 .is-range-end 로 표시
- *   - 달력 머리 언어: 입력칸이나 감싸는 요소에 lang="ko" 가 있으면 「2026년 11월」 · 요일 월 ∼ 일 · 오늘, 없으면 영어
+ *   - 달력 머리 언어: 입력칸이나 감싸는 요소에 lang="ko" 가 있으면 「2026년 11월」 · 요일 일 ∼ 토 · 날짜 선택 해제 · 오늘, 없으면 영어
+ *
+ * 판 셋 (DS-ADR-101): 날짜 → 머리의 월을 누르면 월 판(12칸), 연도를 누르면 연 판(10년 + 앞뒤 한 해씩). 고르면 연 → 월 → 날짜 순서로 돌아온다
+ *   - 이전 · 다음 = 날짜 판 한 달 · 월 판 한 해 · 연 판 10년
+ *   - 월 · 연 판 키보드: ←→ 한 칸 · ↑↓ 한 줄(3칸) · Home/End 줄의 처음/끝 · PageUp/Down 한 해(연 판 10년) · Esc 날짜 판으로
+ *   - 날짜 선택 해제 = 값을 비우고 닫음. 값이 없으면 비활성
  * ===================================================================== */
 (function() {
     'use strict';
 
     var MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var WEEKDAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    var WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
     var WEEKDAYS_KO = ['일','월','화','수','목','금','토'];
     /* 달력 머리 글자: 입력칸이나 감싸는 요소의 lang 이 ko 로 시작하면 한국어(연 · 월 순서), 그 밖에는 영어 */
     var TEXT = {
-        en: { months: MONTHS_EN, weekdays: WEEKDAYS, today: 'Today', yearFirst: false, year: function (y) { return '' + y; } },
+        en: { months: MONTHS_EN, weekdays: WEEKDAYS, today: 'Today', clear: 'Clear date', yearFirst: false,
+              shortMonths: MONTHS_EN.map(function (m) { return m.slice(0, 3); }), year: function (y) { return '' + y; }, decade: function (a, b) { return a + ' – ' + b; } },
         ko: { months: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
-              weekdays: ['월','화','수','목','금','토','일'], today: '오늘', yearFirst: true, year: function (y) { return y + '년'; } }
+              weekdays: WEEKDAYS_KO, today: '오늘', clear: '날짜 선택 해제', yearFirst: true, year: function (y) { return y + '년'; }, decade: function (a, b) { return a + ' – ' + b + '년'; } }
     };
     function textOf(input) {
         var el = input.closest('[lang]');
@@ -37,6 +43,7 @@
         var last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate();
         return new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), last));
     }
+    function decadeOf(y) { return Math.floor(y / 10) * 10; }
     function dayKey(d) { return d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate(); }
 
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
@@ -69,6 +76,8 @@
         var tp = parseTimeParts(input.value);
         this.hour = tp.h; this.minute = tp.min;   /* 24h 내부 저장 */
         this.popup = null;
+        this.view = 'date';   /* date · month · year */
+        this.focusCell = null;   /* 월 · 연 판에서 포커스가 있는 칸(월 0~11 · 연도) */
         this.openDropdown = null;
         this.focusDate = null;   /* 키보드 포커스가 있는 날짜 (roving tabindex) */
         this.dialogId = 'dp-' + (++Datepicker.seq);
@@ -96,7 +105,7 @@
         /* 직접 입력: YYYY-MM-DD 로 읽히면 달력도 그 달로 */
         this.input.addEventListener('input', function() {
             var d = parseDate(self.input.value);
-            if (d && self.popup) { self.selectedDate = d; self.tempSelected = d; self.viewYear = d.getFullYear(); self.viewMonth = d.getMonth(); self.render(false); }
+            if (d && self.popup) { self.selectedDate = d; self.tempSelected = d; self.viewYear = d.getFullYear(); self.viewMonth = d.getMonth(); self.view = 'date'; self.render(false); }
         });
         this.input.addEventListener('change', function() { syncRange(self.input); });
     };
@@ -117,6 +126,7 @@
             this.tempSelected = null;
         }
         this.focusDate = this.tempSelected || this.today;
+        this.view = 'date';
         this.render(moveFocus);
         this.bindOutside();
         if (this.icon) this.icon.setAttribute('aria-expanded', 'true');
@@ -185,6 +195,7 @@
 
     Datepicker.prototype.render = function(moveFocus) {
         var hadFocus = this.popup && this.popup.contains(document.activeElement);
+        var act = hadFocus && document.activeElement.getAttribute('data-act');   /* 이전 · 다음을 이어서 누를 수 있게 포커스를 그 버튼에 남김 */
         if (this.popup) { this.popup.parentNode.removeChild(this.popup); }
         var popup = document.createElement('div');
         popup.className = 'datepicker is-open';
@@ -199,15 +210,109 @@
         var self = this;
         requestAnimationFrame(function () { if (self.popup) self.positionPopup(); });   // 최종 렌더 높이로 재배치 → flip-up 시 인풋과 갭 방지
         this.bindEvents();
-        if (moveFocus || hadFocus) this.focusGrid();
+        var keep = !moveFocus && (act === 'prev' || act === 'next') && popup.querySelector('[data-act="' + act + '"]');
+        if (keep) keep.focus();
+        else if (moveFocus || hadFocus) this.focusGrid();
     };
 
     Datepicker.prototype.buildHTML = function() {
-        var year = this.viewYear, month = this.viewMonth;
         var T = textOf(this.input);
+        var body = this.view === 'month' ? this.buildMonths(T) : this.view === 'year' ? this.buildYears(T) : this.buildDays(T);
+        return this.buildTopbar(T) + this.buildHeader(T) + body + (this.hasTime && this.view === 'date' ? this.buildTimeBar() : '');
+    };
+
+    /* 위 줄: 날짜 선택 해제 · 오늘 (.btn 체계, DS-ADR-016) */
+    Datepicker.prototype.buildTopbar = function(T) {
+        return ''
+            + '<div class="datepicker__topbar">'
+            +   '<button type="button" class="btn btn--secondary btn--transparent datepicker__clear-btn" data-act="clear"' + (this.input.value ? '' : ' disabled') + '>' + T.clear + '</button>'
+            +   '<button type="button" class="btn btn--secondary btn--filled datepicker__today-btn" data-act="today">' + T.today + '</button>'
+            + '</div>';
+    };
+
+    /* 머리: 이전 · 제목(누르면 월 · 연 판) · 다음. 연 판 제목은 누를 것이 없어 글자 */
+    var STEP = { date: ['이전 달', '다음 달'], month: ['이전 해', '다음 해'], year: ['이전 10년', '다음 10년'] };
+    function navBtn(act, label, points) {   /* Figma caret-left · right */
+        return '<button type="button" class="datepicker__nav" data-act="' + act + '" aria-label="' + label + '">'
+            + '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="' + points + '"/></svg>'
+            + '</button>';
+    }
+    Datepicker.prototype.buildHeader = function(T) {
+        var year = this.viewYear, month = this.viewMonth, from = decadeOf(year);
+        var monthBtn = '<button type="button" class="datepicker__month-btn" data-act="month-view" aria-label="월 선택, ' + (month + 1) + '월">' + T.months[month] + '</button>';
+        var yearBtn = '<button type="button" class="datepicker__year-btn" data-act="year-view" aria-label="연도 선택, ' + year + '년">' + T.year(year) + '</button>';
+        var title = this.view === 'year' ? '<span class="datepicker__title">' + T.decade(from, from + 9) + '</span>'
+            : this.view === 'month' ? yearBtn
+            : (T.yearFirst ? yearBtn + monthBtn : monthBtn + yearBtn);
+        return ''
+            + '<div class="datepicker__header">'
+            +   navBtn('prev', STEP[this.view][0], '15.5 4.5 8 12 15.5 19.5')
+            +   '<div class="datepicker__title-area" id="' + this.dialogId + '-title" aria-live="polite">' + title + '</div>'
+            +   navBtn('next', STEP[this.view][1], '8.5 4.5 16 12 8.5 19.5')
+            + '</div>';
+    };
+
+    /* 월 · 연 판: 세 칸씩 네 줄. 고른 달 · 해 = 채움, 이번 달 · 올해 = 테두리, min / max 밖 = 비활성 */
+    Datepicker.prototype.buildCells = function(cells) {
+        var html = '';
+        for (var i = 0; i < cells.length; i++) {
+            var c = cells[i];
+            if (i % 3 === 0) html += '<div class="datepicker__week" role="row">';
+            html += '<button type="button" role="gridcell" class="datepicker__cell' + (c.outside ? ' is-outside' : '') + (c.now ? ' is-today' : '') + (c.selected ? ' is-selected' : '') + (c.disabled ? ' is-disabled' : '') + '"'
+                + ' tabindex="' + (c.value === this.focusCell ? '0' : '-1') + '" aria-selected="' + !!c.selected + '"'
+                + (c.now ? ' aria-current="date"' : '') + (c.disabled ? ' aria-disabled="true"' : '')
+                + ' aria-label="' + c.label + '" data-value="' + c.value + '">' + c.text + '</button>';
+            if (i % 3 === 2) html += '</div>';
+        }
+        return '<div class="datepicker__cells" role="grid" aria-labelledby="' + this.dialogId + '-title">' + html + '</div>';
+    };
+    Datepicker.prototype.buildMonths = function(T) {
+        var year = this.viewYear, sel = this.tempSelected, now = this.today, cells = [];
+        var minD = parseDate(this.input.getAttribute('min')), maxD = parseDate(this.input.getAttribute('max'));
+        if (this.focusCell === null) this.focusCell = this.viewMonth;
+        for (var m = 0; m < 12; m++) cells.push({
+            value: m, text: (T.shortMonths || T.months)[m], label: year + '년 ' + (m + 1) + '월',
+            selected: !!sel && sel.getFullYear() === year && sel.getMonth() === m,
+            now: now.getFullYear() === year && now.getMonth() === m,
+            disabled: !!((minD && dayKey(new Date(year, m + 1, 0)) < dayKey(minD)) || (maxD && dayKey(new Date(year, m, 1)) > dayKey(maxD)))
+        });
+        return this.buildCells(cells);
+    };
+    Datepicker.prototype.buildYears = function(T) {
+        var from = decadeOf(this.viewYear), sel = this.tempSelected, now = this.today, cells = [];
+        var minD = parseDate(this.input.getAttribute('min')), maxD = parseDate(this.input.getAttribute('max'));
+        if (this.focusCell === null) this.focusCell = this.viewYear;
+        for (var y = from - 1; y <= from + 10; y++) cells.push({
+            value: y, text: T.year(y), label: y + '년', outside: y < from || y > from + 9,
+            selected: !!sel && sel.getFullYear() === y, now: now.getFullYear() === y,
+            disabled: !!((minD && y < minD.getFullYear()) || (maxD && y > maxD.getFullYear()))
+        });
+        return this.buildCells(cells);
+    };
+
+    Datepicker.prototype.setView = function(view, moveFocus) {
+        this.view = view; this.focusCell = null; this.focusDate = view === 'date' ? null : this.focusDate;
+        this.render(moveFocus);
+    };
+    /* 이전 · 다음: 판마다 한 달 · 한 해 · 10년 */
+    Datepicker.prototype.step = function(n, moveFocus) {
+        if (this.view === 'date') { var d = new Date(this.viewYear, this.viewMonth + n, 1); this.viewYear = d.getFullYear(); this.viewMonth = d.getMonth(); }
+        else {
+            this.viewYear += this.view === 'month' ? n : n * 10;
+            if (this.view === 'year') this.focusCell = null;
+        }
+        this.render(moveFocus);
+    };
+    Datepicker.prototype.pickCell = function(value) {
+        if (this.view === 'year') { this.viewYear = value; this.setView('month', true); }
+        else { this.viewMonth = value; this.setView('date', true); }
+    };
+
+    Datepicker.prototype.buildDays = function(T) {
+        var year = this.viewYear, month = this.viewMonth;
         var firstDay = new Date(year, month, 1);
         var lastDay = new Date(year, month + 1, 0);
-        var startOffset = (firstDay.getDay() + 6) % 7;   /* Mon 시작 = 0 */
+        var startOffset = firstDay.getDay();   /* 일요일 시작 = 0 */
         var daysHTML = '';
         var minD = parseDate(this.input.getAttribute('min')), maxD = parseDate(this.input.getAttribute('max'));
         var rng = rangeOf(this.input);   /* 기간 칸이면 {start, end} */
@@ -235,6 +340,7 @@
             var cls = 'datepicker__day';
             var isToday = sameDay(cellDate, this.today), isSel = sameDay(cellDate, this.tempSelected);
             var isDis = (minD && dayKey(cellDate) < dayKey(minD)) || (maxD && dayKey(cellDate) > dayKey(maxD));
+            if (i % 7 === 0) cls += ' is-sunday';
             if (isOutside) cls += ' is-outside';
             if (isToday) cls += ' is-today';
             if (isSel) cls += ' is-selected';
@@ -252,32 +358,15 @@
                 + ' data-year="' + cellDate.getFullYear() + '" data-month="' + cellDate.getMonth() + '" data-day="' + cellDate.getDate() + '">' + cellDate.getDate() + '</button>';
             if (i % 7 === 6) daysHTML += '</div>';
         }
-        var monthBtn = '<button type="button" class="datepicker__month-btn" data-act="month-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="월 선택, ' + (month + 1) + '월">' + T.months[month] + '</button>';
-        var yearBtn = '<button type="button" class="datepicker__year-btn" data-act="year-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="연도 선택, ' + year + '년">' + T.year(year) + '</button>';
-        var weekdaysHTML = T.weekdays.map(function(w, i) { return '<div class="datepicker__weekday" role="columnheader" aria-label="' + WEEKDAYS_KO[(i + 1) % 7] + '요일">' + w + '</div>'; }).join('');
+        var weekdaysHTML = T.weekdays.map(function(w, i) { return '<div class="datepicker__weekday' + (i ? '' : ' is-sunday') + '" role="columnheader" aria-label="' + WEEKDAYS_KO[i] + '요일">' + w + '</div>'; }).join('');
         return ''
-            + '<div class="datepicker__topbar">'
-            +   '<button type="button" class="btn btn--secondary btn--filled datepicker__today-btn" data-act="today">' + T.today + '</button>'   /* .btn 체계 (DS-ADR-016) */
-            + '</div>'
-            + '<div class="datepicker__header">'
-            +   '<button type="button" class="datepicker__nav" data-act="prev" aria-label="이전 달">'
-            +     '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15.5 4.5 8 12 15.5 19.5"/></svg>'   /* Figma caret-left 24 */
-            +   '</button>'
-            +   '<div class="datepicker__title-area" id="' + this.dialogId + '-title" aria-live="polite">'
-            +     (T.yearFirst ? yearBtn + monthBtn : monthBtn + yearBtn)
-            +   '</div>'
-            +   '<button type="button" class="datepicker__nav" data-act="next" aria-label="다음 달">'
-            +     '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8.5 4.5 16 12 8.5 19.5"/></svg>'   /* Figma caret-right 24 */
-            +   '</button>'
-            + '</div>'
-            + '<div role="grid" aria-labelledby="' + this.dialogId + '-title">'
+            + '<div class="datepicker__body" role="grid" aria-labelledby="' + this.dialogId + '-title">'
             +   '<div class="datepicker__weekdays" role="row">' + weekdaysHTML + '</div>'
             +   '<div class="datepicker__grid">' + daysHTML + '</div>'
-            + '</div>'
-            + (this.hasTime ? this.buildTimeBar() : '');
+            + '</div>';
     };
 
-    /* 시간 줄 = 오전/오후 드롭다운(년/월 버튼과 동일) + 시·분 타이핑 (피그마 보충) */
+    /* 시간 줄 = 오전/오후 드롭다운+ 시·분 타이핑 (피그마 보충) */
     Datepicker.prototype.buildTimeBar = function() {
         var h = this.hour || 0;
         var ampm = h < 12 ? '오전' : '오후';
@@ -307,20 +396,26 @@
             var t = e.target.closest('[data-act]');
             if (t) {
                 var act = t.dataset.act;
-                if (act === 'prev') { self.viewMonth--; if (self.viewMonth < 0) { self.viewMonth = 11; self.viewYear--; } self.render(); }
-                else if (act === 'next') { self.viewMonth++; if (self.viewMonth > 11) { self.viewMonth = 0; self.viewYear++; } self.render(); }
+                if (act === 'prev') self.step(-1);
+                else if (act === 'next') self.step(1);
+                else if (act === 'clear') {   /* 값을 비우고 닫음: 기간 칸이면 change 로 다른 칸의 min / max 도 풀림 */
+                    self.selectedDate = self.tempSelected = null;
+                    self.input.value = ''; self.input.dispatchEvent(new Event('change', { bubbles: true })); self.close(true);
+                }
                 else if (act === 'today') {
                     self.selectedDate = new Date(self.today);
                     self.tempSelected = self.selectedDate;
-                    if (self.hasTime) { self.hour = self.today.getHours(); self.minute = self.today.getMinutes(); self.writeValue(); self.render(); }
+                    if (self.hasTime) { self.hour = self.today.getHours(); self.minute = self.today.getMinutes(); self.view = 'date'; self.viewYear = self.today.getFullYear(); self.viewMonth = self.today.getMonth(); self.writeValue(); self.render(); }
                     else { self.input.value = formatDate(self.selectedDate); self.input.dispatchEvent(new Event('change', { bubbles: true })); self.close(true); }
                 }
-                else if (act === 'month-toggle') { self.openMonthDropdown(t); }
-                else if (act === 'year-toggle') { self.openYearDropdown(t); }
+                else if (act === 'month-view') self.setView('month', true);
+                else if (act === 'year-view') self.setView('year', true);
                 else if (act === 'ampm-toggle') { self.openAmpmDropdown(t); }
                 else if (act === 'confirm') { self.writeValue(); self.close(true); }   /* 시간형 달력 완료 = 값 확정 후 달력만 닫기(팝업창은 유지) */
                 return;
             }
+            var cell = e.target.closest('.datepicker__cell');
+            if (cell) { if (cell.getAttribute('aria-disabled') !== 'true') self.pickCell(+cell.dataset.value); return; }
             var dayBtn = e.target.closest('.datepicker__day');
             if (dayBtn && dayBtn.getAttribute('aria-disabled') === 'true') return;
             if (dayBtn) {
@@ -357,7 +452,7 @@
 
     Datepicker.prototype.focusGrid = function() {
         if (!this.popup) return;
-        var cell = this.popup.querySelector('.datepicker__day[tabindex="0"]');
+        var cell = this.popup.querySelector(':is(.datepicker__day, .datepicker__cell)[tabindex="0"]');
         if (cell) cell.focus();
     };
 
@@ -387,7 +482,7 @@
             else if (e.key === 'Tab') { e.preventDefault(); }
             return;
         }
-        if (e.key === 'Escape') { e.preventDefault(); this.close(true); return; }
+        if (e.key === 'Escape') { e.preventDefault(); if (this.view !== 'date') this.setView('date', true); else this.close(true); return; }   /* 월 · 연 판이면 날짜 판으로 먼저 */
         if (e.key === 'Tab') {   /* 포커스 가두기 */
             var f = Array.prototype.filter.call(this.popup.querySelectorAll('button, input, [tabindex="0"]'), function(el) { return el.tabIndex >= 0 && !el.disabled; });
             if (!f.length) return;
@@ -396,10 +491,12 @@
             else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             return;
         }
+        var item = e.target.closest && e.target.closest('.datepicker__cell');
+        if (item) { this.onCellKeydown(e, item); return; }
         var cell = e.target.closest && e.target.closest('.datepicker__day');
         if (!cell) return;
         var d = new Date(+cell.dataset.year, +cell.dataset.month, +cell.dataset.day), n = null;
-        var dow = (d.getDay() + 6) % 7;   /* 월요일 시작 */
+        var dow = d.getDay();   /* 일요일 시작 */
         switch (e.key) {
             case 'ArrowLeft':  n = addDays(d, -1); break;
             case 'ArrowRight': n = addDays(d, 1); break;
@@ -414,6 +511,31 @@
         }
         e.preventDefault();
         self.moveFocus(n);
+    };
+
+    /* 월 · 연 판 키보드. 판 끝을 넘으면 앞뒤 해(10년)로 넘어감 */
+    Datepicker.prototype.onCellKeydown = function(e, item) {
+        var isYear = this.view === 'year', v = +item.dataset.value;
+        var col = isYear ? (v - decadeOf(this.viewYear) + 1) % 3 : v % 3, n;
+        switch (e.key) {
+            case 'ArrowLeft':  n = v - 1; break;
+            case 'ArrowRight': n = v + 1; break;
+            case 'ArrowUp':    n = v - 3; break;
+            case 'ArrowDown':  n = v + 3; break;
+            case 'Home':       n = v - col; break;
+            case 'End':        n = v + 2 - col; break;
+            case 'PageUp':     n = v - (isYear ? 10 : 12); break;
+            case 'PageDown':   n = v + (isYear ? 10 : 12); break;
+            case 'Enter': case ' ': e.preventDefault(); item.click(); return;
+            default: return;
+        }
+        e.preventDefault();
+        if (isYear) {
+            var from = decadeOf(this.viewYear);
+            if (n < from - 1 || n > from + 10 || e.key === 'PageUp' || e.key === 'PageDown') this.viewYear = n;
+        } else { this.viewYear += Math.floor(n / 12); n = (n + 12) % 12; }
+        this.focusCell = n;
+        this.render(true);
     };
 
     Datepicker.prototype.openAmpmDropdown = function(btn) {
@@ -454,55 +576,6 @@
             this.openDropdown.parentNode.removeChild(this.openDropdown);
             this.openDropdown = null;
         }
-    };
-
-    Datepicker.prototype.openMonthDropdown = function(btn) {
-        this.closeDropdown();
-        var self = this;
-        var dd = document.createElement('div');
-        dd.className = 'datepicker__dropdown datepicker__dropdown--month is-open';   /* 폭 112 (Figma Month dropdown) */
-        var html = '', months = textOf(self.input).months;
-        for (var i = 0; i < 12; i++) {
-            html += '<button type="button" role="option" aria-selected="' + (i === self.viewMonth) + '" class="datepicker__dropdown-item ' + (i === self.viewMonth ? 'is-selected' : '') + '" data-m="' + i + '">' + months[i] + '</button>';
-        }
-        dd.innerHTML = html;
-        this.popup.appendChild(dd);
-        var rect = btn.getBoundingClientRect();
-        var popupRect = this.popup.getBoundingClientRect();
-        dd.style.top = (rect.bottom - popupRect.top + 4) + 'px';
-        dd.style.left = (rect.left - popupRect.left) + 'px';
-        this.openDropdown = dd; this.afterDropdown(dd, btn);
-        dd.addEventListener('click', function(e) {
-            var item = e.target.closest('[data-m]');
-            if (item) { self.viewMonth = parseInt(item.dataset.m, 10); self.focusDate = null; self.closeDropdown(); self.render(true); }
-        });
-    };
-
-    Datepicker.prototype.openYearDropdown = function(btn) {
-        this.closeDropdown();
-        var self = this;
-        var dd = document.createElement('div');
-        dd.className = 'datepicker__dropdown datepicker__dropdown--year is-open';   /* 폭 68 (Figma Year dropdown) */
-        /* 연도 범위 = input 의 min / max 연도. 없으면 보는 해 기준 30년 전 ~ 10년 뒤: 목록은 12개 높이에서 스크롤.
-         * 구: 보는 해 -6 ~ +5 고정 12개: 2020년 이전을 고를 수 없었음. 이전 버전(AXISJ 달력)은 연도 화면에서 12년씩 넘겨 범위 제한 없음 */
-        var minD = parseDate(this.input.getAttribute('min')), maxD = parseDate(this.input.getAttribute('max'));
-        var startYear = minD ? minD.getFullYear() : Math.min(self.viewYear, self.today.getFullYear()) - 30;
-        var endYear = maxD ? maxD.getFullYear() : Math.max(self.viewYear, self.today.getFullYear()) + 10;
-        var html = '';
-        for (var y = startYear; y <= endYear; y++) {
-            html += '<button type="button" role="option" aria-selected="' + (y === self.viewYear) + '" class="datepicker__dropdown-item ' + (y === self.viewYear ? 'is-selected' : '') + '" data-y="' + y + '">' + y + '</button>';
-        }
-        dd.innerHTML = html;
-        this.popup.appendChild(dd);
-        var rect = btn.getBoundingClientRect();
-        var popupRect = this.popup.getBoundingClientRect();
-        dd.style.top = (rect.bottom - popupRect.top + 4) + 'px';
-        dd.style.left = (rect.left - popupRect.left) + 'px';
-        this.openDropdown = dd; this.afterDropdown(dd, btn);
-        dd.addEventListener('click', function(e) {
-            var item = e.target.closest('[data-y]');
-            if (item) { self.viewYear = parseInt(item.dataset.y, 10); self.focusDate = null; self.closeDropdown(); self.render(true); }
-        });
     };
 
     /* 네이티브 <input type="date" class="typeDate"> → ui-datepicker 위젯 마크업으로 자동 변환.

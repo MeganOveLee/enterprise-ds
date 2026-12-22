@@ -4,6 +4,7 @@
 import { matrix } from './_matrix.js';
 import { enablePseudo } from './_pseudo.js';
 import { fileIcon } from './_fileicon.js';
+import { docIcon } from './_docicon.js';
 import { doDont } from './_dodont.js';
 
 const svg = (d, s = 16) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
@@ -99,8 +100,8 @@ const TOOLS = () => iconBtn('창 크게', ICON.expand) + iconBtn('즐겨찾기',
 const presence = (id, { open = false, cls = '' } = {}) => '<span class="edit-presence__wrap"><button type="button" class="edit-presence' + cls + '" aria-expanded="' + open + '" aria-controls="' + id + '">' +
   '<span class="edit-presence__dots" aria-hidden="true"><i></i><i></i><i></i></span>김도윤 님이 편집하는 중 · 3분 전<span class="edit-presence__chev" aria-hidden="true">' + svg(ICON.chev, 16) + '</span></button>' +
   '<div class="edit-presence__panel" id="' + id + '"' + (open ? '' : ' hidden') + '><p>김도윤 님이 10:24부터 편집하고 있습니다.</p><p>지금 저장하면 김도윤 님이 고친 내용을 덮어쓸 수 있습니다.</p></div></span>';
-// 헤더 줄: 문서 종류 아이콘(타일 없음) · 제목 · (편집 중 표시) · 창 크게 · 즐겨찾기 · 닫기
-const bar = (title, extra = '') => '<div class="top"><div class="top-title-area"><span class="doc-icon" aria-hidden="true">' + svg(I.doc, 20) + '</span><h3>' + title + '</h3>' + extra + '</div>' +
+// 헤더 줄: 컬러 문서 아이콘(타일 없음. 편집 창 = 연필 붙은 문서, 보기 창 = 글 문서) · 제목 · (편집 중 표시) · 창 크게 · 즐겨찾기 · 닫기
+const bar = (title, extra = '', kind = 'edit') => '<div class="top"><div class="top-title-area"><span class="doc-icon" aria-hidden="true">' + docIcon(kind) + '</span><h3>' + title + '</h3>' + extra + '</div>' +
   '<div class="top-tools">' + TOOLS() + '</div></div>';
 // 구역: 상자 없이 구역 사이 선 하나. 소제목 16 반굵게 · 앞에 접기 네모 · 오른쪽 동작
 const sec = (id, title, body, { req = false, open = true, actions = '', meta = '' } = {}) =>
@@ -111,6 +112,17 @@ const sec = (id, title, body, { req = false, open = true, actions = '', meta = '
   '<div class="pop-section__body" id="' + id + '"' + (open ? '' : ' hidden') + '>' + body + '</div></section>';
 const ROW_BTNS = btn(svg(ICON.plus, 14) + '추가', 'btn--secondary btn--outlined btn--sm') + btn(svg(ICON.trash, 14) + '삭제', 'btn--secondary btn--outlined btn--sm');
 const sel = (id, v = '선택하세요') => '<select class="select" id="' + id + '"><option>' + v + '</option></select>';
+// 날짜 칸 = Date Picker(js/datepicker.js 가 달력을 붙임)
+const dateField = (id, value) => '<div class="ui-datepicker"><button type="button" class="ui-datepicker__icon">' +
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>' +
+  '<input class="ui-datepicker__input" id="' + id + '" aria-required="true" placeholder="YYYY-MM-DD" value="' + value + '"></div>';
+// 첨부파일 구역: 놓는 자리 한 줄(안내 + [파일 선택]) + 파일 줄
+const UPLOAD = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/>';
+const EDIT_FILES = [['냉각팬브래킷_검토보고서.pdf', undefined, '1.8MB'], ['210-10345_B3.dwg', undefined, '4.2MB'], ['체결홀_측정값.xlsx', undefined, '86KB']];
+const attachBody = () => '<div class="resumable"><div class="resumable-drop resumable-drop--action">' +
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + UPLOAD + '</svg>' +
+  '<span class="drop-cta">파일을 끌어다 놓거나</span>' + btn('파일 선택', 'btn--secondary btn--outlined') + '</div>' +
+  '<ul class="fileList">' + EDIT_FILES.map(upFile).join('') + '</ul></div>';
 // 편집 창(ECR 등록 · 수정): 위 줄 고정 · 내용 스크롤 · 닫기 · 저장 아래 고정
 const editPop = ({ title = 'ECR 등록', editing = false } = {}, u = 'pw' + (++uid)) =>
   bar(title, editing ? presence(u + '-who') : '') +
@@ -121,18 +133,19 @@ const editPop = ({ title = 'ECR 등록', editing = false } = {}, u = 'pw' + (++u
     field('설계 변경 타입', sel(u + '-k', 'FAST TRACK'), { req: true, id: u + '-k' }) +
     field('설계 변경 유형', sel(u + '-y'), { req: true, id: u + '-y' }) +
     field('설계 변경 시점', sel(u + '-w', '즉시 적용'), { req: true, id: u + '-w' }) +
-    field('변경 완료 요청일', '<input class="input" id="' + u + '-d" aria-required="true" value="2026-12-18">', { req: true, id: u + '-d' }) +
+    field('변경 완료 요청일', dateField(u + '-d', '2026-12-18'), { req: true, id: u + '-d' }) +
     '</div>') +
   sec(u + '-s2', '변경 사유', '', { open: false }) +
   sec(u + '-s3', 'AS-IS / TO-BE', '', { req: true, open: false }) +
   sec(u + '-s4', '관련 품목', '', { open: false, actions: ROW_BTNS }) +
-  sec(u + '-s5', '활동', '', { req: true, open: false, actions: ROW_BTNS, meta: '필수 0/1 입력' }) +
+  sec(u + '-s5', '활동', '', { req: true, open: false, actions: ROW_BTNS }) +
+  sec(u + '-s6', '첨부파일', attachBody()) +
   '</div>' +
   '<div class="pop-foot">' + btn('닫기', 'btn--secondary btn--outlined') + btn('저장', 'btn--primary btn--filled') + '</div>';
 // 보기 창(품목 상세): 헤더 줄 제목 = 창 이름. 문서 머리 = 이름 + 회색 번호 · 상태 칩과 요약 · 오른쪽 동작(채운 버튼은 수정 하나). 아래 버튼 줄 없음
 const VIEW_ROWS = [[['품목 번호', '210-10345'], ['품목명', '냉각팬 브래킷']], [['버전', 'B.2'], ['상태', '작업 중']], [['수정자', '김도윤'], ['수정일', '2026-12-03 16:43']]];
 const viewPop2 = ({ title = '품목 상세', name = '냉각팬 브래킷', no = '210-10345' } = {}, u = 'pw' + (++uid)) =>
-  bar(title) +
+  bar(title, '', 'view') +
   '<div class="doc-head"><div class="doc-head__main"><h2 class="doc-head__title">' + name + '<span class="doc-head__no">' + no + '</span></h2>' +
   '<div class="doc-head__meta"><span class="status-chip status-chip--info">작업 중</span><span>B.2 · Design · 김도윤 · 2026-12-03 수정</span></div></div>' +
   '<div class="doc-head__actions">' + btn('수정', 'btn--primary btn--filled') + btn('삭제', 'btn--secondary btn--outlined') + btn('BOM 편집', 'btn--secondary btn--outlined') + '</div></div>' +
@@ -145,6 +158,9 @@ const win = (inner, h = 440) =>
   '<div style="max-width:760px;height:' + h + 'px;overflow-x:auto;overflow-y:hidden;border:1px solid var(--color-border-base);border-radius:var(--radius-card)">' +
   '<div class="pop" style="height:100%">' + inner + '</div></div>';
 
+// 달력 머리가 한국어로 열리게
+const ko = (h) => '<div lang="ko">' + h + '</div>';
+
 export default {
   title: 'Overlay/Popup Window',
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 PopupWindow.mdx
@@ -154,11 +170,11 @@ export default {
 // ── 예시 ──
 export const 편집_창 = {
   parameters: { docs: { source: { code: '<div class="pop">\n  ' + editPop() + '\n</div>' } } },
-  render: () => win(editPop(), 560),
+  render: () => ko(win(editPop(), 900)),
 };
 export const 편집_중_표시 = {
   parameters: { docs: { source: { code: '<div class="pop">\n  ' + editPop({ title: 'ECR 수정', editing: true }) + '\n</div>' } } },
-  render: () => win(editPop({ title: 'ECR 수정', editing: true }), 360),
+  render: () => ko(win(editPop({ title: 'ECR 수정', editing: true }), 360)),
 };
 export const 보기_창 = {
   parameters: { docs: { source: { code: '<div class="pop">\n  ' + viewPop2() + '\n</div>' } } },
@@ -195,11 +211,11 @@ export const 사용_지침 = {
     { title: '닫기 · 저장은 아래 버튼 줄 한 곳에만 둡니다',
       do: [mini(bar('ECR 등록') + ddBody() + '<div class="pop-foot">' + SAVE2() + '</div>'),
         '편집 창의 [닫기] · [저장]은 아래 고정 줄 오른쪽에 둡니다. 채운 버튼은 저장 하나이고, 스크롤해도 줄이 창 아래에 남습니다.'],
-      dont: [mini('<div class="top"><div class="top-title-area"><span class="doc-icon" aria-hidden="true">' + svg(I.doc, 20) + '</span><h3>ECR 등록</h3></div><div class="top-tools">' + SAVE2() + '</div></div>' + ddBody() + '<div class="pop-foot">' + SAVE2() + '</div>'),
+      dont: [mini('<div class="top"><div class="top-title-area"><span class="doc-icon" aria-hidden="true">' + docIcon('edit') + '</span><h3>ECR 등록</h3></div><div class="top-tools">' + SAVE2() + '</div></div>' + ddBody() + '<div class="pop-foot">' + SAVE2() + '</div>'),
         '헤더 줄과 아래에 같은 버튼을 한 벌씩 두면 어느 쪽을 눌러야 하는지 헷갈리고, 한쪽만 고쳐지는 일이 생깁니다.'] },
     { title: '문서 전체에 하는 동작은 보기 창 문서 머리 오른쪽에 둡니다',
       do: [mini(viewPop2()), '수정 · 삭제 · BOM 편집은 이름 줄 오른쪽에 두고 채운 버튼은 수정 하나입니다. 보기 창에는 아래 버튼 줄을 두지 않습니다.'],
-      dont: [mini(bar('품목 상세') + ddBody() + '<div class="pop-foot">' + btn('삭제', 'btn--secondary btn--outlined') + btn('수정', 'btn--primary btn--filled') + '</div>'),
+      dont: [mini(bar('품목 상세', '', 'view') + ddBody() + '<div class="pop-foot">' + btn('삭제', 'btn--secondary btn--outlined') + btn('수정', 'btn--primary btn--filled') + '</div>'),
         '동작을 창 아래에 두면 무엇을 고치는지(문서 이름)와 멀어지고, 편집 창과 구별이 안 됩니다.'] },
   ]),
 };

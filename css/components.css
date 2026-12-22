@@ -1638,7 +1638,7 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 .pop {
     --pop-top-height: calc(var(--size-btn) + var(--spacing-12) * 2 + var(--border-width-sm));   /* 헤더 줄 높이: 보기 창 탭이 이 아래에 붙음 */
 }
-/* 헤더 줄 제목 앞 아이콘: 타일 없이 문서 종류 색 아이콘 20. 옅은 브랜드 타일(.doc-type-badge)은 이미 있는 화면용 */
+/* 헤더 줄 제목 앞 아이콘: 타일 없이 컬러 문서 아이콘 20(글자색으로 칠하지 않음). 옅은 브랜드 타일(.doc-type-badge)은 이미 있는 화면용 */
 .pop .top-title-area .doc-icon { display: inline-flex; width: 20px; height: 20px; flex-shrink: 0; color: var(--color-icon-brand); }
 .pop .top-title-area .doc-icon :is(svg, img) { width: 100%; height: 100%; }
 /* 헤더 줄 오른쪽 도구: 창 크게 · 즐겨찾기 · 닫기(.btn--secondary.btn--transparent.btn--icon). 아이콘끼리 4 */
@@ -1739,7 +1739,7 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
     color: var(--color-text-base);
 }
 .pop-section__title .required { color: var(--color-text-danger); }
-.pop-section__meta { font-size: var(--body-sm); color: var(--color-text-muted); }   /* 접힌 구역 요약: 「필수 0/1 입력」 · 「2명」 */
+.pop-section__meta { font-size: var(--body-sm); color: var(--color-text-muted); }   /* 접힌 구역 요약: 「2명」 */
 .pop-section__actions { display: flex; align-items: center; gap: var(--spacing-4); margin-left: auto; }
 .pop-section__body { padding-bottom: var(--spacing-24); }
 .pop-section__body[hidden] { display: none; }
@@ -1757,6 +1757,7 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 /* 구역 머리 아이콘 · 머리 오른쪽 줄 수 고르기 (TD-345 품목 선택 창) */
 .pop-section__icon { display: inline-flex; flex: none; color: var(--color-icon-base); }
 .pop-section__actions > .select { width: 72px; }
+.pop-section .form-grid-2 .ff-field > .td > .ui-datepicker { display: flex; width: 100%; }   /* 날짜 칸도 입력칸처럼 열 너비를 채움 */
 /* 칸 + 버튼 한 줄(읽기 전용 값 + [선택]) */
 .form-grid-2 .ff-field > .td.td--action { display: flex; align-items: center; gap: var(--spacing-4); }
 .td--action > .input { flex: 1; min-width: 0; }
@@ -2015,6 +2016,21 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
     border-color: var(--color-border-focus); background: var(--color-bg-subtle); color: var(--color-text-base);
 }
 .resumable:not(.center) .resumable-drop .drop-cta { font-size: var(--body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-muted); }
+/* 버튼을 품은 놓는 자리 .resumable-drop--action: 위 바 없이 한 줄에 올리기 아이콘 · 안내 · [파일 선택] (UI Kit Drop zone, DS-ADR-101)
+ *   <div class="resumable-drop resumable-drop--action"><svg …upload/><span class="drop-cta">파일을 끌어다 놓거나</span><button type="button" class="btn btn--secondary btn--outlined">파일 선택</button></div>
+ *   안에 버튼이 있어 상자에는 role="button" · tabindex 를 주지 않는다 */
+.resumable:not(.center) .resumable-drop.resumable-drop--action {
+    justify-content: flex-start;
+    gap: var(--spacing-12);
+    padding: calc(var(--spacing-12) - var(--border-width-sm)) calc(var(--spacing-16) - var(--border-width-sm));   /* 테두리 포함 12 · 16 */
+    border-width: var(--border-width-sm);
+    background: var(--color-bg-subtle);
+    cursor: default;
+}
+.resumable:not(.center) .resumable-drop--action::before { content: none; }
+.resumable:not(.center) .resumable-drop--action > svg { flex: none; width: 20px; height: 20px; color: var(--color-icon-base); }
+.resumable:not(.center) .resumable-drop.resumable-drop--action:hover:not(.is-dragover) { border-color: var(--color-border-strong); }
+.resumable:not(.center) .resumable-drop.resumable-drop--action.is-dragover { background: var(--color-bg-selected); }
 /* 선택된 파일 카드 리스트 */
 .resumable:not(.center) .fileList { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 6px; }
 .resumable:not(.center) .fileList .file-item {
@@ -2908,9 +2924,9 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
 
 /* =====================================================================
  * datepicker - 자체 캘린더 컴포넌트
- * calendar / month / year 디자인 반영.
- * 동작: 월/연도 클릭 -> dropdown 오버레이 / Today -> 오늘로 이동
- * 오늘 = stroke / 선택 = bg / outside-month = 옅은 회색
+ * 판 셋(날짜 · 월 · 연)이 같은 크기로 바뀐다 (DS-ADR-101): 머리의 월 · 연도를 누르면 월 판 · 연 판
+ *   .datepicker__topbar(날짜 선택 해제 · 오늘) + .datepicker__header(이전 · 제목 · 다음, 아래 선) + .datepicker__body | .datepicker__cells
+ * 오늘 = 테두리 / 고른 날 = 채움 / 앞뒤 달 = 흐린 글자 / 일요일 = 빨간 글자
  * ===================================================================== */
 .datepicker {
     position: absolute;
@@ -2922,32 +2938,32 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
     font-family: var(--font-family-base);
     font-size: var(--body-sm);
     color: var(--color-text-base);
-    padding: 8px 12px;   /* 세로 간격 = Figma Calendar: Today 줄 위아래 8 · 머리줄 40 · 본문 위 12 · 요일 줄 30. 구: 여백 12 · Today 아래 6 · 머리줄 아래 10 */
+    padding: var(--spacing-8) var(--spacing-12) var(--spacing-12);   /* 세로 = Figma Calendar: 위 줄 44(버튼 28 + 위아래 8) · 머리 37(아래 선 1) · 본문 위 8 · 요일 30 */
     display: none;
 }
 .datepicker.is-open { display: block; }
 
-/* Today 버튼을 헤더 위 별도 행으로 분리 (우측 정렬) */
+/* 위 줄: 날짜 선택 해제 · 오늘, 오른쪽 정렬 */
 .datepicker__topbar {
     display: flex;
     justify-content: flex-end;
-    margin-bottom: 8px;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-8);
 }
 
 .datepicker__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 4px;
-    height: 40px;   /* 위아래 2 + 내용 36 */
-    padding: 2px 0;
-    box-sizing: border-box;
-    margin-bottom: 12px;
+    gap: var(--spacing-4);
+    padding: var(--spacing-2) 0 6px;
+    border-bottom: var(--border-width-sm) solid var(--color-border-base);
+    margin-bottom: var(--spacing-8);
 }
-/* prev/next 화살표: 네모 박스 + 드롭 그림자 (피그마 시안 반영) */
+/* 이전 · 다음: 테두리 · 그림자 없는 아이콘 버튼, 아이콘 16 */
 .datepicker__nav {
-    background: var(--color-bg-base);
-    border: 1px solid var(--color-border-base);
+    background: transparent;
+    border: 1px solid transparent;   /* 포커스 테두리 자리 */
     width: var(--size-btn); height: var(--size-btn);   /* 높이 = 표준 아이콘 버튼 (DS-ADR-020) */
     border-radius: var(--radius-btn);
     cursor: pointer;
@@ -2955,61 +2971,44 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
     align-items: center;
     justify-content: center;
     padding: 0;
-    color: var(--color-text-muted);   /* = Figma caret-left · right color/text/muted. 구: text-base */
-    box-shadow: var(--shadow-core);   /* 구 0 1px 2px 8% + 0 2px 4px 4% */
+    color: var(--color-text-muted);
 }
-.datepicker__nav svg { width: 24px; height: 24px; flex: none; }   /* = Figma caret 24. 구: 16(버튼 기본 여백에 눌려 14) */
-/* ── 달력 내부 호버 = 옅은 브랜드색(--color-bg-brand-subtle). 회색(neutral-50)은 흰 배경 위에서 거의 안 보였음.
-      구 --brand-100 직접 지정은 다크에서 안 뒤집혀 달력에 흰 조각으로 떴음 ── */
-.datepicker__nav:hover {
-    background: var(--color-bg-brand-subtle);   /* hover = 바탕만 (그림자 단계는 그대로) */
-}
+.datepicker__nav svg { width: 16px; height: 16px; flex: none; }
+/* ── 달력 내부 호버 = 옅은 브랜드색(--color-bg-brand-subtle). 회색은 흰 배경 위에서 거의 안 보임 ── */
+.datepicker__nav:hover { background: var(--color-bg-brand-subtle); }
 .datepicker__title-area {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--spacing-8);
     flex: 1;
     justify-content: center;
 }
-/* Month / Year 버튼: 밑줄로 인터랙티브성 표시. 글자 · 밑줄 · 펼침 화살표 = 보조 글자색, 화살표 24 (Figma Calendar month · year).
- * 구: 글자 · 밑줄 text-base + 채운 삼각형 8×4 */
-.datepicker__month-btn, .datepicker__year-btn {
-    background: transparent;
-    font-size: var(--body-md);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-muted);
-    cursor: pointer;
-    border: 1px solid transparent;   /* 포커스 테두리 자리: 없으면 글로우만 보이고 테두리 1px가 빠짐 (DS-ADR-023,  포커스 다시 보기) */
-    height: 36px;
-    padding: 0 0 0 3px;              /* 글자 왼쪽 4 − 테두리 1 */
-    border-radius: var(--radius-btn);
+/* 제목: 월 · 연도는 누르면 그 판이 열리는 버튼, 연 판의 10년 범위는 글자 */
+.datepicker__month-btn, .datepicker__year-btn, .datepicker__title {
     display: inline-flex;
     align-items: center;
-    gap: 0;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 9px;      /* Figma 밑줄 = 글자 상자 아래 4 */
+    height: var(--size-btn);
+    padding: 0 3px;                  /* 글자 좌우 4 − 테두리 1 */
+    box-sizing: border-box;
+    border: 1px solid transparent;   /* 포커스 테두리 자리 (DS-ADR-023) */
+    border-radius: var(--radius-btn);
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--body-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-base);
+    white-space: nowrap;
 }
-.datepicker__month-btn:hover, .datepicker__year-btn:hover { background: var(--color-bg-brand-subtle); }
-.datepicker__month-btn::after, .datepicker__year-btn::after {
-    content: "";
-    flex: none;
-    width: 24px; height: 24px;
-    margin-left: 4px;                /* 글자 오른쪽 4 */
-    background-color: currentColor;
-    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='4.5 9 12 16.5 19.5 9'/></svg>") center / contain no-repeat;
-            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='4.5 9 12 16.5 19.5 9'/></svg>") center / contain no-repeat;
-}
-@media (forced-colors: active) { .datepicker__month-btn::after, .datepicker__year-btn::after { background-color: ButtonText; } }
-/* Today 버튼 = .btn .btn--secondary .btn--filled (모양은 버튼 체계, DS-ADR-016). 옛 전용 모양 삭제 */
+.datepicker__month-btn, .datepicker__year-btn { cursor: pointer; }
+.datepicker__month-btn:hover, .datepicker__year-btn:hover { background: var(--color-bg-brand-subtle); color: var(--color-text-on-brand-subtle); }
 
 .datepicker__weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 2px;
-    margin-bottom: 3px;   /* 요일 줄 ↔ 날짜 칸: Figma 그림 간격(줄 프레임 8 − 칸이 넘쳐 그려지는 5) */
+    margin-bottom: 3px;   /* 요일 줄 ↔ 날짜 칸 */
 }
-/* 요일 라벨 = 진한 글자 12/SemiBold · 줄 높이 30 (Figma Calendar week days). 구: text-muted · 위아래 여백 8 */
+/* 요일 라벨 = 진한 글자 12/SemiBold · 줄 높이 30 (Figma Calendar week days) */
 .datepicker__weekday {
     display: flex;
     align-items: center;
@@ -3039,17 +3038,41 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
     font-size: var(--body-sm);
     font-weight: var(--font-weight-semibold);   /* 피그마 시안 굵기 매칭 */;
 }
-.datepicker__day:hover {
+/* 월 · 연 판(.datepicker__cells): 세 칸 × 네 줄. 높이 = 다섯 주 날짜 판과 같아 판이 바뀌어도 상자가 움직이지 않음 */
+.datepicker__cells {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    align-items: center;
+    gap: var(--spacing-12) var(--spacing-8);
+    height: calc(30px * 6 + 2px * 4 + 3px);   /* 요일 30 + 날짜 30 × 5 + 사이 */
+}
+.datepicker__cell {
+    height: 32px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-btn);
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--body-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-base);
+    cursor: pointer;
+}
+.datepicker__cell.is-outside { font-weight: var(--font-weight-regular); }   /* 연 판의 앞뒤 10년 */
+.datepicker__weekday.is-sunday,
+.datepicker__day.is-sunday { color: var(--color-text-danger); }
+:is(.datepicker__day, .datepicker__cell):hover {
     background: var(--color-bg-brand-subtle);
     color: var(--color-text-on-brand-subtle);   /* 배경과 한 쌍: 안 주면 글자가 --color-text-base(다크=거의 흰색) 그대로라 옅은 칩 위에서 안 보였음 */
 }
 /* 오늘 보더 / 선택 배경: 브랜드 500 (메인, 가독성 ↑) */
-.datepicker__day.is-today {
+:is(.datepicker__day, .datepicker__cell).is-today {
     border-color: var(--color-border-brand);
     color: var(--color-text-brand);
     font-weight: var(--font-weight-semibold);
 }
-.datepicker__day.is-selected {
+:is(.datepicker__day, .datepicker__cell).is-selected {
     background: var(--color-bg-brand) !important;
     color: var(--color-text-on-color) !important;
     border-color: var(--color-border-brand);
@@ -3060,24 +3083,25 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
     color: var(--color-text-on-color);
     border-color: var(--color-border-brand);
 }
-.datepicker__day.is-outside {
+:is(.datepicker__day, .datepicker__cell).is-outside {
     color: var(--color-text-muted);   /* 누를 수 있는 날짜라 4.5:1 필요: text-disabled 는 2.3(라이트)·1.8(다크)이었음 (E-4 검수 #1, DS-ADR-016) */
 }
-.datepicker__day.is-outside:hover { color: var(--color-text-on-brand-subtle); }   /* 이월/전월 날짜도 호버하면 읽히게 */
+:is(.datepicker__day, .datepicker__cell).is-outside:hover { color: var(--color-text-on-brand-subtle); }   /* 이월/전월 날짜도 호버하면 읽히게 */
 /* ── Date Picker 접근성 · 상태 (DS-ADR-016) ── */
 .datepicker__week { display: contents; }   /* role="row" 묶음: 7칸 그리드 배치는 그대로 */
 .datepicker__day.is-in-range {             /* 기간 칸 사이 날짜 */
     background: var(--color-bg-brand-subtle);
     color: var(--color-text-on-brand-subtle);
 }
-.datepicker__day.is-disabled,
-.datepicker__day.is-disabled:hover {       /* min / max 밖: 고를 수 없음 */
+:is(.datepicker__day, .datepicker__cell).is-disabled,
+:is(.datepicker__day, .datepicker__cell).is-disabled:hover {       /* min / max 밖: 고를 수 없음 */
     background: transparent;
     color: var(--color-text-disabled);
     text-decoration: line-through;         /* 색만으로 구분하지 않음 */
     cursor: not-allowed;
 }
 .datepicker__day:focus-visible,
+.datepicker__cell:focus-visible,
 .datepicker__nav:focus-visible,
 .datepicker__month-btn:focus-visible,
 .datepicker__year-btn:focus-visible {
@@ -3089,15 +3113,14 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
 .datepicker__dropdown-item:focus-visible { outline: 2px solid transparent; outline-offset: -2px; box-shadow: inset 0 0 0 1px var(--color-border-focus), inset 0 0 0 4px var(--color-focus-ring); }
 .datepicker__day:focus-visible { position: relative; z-index: 1; }
 /* 채운 날짜(고른 날 · 기간 끝)의 포커스 = 흰 테두리: 브랜드 테두리가 브랜드 면과 같아 안 보였음. 채운 버튼과 같은 규칙: 테두리 = 글자색 (DS-ADR-023) */
-.datepicker__day.is-selected:focus-visible,
+:is(.datepicker__day, .datepicker__cell).is-selected:focus-visible,
 .datepicker__day.is-range-end:focus-visible { border-color: var(--color-text-on-color); }
-/* 고른 월 · 연도(브랜드 채움)의 포커스 = 안쪽 흰 선: 안쪽 브랜드 선이 면과 같아 안 보였음 (DS-ADR-023 · 스크롤 상자 안쪽 예외) */
+/* 고른 항목(브랜드 채움)의 포커스 = 안쪽 흰 선: 안쪽 브랜드 선이 면과 같아 안 보였음 (DS-ADR-023 · 스크롤 상자 안쪽 예외) */
 .datepicker__dropdown-item.is-selected:focus-visible { box-shadow: inset 0 0 0 1px var(--color-text-on-color), inset 0 0 0 4px var(--color-focus-ring); }   /* 번짐이 칸 밖 3px 로 나가는데 뒤 칸(기간 색 등)이 덮어 안 보였음 → 앞으로 */
 
 /* 하단 Cancel/Apply(.datepicker__footer · __btn) 삭제: 날짜를 누르면 바로 닫힘 (DS-ADR-016) */
 
-/* month / year dropdown 오버레이: 월 12개는 스크롤 없이 모두 보임(연도는 12개 높이 + 스크롤) · 위아래 여백 8 · 항목 높이 28(위아래 4 · 좌우 16) · 항목 모서리 없음 · 폭 월 112 · 연도 68
- * (Figma Date Picker / Month dropdown · Year dropdown). 구: 최대 높이 240 스크롤 · 여백 4 · 항목 31 · 모서리 2 · 폭 104 · 82 */
+/* 시간형 달력의 오전 · 오후 목록: 위아래 여백 8 · 항목 높이 28(위아래 4 · 좌우 16) · 항목 모서리 없음 */
 .datepicker__dropdown {
     position: absolute;
     box-sizing: border-box;
@@ -3111,8 +3134,6 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
     display: none;
 }
 .datepicker__dropdown.is-open { display: block; }
-.datepicker__dropdown--month { min-width: 112px; }
-.datepicker__dropdown--year  { min-width: 68px; max-height: calc(12 * 28px + 16px); }   /* 연도 = 12개 높이 + 스크롤(범위 = min · max 또는 30년 전 ~ 10년 뒤) */
 .datepicker__dropdown-item {
     display: block;          /* div → button (키보드 선택). 버튼 기본 모양 지움 */
     width: 100%;
