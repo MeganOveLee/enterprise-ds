@@ -18,6 +18,13 @@ export default {
   title: 'Form/Date Picker',
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 DatePicker.mdx
   parameters: { docs: { source: { language: 'html' } } },
+  decorators: [(story, ctx) => {   // 예시는 한국어 달력으로 연다. 영어 달력 카드만 그대로
+    const out = story();
+    if (ctx.name.replace(/\s|_/g, '') === '영어달력') return out;
+    if (typeof out === 'string') return '<div lang="ko">' + out + '</div>';
+    out.lang = 'ko';
+    return out;
+  }],
 };
 
 // ── 예시 ──
@@ -41,7 +48,30 @@ export const 고를_수_있는_범위 = {
   render: () => `<div style="max-width:200px">${dp('희망일', '2026-10-15', ' min="2026-10-10" max="2026-10-25"')}</div>`,
 };
 
-// ── 펼친 달력: 날짜 상태 클래스. 실제 달력(js/datepicker.js)을 한 번 열어 그 모습을 옆에 고정해 둠(눌러지지 않는 그림) ──
+// ── 펼친 달력: 실제 달력(js/datepicker.js)을 한 번 열어 그 모습을 옆에 고정해 둠(눌러지지 않는 그림). acts = 연 뒤 누를 머리 버튼(data-act) ──
+const freeze = (el, stops, dress = (c) => { c.style.cssText = 'position:static;display:block'; }, tries = 0) => {
+  const inp = el.querySelector('.ui-datepicker__input');
+  if (!inp || !inp._datepicker || !inp.isConnected) {   // 달력이 칸에 연결될 때까지 기다림
+    if (tries < 50) setTimeout(() => freeze(el, stops, dress, tries + 1), 100);
+    return el;
+  }
+  const dp = inp._datepicker, slots = el.querySelectorAll('.dp-static');   // 한 문서에 예시가 여럿이라 이 칸의 달력만 다룸
+  dp.open(false);
+  stops.forEach((act, i) => {
+    if (act) dp.popup.querySelector('[data-act="' + act + '"]').click();
+    const c = dp.popup.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    dress(c); slots[i].appendChild(c);
+  });
+  dp.close();
+  return el;
+};
+const frozen = (field, stops, lang) => {
+  const el = document.createElement('div');
+  if (lang) el.lang = lang;
+  el.style.cssText = 'display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap';
+  el.innerHTML = field + stops.map(() => '<div class="dp-static" inert aria-hidden="true" style="min-height:300px"></div>').join('');
+  return freeze(el, stops);
+};
 const DAY_SRC = [
   '<!-- 달력은 js/datepicker.js 가 그린다. 날짜 칸의 상태 클래스 -->',
   '<button class="datepicker__day is-today" aria-current="date">     <!-- 오늘 -->',
@@ -53,45 +83,31 @@ const DAY_SRC = [
 ].join('\n');
 export const 펼친_달력 = {
   parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: DAY_SRC } } },
-  render: () => {
-    const el = document.createElement('div');
-    el.style.cssText = 'display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap';
-    el.innerHTML = '<div style="width:420px">' + range('2026-10-06', '2026-10-20') + '</div><div class="dp-static" inert aria-hidden="true" style="min-height:300px"></div>';
-    setTimeout(() => {
-      const inp = el.querySelector('.ui-datepicker__input'); if (!inp) return;
-      inp.click();
-      setTimeout(() => {
-        const pop = document.querySelector('.datepicker.is-open');
-        if (pop) { const c = pop.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id')); c.style.cssText = 'position:static;display:block'; el.querySelector('.dp-static').appendChild(c); }
-        document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));   // 실제 달력은 닫음(바깥 누름)
-      }, 250);
-    }, 500);
-    return el;
-  },
+  render: () => frozen('<div style="width:420px">' + range('2026-10-06', '2026-10-20') + '</div>', [''], 'ko'),
 };
 
-// ── 한국어 달력: 감싸는 요소에 lang="ko". 펼친 달력과 같은 방식으로 한 번 열어 옆에 고정 ──
-export const 한국어_달력 = {
+// ── 월 · 연 판: 머리의 연도 · 월을 눌러 멀리 있는 날짜로 ──
+export const 월_연_판 = {
   parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: [
-    '<div lang="ko">   <!-- 입력칸이나 감싸는 요소 어디든 -->',
-    '  <div class="ui-datepicker">…</div>',
+    '<!-- 월 · 연 판 = 세 칸 × 네 줄. js/datepicker.js 가 그린다 -->',
+    '<div class="datepicker__cells" role="grid">',
+    '  <button class="datepicker__cell is-selected" aria-selected="true">12월</button> <!-- 고른 달 · 해 -->',
+    '  <button class="datepicker__cell is-today" aria-current="date">10월</button>      <!-- 이번 달 · 올해 -->',
+    '  <button class="datepicker__cell is-outside">2019년</button>                     <!-- 연 판의 앞뒤 10년 -->',
     '</div>',
   ].join('\n') } } },
-  render: () => {
-    const el = document.createElement('div');
-    el.style.cssText = 'display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap';
-    el.innerHTML = '<div lang="ko" style="width:200px">' + dp('납기일', '2026-10-06') + '</div><div class="dp-static" inert aria-hidden="true" style="min-height:300px"></div>';
-    setTimeout(() => {
-      const inp = el.querySelector('.ui-datepicker__input'); if (!inp) return;
-      inp.click();
-      setTimeout(() => {
-        const pop = document.querySelector('.datepicker.is-open');
-        if (pop) { const c = pop.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id')); c.style.cssText = 'position:static;display:block'; el.querySelector('.dp-static').appendChild(c); }
-        document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
-      }, 250);
-    }, 500);
-    return el;
-  },
+  render: () => frozen('<div style="width:240px">' + dp('변경 완료 요청일', '2026-12-18') + '</div>', ['', 'month-view', 'year-view'], 'ko'),
+};
+
+// ── 영어 달력: lang 이 없거나 ko 가 아닐 때 ──
+export const 영어_달력 = {
+  parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: [
+    '<div lang="ko">   <!-- 한국어: 입력칸이나 감싸는 요소 어디든 -->',
+    '  <div class="ui-datepicker">…</div>',
+    '</div>',
+    '<div class="ui-datepicker">…</div>   <!-- 영어 -->',
+  ].join('\n') } } },
+  render: () => frozen('<div style="width:240px">' + dp('납기일', '2026-10-06') + '</div>', ['']),
 };
 
 // ── Do · Don't (① ②): 미리보기만 ──
@@ -171,15 +187,7 @@ export const 시안_아래_시트_달력 = {
       '<div class="modal__header"><h2 class="modal__title" id="date-sheet-b-title">언제 가시나요?</h2>' + iconBtn('close', '닫기') + '</div>' +
       '<div class="modal__body"><div class="dp-static" inert aria-hidden="true"></div></div>' +
       '<div class="modal__footer"><button type="button" class="btn btn--primary btn--filled btn--lg">이 날로 정하기</button></div></div></div>', 'sb-phone--tall');
-    setTimeout(() => {
-      const inp = el.querySelector('.ui-datepicker__input'); if (!inp) return;
-      inp.click();
-      setTimeout(() => {
-        const pop = document.querySelector('.datepicker.is-open');
-        if (pop) { const c = pop.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id')); c.removeAttribute('style'); c.classList.add('datepicker--static'); el.querySelector('.dp-static').appendChild(c); }
-        document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));   // 실제 달력은 닫음(바깥 누름)
-      }, 250);
-    }, 500);
+    freeze(el, [''], (c) => { c.removeAttribute('style'); c.classList.add('datepicker--static'); });
     return el;
   },
 };
