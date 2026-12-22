@@ -1,0 +1,77 @@
+@charset "UTF-8";
+/* ⚙️ 생성 파일: 고치지 말 것. 원본은 tokens/brands/fluent.json, 만들기는 npm run tokens (DS-ADR-045) */
+/* ============================================================================
+ * 브랜드: Fluent · 데스크톱 업무 앱 (Windows 데스크톱 앱 화면에 맞춘 브랜드 · 파랑과 순회색)  ← 공개용 데모 브랜드
+ * 사용자: Fluent 2 색으로 그린 데스크톱 앱 사용자. 색 값의 출처는 Fluent 2 디자인 토큰(@fluentui/tokens, MIT 라이선스)의 웹 라이트 테마
+ *
+ * 선택자: :root.theme-fluent  →  <html class="theme-fluent">
+ * 정체성: 채도 없는 순회색 램프 · 옅은 회색 표 머리(머리 세로선 없음) · 시스템 글꼴(Segoe UI).
+ *   모서리 · 컨트롤 높이 · 글자 크기 · 간격은 덮지 않는다: DS 단계 그대로(간격 단계는 브랜드가 열지 않음, DS-ADR-047).
+ *
+ * 이 파일이 여는 토큰 (DS-ADR-003 · 020 · 047 · 091)
+ *   색(필수)   --brand-50~900 · --accent-500   (목록은 _template.json)
+ *   회색(선택) --neutral-50~950 13단계 통째로
+ *   표(선택)   머리 바탕 · 글자 · 올림 · 아래선 · 세로선 · 정렬 밑줄 · 강조 열
+ *   글꼴(선택) --font-family-base
+ *
+ * Fluent 2 단계와 짝 (브랜드 램프 10~160 · 회색 alias)
+ *   50 = 160 · 100 = 150 · 200 = 140 · 300 = 120 · 400 = 100 · 500 = 80 · 600 = 70 · 700 = 60 · 800 = 40 · 900 = 30
+ *   neutral 50 = Background2 · 100 = Background3 · 200 = Stroke2 · 300 = Stroke1 · 400 = ForegroundDisabled
+ *           500 = Foreground4 · 600 = Foreground3 · 700 = Foreground2 · 900 = Foreground1. 750 · 800 · 850 · 950 은 사이를 같은 색상(무채색)으로 채움
+ *
+ * 대비 (WCAG 2.1)
+ *   라이트: 본문 글자/흰 15.52 · 보조 글자/흰 6.19 · 500 글자/흰 5.38 · 600 버튼/흰 글자 6.66 · 표 머리 글자/머리 5.43 · 머리 올림 4.69 · 입력 칸 테두리/흰 4.61
+ *   다크:   본문 글자/바탕 11.02 · 보조 글자/바탕 7.74 · 300 글자/바탕 6.86 · 400 테두리/바탕 5.18 · 표 머리 글자/머리 15.13 · 입력 칸 테두리/바탕 3.16
+ * ============================================================================ */
+
+:root.theme-fluent {
+  /* --- 색: Fluent 2 브랜드 램프(색상 208° 안팎 한 계열) ---------- */
+  --brand-50: #EBF3FC;                        /* 올린 메뉴 · 옅은 브랜드 바탕 · 선택 (Fluent 160) */
+  --brand-100: #CFE4FA;                       /* 활성 메뉴 · 고른 줄 (150) */
+  --brand-200: #B4D6FA;                       /* 선택 칩 · 구분선 · 패널 위 보조 글자 (140) */
+  --brand-300: #77B7F7;                       /* 다크 브랜드 글자 · 차트 2 (120) */
+  --brand-400: #479EF5;                       /* 다크 브랜드 테두리 · 아이콘 · 포커스 (100) */
+  --brand-500: #0F6CBD;                       /* 메인: 브랜드 버튼 · 글자 · 포커스 링 (80) */
+  --brand-600: #115EA3;                       /* 올림 · 체크 (70) */
+  --brand-700: #0F548C;                       /* 면 · 누름 (60) */
+  --brand-800: #0C3B5E;                       /* Ink: 램프의 진한 끝 (40) */
+  --brand-900: #0A2E4A;                       /* 딥 패널 (30) */
+  --accent-500: #038387;                      /* 포인트: 아이콘 · 테두리 · 작은 점만(짙은 면 위 글자 금지). Fluent 2 공유 색 teal. 흰 바탕 4.56 · 900 위 3.06 */
+
+  /* --- 회색 램프 (DS-ADR-047): 13단계 통째로. 푸른 기 없는 순회색. 다크는 tokens.css 가 이 값으로 계산 ---------- */
+  --neutral-50: #FAFAFA;
+  --neutral-100: #F5F5F5;
+  --neutral-200: #E0E0E0;
+  --neutral-300: #D1D1D1;
+  --neutral-400: #BDBDBD;
+  --neutral-500: #757575;                     /* Fluent 2 회색 46. Foreground4(#707070)보다 한 단계 밝게: 다크 바탕(800) 위 입력 칸 테두리 · 스크롤 막대 3:1을 넘기려고 */
+  --neutral-600: #616161;
+  --neutral-700: #424242;
+  --neutral-750: #333333;
+  --neutral-800: #292929;                     /* Fluent 2 다크 Background1. 다크 화면 바탕 */
+  --neutral-850: #262626;
+  --neutral-900: #242424;                     /* Fluent 2 Foreground1. 본문 글자 */
+  --neutral-950: #1F1F1F;
+
+  /* --- 표 (DS-ADR-047 · 091): 옅은 회색 머리 + 흐린 글자 · 머리 세로선 없음 · 내용 세로선 옅게. 다크는 tokens.css 다크 값 그대로 ---------- */
+  --color-bg-grid-header: #F0F0F0;            /* 옅은 회색 머리(Fluent 2 Background4). 램프 100과 200 사이 값이라 이 줄에만 둠 */
+  --color-text-grid-header: var(--neutral-600); /* 흐린 머리 글자(Fluent 2 Foreground3). 머리 바탕 위 5.43:1 */
+  --color-bg-grid-header-hover: var(--neutral-200); /* 머리 올림: 머리 글자 4.69:1 */
+  --color-border-grid-header-bottom: var(--neutral-200); /* 머리 아래선: 내용 줄 가로선(border-base)보다 한 단계 옅게 */
+  --color-border-grid-header-cell: var(--color-bg-grid-header); /* 머리 칸 사이 세로선은 머리 바탕과 같은 색이라 보이지 않음. 투명으로 두면 표 바탕이 1px 틈으로 비침 */
+  --color-border-grid-column: var(--color-border-subtle); /* 내용 칸 세로선은 옅게. 얼룩 줄 · 올린 줄에서 틈이 비치지 않게 투명 대신 옅은 선. 세로선 없는 표는 글 안 표 변형(.grid-table--message) */
+  --shadow-grid-header-sorted: none;
+
+  /* --- 강조 열 (DS-ADR-091): Default 브랜드 파일의 값이 :root 로 물려 내려오지 않게 기본값을 다시 적음 ---------- */
+  --color-bg-grid-highlight-header: var(--color-bg-warning);
+  --color-bg-grid-highlight-header-hover: color-mix(in srgb, var(--color-text-base) 8%, var(--color-bg-warning));
+  --color-text-grid-highlight-header: var(--color-text-base);
+  --color-bg-grid-highlight: var(--color-bg-warning-subtle);
+
+  /* --- 글꼴 (DS-ADR-047): Windows 시스템 글꼴 Segoe UI, 한글은 뒤의 대체 글꼴(맑은 고딕)이 받음. 시스템 글꼴이라 등록 파일(css/fonts)을 두지 않음 ---------- */
+  --font-family-base: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', Helvetica, Arial, sans-serif;
+
+  /* --- 그림 자산 (DS-ADR-037): 하나만 block -------------------------------- */
+  --art-solid: block;
+  --art-line: none;
+}

@@ -134,14 +134,14 @@ const DECO = {
 };
 const deco = (k) => h('span', { key: k, className: 'ds-tb__ico' }, h('svg', { width: 14, height: 14, viewBox: '0 0 14 14', fill: 'none' }, DECO[k].map((d, i) => h('path', { key: i, fillRule: 'evenodd', clipRule: 'evenodd', d, fill: 'currentColor' }))));
 const TOOLS = [   // 글자 = .storybook/manager.js 도구 막대와 같게(DS-ADR-055: 기기가 맨 앞, 브랜드 목록은 기기를 따름)
-  { key: 'brand', label: '브랜드', byDevice: { web: [['default', 'Default'], ['ootb', 'OOTB · Windchill 화면 리디자인']] } },   // 모바일 앱(Mobility)은 닫아 둠
+  { key: 'brand', label: '브랜드', byDevice: { web: [['default', 'Default'], ['ootb', 'OOTB · Windchill 화면 리디자인'], ['fluent', 'Fluent · 데스크톱 업무 앱']] } },   // 모바일 앱(Mobility)은 닫아 둠
   { key: 'mode', label: '화면 모드', items: [['light', '라이트'], ['dark', '다크']] },
 ];
-const BRAND_DEVICE = { default: 'web', ootb: 'web', mobility: 'mobile' };
+const BRAND_DEVICE = { default: 'web', ootb: 'web', fluent: 'web', mobility: 'mobile' };
 const DEVICE_BRAND = { web: 'default', mobile: 'mobility' };
 const readGlobals = () => {
   const c = document.documentElement.classList;
-  const brand = c.contains('theme-mobility') ? 'mobility' : c.contains('theme-ootb') ? 'ootb' : 'default';
+  const brand = c.contains('theme-mobility') ? 'mobility' : c.contains('theme-ootb') ? 'ootb' : c.contains('theme-fluent') ? 'fluent' : 'default';
   return { brand, device: BRAND_DEVICE[brand], mode: document.body.classList.contains('dark-mode') ? 'dark' : 'light' };   // 기기는 브랜드를 따라 늘 맞춰져 있다
 };
 let selSeq = 0;
