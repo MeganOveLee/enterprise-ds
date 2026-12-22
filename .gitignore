@@ -6,11 +6,13 @@ storybook-static/
 source-*/
 css/brands/*
 !css/brands/default.css
+!css/brands/fluent.css
 !css/brands/mobility.css
 !css/brands/ootb.css
 tokens/brands/*
 !tokens/brands/_template.json
 !tokens/brands/default.json
+!tokens/brands/fluent.json
 !tokens/brands/mobility.json
 !tokens/brands/ootb.json
 tools/

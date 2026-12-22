@@ -162,6 +162,17 @@ const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { langu
 const optTable = (cls) => '<div class="table_list"><div class="list">' + table(ROWS.map((r, i) => row(r, i)).join('')).replace('class="grid-table"', 'class="grid-table ' + cls + '"') + '</div></div>';
 export const 시안_줄_선 = { parameters: optSrc(optTable('grid-table--lined')), render: () => '<div class="sb-field--table">' + optTable('grid-table--lined') + '</div>' };
 export const 시안_넓게 = { parameters: optSrc(optTable('grid-table--relaxed')), render: () => '<div class="sb-field--table">' + optTable('grid-table--relaxed') + '</div>' };
+// D 글 안 표(.grid-table--message): 대화 · 문서 본문 사이에 놓이는 읽는 표. 얼룩 없음 · 모두 왼쪽 · 긴 글 줄 바꿈. 두 번째 줄은 내용이 길어 줄이 바뀐 모습
+const MSG_ROWS = [
+  ['ECR-2611-0042', '하우징 재질 변경', '검토 의견 두 건이 남아 있습니다.', '이서연'],
+  ['ECR-2611-0038', '커넥터 핀 배열 변경', '시험 성적서의 체결 토크 값이 기준보다 낮아 재시험을 요청했습니다. 재시험 결과를 첨부한 뒤 다시 상신해야 승인 단계로 넘어갑니다.', '박지훈'],
+  ['ECR-2611-0031', '방열판 핀 간격 조정', '승인이 끝나 설계 변경 통지로 넘어갔습니다.', '정우진'],
+];
+const msgTable = '<div class="table_list"><div class="list"><table class="grid-table grid-table--message">' +
+  '<colgroup><col style="width:132px"><col style="width:168px"><col><col style="width:84px"></colgroup>' +
+  '<thead><tr><th>요청 번호</th><th>제목</th><th>진행 상황</th><th>담당자</th></tr></thead><tbody>' +
+  MSG_ROWS.map((r) => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('') + '</tbody></table></div></div>';
+export const 시안_글_안_표 = { parameters: optSrc(msgTable), render: () => '<div class="sb-field--table">' + msgTable + '</div>' };
 
 // ── 머리와 정렬: 1 짙은 머리 · 가운데 정렬(이전 버전 그리드와 같은 모양) · 2 옅은 머리 · 글 왼쪽 정렬(추천). 두 번째 행 선택 ──
 const headTable = (cls) => '<div class="table_list"><div class="list">' + table(ROWS.map((r, i) => row(r, i, { sel: i === 1 })).join('')).replace('class="grid-table"', 'class="grid-table' + (cls ? ' ' + cls : '') + '"') + '</div></div>';

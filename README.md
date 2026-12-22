@@ -23,7 +23,7 @@ v1.0 · 설계 · 퍼블리싱 이세영
 | `css/tokens.css` | 공통 토큰 (원천 램프 → 시맨틱 → 다크): `tokens/`에서 만드는 생성 파일 |
 | `css/blocks/mobility.css` | 보관 중인 모바일 앱 전용 Blocks입니다. 스토리북에는 싣지 않습니다 |
 | `css/brands/` | 브랜드 값 파일: `tokens/brands/`에서 만드는 생성 파일. 브랜드가 여는 토큰(색 · 형태 · 그림 자산 · 글자 크기 · 글꼴 · 회색 · 표 · 그림자) 목록은 `tokens/brands/_template.json`(새 브랜드 양식)에 있고, 지금 값은 스토리북 Foundation › Color(색) · Spacing · Radius · Size(형태 · 그림 자산)에서 브랜드를 바꿔 볼 수 있습니다. `default.css` = 기본 브랜드(그림 자산 솔리드), `ootb.css` = 시연용 가상 브랜드(Windchill OOTB 화면 비공식 리디자인 = 색 + 직각 · 높이 32, 그림 자산 라인). `mobility.css`는 보관 중인 브랜드라 스토리북에서 고를 수 없습니다 |
-| `css/fonts/` | 브랜드 글꼴 등록 CSS: 기본 글꼴(Pretendard)과 다른 글꼴을 쓰는 브랜드만, 그 브랜드 CSS 옆에 링크합니다(`ibm-plex-sans-kr.css` = OOTB, `nanum-square-neo.css` = 보관 중인 Mobility) |
+| `css/fonts/` | 브랜드 글꼴 등록 CSS: 기본 글꼴(Pretendard)과 다른 글꼴을 쓰는 브랜드만, 그 브랜드 CSS 옆에 링크합니다(`ibm-plex-sans-kr.css` = OOTB, Fluent는 시스템 글꼴이라 없음, `nanum-square-neo.css` = 보관 중인 Mobility) |
 | `css/globals.css` · `components.css` | 전역 · 컴포넌트 스타일입니다. 브랜드마다 다른 코드를 두지 않습니다 |
 | `js/select.js` | 선택 목록: 화면의 단일 select를 같은 모양의 목록(`.ui-select`)으로 바꿉니다 (APG Select-Only Combobox 패턴) |
 | `js/multiselect.js` | 다중 선택: `select.checkSelect[multiple]`을 표시 상자 + 체크박스 목록으로 바꿉니다 |
