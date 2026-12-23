@@ -1,6 +1,6 @@
 // Blocks/Item Picker: 문서 화면은 ItemPicker.mdx. 다른 화면에서 품목을 골라 넘기는 선택 창(품목 선택, Figma 02 TO-BE 「창 · 팝업 Components」 품목 선택 시안, TD-345)
 // 창을 열면 결과가 먼저 보이게: 열에 있는 조건은 표 머리 아래 열 필터 줄, 열에 없는 조건은 접는 패널(처음 접힘)
-// 건 조건은 표 위 칩 줄에 모으고 [모두 해제] 하나로 지움(결과 머리의 [필터 초기화]는 뺌). 고른 개수와 채운 [선택] 하나는 창 아래 줄
+// 건 조건은 표 틀 안 칩 줄(머리 바로 위)에 모으고 [모두 해제] 하나로 지움(결과 머리의 [필터 초기화]는 뺌). 고른 개수와 채운 [선택] 하나는 창 아래 줄
 // 열 필터의 걸린 값 = select.js 의 data-ds-filter(첫 값 「전체」가 아니면 .is-applied, DS-ADR-085)
 // 구성 클래스 = .pop-section · .heading-count · .applied-filters · .grid-filter-row · .table_list--scroll-x · .pop-foot__count. 인라인 style 없음
 import { shot, wireSections, toggleIcon } from './_flow.js';
@@ -63,8 +63,8 @@ const result = (checked) => {
   }).join('');
   return '<section class="pop-section"><div class="pop-section__head"><span class="pop-section__icon">' + svg(I.list, 16) + '</span>' +
     '<h4 class="pop-section__title">검색 결과<span class="heading-count">' + ROWS.length + '/16</span></h4>' +
-    '<div class="pop-section__actions">' + sel('한 쪽 줄 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download') + '</div></div>' + APPLIED +
-    '<div class="pop-section__body"><div class="table_list table_list--scroll-x"><div class="list"><table class="grid-table grid-table--light" aria-label="품목 검색 결과">' +
+    '<div class="pop-section__actions">' + sel('한 쪽 줄 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download') + '</div></div>' +
+    '<div class="pop-section__body"><div class="table_list table_list--scroll-x">' + APPLIED + '<div class="list"><table class="grid-table grid-table--light" aria-label="품목 검색 결과">' +
     '<colgroup><col class="pick-col--no"><col class="pick-col--check">' + '<col class="pick-col--data">'.repeat(7) + '</colgroup>' +
     '<thead>' + head + filter + '</thead><tbody>' + rows + '</tbody></table></div></div></div></section>';
 };
@@ -98,8 +98,8 @@ export const 사용_지침 = {
         '고른 개수와 [선택]을 창 아래 줄에 두면, 골라서 넘기는 일이 이 창에서 할 일이라는 것이 버튼 자리로 보입니다.'],
       dont: [mini(headWith(btn('선택', 'btn--primary btn--filled btn--sm') + sel('한 쪽 줄 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download'))),
         '[선택]이 결과 머리에서 [검색] · [Excel]과 나란하면 채운 버튼이 여럿이라 무엇을 눌러야 끝나는지 흐려집니다. 몇 개를 골랐는지도 보이지 않습니다.'] },
-    { title: '걸린 조건은 표 위 칩 줄에 모읍니다',
-      do: [mini(APPLIED), '열 필터와 접힌 패널에서 건 조건을 한 줄에 모으면, 패널을 접어도 무엇으로 걸렀는지 보이고 하나씩 빼거나 한 번에 지울 수 있습니다.'],
+    { title: '걸린 조건은 표 안 칩 줄에 모읍니다',
+      do: [mini('<div class="table_list">' + APPLIED + '</div>'), '열 필터와 접힌 패널에서 건 조건을 한 줄에 모으면, 패널을 접어도 무엇으로 걸렀는지 보이고 하나씩 빼거나 한 번에 지울 수 있습니다.'],
       dont: [mini(headWith(btn('필터 초기화', 'btn--secondary btn--transparent btn--sm', 'xcircle'))), '지우는 버튼만 두면 걸린 조건을 보려고 패널을 다시 펼쳐야 합니다. [검색조건 초기화]와 [필터 초기화]가 무엇을 지우는지도 헷갈립니다.'] },
   ]),
 };

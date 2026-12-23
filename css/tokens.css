@@ -425,7 +425,7 @@
   --color-icon-disabled: var(--neutral-400);
   --color-icon-inverse: var(--white);
   --color-icon-brand: var(--brand-500);
-  --color-dots-1: var(--brand-500);           /* 점 로더 세 색 점: 첫째 점. 브랜드가 셋을 함께 덮을 수 있음 (DS-ADR-106) */
+  --color-dots-1: var(--brand-500);           /* 점 로더 세 색 점: 첫째 점. 브랜드가 셋을 함께 덮을 수 있음 (DS-ADR-107) */
   --color-dots-2: var(--brand-400);           /* 둘째 점 */
   --color-dots-3: var(--brand-300);           /* 셋째 점 */
 
