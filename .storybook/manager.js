@@ -28,19 +28,19 @@ addons.register('ds-figma-link', () => {
 });
 
 /** 기기 · 브랜드 · 화면 모드(DS-ADR-055): 기기를 먼저 고르고, 브랜드 목록은 그 기기의 브랜드만 보인다.
- * PLM 웹 = Default · OOTB · Fluent 고르기, 모바일 앱 = Mobility 하나라 이름표로만 보인다.
+ * PLM 웹 = Default · OOTB · LLM 어시스턴트 고르기, 모바일 앱 = Mobility 하나라 이름표로만 보인다.
  * 기본 도구 막대(preview.js globalTypes toolbar)는 쓰지 않고 여기서 세 칸을 그린다: 기기가 맨 앞에 오고, 브랜드 목록이 기기를 따라 바뀌게 */
 const DEVICES = [
   { value: 'web', title: 'PLM 웹', icon: BrowserIcon },
   { value: 'mobile', title: '모바일 앱', icon: MobileIcon },
 ];
 const BRANDS = {
-  web: [{ value: 'default', title: 'Default' }, { value: 'ootb', title: 'OOTB · Windchill 화면 리디자인' }, { value: 'fluent', title: 'Fluent · 데스크톱 업무 앱' }],
+  web: [{ value: 'default', title: 'Default' }, { value: 'ootb', title: 'OOTB · Windchill 화면 리디자인' }, { value: 'assistant', title: 'LLM 어시스턴트' }],
   mobile: [{ value: 'default', title: 'Default' }],   // 모바일 앱은 닫아 둠
 };
 const MODES = [{ value: 'light', title: '라이트' }, { value: 'dark', title: '다크' }];
 const DEVICE_BRAND = { web: 'default', mobile: 'mobility' };   // 기기를 바꾸면 그 기기의 대표 브랜드로
-const BRAND_DEVICE = { default: 'web', ootb: 'web', fluent: 'web', mobility: 'mobile' };
+const BRAND_DEVICE = { default: 'web', ootb: 'web', assistant: 'web', mobility: 'mobile' };
 const deviceOf = () => 'web';   // 모바일 앱은 닫아 둠: 늘 PLM 웹
 
 const pick = (label, options, value, onSelect, Icon) => h(Select, {
