@@ -8,7 +8,7 @@ import * as S from './ItemPicker.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Blocks" title="Item Picker" lead="다른 화면에서 품목을 골라 넘기는 선택 창입니다. 창을 열면 결과가 먼저 보이고, 고른 품목은 아래 줄 [선택]으로 부른 화면에 넘깁니다." />
 <Section title="품목 선택" en="Item picker">
-<Card of={S.품목_선택} title="기본" tag="추천" why="이전 창은 조건 15칸이 처음부터 펼쳐져 창 높이의 약 69%를 차지하고 결과는 다섯 줄만 보였습니다. 자주 거르는 조건은 열 필터로, 나머지는 접는 패널로 옮겨 결과가 먼저 보입니다." desc="자주 거르는 조건은 표 머리 아래 열 필터 줄에서 걸고, 열에 없는 조건은 [검색 조건] 패널을 펼쳐 넣습니다. 건 조건은 표 위 칩 줄에 모입니다." />
+<Card of={S.품목_선택} title="기본" tag="추천" why="이전 창은 조건 15칸이 처음부터 펼쳐져 창 높이의 약 69%를 차지하고 결과는 다섯 줄만 보였습니다. 열에 있는 조건은 열 필터로, 열에 없는 조건은 접는 패널로 옮겨 결과가 먼저 보입니다." desc="열자마자 결과가 보이는 창이라 열 필터가 첫 검색을 맡고, 열에 없는 조건은 [검색 조건] 패널을 펼쳐 넣습니다. 건 조건은 표 위 칩 줄에 모입니다." basis={<a className="ds-link" href="https://app.notion.com/p/43fa8196682d81bb860edd7bc9ee0376" target="_blank" rel="noreferrer">DS-ADR-104 ↗</a>} />
 <Card of={S.고른_뒤} title="고른 뒤" en="Selected" desc="체크한 품목 수가 아래 줄 왼쪽에 「N개 선택됨」으로 보입니다. 하나도 고르지 않으면 옅은 글자입니다." />
 <Card of={S.조건_펼침} title="검색 조건 펼침" en="Filters open" desc="패널을 펼치면 제목 옆 개수가 숨고 조건 칸이 모두 보입니다. 결과는 본문 스크롤로 아래에 이어집니다." />
 </Section>

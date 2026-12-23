@@ -1,5 +1,5 @@
 // Blocks/Item Picker: 문서 화면은 ItemPicker.mdx. 다른 화면에서 품목을 골라 넘기는 선택 창(품목 선택, Figma 02 TO-BE 「창 · 팝업 Components」 품목 선택 시안, TD-345)
-// 창을 열면 결과가 먼저 보이게: 자주 거르는 조건은 표 머리 아래 열 필터 줄, 열에 없는 조건은 접는 패널(처음 접힘)
+// 창을 열면 결과가 먼저 보이게: 열에 있는 조건은 표 머리 아래 열 필터 줄, 열에 없는 조건은 접는 패널(처음 접힘)
 // 건 조건은 표 위 칩 줄에 모으고 [모두 해제] 하나로 지움(결과 머리의 [필터 초기화]는 뺌). 고른 개수와 채운 [선택] 하나는 창 아래 줄
 // 열 필터의 걸린 값 = select.js 의 data-ds-filter(첫 값 「전체」가 아니면 .is-applied, DS-ADR-085)
 // 구성 클래스 = .pop-section · .heading-count · .applied-filters · .grid-filter-row · .table_list--scroll-x · .pop-foot__count. 인라인 style 없음
