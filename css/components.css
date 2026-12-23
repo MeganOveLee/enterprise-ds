@@ -1035,30 +1035,18 @@
     cursor: not-allowed;
 }
 .ui-datepicker:has(.ui-datepicker__input:disabled) .ui-datepicker__input { color: var(--color-text-disabled); cursor: not-allowed; }
-.ui-datepicker.ui-datepicker:has(.ui-datepicker__input[readonly]) {   /* 밑줄 + 자물쇠, hover · 클릭 강조 없음 (DS-ADR-100). 채운 칸(--filled)보다 앞서도록 클래스 두 번 */
-    background-color: transparent;
-    border-color: transparent transparent var(--color-border-base);
-    border-radius: 0;
+.ui-datepicker:has(.ui-datepicker__input[readonly]) {   /* 상자 그대로 회색 바탕 · 연한 테두리, hover · 클릭 강조 없음 (DS-ADR-105) */
+    background-color: var(--color-bg-readonly);
+    border-color: var(--color-border-base);
     box-shadow: none;
 }
-.ui-datepicker:has(.ui-datepicker__input[readonly])::after {   /* 자물쇠: UI Kit Icons › lock */
-    content: "";
-    flex: none;
-    align-self: center;
-    width: 16px;
-    height: 16px;
-    margin-left: calc(var(--spacing-8) + var(--spacing-12));   /* 폭을 내용에 맞추는 자리에서 편집 칸과 같은 폭 */
-    background-color: var(--color-icon-base);
-    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black'><path fill-rule='evenodd' d='M10 2C10.9946 2 11.9481 2.39537 12.6514 3.09863C13.3546 3.80189 13.75 4.75544 13.75 5.75V7.75C15.1307 7.75 16.25 8.86929 16.25 10.25V15.5C16.25 16.8807 15.1307 18 13.75 18H6.25C4.86929 18 3.75 16.8807 3.75 15.5V10.25C3.75 8.86929 4.86929 7.75 6.25 7.75V5.75C6.25 4.75544 6.64537 3.80189 7.34863 3.09863C8.05189 2.39537 9.00544 2 10 2ZM6.25 9.25C5.69772 9.25 5.25 9.69772 5.25 10.25V15.5C5.25 16.0523 5.69772 16.5 6.25 16.5H13.75C14.3023 16.5 14.75 16.0523 14.75 15.5V10.25C14.75 9.69772 14.3023 9.25 13.75 9.25H6.25ZM10 3.5C9.40326 3.5 8.83114 3.73722 8.40918 4.15918C7.98722 4.58114 7.75 5.15326 7.75 5.75V7.75H12.25V5.75C12.25 5.15326 12.0128 4.58114 11.5908 4.15918C11.1689 3.73722 10.5967 3.5 10 3.5Z'/></svg>") center / contain no-repeat;
-            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black'><path fill-rule='evenodd' d='M10 2C10.9946 2 11.9481 2.39537 12.6514 3.09863C13.3546 3.80189 13.75 4.75544 13.75 5.75V7.75C15.1307 7.75 16.25 8.86929 16.25 10.25V15.5C16.25 16.8807 15.1307 18 13.75 18H6.25C4.86929 18 3.75 16.8807 3.75 15.5V10.25C3.75 8.86929 4.86929 7.75 6.25 7.75V5.75C6.25 4.75544 6.64537 3.80189 7.34863 3.09863C8.05189 2.39537 9.00544 2 10 2ZM6.25 9.25C5.69772 9.25 5.25 9.69772 5.25 10.25V15.5C5.25 16.0523 5.69772 16.5 6.25 16.5H13.75C14.3023 16.5 14.75 16.0523 14.75 15.5V10.25C14.75 9.69772 14.3023 9.25 13.75 9.25H6.25ZM10 3.5C9.40326 3.5 8.83114 3.73722 8.40918 4.15918C7.98722 4.58114 7.75 5.15326 7.75 5.75V7.75H12.25V5.75C12.25 5.15326 12.0128 4.58114 11.5908 4.15918C11.1689 3.73722 10.5967 3.5 10 3.5Z'/></svg>") center / contain no-repeat;
-}
-.ui-datepicker:has(.ui-datepicker__input[readonly]) .ui-datepicker__input { color: var(--color-text-base); padding-left: 0; cursor: default; }
+.ui-datepicker:has(.ui-datepicker__input[readonly]) .ui-datepicker__input { color: var(--color-text-base); cursor: default; }
 .ui-datepicker:has(.ui-datepicker__input[readonly]:focus-visible) { box-shadow: 0 0 0 3px var(--color-focus-ring); }   /* 키보드 포커스만 링 */
-/* 비활성에서도 아이콘 칸은 회색 칸 그대로: Figma Date Field Disabled. 흐린 아이콘 + 칸 오른쪽 선 border-disabled
- * 읽기 전용 = 달력 아이콘 칸을 빼고 자물쇠만 (DS-ADR-100) */
+/* 비활성 · 읽기 전용에서도 아이콘 칸은 회색 칸 그대로: Figma Date Field Disabled · Readonly. 구: 칸 바탕을 지워 필드 바탕과 같았음
+ * 비활성 = 흐린 아이콘 + 칸 오른쪽 선 border-disabled · 읽기 전용 = 진한 아이콘(값과 같은 세기) */
 .ui-datepicker__icon:disabled { color: var(--color-icon-disabled); cursor: not-allowed; }
 .ui-datepicker:has(.ui-datepicker__input:disabled) .ui-datepicker__icon { border-right-color: var(--color-border-disabled); }
-.ui-datepicker:has(.ui-datepicker__input[readonly]) .ui-datepicker__icon { display: none; }
+.ui-datepicker:has(.ui-datepicker__input[readonly]) .ui-datepicker__icon { background: var(--color-bg-subtle); color: var(--color-icon-base); cursor: default; }
 
 .ui-datepicker-range {
     display: inline-flex;
@@ -1930,34 +1918,30 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 }
 /* === 인풋 상태 디자인 ===
  * 입력칸(편집 가능) = 흰 바탕 + border-input + hover/focus 반응 → '여기 입력'
- * 읽기 전용 값(.ff-readonly) = 아래선 border-base + 자물쇠 + text-base, hover 반응 없음 → '편집 불가' (DS-ADR-100) */
-/* 폼 틀 밖(표 칸 · 속성 줄)의 읽기 전용 값도 같은 모양: 읽기 전용 입력칸(.input[readonly])과 같은 값
+ * 읽기 전용 값(.ff-readonly) = bg-readonly 바탕 + border-base 실선 + text-base, hover 반응 없음 → '편집 불가' (DS-ADR-105) */
+/* 폼 틀 밖(표 칸 · 속성 줄)의 읽기 전용 값도 같은 상자: 읽기 전용 입력칸(.input[readonly])과 같은 값
  *   <span class="ff-readonly">제품 A</span> */
 .ff-readonly {
-    display: flex; align-items: center; gap: var(--spacing-8);
+    display: flex; align-items: center;
     width: 100%; min-height: var(--size-input); box-sizing: border-box;
-    border-bottom: var(--border-width-sm) solid var(--color-border-base);
-    color: var(--color-text-base); font-size: var(--body-sm); word-break: break-all;
-    cursor: default;
-}
-.ff-readonly:not(.ff-multiline)::after {   /* 자물쇠: UI Kit Icons › lock */
-    content: "";
-    flex: none;
-    width: 16px;
-    height: 16px;
-    margin-left: auto;
-    background-color: var(--color-icon-base);
-    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black'><path fill-rule='evenodd' d='M10 2C10.9946 2 11.9481 2.39537 12.6514 3.09863C13.3546 3.80189 13.75 4.75544 13.75 5.75V7.75C15.1307 7.75 16.25 8.86929 16.25 10.25V15.5C16.25 16.8807 15.1307 18 13.75 18H6.25C4.86929 18 3.75 16.8807 3.75 15.5V10.25C3.75 8.86929 4.86929 7.75 6.25 7.75V5.75C6.25 4.75544 6.64537 3.80189 7.34863 3.09863C8.05189 2.39537 9.00544 2 10 2ZM6.25 9.25C5.69772 9.25 5.25 9.69772 5.25 10.25V15.5C5.25 16.0523 5.69772 16.5 6.25 16.5H13.75C14.3023 16.5 14.75 16.0523 14.75 15.5V10.25C14.75 9.69772 14.3023 9.25 13.75 9.25H6.25ZM10 3.5C9.40326 3.5 8.83114 3.73722 8.40918 4.15918C7.98722 4.58114 7.75 5.15326 7.75 5.75V7.75H12.25V5.75C12.25 5.15326 12.0128 4.58114 11.5908 4.15918C11.1689 3.73722 10.5967 3.5 10 3.5Z'/></svg>") center / contain no-repeat;
-            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black'><path fill-rule='evenodd' d='M10 2C10.9946 2 11.9481 2.39537 12.6514 3.09863C13.3546 3.80189 13.75 4.75544 13.75 5.75V7.75C15.1307 7.75 16.25 8.86929 16.25 10.25V15.5C16.25 16.8807 15.1307 18 13.75 18H6.25C4.86929 18 3.75 16.8807 3.75 15.5V10.25C3.75 8.86929 4.86929 7.75 6.25 7.75V5.75C6.25 4.75544 6.64537 3.80189 7.34863 3.09863C8.05189 2.39537 9.00544 2 10 2ZM6.25 9.25C5.69772 9.25 5.25 9.69772 5.25 10.25V15.5C5.25 16.0523 5.69772 16.5 6.25 16.5H13.75C14.3023 16.5 14.75 16.0523 14.75 15.5V10.25C14.75 9.69772 14.3023 9.25 13.75 9.25H6.25ZM10 3.5C9.40326 3.5 8.83114 3.73722 8.40918 4.15918C7.98722 4.58114 7.75 5.15326 7.75 5.75V7.75H12.25V5.75C12.25 5.15326 12.0128 4.58114 11.5908 4.15918C11.1689 3.73722 10.5967 3.5 10 3.5Z'/></svg>") center / contain no-repeat;
-}
-/* 여러 줄 값은 회색 상자 (DS-ADR-017) */
-.ff-readonly.ff-multiline {
-    display: block; white-space: pre-wrap; min-height: 56px; padding: 8px 10px; line-height: 1.5;
+    padding: 0 var(--spacing-8);
     border: var(--border-width-sm) solid var(--color-border-base);
     border-radius: var(--radius-input);
     background-color: var(--color-bg-readonly);
-    color: var(--color-text-muted);
+    color: var(--color-text-base); font-size: var(--body-sm); word-break: break-all;
+    cursor: default;
 }
+.form-grid-2 .ff-readonly {
+    display: flex; align-items: center;
+    width: 100%; min-height: var(--size-input); box-sizing: border-box;
+    background-color: var(--color-bg-readonly);
+    border: 1px solid var(--color-border-base);
+    border-radius: var(--radius-input);   /* 입력칸 = 2px, 이전 버전 기준 (DS-ADR-019) · 역할 토큰 (DS-ADR-020) */
+    padding: 0 10px;
+    color: var(--color-text-base); font-size: var(--body-sm); word-break: break-all;
+    cursor: default;
+}
+.form-grid-2 .ff-readonly.ff-multiline { display: block; white-space: pre-wrap; min-height: 56px; padding: 8px 10px; line-height: 1.5; }
 /* 상세 첨부파일: 파일 카드(아이콘+이름). ※ detailDoc 의 <style>은 탭 로더가 head로 떨궈 무시되므로 공용에 둠 */
 .pop .pro_table .ff-readonly a { color: var(--color-text-info); text-decoration: underline; }
 .pop .pro_table .ff-field .td.ff-files { padding: 4px 0; }
@@ -2507,7 +2491,7 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
 .grid-table tbody tr:nth-child(even) td { background: var(--color-bg-row-alt); }
 .grid-table--edit tbody tr:nth-child(even) td { background: var(--color-bg-grid-edit-alt); }   /* 편집 표 짝수 줄. 올림 · 선택 규칙보다 앞에 둠: 뒤에 두면 짝수 줄에서 올림 · 선택 바탕을 덮음 (DS-ADR-071) */
 /* 앞 열 .is-lead(No. · 체크 열): 얼룩 없이 흰 바탕, 올린 줄 · 고른 줄 바탕은 따름(줄이 한 덩어리로 읽히게, DS-ADR-091).
- *   마지막 앞 열에 .is-lead-end: 옅은 머리 표에서 오른쪽 두 줄 선 */
+ *   마지막 앞 열에 .is-lead-end: 옅은 머리 표에서 오른쪽 두 줄 선. 흰 앞 열과 얼룩 줄이 만나는 경계를 가른다(다른 열 뒤에는 쓰지 않음) */
 .grid-table tbody tr td.is-lead { background: var(--color-bg-base); }
 .grid-table tbody tr:hover td { background: var(--color-bg-grid-row-hover); }
 .grid-table tbody :is(tr.is-selected, tr[aria-selected="true"]) td { background: var(--color-bg-grid-row-selected); }
@@ -2634,34 +2618,19 @@ body.dark-mode .select,
     color: var(--color-text-disabled);
     cursor: not-allowed;
 }
-/* readonly (DS-ADR-100): 한 줄 칸 = 아래선 + 자물쇠(값 글자는 본문색) · 여러 줄 칸 = 회색 상자. 상세 폼 .ff-readonly 도 같은 규칙
- * 자물쇠 = --color-icon-base 라이트 값(neutral-900): 배경 그림은 변수를 못 써서 값으로
+/* readonly = 회색 박스 하나로: 한 줄 · 여러 줄 · 상세 폼 .ff-readonly 가 같은 모양. 입력칸은 상태가 바뀌어도 상자 모양을 지키고 색만 바꾼다 (DS-ADR-017 · 105)
+ * 옛 방식(한 줄은 테두리·배경 없이 값처럼)은 같은 화면에 모양이 둘이라 폐기. 테두리는 연한 base → 편집 칸(border-input)과 구분
  * hover · 클릭 강조 없음. 키보드 포커스만 링(값 복사하러 들어올 수 있음: WCAG 2.4.7) */
-.input[readonly] {
-    padding-left: 0;
-    padding-right: calc(16px + var(--spacing-8));
-    border-color: transparent transparent var(--color-border-base);
-    border-radius: 0;
-    background-color: transparent;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2314171B'><path fill-rule='evenodd' d='M10 2C10.9946 2 11.9481 2.39537 12.6514 3.09863C13.3546 3.80189 13.75 4.75544 13.75 5.75V7.75C15.1307 7.75 16.25 8.86929 16.25 10.25V15.5C16.25 16.8807 15.1307 18 13.75 18H6.25C4.86929 18 3.75 16.8807 3.75 15.5V10.25C3.75 8.86929 4.86929 7.75 6.25 7.75V5.75C6.25 4.75544 6.64537 3.80189 7.34863 3.09863C8.05189 2.39537 9.00544 2 10 2ZM6.25 9.25C5.69772 9.25 5.25 9.69772 5.25 10.25V15.5C5.25 16.0523 5.69772 16.5 6.25 16.5H13.75C14.3023 16.5 14.75 16.0523 14.75 15.5V10.25C14.75 9.69772 14.3023 9.25 13.75 9.25H6.25ZM10 3.5C9.40326 3.5 8.83114 3.73722 8.40918 4.15918C7.98722 4.58114 7.75 5.15326 7.75 5.75V7.75H12.25V5.75C12.25 5.15326 12.0128 4.58114 11.5908 4.15918C11.1689 3.73722 10.5967 3.5 10 3.5Z'/></svg>");
-    background-repeat: no-repeat;
-    background-position: right center;
-    background-size: 16px 16px;
-    color: var(--color-text-base);
-    cursor: default;
-}
-body.dark-mode .input[readonly] {   /* = --color-icon-base 다크 값(neutral-100) */
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23F2F3F5'><path fill-rule='evenodd' d='M10 2C10.9946 2 11.9481 2.39537 12.6514 3.09863C13.3546 3.80189 13.75 4.75544 13.75 5.75V7.75C15.1307 7.75 16.25 8.86929 16.25 10.25V15.5C16.25 16.8807 15.1307 18 13.75 18H6.25C4.86929 18 3.75 16.8807 3.75 15.5V10.25C3.75 8.86929 4.86929 7.75 6.25 7.75V5.75C6.25 4.75544 6.64537 3.80189 7.34863 3.09863C8.05189 2.39537 9.00544 2 10 2ZM6.25 9.25C5.69772 9.25 5.25 9.69772 5.25 10.25V15.5C5.25 16.0523 5.69772 16.5 6.25 16.5H13.75C14.3023 16.5 14.75 16.0523 14.75 15.5V10.25C14.75 9.69772 14.3023 9.25 13.75 9.25H6.25ZM10 3.5C9.40326 3.5 8.83114 3.73722 8.40918 4.15918C7.98722 4.58114 7.75 5.15326 7.75 5.75V7.75H12.25V5.75C12.25 5.15326 12.0128 4.58114 11.5908 4.15918C11.1689 3.73722 10.5967 3.5 10 3.5Z'/></svg>");
-}
+.input[readonly],
 .textarea[readonly] {
     background-color: var(--color-bg-readonly);
     border-color: var(--color-border-base);
-    color: var(--color-text-muted);
+    color: var(--color-text-base);
     cursor: default;
-    resize: none;
 }
+.textarea[readonly] { resize: none; }
 .input[readonly]:hover,
-.input[readonly]:focus { border-color: transparent transparent var(--color-border-base); box-shadow: none; }
+.input[readonly]:focus,
 .textarea[readonly]:hover,
 .textarea[readonly]:focus { border-color: var(--color-border-base); box-shadow: none; }
 .input[readonly]:focus-visible,
@@ -5688,7 +5657,7 @@ body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleto
 .input.input--filled:disabled,
 .select.select--filled:disabled,
 .textarea.textarea--filled:disabled { background-color: var(--color-bg-disabled); border-bottom-color: var(--color-border-disabled); }
-.input.input--filled[readonly] { background-color: transparent; border-color: transparent transparent var(--color-border-base); border-radius: 0; }
+.input.input--filled[readonly],
 .textarea.textarea--filled[readonly] { background-color: var(--color-bg-readonly); border-bottom-color: var(--color-border-base); }
 /* 채운 칸 상태: 비어 있음 = 옅은 회색 바탕(위) · 입력함 = 흰 바탕 + 아래 선 · 입력 중 = 흰 바탕 + 포커스 선 + 번짐(.input:focus).
  *   입력함: placeholder 가 사라진 칸, 지우기(×)가 보이는 칸(js/clear.js), 첫 옵션(「전체」 · 「-선택-」)이 아닌 값을 고른 셀렉트 */
