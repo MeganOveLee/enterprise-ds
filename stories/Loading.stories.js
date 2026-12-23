@@ -31,6 +31,36 @@ export const 스피너_색 = {
   </div>`,
 };
 
+// 점 로더: 답을 쓰거나 생각하는 동안 글자 앞에 두는 점 세 개. 움직임은 변형 클래스로 고름
+const DOTS = [
+  ['', '옆에서 본 회전', '앞으로 오면 커지고 뒤로 가면 작아집니다.'],
+  ['tilt', '비스듬히 본 회전', '같은 회전을 조금 위에서 봅니다.'],
+  ['wave', '물결', '한 줄로 서서 차례로 떠오릅니다.'],
+  ['pulse', '크기 물결', '한 줄로 서서 차례로 커집니다.'],
+  ['stream', '흐름', '왼쪽에서 나타나 오른쪽으로 사라집니다.'],
+  ['turn', '한 줄 돌기', '한 줄로 서서 반 바퀴씩 돕니다.'],
+];
+const dots = (kind = '', size = '') =>
+  `<span class="dots-loader${kind ? ' dots-loader--' + kind : ''}${size ? ' dots-loader--' + size : ''}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+const dotsLine = (kind, text = '답변 쓰는 중') => `<span class="loading loading--inline" role="status">${dots(kind, 'sm')}<span class="loading__text">${text}</span></span>`;
+export const 점_로더 = {
+  render: () => `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:760px">
+    ${DOTS.map(([k, name, how]) => `<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;border:1px solid var(--color-border-base);border-radius:var(--radius-card)">
+      ${dots(k, 'lg')}
+      ${dotsLine(k)}
+      <span style="font-size:var(--body-sm);text-align:center"><b>${name}</b><br><code>${k ? '.dots-loader--' + k : '.dots-loader'}</code><br><span class="sb-note">${how}</span></span></div>`).join('')}
+  </div>`,
+};
+export const 점_로더_고르기 = {
+  argTypes: {
+    motion: { name: '움직임', control: 'select', options: DOTS.map((d) => d[1]), description: '점 세 개의 움직임 `.dots-loader--*`' },
+    size: { name: '크기', control: 'inline-radio', options: ['sm', '기본', 'lg'], description: '`.dots-loader--sm` 16 · 기본 24 · `.dots-loader--lg` 40' },
+    text: { name: '글자', control: 'text', description: '옆에 두는 안내 글자' },
+  },
+  args: { motion: '옆에서 본 회전', size: 'sm', text: '답변 쓰는 중' },
+  render: (a) => `<span class="loading loading--inline" role="status">${dots(DOTS.find((d) => d[1] === a.motion)[0], a.size === '기본' ? '' : a.size)}<span class="loading__text">${a.text}</span></span>`,
+};
+
 export const 구성_3단계 = {
   render: () => `<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px">
     <div class="loading" role="status">${spin()}<span class="sr-only">불러오는 중</span></div>
