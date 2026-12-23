@@ -425,6 +425,9 @@
   --color-icon-disabled: var(--neutral-400);
   --color-icon-inverse: var(--white);
   --color-icon-brand: var(--brand-500);
+  --color-dots-1: var(--brand-500);           /* 점 로더 세 색 점: 첫째 점. 브랜드가 셋을 함께 덮을 수 있음 (DS-ADR-106) */
+  --color-dots-2: var(--brand-400);           /* 둘째 점 */
+  --color-dots-3: var(--brand-300);           /* 셋째 점 */
 
   /* 포커스 링 · 색 면 위 전경 · 즐겨찾기 (DS-ADR-004)
    * focus-ring: 포커스 보더(--color-border-focus) 바깥 3px 번짐. 라이트 = 브랜드 500 22%, 다크 = 400 35%(아래 다크 블록: 22%는 다크 바탕 위 1.2:1로 거의 안 보임)
@@ -796,6 +799,9 @@ body.dark-mode,
   --color-icon-disabled: var(--neutral-600);
   --color-icon-inverse: var(--neutral-900);
   --color-icon-brand: var(--brand-400);
+  --color-dots-1: var(--brand-400);
+  --color-dots-2: var(--brand-300);
+  --color-dots-3: var(--brand-200);
   --color-icon-link-visited: var(--neutral-500);
   --color-icon-danger: var(--red-400);
   --color-scrollbar-thumb: var(--neutral-500);

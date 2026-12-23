@@ -39,6 +39,8 @@ const DOTS = [
   ['pulse', '크기 물결', '한 줄로 서서 차례로 커집니다.'],
   ['stream', '흐름', '왼쪽에서 나타나 오른쪽으로 사라집니다.'],
   ['turn', '한 줄 돌기', '한 줄로 서서 반 바퀴씩 돕니다.'],
+  ['flip', '번갈아 돌기', '시계 방향으로 반 바퀴, 안쪽으로 반 바퀴 돕니다. 점마다 색이 다릅니다.'],
+  ['slide', '자리 옮기기', '왼쪽에서 나와 한 칸씩 옮기고 오른쪽에서 사라집니다. 점마다 색이 다릅니다.'],
 ];
 const dots = (kind = '', size = '') =>
   `<span class="dots-loader${kind ? ' dots-loader--' + kind : ''}${size ? ' dots-loader--' + size : ''}" aria-hidden="true"><i></i><i></i><i></i></span>`;
@@ -57,7 +59,7 @@ export const 점_로더_고르기 = {
     size: { name: '크기', control: 'inline-radio', options: ['sm', '기본', 'lg'], description: '`.dots-loader--sm` 16 · 기본 24 · `.dots-loader--lg` 40' },
     text: { name: '글자', control: 'text', description: '옆에 두는 안내 글자' },
   },
-  args: { motion: '옆에서 본 회전', size: 'sm', text: '답변 쓰는 중' },
+  args: { motion: '번갈아 돌기', size: 'sm', text: '답변 쓰는 중' },
   render: (a) => `<span class="loading loading--inline" role="status">${dots(DOTS.find((d) => d[1] === a.motion)[0], a.size === '기본' ? '' : a.size)}<span class="loading__text">${a.text}</span></span>`,
 };
 

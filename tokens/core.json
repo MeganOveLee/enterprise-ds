@@ -1329,6 +1329,18 @@
   "color-icon-brand": {
     "$value": "{brand-500}"
   },
+  "color-dots-1": {
+    "$value": "{brand-500}",
+    "$description": "점 로더 세 색 점: 첫째 점. 브랜드가 셋을 함께 덮을 수 있음 (DS-ADR-106)"
+  },
+  "color-dots-2": {
+    "$value": "{brand-400}",
+    "$description": "둘째 점"
+  },
+  "color-dots-3": {
+    "$value": "{brand-300}",
+    "$description": "셋째 점"
+  },
   "color-focus-ring": {
     "$value": "color-mix(in srgb, {brand-500} 22%, transparent)",
     "$extensions": {

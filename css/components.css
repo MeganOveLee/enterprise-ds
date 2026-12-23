@@ -4426,6 +4426,9 @@ input.onKeySearch2 { display: block; flex: 1 1 auto; min-width: 0; }
  *   --pulse  = 크기 물결: 한 줄로 서서 차례로 커짐
  *   --stream = 흐름: 왼쪽에서 나타나 가운데에서 커졌다가 오른쪽으로 사라짐
  *   --turn   = 한 줄 돌기: 한 줄로 서서 반 바퀴씩 돎
+ *   --flip   = 번갈아 돌기: 시계 방향으로 반 바퀴, 이어서 화면 안쪽으로 반 바퀴. 점마다 색이 다름
+ *   --slide  = 자리 옮기기: 왼쪽에서 커지며 나와 한 칸씩 오른쪽으로 옮기고 끝에서 작아지며 사라짐. 점마다 색이 다름
+ * 세 색 점(--flip · --slide)의 색은 --color-dots-1 ~ 3 (DS-ADR-106)
  * 크기: --sm 16(글자 행) · 기본 24 · --lg 40
  * 점마다 한 바퀴의 1/3씩 늦게 출발: 음수 지연이라 처음부터 자리를 잡고 나옴
  * 마크업: <span class="dots-loader dots-loader--sm" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -4504,7 +4507,63 @@ input.onKeySearch2 { display: block; flex: 1 1 auto; min-width: 0; }
     50%  { transform: rotate(180deg); animation-timing-function: cubic-bezier(.36, .6, .31, 1); }
     100% { transform: rotate(360deg); }
 }
+
+/* 세 색 점 */
+.dots-loader:is(.dots-loader--flip, .dots-loader--slide) { --dots-dot: calc(var(--dots-size) * .27); isolation: isolate; }
+.dots-loader:is(.dots-loader--flip, .dots-loader--slide) > i:nth-child(1) { --dots-color: var(--color-dots-1); }
+.dots-loader:is(.dots-loader--flip, .dots-loader--slide) > i:nth-child(2) { --dots-color: var(--color-dots-2); }
+.dots-loader:is(.dots-loader--flip, .dots-loader--slide) > i:nth-child(3) { --dots-color: var(--color-dots-3); }
+
+.dots-loader--flip { --dots-time: 1.8s; }
+.dots-loader--flip > i {
+    --dots-side: 0;                                      /* -1 왼쪽 · 0 가운데 · 1 오른쪽 */
+    z-index: var(--dots-side);                           /* 안쪽으로 돌 때 오른쪽에서 출발한 점이 앞 */
+    animation:
+        ds-dots-flip var(--dots-time) cubic-bezier(.65, 0, .35, 1) infinite,
+        ds-dots-flip-depth var(--dots-time) infinite;
+}
+.dots-loader--flip > i:nth-child(1) { --dots-side: -1; }
+.dots-loader--flip > i:nth-child(3) { --dots-side: 1; }
+@keyframes ds-dots-flip {
+    0%   { transform: rotate(0) rotateY(0) translateX(calc(var(--dots-r) * var(--dots-side))) rotateY(0); }
+    50%  { transform: rotate(180deg) rotateY(0) translateX(calc(var(--dots-r) * var(--dots-side))) rotateY(0); }
+    100% { transform: rotate(180deg) rotateY(180deg) translateX(calc(var(--dots-r) * var(--dots-side))) rotateY(-180deg); }
+}
+/* 앞으로 온 점은 크게, 안쪽으로 간 점은 작게 */
+@keyframes ds-dots-flip-depth {
+    0%, 50% { scale: 1; animation-timing-function: cubic-bezier(.76, .02, .7, 1); }
+    75%     { scale: calc(1 + var(--dots-side) * .38); animation-timing-function: cubic-bezier(.3, 0, .24, .98); }
+    100%    { scale: 1; }
+}
+
+/* 점 하나를 옮겨 가는 점(::before)과 오른쪽 끝에서 사라지는 점(::after)으로 나눠 그림 */
+.dots-loader--slide { --dots-time: 1.5s; }
+.dots-loader--slide > i { left: 0; background: none; animation: none; }
+.dots-loader--slide > i::before,
+.dots-loader--slide > i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--dots-color);
+    animation: ds-dots-slide var(--dots-time) var(--ease-loop) var(--dots-delay) infinite;
+}
+.dots-loader--slide > i::after { animation-name: ds-dots-slide-out; }
+.dots-loader--slide > i:nth-child(1) { --dots-delay: 0s; }
+@keyframes ds-dots-slide {
+    0%      { transform: scale(0); z-index: 0; }
+    33.3%   { z-index: 0; }
+    33.333% { transform: scale(1); z-index: 1; }
+    66.667% { transform: translateX(var(--dots-r)) scale(1); }
+    100%    { transform: translateX(calc(var(--dots-r) * 2)) scale(1); z-index: 1; }
+}
+@keyframes ds-dots-slide-out {
+    0%, 6.7%  { transform: translateX(calc(var(--dots-r) * 2)) scale(1); opacity: 1; }
+    12%       { opacity: 1; }
+    22%, 100% { transform: translateX(calc(var(--dots-r) * 2)) scale(0); opacity: 0; }
+}
 @media (forced-colors: active) {
+    .dots-loader:is(.dots-loader--flip, .dots-loader--slide) > i:nth-child(n) { --dots-color: CanvasText; }
     .dots-loader { forced-color-adjust: none; --dots-color: CanvasText; --dots-back: GrayText; }
 }
 
@@ -4946,7 +5005,7 @@ body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleto
 @media (prefers-reduced-motion: reduce) {
     .spinner { animation-duration: 2.4s; }   /* 완전히 멈추면 '멈춘 화면'으로 오해: 느리게만 */
     .skeleton-line, .skeleton-title, .skeleton-block { animation: none; }
-    .dots-loader:is(.dots-loader, .dots-loader--wave, .dots-loader--pulse, .dots-loader--stream, .dots-loader--turn) { --dots-time: 5s; }   /* 스피너와 같은 이유로 느리게만 */
+    .dots-loader:is(.dots-loader, .dots-loader--wave, .dots-loader--pulse, .dots-loader--stream, .dots-loader--turn, .dots-loader--flip, .dots-loader--slide) { --dots-time: 5s; }   /* 스피너와 같은 이유로 느리게만 */
     .brand-loader { --brand-loader-duration: 6s; }   /* 스피너와 같은 이유로 멈추지 않고 느리게만 */
 }
 
