@@ -1753,15 +1753,17 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 /* 열 필터 줄 .grid-filter-row (TD-345): 표 머리 바로 아래 줄에 열마다 입력칸 · 선택 상자. 건 칸 = 옅은 브랜드 바탕 · 브랜드 테두리(DS-ADR-085): 입력칸은 .is-applied, 선택 상자는 <select data-ds-filter>
  *   <thead><tr>…머리…</tr><tr class="grid-filter-row"><th></th><th><input class="input" aria-label="부품 번호 필터" placeholder="번호"></th>…</tr></thead>
  * 가로로 넘치는 표 = .table_list--scroll-x(표는 내용 폭, 틀 안 가로 스크롤만) */
-.grid-table thead tr.grid-filter-row th { padding: var(--spacing-8); background: var(--color-bg-base); font-weight: var(--font-weight-regular); }
+.grid-table thead tr.grid-filter-row th { padding: var(--spacing-8); background: var(--color-bg-base); font-weight: var(--font-weight-regular); border-bottom: 1px solid var(--color-border-strong); }   /* 아래선은 얇은 회색: 짙은 머리가 이미 제목과 내용을 가르므로 굵은 선을 되풀이하지 않음. 흰 필터 줄과 흰 첫 줄은 이 선으로 갈림 */
+.grid-table thead tr.grid-filter-row th:not(.is-lead-end) { border-right-color: var(--color-border-grid-column); }   /* 세로선은 내용 칸과 같게(짙은 머리 칸 선 색을 쓰지 않음), 앞 열 끝 두 줄 선은 그대로 */
 .grid-filter-row :is(.input, .select) { width: 100%; min-width: 0; font-size: var(--body-sm); }
 .grid-filter-row .input.is-applied { border-color: var(--color-border-brand); background-color: var(--color-bg-brand-subtle); }   /* 선택 상자는 select.js data-ds-filter 가 .ui-select__trigger.is-applied 로 같은 모양 */
 .table_list--scroll-x > .list { height: auto; overflow-x: auto; overflow-y: hidden; }
 .table_list--scroll-x .grid-table { table-layout: fixed; width: max-content; min-width: 100%; }
 .pick-col--data { width: 132px; }
 
-/* 걸린 조건 줄 .applied-filters (TD-345): 표 위 한 줄. 열 필터 · 조건 패널에서 건 값을 칩으로 모으고 끝에 [모두 해제]
- *   바탕 · 테두리 없이 한 줄(칩만 옅은 브랜드 바탕). 칩 = 「항목: 값」 + 어디서 걸었나(열 · 조건) + 빼기 ×
+/* 걸린 조건 줄 .applied-filters (TD-345 · 352, DS-ADR-106): 표 틀(.table_list) 안 맨 위, 머리 바로 위 흰 줄. 열 필터 · 검색 조건에서 건 값을 칩으로 모으고 끝에 [모두 해제]
+ *   칩 = 브랜드 테두리 + 고른 메뉴와 같은 바탕 · 글자(--color-bg-lnb-active 위 --color-text-lnb-active, 4.5:1 이상). 「항목: 값」 + 어디서 걸었나(열 · 조건) + 빼기 ×
+ *   <div class="table_list">이 줄<div class="list">표</div></div>
  *   <div class="applied-filters" aria-label="걸린 조건"><ul class="applied-filters__list">
  *     <li class="applied-filters__chip">작업현황: 배포됨<span class="applied-filters__src">열</span><button type="button" class="applied-filters__remove" aria-label="작업현황: 배포됨 조건 빼기">×</button></li></ul>
  *     <button type="button" class="btn btn--secondary btn--transparent btn--sm">모두 해제</button></div>
@@ -1776,13 +1778,19 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
     min-height: var(--size-btn);
     padding: 0 var(--spacing-2) 0 var(--spacing-12);
     box-sizing: border-box;
+    border: 1px solid var(--color-border-brand);
     border-radius: var(--radius-chip);
-    background: var(--color-bg-brand-subtle);
+    background: var(--color-bg-lnb-active);
     font-size: var(--body-sm);
     font-weight: var(--font-weight-medium);
-    color: var(--color-text-base);
+    color: var(--color-text-lnb-active);
 }
-.applied-filters__src { font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
+.applied-filters__src { font-weight: var(--font-weight-regular); }
+.applied-filters > .btn--transparent { color: var(--color-text-brand); }
+.table_list > .applied-filters { flex: none; margin: 0; padding: var(--spacing-8) var(--spacing-12); background: var(--color-bg-base); }
+/* 검색 화면은 표 틀에 바탕 · 테두리가 없어 이 줄이 표 상자의 위쪽을 맡음 */
+.searchLayout .table_list > .applied-filters { border: 1px solid var(--color-border-base); border-bottom: 0; border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
+.searchLayout .table_list > .applied-filters:not([hidden]) + .list { border-top-left-radius: 0; border-top-right-radius: 0; }
 .applied-filters__remove {
     display: inline-grid;
     place-items: center;
@@ -1792,7 +1800,7 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
     border: 0;
     border-radius: var(--radius-rounded);
     background: transparent;
-    color: var(--color-icon-base);
+    color: inherit;
     cursor: pointer;
 }
 .applied-filters__remove:hover { background: var(--color-bg-base); }
@@ -2491,8 +2499,9 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
 .grid-table tbody tr:nth-child(even) td { background: var(--color-bg-row-alt); }
 .grid-table--edit tbody tr:nth-child(even) td { background: var(--color-bg-grid-edit-alt); }   /* 편집 표 짝수 줄. 올림 · 선택 규칙보다 앞에 둠: 뒤에 두면 짝수 줄에서 올림 · 선택 바탕을 덮음 (DS-ADR-071) */
 /* 앞 열 .is-lead(No. · 체크 열): 얼룩 없이 흰 바탕, 올린 줄 · 고른 줄 바탕은 따름(줄이 한 덩어리로 읽히게, DS-ADR-091).
- *   마지막 앞 열에 .is-lead-end: 옅은 머리 표에서 오른쪽 두 줄 선. 흰 앞 열과 얼룩 줄이 만나는 경계를 가른다(다른 열 뒤에는 쓰지 않음) */
+ *   마지막 앞 열에 .is-lead-end: 오른쪽 두 줄 선(짙은 머리 · 옅은 머리 모두). 흰 앞 열과 얼룩 줄이 만나는 경계를 가른다(다른 열 뒤에는 쓰지 않음) */
 .grid-table tbody tr td.is-lead { background: var(--color-bg-base); }
+.grid-table :is(th, td).is-lead-end { border-right: 3px double var(--color-border-brand); }
 .grid-table tbody tr:hover td { background: var(--color-bg-grid-row-hover); }
 .grid-table tbody :is(tr.is-selected, tr[aria-selected="true"]) td { background: var(--color-bg-grid-row-selected); }
 .grid-table .checkbox { margin: 0; gap: 0; vertical-align: middle; }   /* 칸 가운데 체크만: 글자 없는 체크박스 */

@@ -281,7 +281,7 @@ export const 바닥_선택_개수 = { parameters: optSrc(PANEL_PICKED), render: 
 
 // ── 머리 두 가지와 앞 열 (DS-ADR-091): 짙은 머리 = 목록 화면의 주 표 · 옅은 머리(.grid-table--light) = 팝업 · 상세 탭 · 폼 안 표 ──
 // 머리 칸 .grid-th: 글자 왼쪽 · 아이콘 오른쪽. 정렬 화살표는 늘 보이고(정렬 안 한 열은 흐리게), 열 메뉴는 머리에 올릴 때만
-// 앞 열 .is-lead(No. · 체크): 얼룩 없이 흰 바탕. 옅은 머리 표는 마지막 앞 열(.is-lead-end) 오른쪽에 브랜드 두 줄 선
+// 앞 열 .is-lead(No. · 체크): 얼룩 없이 흰 바탕. 마지막 앞 열(.is-lead-end) 오른쪽에 브랜드 두 줄 선
 const SORT_IDLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>';
 const MORE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';
 const gth = (t, sort) => '<th class="is-sortable" tabindex="0" title="' + t + '"' + (sort ? ' aria-sort="' + sort + '"' : '') + '><span class="grid-th"><span class="grid-th__label">' + t + '</span><span class="grid-th__icons">' +
