@@ -4417,6 +4417,97 @@ input.onKeySearch2 { display: block; flex: 1 1 auto; min-width: 0; }
     .spinner { forced-color-adjust: none; --spinner-arc: CanvasText; --spinner-track: GrayText; }
 }
 
+/* ── 점 로더 .dots-loader ───────────────────────────────────────────────────
+ * 답을 쓰거나 생각하는 동안 글자 앞에 두는 점 세 개. 진행률을 모를 때만 쓰고, 영역 · 버튼 안은 .spinner
+ * 움직임(하나를 골라 화면 전체에서 같게 씀)
+ *   기본     = 옆에서 본 회전: 세 점이 원을 도는 모습을 옆에서 봄. 앞으로 오면 크고 진하게, 뒤로 가면 작고 옅게
+ *   --tilt   = 비스듬히 본 회전: 같은 회전을 조금 위에서 봄(앞쪽 점이 아래로)
+ *   --wave   = 물결: 한 줄로 서서 차례로 떠오름
+ *   --pulse  = 크기 물결: 한 줄로 서서 차례로 커짐
+ *   --stream = 흐름: 왼쪽에서 나타나 가운데에서 커졌다가 오른쪽으로 사라짐
+ *   --turn   = 한 줄 돌기: 한 줄로 서서 반 바퀴씩 돎
+ * 크기: --sm 16(글자 행) · 기본 24 · --lg 40
+ * 점마다 한 바퀴의 1/3씩 늦게 출발: 음수 지연이라 처음부터 자리를 잡고 나옴
+ * 마크업: <span class="dots-loader dots-loader--sm" aria-hidden="true"><i></i><i></i><i></i></span>
+ */
+.dots-loader {
+    --dots-size: 24px;
+    --dots-time: 1.8s;                                   /* 한 바퀴 */
+    --dots-dot: calc(var(--dots-size) * .3);             /* 점 지름 */
+    --dots-r: calc((var(--dots-size) - var(--dots-dot)) / 2);   /* 가운데에서 점까지 */
+    --dots-color: var(--color-icon-brand);
+    --dots-back: color-mix(in srgb, var(--dots-color) 40%, var(--color-bg-base));   /* 뒤로 간 점 */
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--dots-size);
+    height: var(--dots-size);
+}
+.dots-loader--sm { --dots-size: 16px; }
+.dots-loader--lg { --dots-size: 40px; }
+.dots-loader > i {
+    --dots-delay: 0s;
+    position: absolute;
+    top: calc(50% - var(--dots-dot) / 2);
+    left: calc(50% - var(--dots-dot) / 2);
+    width: var(--dots-dot);
+    height: var(--dots-dot);
+    border-radius: 50%;
+    background: var(--dots-color);
+    /* 좌우 = 사인 곡선으로 왕복, 앞뒤 = 좌우보다 1/4바퀴 어긋난 왕복 */
+    animation:
+        ds-dots-side calc(var(--dots-time) / 2) cubic-bezier(.37, 0, .63, 1) var(--dots-delay) infinite alternate,
+        ds-dots-depth calc(var(--dots-time) / 2) cubic-bezier(.37, 0, .63, 1) calc(var(--dots-delay) - var(--dots-time) / 4) infinite alternate;
+}
+.dots-loader > i:nth-child(2) { --dots-delay: calc(var(--dots-time) / -3); }
+.dots-loader > i:nth-child(3) { --dots-delay: calc(var(--dots-time) / -1.5); }
+@keyframes ds-dots-side  { from { translate: calc(var(--dots-r) * -1) 0; } to { translate: var(--dots-r) 0; } }
+@keyframes ds-dots-depth {
+    from { scale: .55; z-index: 0; background: var(--dots-back); }
+    to   { scale: 1.1; z-index: 2; background: var(--dots-color); }
+}
+
+.dots-loader--tilt > i {
+    animation:
+        ds-dots-side calc(var(--dots-time) / 2) cubic-bezier(.37, 0, .63, 1) var(--dots-delay) infinite alternate,
+        ds-dots-depth calc(var(--dots-time) / 2) cubic-bezier(.37, 0, .63, 1) calc(var(--dots-delay) - var(--dots-time) / 4) infinite alternate,
+        ds-dots-tilt calc(var(--dots-time) / 2) cubic-bezier(.37, 0, .63, 1) calc(var(--dots-delay) - var(--dots-time) / 4) infinite alternate;
+}
+@keyframes ds-dots-tilt { from { transform: translateY(calc(var(--dots-r) * -.55)); } to { transform: translateY(calc(var(--dots-r) * .4)); } }
+
+/* 한 줄로 서는 셋: 점 자리는 왼쪽 · 가운데 · 오른쪽에 고정 */
+.dots-loader:is(.dots-loader--wave, .dots-loader--pulse, .dots-loader--turn) { --dots-dot: calc(var(--dots-size) * .25); }
+.dots-loader:is(.dots-loader--wave, .dots-loader--pulse, .dots-loader--turn) > i:nth-child(1) { translate: calc(var(--dots-r) * -1) 0; }
+.dots-loader:is(.dots-loader--wave, .dots-loader--pulse, .dots-loader--turn) > i:nth-child(3) { translate: var(--dots-r) 0; }
+.dots-loader--wave  { --dots-time: 1.2s; }
+.dots-loader--wave > i  { --dots-delay: 0s; animation: ds-dots-wave var(--dots-time) var(--ease-loop) var(--dots-delay) infinite both; }
+.dots-loader--pulse { --dots-time: 1.4s; }
+.dots-loader--pulse > i { --dots-delay: 0s; animation: ds-dots-pulse var(--dots-time) var(--ease-loop) var(--dots-delay) infinite both; }
+.dots-loader:is(.dots-loader--wave, .dots-loader--pulse) > i:nth-child(1) { --dots-delay: -.32s; }
+.dots-loader:is(.dots-loader--wave, .dots-loader--pulse) > i:nth-child(2) { --dots-delay: -.16s; }
+.dots-loader:is(.dots-loader--wave, .dots-loader--pulse) > i:nth-child(3) { --dots-delay: 0s; }
+@keyframes ds-dots-wave  { 0%, 60%, 100% { transform: translateY(20%); background: var(--dots-back); } 30% { transform: translateY(-80%); background: var(--dots-color); } }
+@keyframes ds-dots-pulse { 0%, 70%, 100% { scale: .55; background: var(--dots-back); } 35% { scale: 1.15; background: var(--dots-color); } }
+
+.dots-loader--stream { --dots-time: 1.5s; --dots-dot: calc(var(--dots-size) * .34); }
+.dots-loader--stream > i { animation: ds-dots-stream var(--dots-time) linear var(--dots-delay) infinite both; }
+@keyframes ds-dots-stream {
+    0%   { translate: calc(var(--dots-r) * -1.2) 0; scale: 0; background: var(--dots-back); }
+    50%  { translate: 0 0; scale: 1; background: var(--dots-color); }
+    100% { translate: calc(var(--dots-r) * 1.2) 0; scale: 0; background: var(--dots-back); }
+}
+
+.dots-loader--turn { --dots-time: 1s; animation: ds-dots-turn var(--dots-time) infinite; }
+.dots-loader--turn > i { animation: none; }
+@keyframes ds-dots-turn {
+    0%   { transform: rotate(0); animation-timing-function: cubic-bezier(.36, .6, .31, 1); }
+    50%  { transform: rotate(180deg); animation-timing-function: cubic-bezier(.36, .6, .31, 1); }
+    100% { transform: rotate(360deg); }
+}
+@media (forced-colors: active) {
+    .dots-loader { forced-color-adjust: none; --dots-color: CanvasText; --dots-back: GrayText; }
+}
+
 /* ── 로딩 묶음 .loading ─────────────────────────────────────────────────────
  * 구성 3단계(D-1 Loading Composition): 스피너만 / + 문구(.loading__text) / + 문구 + 취소(.loading__actions)
  * 덮개 .loading--overlay: 영역(그리드 · 팝업 본문) 위를 덮어 조작을 막는다. 부모에 position:relative 필요
@@ -4855,6 +4946,7 @@ body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleto
 @media (prefers-reduced-motion: reduce) {
     .spinner { animation-duration: 2.4s; }   /* 완전히 멈추면 '멈춘 화면'으로 오해: 느리게만 */
     .skeleton-line, .skeleton-title, .skeleton-block { animation: none; }
+    .dots-loader:is(.dots-loader, .dots-loader--wave, .dots-loader--pulse, .dots-loader--stream, .dots-loader--turn) { --dots-time: 5s; }   /* 스피너와 같은 이유로 느리게만 */
     .brand-loader { --brand-loader-duration: 6s; }   /* 스피너와 같은 이유로 멈추지 않고 느리게만 */
 }
 
