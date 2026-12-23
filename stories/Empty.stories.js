@@ -17,7 +17,8 @@ const empty = ({ type, title, desc, actions = '', code = '', mod = '' }) =>
 const frame = (inner, w = '520px') => `<div style="max-width:${w};border:1px solid var(--color-border-base);border-radius:var(--radius-card)">${inner}</div>`;
 
 export default {
-  title: 'Feedback/Empty',
+  title: '공통/Feedback/Empty',
+  id: 'feedback-empty',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Empty.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

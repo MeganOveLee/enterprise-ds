@@ -2,7 +2,8 @@
 import { mount } from './_foundation.js';
 
 export default {
-  title: 'Foundation/Shadow',
+  title: '공통/Foundation/Shadow',
+  id: 'foundation-shadow',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Shadow.mdx
 };
 const css = (lines) => ({ docs: { source: { language: 'css', code: lines.join('\n') } } });

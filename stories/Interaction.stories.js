@@ -7,7 +7,8 @@ import { doDont } from './_dodont.js';
 const html = (code) => ({ docs: { source: { language: 'html', code } } });
 
 export default {
-  title: 'Foundation/Interaction',
+  title: '공통/Foundation/Interaction',
+  id: 'foundation-interaction',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Interaction.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

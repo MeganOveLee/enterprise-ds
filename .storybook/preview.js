@@ -38,8 +38,9 @@ export default {
   decorators: [withTheme],
   parameters: {
     layout: 'fullscreen',
-    // 왼쪽 메뉴 순서: 문서(소개 · 시작하기) → 화면 → 조합(Blocks) → 컴포넌트 분류 → 기본 요소(Foundation, 맨 아래). 「디자인이 먼저, 토큰은 밑」
-    options: { storySort: { order: ['소개', '시작하기', 'Screens', ['PLM 화면', '*'], 'Blocks', ['SearchForm', 'BomCompare', 'ApprovalLine', '*'], 'Form', ['고르는 법', '*'], 'Navigation', 'Overlay', 'Data Display', 'Feedback', ['고르는 법', '*'], 'Foundation', ['Color', 'Typography', 'Spacing · Radius · Size', 'Shadow', 'Motion', 'Interaction', 'State']] } },
+    // 왼쪽 메뉴 순서: 문서(소개 · 시작하기) → 공통 → 제품(PLM 웹 · Windchill). 공통 안은 조합(Blocks) → 컴포넌트 분류 → 기본 요소(Foundation, 맨 아래)
+    // 공통 = 두 제품 이상이 쓰는 부품, 브랜드를 바꿔 봄. 제품 = 그 제품의 화면과 전용 부품, 브랜드는 스토리 파일 globals 로 고정
+    options: { storySort: { order: ['소개', '시작하기', '공통', ['Blocks', ['SearchForm', 'BomCompare', 'ApprovalLine', '*'], 'Form', ['고르는 법', '*'], 'Navigation', 'Overlay', 'Data Display', 'Feedback', ['고르는 법', '*'], 'Foundation', ['Color', 'Typography', 'Spacing · Radius · Size', 'Shadow', 'Motion', 'Interaction', 'State']], 'PLM 웹', ['PLM 화면', '*'], 'Windchill'] } },
     controls: { expanded: true },
     a11y: { test: 'todo' },
   },

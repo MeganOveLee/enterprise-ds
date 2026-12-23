@@ -10,7 +10,8 @@ const opt = ({ checked, disabled }) => (checked ? ' checked' : '') + (disabled ?
 const html = (lines) => ({ controls: { disable: true }, docs: { source: { language: 'html', code: lines.join('\n') } } });
 
 export default {
-  title: 'Form/Selection Controls',
+  title: '공통/Form/Selection Controls',
+  id: 'form-selection-controls',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Selection.mdx
   argTypes: {
     label: { control: 'text', description: '글자' },

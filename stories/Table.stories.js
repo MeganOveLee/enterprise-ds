@@ -32,7 +32,8 @@ const wrap = (t, w = '760px') => '<div style="max-width:' + w + '"><div class="t
 const html = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });
 
 export default {
-  title: 'Data Display/Table',
+  title: '공통/Data Display/Table',
+  id: 'data-display-table',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Table.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

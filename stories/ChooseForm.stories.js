@@ -44,7 +44,8 @@ const ROWS = [
 ];
 
 export default {
-  title: 'Form/고르는 법',
+  title: '공통/Form/고르는 법',
+  id: 'form-고르는-법',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 ChooseForm.mdx
   parameters: { controls: { disable: true } },
 };

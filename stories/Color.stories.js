@@ -6,7 +6,8 @@ const css = (lines) => ({ docs: { source: { language: 'css', code: lines.join('\
 const stackTables = (...els) => { const w = document.createElement('div'); w.style.cssText = 'display:grid;gap:16px'; els.forEach((e) => w.appendChild(e)); return w; };
 
 export default {
-  title: 'Foundation/Color',
+  title: '공통/Foundation/Color',
+  id: 'foundation-color',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Color.mdx
 };
 

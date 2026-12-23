@@ -50,7 +50,8 @@ const wire = (html) => {
 const html = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });
 
 export default {
-  title: 'Data Display/Accordion',
+  title: '공통/Data Display/Accordion',
+  id: 'data-display-accordion',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 Accordion.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

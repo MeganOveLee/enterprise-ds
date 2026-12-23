@@ -60,7 +60,8 @@ const CODE = [
 ];
 
 export default {
-  title: 'Overlay/Dropdown Menu',
+  title: '공통/Overlay/Dropdown Menu',
+  id: 'overlay-dropdown-menu',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055). 모바일 앱은 Bottom Sheet
   parameters: { docs: { source: { language: 'html' } } },
 };

@@ -14,7 +14,8 @@ const html = (lines) => ({ controls: { disable: true }, docs: { source: { langua
 const note = (t) => '<span class="sb-note">' + t + '</span>';
 
 export default {
-  title: 'Navigation/Link',
+  title: '공통/Navigation/Link',
+  id: 'navigation-link',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Link.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

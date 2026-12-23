@@ -258,5 +258,3 @@
 .scr-ootb-pop__btns { display: inline-flex; align-items: center; gap: var(--spacing-8); }
 
 /* OOTB 임시 박스(Figma TO-BE가 없는 화면): 껍데기 안 남은 자리를 채우고, 로그인처럼 껍데기가 없을 때는 화면 전체 */
-.scr-ootb-none { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 0; background: var(--color-bg-base); border: var(--border-width-sm) dashed var(--color-border-base); border-radius: var(--radius-card); }
-.scr > .scr-ootb-none { height: 100%; }

@@ -51,7 +51,8 @@ const tabsInit = (el) => { if (window.dsTabsInit) window.dsTabsInit(el); return 
 const live = (html, maxW = '720px') => { const el = document.createElement('div'); el.style.maxWidth = maxW; el.innerHTML = html; return tabsInit(wire(el)); };
 
 export default {
-  title: 'Navigation/Tabs',
+  title: '공통/Navigation/Tabs',
+  id: 'navigation-tabs',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Tabs.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

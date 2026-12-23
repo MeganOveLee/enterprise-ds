@@ -1,6 +1,7 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
 import { PageHead, Section, BrandCard } from './_blocks.js';
 import * as S from './Screens.stories.js';
+import * as W from './Windchill.stories.js';
 import figmaIcon from '../assets/links/figma.svg';
 import githubIcon from '../assets/links/github.svg';
 
@@ -16,7 +17,7 @@ import githubIcon from '../assets/links/github.svg';
 <li><a className="ds-quick__a" href="https://github.com/MeganOveLee/enterprise-ds" target="_blank" rel="noreferrer"><img src={githubIcon} alt="" width="18" height="18" />GitHub ↗</a></li>
 </ul>
 </PageHead>
-<BrandCard of={S.문서_검색} title="문서 검색 화면" brands={[['default', 'Default'], ['ootb', 'OOTB']]} />
+<BrandCard title="제품 화면" brands={[['default', 'PLM 웹', S.문서_검색], ['ootb', 'Windchill', W.홈]]} />
 <dl className="ds-brief ds-box" aria-label="목표 · 결과 · 내 기여">
 <div className="ds-brief__row"><dt>목표</dt><dd><p className="ds-brief__goal">서버 로직은 바꾸지 않고 화면 층(마크업의 클래스 · CSS)만 바꿉니다. 컴포넌트는 한 벌이고, 브랜드마다 토큰 값만 바꿔 디자인을 입힙니다.</p></dd></div>
 <div className="ds-brief__row">
@@ -62,12 +63,13 @@ import githubIcon from '../assets/links/github.svg';
 </table>
 </div>
 </Section>
-<Section title="구성" en="Categories" desc="기본 요소(Foundation)의 토큰 → 컴포넌트 → 블록(Blocks) → 화면(Screens) 순서로 쌓입니다. 각 층은 아래층의 요소만 사용합니다.">
+<Section title="구성" en="Categories" desc="기본 요소(Foundation)의 토큰 → 컴포넌트 → 블록(Blocks) → 제품 화면 순서로 쌓입니다. 각 층은 아래층의 요소만 사용합니다. 제품 화면 아래는 모두 여러 제품이 함께 쓰는 공통 부품입니다.">
 <div className="ds-box">
 <div className="ds-layer">
-<p className="ds-layer__label">화면 예시<span>Screens</span></p>
+<p className="ds-layer__label">제품 화면<span>Products</span></p>
 <div className="ds-cats ds-cats--wide">
-<div className="ds-cat"><h3>Screens<span>화면 예시</span></h3><p>디자인 시스템의 컴포넌트와 토큰으로 구성한 실제 크기(1440 × 900) 업무 화면입니다. 화면 배치만 별도 CSS로 둡니다.</p><ul><li><a href="./?path=/docs/screens-plm-화면--docs" target="_top">PLM 화면</a></li><li><a href="./?path=/docs/screens-drawing-register--docs" target="_top">Drawing Register</a></li></ul></div>
+<div className="ds-cat"><h3>PLM 웹<span>Default 브랜드</span></h3><p>디자인 시스템의 컴포넌트와 토큰으로 구성한 실제 크기(1440 × 900) 업무 화면입니다. 화면 배치만 별도 CSS로 둡니다.</p><ul><li><a href="./?path=/docs/screens-plm-화면--docs" target="_top">PLM 화면</a></li><li><a href="./?path=/docs/screens-drawing-register--docs" target="_top">Drawing Register</a></li></ul></div>
+<div className="ds-cat"><h3>Windchill<span>OOTB 브랜드</span></h3><p>같은 컴포넌트에 OOTB 브랜드를 입혀 Windchill 화면 구성에 맞춘 화면입니다.</p><ul><li><a href="./?path=/docs/windchill-화면--docs" target="_top">Windchill 화면</a></li></ul></div>
 </div>
 </div>
 <p className="ds-layer__arrow">↑ 블록과 컴포넌트를 조합해 화면을 구성합니다</p>
@@ -92,7 +94,7 @@ import githubIcon from '../assets/links/github.svg';
 <div className="ds-layer">
 <p className="ds-layer__label">기본 요소<span>Foundation</span></p>
 <div className="ds-cats ds-cats--wide">
-<div className="ds-cat"><h3>Foundation<span>기본 요소</span></h3><p>모든 컴포넌트가 공통으로 사용하는 색상 · 타이포그래피 · 간격 · 모서리 · 크기 · 그림자 · 움직임 · 인터랙션 · 상태 값을 토큰으로 정의했습니다.</p><ul><li><a href="./?path=/docs/foundation-color--docs" target="_top">Color</a></li><li><a href="./?path=/docs/foundation-typography--docs" target="_top">Typography</a></li><li><a href="./?path=/docs/foundation-spacing-·-radius-·-size--docs" target="_top">Spacing · Radius · Size</a></li><li><a href="./?path=/docs/foundation-shadow--docs" target="_top">Shadow</a></li><li><a href="./?path=/docs/foundation-motion--docs" target="_top">Motion</a></li><li><a href="./?path=/docs/foundation-interaction--docs" target="_top">Interaction</a></li><li><a href="./?path=/docs/foundation-state--docs" target="_top">State</a></li></ul></div>
+<div className="ds-cat"><h3>Foundation<span>기본 요소</span></h3><p>모든 컴포넌트가 공통으로 사용하는 색상 · 타이포그래피 · 간격 · 모서리 · 크기 · 그림자 · 움직임 · 인터랙션 · 상태 값을 토큰으로 정의했습니다.</p><ul><li><a href="./?path=/docs/foundation-color--docs" target="_top">Color</a></li><li><a href="./?path=/docs/foundation-typography--docs" target="_top">Typography</a></li><li><a href="./?path=/docs/foundation-spacing-·-radius-·-size--docs" target="_top">Spacing · Radius · Size</a></li><li><a href="./?path=/docs/foundation-shadow--docs" target="_top">Shadow</a></li><li><a href="./?path=/docs/foundation-motion--docs" target="_top">Motion</a></li><li><a href="./?path=/docs/foundation-interaction--docs" target="_top">Interaction</a></li><li><a href="./?path=/docs/공통-foundation-state--docs" target="_top">State</a></li></ul></div>
 </div>
 </div>
 </div>
