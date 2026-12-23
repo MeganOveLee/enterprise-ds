@@ -1761,6 +1761,15 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 .table_list--scroll-x .grid-table { table-layout: fixed; width: max-content; min-width: 100%; }
 .pick-col--data { width: 132px; }
 
+/* 왼쪽 열 고정 .is-frozen (js/table.js): <table class="grid-table" data-ds-freeze="3"> 의 왼쪽 세 열이 가로로 밀어도 제자리. 붙을 자리(left)는 스크립트가 열 너비를 재서 넣음
+ *   칸 테두리를 함께 붙여 두려고 border-collapse: separate(collapse 는 선이 표에 속해 칸을 따라오지 않음)
+ *   겹침: 고정한 머리 칸 > 머리 > 고정한 내용 칸 > 내용 */
+.grid-table[data-ds-freeze] { border-collapse: separate; border-spacing: 0; }
+.grid-table td.is-frozen { position: sticky; z-index: 1; }
+.table_list .list .grid-table[data-ds-freeze] th { z-index: 2; }
+.table_list .list .grid-table[data-ds-freeze] th.is-frozen { z-index: 3; }
+.table_list .list .grid-table thead tr.grid-filter-row th { top: var(--size-grid-header); }   /* 세로로 밀 때 필터 줄은 머리 바로 아래에 붙음 */
+
 /* 걸린 조건 줄 .applied-filters (TD-345 · 352, DS-ADR-106): 표 틀(.table_list) 안 맨 위, 머리 바로 위 흰 줄. 열 필터 · 검색 조건에서 건 값을 칩으로 모으고 끝에 [모두 해제]
  *   칩 = 브랜드 테두리 + 고른 메뉴와 같은 바탕 · 글자(--color-bg-lnb-active 위 --color-text-lnb-active, 4.5:1 이상). 「항목: 값」 + 어디서 걸었나(열 · 조건) + 빼기 ×
  *   <div class="table_list">이 줄<div class="list">표</div></div>
