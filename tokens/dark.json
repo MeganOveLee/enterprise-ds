@@ -293,6 +293,15 @@
   "color-icon-brand": {
     "$value": "{brand-400}"
   },
+  "color-dots-1": {
+    "$value": "{brand-400}"
+  },
+  "color-dots-2": {
+    "$value": "{brand-300}"
+  },
+  "color-dots-3": {
+    "$value": "{brand-200}"
+  },
   "color-icon-link-visited": {
     "$value": "{neutral-500}"
   },
