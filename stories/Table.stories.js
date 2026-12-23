@@ -301,4 +301,45 @@ const apprTable = (cls) => '<div class="table_list"><div class="list"><table cla
     '<td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td><span class="status-chip' + (r[5][0] ? ' status-chip--' + r[5][0] : '') + '">' + r[5][1] + '</span></td><td class="is-left">' + r[6] + '</td></tr>').join('') +
   '</tbody></table></div></div>';
 export const 머리_짙게_앞_열 = { parameters: optSrc(apprTable('')), render: () => '<div class="sb-field--table">' + apprTable('') + '</div>' };
+// ── 열 필터 · 걸린 조건 · 왼쪽 열 고정 (DS-ADR-104 · 106, js/table.js) ──
+// 필터 = 머리 바로 아래 줄, 데이터 열은 모두 채움. 건 값은 머리 바로 위 칩 줄에 모임. 줄을 거르는 일은 화면 몫이라 예시는 ds-filter-change 를 받아 줄을 숨김
+const PARTS = [
+  ['KR-PT-00130', '브래킷 어셈블리', 'B.2', '승인', '정우진', '2026-11-20', '알루미늄', '120 g', '아노다이징'],
+  ['KR-PT-00131', '하우징 커버', 'A.3', '검토', '송하늘', '2026-11-18', '알루미늄', '127 g', '도금'],
+  ['KR-PT-00140', '가스켓 실', 'A.1', '승인', '임재원', '2026-11-10', '고무', '14 g', '없음'],
+  ['KR-PT-00141', '마운팅 플레이트', 'C.1', '작업', '정우진', '2026-11-02', '강', '340 g', '도금'],
+  ['KR-PT-00150', '샤프트 부싱', 'A.2', '승인', '송하늘', '2026-10-28', '황동', '58 g', '없음'],
+  ['KR-PT-00151', '커넥터 핀', 'A.1', '작업', '임재원', '2026-10-21', '황동', '6 g', '도금'],
+];
+const PCOLS = ['부품 번호', '부품 명', '버전', '작업현황', '등록자', '등록일', '재질', '중량', '표면 처리'];
+const PSELECT = { 버전: 1, 작업현황: 1, 등록자: 1, 재질: 1, '표면 처리': 1 };
+const pval = (r, i) => (i === 3 ? STATUS[r[3]][1] : r[i]);
+const pfilter = (name, i, on) => {
+  if (!PSELECT[name]) return '<input class="input" aria-label="' + name + ' 필터" data-ds-chip="' + name + '" placeholder="' + { '부품 번호': '번호', '부품 명': '이름', 등록일: '날짜', 중량: '중량' }[name] + '">';
+  const opts = [...new Set(PARTS.map((r) => pval(r, i)))].sort();
+  return '<select class="select" data-ds-filter data-ds-chip="' + name + '" aria-label="' + name + ' 필터"><option>전체</option>' + opts.map((o) => '<option' + (on[name] === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+};
+const APPLIED_BAR = '<div class="applied-filters" role="group" aria-label="걸린 조건" hidden><ul class="applied-filters__list"></ul><button type="button" class="btn btn--secondary btn--transparent btn--sm">모두 해제</button></div>';
+const partTable = ({ freeze = 0, filter = false, on = {} } = {}) => '<div class="table_list table_list--scroll-x">' + (filter ? APPLIED_BAR : '') + '<div class="list"' + (freeze ? ' tabindex="0" role="region" aria-label="부품 목록, 가로로 밀어 보기"' : '') + '><table class="grid-table"' + (freeze ? ' data-ds-freeze="' + freeze + '"' : '') + ' aria-label="부품 목록">' +
+  '<colgroup><col class="pick-col--no"><col class="pick-col--check">' + '<col class="pick-col--data">'.repeat(PCOLS.length) + '</colgroup>' +
+  '<thead><tr><th>No.</th><th class="is-lead-end">' + ck('전체 선택') + '</th>' + PCOLS.map((c) => gth(c, c === '등록일' ? 'descending' : '')).join('') + '</tr>' +
+  (filter ? '<tr class="grid-filter-row"><th></th><th class="is-lead-end"></th>' + PCOLS.map((c, i) => '<th>' + pfilter(c, i, on) + '</th>').join('') + '</tr>' : '') + '</thead><tbody>' +
+  PARTS.map((r, i) => '<tr><td class="is-lead">' + (i + 1) + '</td><td class="is-lead is-lead-end">' + ck(r[0] + ' 선택') + '</td>' +
+    r.map((v, c) => '<td>' + (c === 0 ? '<a href="#" class="grid-custom-rows-link">' + v + '</a>' : c === 3 ? chip(v) : v) + '</td>').join('') + '</tr>').join('') +
+  '</tbody></table></div></div>';
+const partDemo = (code) => {
+  const el = document.createElement('div');
+  el.className = 'sb-field--table';
+  el.innerHTML = code;
+  el.addEventListener('ds-filter-change', (e) => {
+    el.querySelectorAll('tbody tr').forEach((tr, n) => {
+      tr.hidden = !e.detail.every((f) => { const i = PCOLS.indexOf(f.name), v = pval(PARTS[n], i); return PSELECT[f.name] ? v === f.value : v.toLowerCase().includes(f.value.toLowerCase()); });
+    });
+  });
+  el.addEventListener('click', (e) => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+  return el;
+};
+const FILTERED = partTable({ filter: true, on: { 작업현황: '승인', '표면 처리': '없음' } }), FROZEN = partTable({ freeze: 3 });
+export const 열_필터와_걸린_조건 = { parameters: optSrc(FILTERED), render: () => partDemo(FILTERED) };
+export const 왼쪽_열_고정 = { parameters: optSrc(FROZEN), render: () => partDemo(FROZEN) };
 export const 머리_옅게_브랜드_선 = { parameters: optSrc(apprTable('grid-table--light')), render: () => '<div class="sb-field--table">' + apprTable('grid-table--light') + '</div>' };
