@@ -1,7 +1,7 @@
 /* 불러오는 순서는 README와 같다: tokens → brands → globals → components */
 import '../css/tokens.css';
 import '../css/brands/default.css';
-import '../css/brands/fluent.css';   // Fluent: 시스템 글꼴이라 글꼴 등록 CSS 없음
+import '../css/brands/assistant.css';   // LLM 어시스턴트: 시스템 글꼴이라 글꼴 등록 CSS 없음
 import '../css/brands/mobility.css';
 import '../css/fonts/nanum-square-neo.css';   // Mobility 본문 글꼴 등록: 브랜드 CSS 옆에 링크 (DS-ADR-052)
 import '../css/brands/ootb.css';
@@ -16,7 +16,7 @@ const withTheme = (Story, ctx) => {
   const { brand, mode } = ctx.globals;
   document.documentElement.classList.toggle('theme-mobility', brand === 'mobility');
   document.documentElement.classList.toggle('theme-ootb', brand === 'ootb');
-  document.documentElement.classList.toggle('theme-fluent', brand === 'fluent');
+  document.documentElement.classList.toggle('theme-assistant', brand === 'assistant');
   document.body.classList.toggle('dark-mode', mode === 'dark');
   const out = Story();
   const wrap = document.createElement('div');
@@ -31,7 +31,7 @@ export default {
   globalTypes: {
     // 도구 막대는 .storybook/manager.js 가 그린다: 기기가 맨 앞, 브랜드 목록은 고른 기기의 브랜드만(DS-ADR-055)
     device: { description: '기기' },   // web = PLM 웹, mobile = 모바일 앱
-    brand: { description: '브랜드' },   // PLM 웹 = default · ootb · fluent, 모바일 앱 = mobility
+    brand: { description: '브랜드' },   // PLM 웹 = default · ootb · assistant, 모바일 앱 = mobility
     mode: { description: '화면 모드 (라이트 / 다크)' },
   },
   initialGlobals: { device: 'web', brand: 'default', mode: 'light' },
