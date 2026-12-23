@@ -30,7 +30,8 @@ const legend = (keys = ['done', 'progress', 'delay', 'plan']) =>
 const box = (h, w = '560px') => '<div style="max-width:' + w + '">' + h + '</div>';
 
 export default {
-  title: 'Feedback/Progress',
+  title: '공통/Feedback/Progress',
+  id: 'feedback-progress',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Progress.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

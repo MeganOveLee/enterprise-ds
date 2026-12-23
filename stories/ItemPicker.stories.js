@@ -77,7 +77,8 @@ const pop = ({ open = false, checked = [] } = {}) => '<div class="pop"><div clas
   '<div class="pop-foot"><span class="pop-foot__count' + (checked.length ? '' : ' is-empty') + '" aria-live="polite">' + checked.length + '개 선택됨</span>' + btn('선택', 'btn--primary btn--filled') + '</div></div>';
 
 export default {
-  title: 'Blocks/Item Picker',
+  title: '공통/Blocks/Item Picker',
+  id: 'blocks-item-picker',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 ItemPicker.mdx
   parameters: { controls: { disable: true }, docs: { source: { language: 'html' } } },
 };

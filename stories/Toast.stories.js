@@ -27,7 +27,8 @@ const stage = (items, h = 260) =>
   '<div class="toast-region" role="status" style="position:absolute;right:16px;bottom:16px">' + items.join('') + '</div></div>';
 
 export default {
-  title: 'Feedback/Toast',
+  title: '공통/Feedback/Toast',
+  id: 'feedback-toast',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Toast.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

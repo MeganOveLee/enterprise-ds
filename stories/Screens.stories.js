@@ -1,5 +1,5 @@
 // Screens: DS 컴포넌트와 토큰으로 구성한 PLM 업무 화면 (실제 크기 1440 × 900, 가상 데이터). 화면 배치만 _screens.css
-// 문서 화면은 Screens.mdx. 도구 막대의 브랜드 · 화면 모드를 그대로 따른다.
+// 문서 화면은 Screens.mdx. 브랜드는 Default로 고정하고 화면 모드는 도구 막대를 따른다.
 // 로그인 = 브랜드 패널 + 폼 / 대시보드 = LNB 레일 + GNB + 카드
 // 목록 = LNB 레일 + LNB 서브 패널(메뉴 · 폴더 트리) + GNB + 검색 폼 + 목록
 // 상세 = LNB 레일 + GNB + 왼쪽 산출물 구조 패널 + 오른쪽 상세(섹션 · 진행률)
@@ -177,9 +177,8 @@ const grid = ({ paging = false, mark = false } = {}) =>
     '<td>' + r[4] + '</td><td>' + r[5] + '</td><td>' + r[6] + '</td><td>' + r[7] + '</td></tr>').join('') +
   '</tbody></table></div>' + (paging ? pager(mark) : '') + '</div>';
 
-const listScreen = ({ paging = false, open = false, mark = false, ootb = false } = {}) => ootb
-  ? ootbWip(['Home', '문서 관리', '문서 검색'], '문서 검색')
-  : '<div style="display:flex;height:100%">' + lnb() + sub() +
+const listScreen = ({ paging = false, open = false, mark = false } = {}) =>
+  '<div style="display:flex;height:100%">' + lnb() + sub() +
   '<div class="main-layout"><div class="main-body"><div class="main-nav-layout"><div class="main-area">' + gnb() +
   '<div class="main-content"><div class="searchLayout"><div class="product">' + searchForm({ open, mark: mark && open }) + grid({ paging, mark: mark && paging }) + '</div></div></div>' +
   '</div></div></div></div></div>';
@@ -412,10 +411,6 @@ const loginScreen = () =>
   '<button type="button" class="btn btn--primary btn--filled btn--lg scr-login__submit">로그인</button>' +   // 예시 화면: 제출 없음
   '</div><p class="scr-login__copy">© 2026 Enterprise PLM · 가상 화면</p></div></main></div>';
 
-// 브랜드가 OOTB이면 Figma OOTB TO-BE 구조로 그린다(분기는 이 파일에만 둠, DS-ADR 기록은 TD-344). 짝이 없는 화면은 기존 구조 그대로
-const isOotb = (ctx) => !!(ctx && ctx.globals && ctx.globals.brand === 'ootb');
-const byBrand = (ctx, plm, ootb) => (isOotb(ctx) ? ootb() : plm());
-
 // 실제 크기로 그린 화면을 칸 너비에 맞게 줄여 보여 준다 (1보다 크게 키우지 않음)
 const frame = (inner) => {
   const el = document.createElement('div');
@@ -472,11 +467,14 @@ const playable = (el, play, trigger, note) => {
 
 
 export default {
-  title: 'Screens/PLM 화면',
+  title: 'PLM 웹/PLM 화면',
+  id: 'screens-plm-화면',   // 메뉴 자리가 바뀌어도 주소는 그대로
+  globals: { brand: 'default' },   // 제품 화면은 브랜드를 고정한다. Windchill 화면은 Windchill.stories.js
+  excludeStories: ['windchill'],
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 Screens.mdx
   parameters: { layout: 'fullscreen' },
   // Default 화면 = 컬러 아이콘 레일(레일에 .lnb--color-icon, DS-ADR-095). OOTB · Mobility 는 단색 아이콘
-  // OOTB 의 어두운 곳은 GNB · 레일 띠뿐이고 서브 패널은 밝다(--color-bg-rail 이 브랜드 토큰이라 클래스를 붙이지 않음). OOTB 전용 화면은 아래 「OOTB 홈」 · 「OOTB 사이드바」
+  // OOTB 의 어두운 곳은 GNB · 레일 띠뿐이고 서브 패널은 밝다(--color-bg-rail 이 브랜드 토큰이라 클래스를 붙이지 않음). OOTB 화면은 아래 windchill 묶음
   decorators: [(story, ctx) => {
     const out = story();
     if (ctx.globals.brand !== 'default') return out;
@@ -555,47 +553,41 @@ export const 상세_머리_상태 = {
   render: () => '<div class="scr-states">' + headStage('보기', headView()) + headStage('편집 중', headEdit()) + headStage('잠김(다른 사람이 수정 중)', headLocked()) + '</div>',
 };
 
-// OOTB: Windchill 화면 설계에는 로그인 화면이 없어서(지금 범위 밖) Default 로그인을 그대로 보이지 않고 안내만 둔다
-const ootbNoLogin = () => '<div class="scr-ootb-none"><div class="empty" role="status"><p class="empty__title">OOTB에는 로그인 화면이 없습니다</p><p class="empty__desc">Windchill에는 지금 로그인 화면이 없어 OOTB 브랜드에는 이 화면을 두지 않습니다. Default 브랜드에서만 보입니다.</p></div></div>';
 export const 로그인 = {
   parameters: src(loginScreen()),
-  render: (args, ctx) => frame(isOotb(ctx) ? ootbNoLogin() : loginScreen()),
+  render: () => frame(loginScreen()),
 };
 
-// OOTB = Figma TOBE-A01 OOTB 홈(아래 OOTB_홈과 같은 화면)
 export const 홈 = {
   parameters: src(homeBody()),
-  render: (args, ctx) => frame(byBrand(ctx, homeScreen, ootbScreen)),
+  render: () => frame(homeScreen()),
 };
 
 export const 문서_검색 = {
   parameters: src(listScreen()),
-  render: (args, ctx) => playable(wireSearchDetail(frame(listScreen({ ootb: isOotb(ctx) }))), playApprove, '선택 일괄 결재', '[선택 일괄 결재]를 누르면 처리 중을 거쳐 「✓ 결재됨」으로 바뀌고, 상태 칩과 방금 바뀐 행이 표시됩니다'),
+  render: () => playable(wireSearchDetail(frame(listScreen())), playApprove, '선택 일괄 결재', '[선택 일괄 결재]를 누르면 처리 중을 거쳐 「✓ 결재됨」으로 바뀌고, 상태 칩과 방금 바뀐 행이 표시됩니다'),
 };
 
 // 목록: 상세 검색을 펼친 모습(Figma 📄 Templates 「문서 검색 · 상세 검색 펼침」과 같은 정지 화면)
 export const 문서_검색_상세_펼침 = {
   parameters: src(listScreen({ open: true })),
-  render: (args, ctx) => wireSearchDetail(frame(listScreen({ open: true, mark: true, ootb: isOotb(ctx) }))),
+  render: () => wireSearchDetail(frame(listScreen({ open: true, mark: true }))),
 };
 
 // 페이지네이션을 둔 문서 검색(위 pager 주석)
 export const 문서_검색_시안_2 = {
   parameters: src(listScreen({ paging: true })),
-  render: (args, ctx) => wireSearchDetail(frame(listScreen({ paging: true, mark: true, ootb: isOotb(ctx) }))),
+  render: () => wireSearchDetail(frame(listScreen({ paging: true, mark: true }))),
 };
 
-// OOTB = Figma TOBE-A03 등록 팝업(제목 줄 · 단계 안내 · 접는 섹션 폼 · 아래 버튼 줄 「뒤로 · 다음 · 마침 · 취소」). 1단계 속성 설정만 그림
 export const 문서_등록 = {
   parameters: src(registerPop()),
-  render: (args, ctx) => byBrand(ctx,
-    () => playable(wireSearchDetail(frame(listScreen() + '<div class="scr-dim"></div><div class="scr-window">' + registerPop() + '</div>')), playSave, '임시 저장', '[임시 저장]을 누르면 처리 중을 거쳐 「✓ 저장됨」으로 바뀝니다'),
-    () => frame(ootbScreen() + '<div class="scr-dim"></div><div class="scr-window scr-window--narrow">' + ootbRegisterPop() + '</div>')),
+  render: () => playable(wireSearchDetail(frame(listScreen() + '<div class="scr-dim"></div><div class="scr-window">' + registerPop() + '</div>')), playSave, '임시 저장', '[임시 저장]을 누르면 처리 중을 거쳐 「✓ 저장됨」으로 바뀝니다'),
 };
 
 export const 프로젝트_상세 = {
   parameters: src(detailBody()),
-  render: (args, ctx) => frame(isOotb(ctx) ? ootbWip(['Home', '프로젝트', '프로젝트 상세'], '프로젝트 상세') : detailScreen()),
+  render: () => frame(detailScreen()),
 };
 
 // ── 설계 변경 요청 편집: 동시 편집 · 저장 충돌 (TD-239, DS-ADR-089) ── 가상 데이터
@@ -646,9 +638,8 @@ const reqBody = (state) =>
   reqBanner(state) + '<div class="right-panel scr-detail">' + reqHead(state) +
   '<p class="section-meta scr-req__meta">' + (state === 'locked' ? '영향 품목 ' + REQS.length + '건' : '영향 품목 ' + REQS.length + '건 · 수정한 행 <b>' + Object.keys(REQ_EDIT).length + '</b> · 저장하면 바뀐 행만 보냅니다') + '</p>' +
   reqTable(state) + '</div>';
-const reqScreen = (state = 'edited', ootb = false) => ootb
-  ? ootbWip(['Home', '설계 변경', '변경 요청'], '변경 요청 편집')
-  : '<div style="display:flex;height:100%">' + lnb('설계 변경') +
+const reqScreen = (state = 'edited') =>
+  '<div style="display:flex;height:100%">' + lnb('설계 변경') +
   '<div class="main-layout"><div class="main-body"><div class="main-nav-layout"><div class="main-area">' + gnb(['Home', '설계 변경', '변경 요청']) +
   '<div class="main-content scr-req-content">' + reqBody(state) + '</div>' +
   '</div></div></div></div>' + (state === 'conflict' ? reqConflict() : '') + '</div>';
@@ -658,10 +649,10 @@ export const 변경요청_편집 = {
   args: { state: 'edited' },
   argTypes: { state: { control: 'inline-radio', options: Object.keys(REQ_STATES), labels: REQ_STATES, description: '동시 편집 상태' } },
   parameters: { docs: { source: { language: 'html', code: reqBody('edited') } } },
-  render: (a, ctx) => frame(reqScreen(a.state, isOotb(ctx))),
+  render: (a) => frame(reqScreen(a.state)),
 };
-export const 변경요청_잠김 = { parameters: src(reqBody('locked')), render: (a, ctx) => frame(reqScreen('locked', isOotb(ctx))) };
-export const 변경요청_충돌 = { parameters: src(reqConflict()), render: (a, ctx) => frame(reqScreen('conflict', isOotb(ctx))) };
+export const 변경요청_잠김 = { parameters: src(reqBody('locked')), render: () => frame(reqScreen('locked')) };
+export const 변경요청_충돌 = { parameters: src(reqConflict()), render: () => frame(reqScreen('conflict')) };
 
 
 // ── OOTB 배치 화면 ── 글자 탭 레일(.main-menu--tabs) · 사이드 패널(.browse-panel) · 표가 쌓인 홈. Figma OOTB TO-BE 홈 · 사이드 패널을 DS 부품으로 다시 그림(가상 데이터)
@@ -724,16 +715,6 @@ const ootbScreen = (open = '') =>
   '<div class="main-layout"><div class="main-body"><div class="main-nav-layout"><div class="main-area">' + ootbGnb() +
   '<div class="main-content scr-ootb__content">' + ootbBody() + '</div></div></div></div></div></div>';
 
-// OOTB 임시 박스: Figma TO-BE가 아직 없는 화면은 Default 구조를 OOTB처럼 보이지 않게 껍데기(GNB · 레일)만 OOTB로 두고 본문에 「작업 중」 박스를 둔다. 설계가 생기면 이 자리를 그 화면으로 바꾼다
-const ootbWip = (crumbs, name) => ootbPage(crumbs, '<div class="scr-ootb-none"><div class="empty" role="status"><p class="empty__title">OOTB 화면 작업 중</p><p class="empty__desc">' + name + ' 화면은 Windchill OOTB 화면 설계(Figma TO-BE)가 아직 없어 임시 박스를 둡니다.</p></div></div>');
-// OOTB 껍데기: 어두운 GNB · 왼쪽 글자 탭 레일 · 현재 위치 줄. 짝이 되는 Figma TO-BE가 없는 화면도 껍데기는 OOTB로 두고 본문만 기존 구조(own = 본문이 자기 배치를 가짐)
-const ootbBar = (crumbs) => '<div class="scr-ootb__bar"><nav class="scr-ootb__crumb" aria-label="현재 위치">' +
-  crumbs.map((c, i) => (i === crumbs.length - 1 ? '<b>' + c + '</b>' : '<span>' + c + '</span><span aria-hidden="true">&gt;</span>')).join('') + '</nav></div>';
-const ootbPage = (crumbs, inner, { cls = '', extra = '', open = '' } = {}) =>
-  '<div class="scr-ootb">' + ootbRail(open) + (open ? '<div class="scr-ootb__side">' + browsePanel() + '</div>' : '') +
-  '<div class="main-layout"><div class="main-body"><div class="main-nav-layout"><div class="main-area">' + ootbGnb() +
-  '<div class="main-content scr-ootb__content ' + cls + '">' + ootbBar(crumbs) + inner + '</div></div></div></div></div>' + extra + '</div>';
-
 // OOTB 등록 팝업(TOBE-A03): 단계 안내는 등록 마법사 부품(.approval-flow--label)을 그대로 쓰고, 띠 · 아래 줄 배치만 화면 클래스(.scr-ootb-pop)
 const ootbRegisterPop = () =>
   '<div class="pop scr-ootb-pop"><div class="top"><div class="top-title-area"><h3>문서 등록</h3></div>' +
@@ -758,13 +739,5 @@ const ootbRegisterPop = () =>
   '<span class="scr-ootb-pop__btns"><button type="button" class="btn btn--secondary btn--outlined" disabled>뒤로</button>' +
   btn('다음', 'btn--secondary btn--outlined') + btn('마침', 'btn--primary btn--filled') + btn('취소', 'btn--secondary btn--transparent') + '</span></div></div>';
 
-// OOTB 홈: 위 GNB(어두운 띠) · 왼쪽 글자 탭 레일 · 탭 상자 안에 표 패널이 쌓임
-export const OOTB_홈 = {
-  parameters: src(ootbBody()),
-  render: () => frame(ootbScreen()),
-};
-// OOTB 사이드바: 레일의 「찾아보기」 탭을 눌러 사이드 패널(상자 탭 · 아이콘 줄 · 바로가기 카드)이 펼쳐진 모습. 패널은 밝은 면
-export const OOTB_사이드바 = {
-  parameters: src(browsePanel()),
-  render: () => frame(ootbScreen('찾아보기')),
-};
+// Windchill 화면 재료: Windchill.stories.js 가 쓴다(이 파일의 스토리로는 싣지 않음)
+export const windchill = { frame, src, screen: ootbScreen, body: ootbBody, side: browsePanel, registerPop: ootbRegisterPop };

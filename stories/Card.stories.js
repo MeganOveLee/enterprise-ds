@@ -34,7 +34,8 @@ const card = ({ title = '결재 업무', count = 2, rows = 5, withMore = true, v
 const box = (h, w = '560px') => '<div style="max-width:' + w + '">' + h + '</div>';
 
 export default {
-  title: 'Data Display/Card',
+  title: '공통/Data Display/Card',
+  id: 'data-display-card',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Card.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

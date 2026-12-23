@@ -18,7 +18,8 @@ const dp = (label, value = '') => '<div class="ui-datepicker"><button type="butt
 const range = (label, a = '', b = '') => '<div class="ui-datepicker-range">' + dp(label + ' 시작', a) + '<span class="ui-datepicker-range__sep">~</span>' + dp(label + ' 끝', b) + '</div>';
 
 export default {
-  title: 'Blocks/Search Form',
+  title: '공통/Blocks/Search Form',
+  id: 'blocks-search-form',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 SearchForm.mdx
   parameters: { controls: { disable: true }, docs: { source: { language: 'html' } } },
 };

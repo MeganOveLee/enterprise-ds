@@ -88,7 +88,8 @@ const body = (inner) => '<div class="main-content"><div class="searchLayout">' +
 
 const W = 1240, H = 600;
 export default {
-  title: 'Blocks/BOM Compare',
+  title: '공통/Blocks/BOM Compare',
+  id: 'blocks-bom-compare',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 BomCompare.mdx
   parameters: { controls: { disable: true }, docs: { source: { language: 'html' } } },
 };

@@ -15,7 +15,8 @@ const html2 = (lines) => ({ controls: { disable: true }, docs: { source: { langu
 const ST = { default: '', error: ' aria-invalid="true"', disabled: ' disabled', readonly: ' readonly' };
 
 export default {
-  title: 'Form/Date Picker',
+  title: '공통/Form/Date Picker',
+  id: 'form-date-picker',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 DatePicker.mdx
   parameters: { docs: { source: { language: 'html' } } },
   decorators: [(story, ctx) => {   // 예시는 한국어 달력으로 연다. 영어 달력 카드만 그대로

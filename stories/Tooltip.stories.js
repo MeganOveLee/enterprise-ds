@@ -20,7 +20,8 @@ const tip = ({ icon = 'down', label = '첨부 받기', text = '첨부 받기', b
 const stage = (inner, h = 120, align = 'end', center = false) => '<div style="display:flex;align-items:' + align + ';gap:8px;min-height:' + h + 'px;padding:8px 24px' + (center ? ';justify-content:center;min-width:300px' : '') + '">' + inner + '</div>';
 
 export default {
-  title: 'Feedback/Tooltip',
+  title: '공통/Feedback/Tooltip',
+  id: 'feedback-tooltip',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 Tooltip.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

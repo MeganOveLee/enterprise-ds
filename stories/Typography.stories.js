@@ -14,7 +14,8 @@ const rows = (items) => mount(items.map(([token, use, style]) => `
   </div>`).join(''));
 
 export default {
-  title: 'Foundation/Typography',
+  title: '공통/Foundation/Typography',
+  id: 'foundation-typography',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Typography.mdx
 };
 const css = (lines) => ({ docs: { source: { language: 'css', code: lines.join('\n') } } });

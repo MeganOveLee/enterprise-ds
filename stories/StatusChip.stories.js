@@ -6,7 +6,8 @@ const chip = (tone, label) => '<span class="status-chip' + (tone ? ' status-chip
 const row = (items) => '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' + items.join('') + '</div>';
 
 export default {
-  title: 'Data Display/Status Chip',
+  title: '공통/Data Display/Status Chip',
+  id: 'data-display-status-chip',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 StatusChip.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

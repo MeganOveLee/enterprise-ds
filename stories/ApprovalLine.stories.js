@@ -169,7 +169,8 @@ const area = (u = 'al') => {
 };
 
 export default {
-  title: 'Blocks/Approval Line',
+  title: '공통/Blocks/Approval Line',
+  id: 'blocks-approval-line',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 ApprovalLine.mdx
   parameters: { controls: { disable: true }, docs: { source: { language: 'html' } } },
 };

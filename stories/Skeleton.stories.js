@@ -5,7 +5,8 @@ const block = (w, h) => `<span class="skeleton-block" aria-hidden="true" style="
 const busy = (inner, style = '') => `<div aria-busy="true" style="${style}"><span class="sr-only">불러오는 중</span>${inner}</div>`;
 
 export default {
-  title: 'Feedback/Skeleton',
+  title: '공통/Feedback/Skeleton',
+  id: 'feedback-skeleton',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Skeleton.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

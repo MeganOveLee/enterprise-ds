@@ -158,7 +158,8 @@ const win = (inner, h = 440) =>
 const ko = (h) => '<div lang="ko">' + h + '</div>';
 
 export default {
-  title: 'Overlay/Popup Window',
+  title: '공통/Overlay/Popup Window',
+  id: 'overlay-popup-window',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 PopupWindow.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

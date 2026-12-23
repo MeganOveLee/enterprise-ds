@@ -25,7 +25,8 @@ const alert = ({ status = 'info', title = '', desc = '', list = null, close = fa
 const stack = (items, w = '640px') => '<div style="display:flex;flex-direction:column;gap:8px;max-width:' + w + '">' + items.join('') + '</div>';
 
 export default {
-  title: 'Feedback/Alert',
+  title: '공통/Feedback/Alert',
+  id: 'feedback-alert',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Alert.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };

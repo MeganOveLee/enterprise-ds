@@ -24,7 +24,7 @@ const bar = (k, pct, name, plan) =>
   (plan === undefined ? '' : ' aria-valuetext="' + planText(pct, plan) + '"') + '>' +
   '<div class="pbar-fill" style="width:' + pct + '%"></div><span class="progress-bar__label">' + pct + '%</span>' +
   (plan === undefined ? '' : '<span class="progress-bar__plan" style="--plan:' + plan + '%" aria-hidden="true"></span>') + '</div>';
-// 진행 현황 한 줄: Screens › 프로젝트 상세와 같은 마크업(상태 표시 + 「전체 진행률」 머리 + 계획 표식 막대). 머리 글자 배치만 화면 쪽 스타일이라 여기선 인라인
+// 진행 현황 한 줄: PLM 웹 › 프로젝트 상세와 같은 마크업(상태 표시 + 「전체 진행률」 머리 + 계획 표식 막대). 머리 글자 배치만 화면 쪽 스타일이라 여기선 인라인
 const meta = (pct, plan) => '<div style="display:flex;align-items:baseline;gap:12px;font-size:var(--body-sm);color:var(--color-text-muted)">' +
   '<b style="font-size:var(--body-md);font-weight:var(--font-weight-semibold);color:var(--color-text-base)">전체 진행률</b>' +
   '<span>계획 ' + plan + '% · 실적 ' + pct + '%' + (plan > pct ? ' · <b style="font-weight:var(--font-weight-semibold);color:var(--color-text-danger-bold)">' + (plan - pct) + '%p 늦음</b>' : '') + '</span></div>';
@@ -32,7 +32,8 @@ const summary = (k, pct, plan) => '<div class="progress-row" style="gap:var(--sp
   '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">' + meta(pct, plan) + '<div class="progress-row">' + bar(k, pct, '전체', plan) + '</div></div></div>';
 
 export default {
-  title: 'Foundation/Motion',
+  title: '공통/Foundation/Motion',
+  id: 'foundation-motion',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Motion.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };
@@ -45,7 +46,7 @@ export const 빛 = {
 };
 
 // 깜빡임(Pulse): 지연 상태 표시의 막대 5개가 두근 · 두근 · 쉼(statusPulse, 밝기만), 같은 줄 진행률 막대는 두 박동에 한 번 옅은 빛 + 붉은 번짐.
-// 다른 상태는 정지. 상태는 옆 글자가 알려 주고 막대는 꾸밈(aria-hidden). 마크업 = Screens › 프로젝트 상세 진행 현황과 같음
+// 다른 상태는 정지. 상태는 옆 글자가 알려 주고 막대는 꾸밈(aria-hidden). 마크업 = PLM 웹 › 프로젝트 상세 진행 현황과 같음
 export const 깜빡임 = {
   parameters: html(summary('delay', 58, 64)),
   render: () => box(summary('delay', 58, 64), '720px'),
@@ -104,7 +105,7 @@ export const 로고_로더 = {
 
 // Do · Don't: 근거: 규칙 「Shimmer는 처리 중에만 사용합니다」 · 「한 자리에는 박자 하나만 둡니다」. 한 쌍은 같은 화면에서 한 가지만 다르게
 const UP_DONE_LIGHT = [['BRK-20417_조립사양_B2.pdf', 100, '1.8 MB'], UP[1]];   // Don't: 다 올린 줄에도 막대와 빛이 남은 모습
-// 지연 쌍: Screens › 프로젝트 상세의 전체 진행률 + 지연 태스크 두 줄. 두 칸의 차이는 태스크 줄의 지연 표시뿐
+// 지연 쌍: PLM 웹 › 프로젝트 상세의 전체 진행률 + 지연 태스크 두 줄. 두 칸의 차이는 태스크 줄의 지연 표시뿐
 const TASKS = [['설계 검토(DR) 자료 준비', 40], ['시작품 발주', 20]];
 const CHIP = '<span class="status-chip status-chip--danger">지연</span>';
 const wide = (h) => '<div style="width:100%">' + h + '</div>';

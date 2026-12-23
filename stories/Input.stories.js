@@ -23,7 +23,8 @@ const code = (t) => '<code>' + t + '</code>';
 const html = (lines) => ({ controls: { disable: true }, docs: { source: { language: 'html', code: lines.join('\n') } } });
 
 export default {
-  title: 'Form/Input',
+  title: '공통/Form/Input',
+  id: 'form-input',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Input.mdx
   render: (args) => `<div style="max-width:280px">${field(args)}</div>`,
   argTypes: {

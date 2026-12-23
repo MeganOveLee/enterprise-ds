@@ -25,7 +25,8 @@ const pager = (total, cur, label = '페이지 이동') =>   // label: 한 예시
   arrow('next', cur === total) + '</nav>';
 
 export default {
-  title: 'Navigation/Pagination',
+  title: '공통/Navigation/Pagination',
+  id: 'navigation-pagination',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Pagination.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };
