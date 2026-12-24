@@ -1,8 +1,6 @@
 // 소개 페이지 「미리보기」: 실제 컴포넌트 클래스로 그린 작은 업무 화면.
 // 도구 막대의 브랜드 · 화면 모드를 그대로 따른다(문서 틀은 고정, 이 영역만 바뀜).
 // 메뉴에는 안 보이고 소개.mdx 안에서만 쓴다
-import { chat, message, tool, answer, status, composer } from './_chat.js';
-
 const ROWS = [
   ['ECR-0142', '브레이크 캘리퍼 홀 위치 2mm 이동', '10-13'],
   ['ECR-0139', '하우징 재질 변경 (AL6061 → AL7075)', '10-10'],
@@ -37,10 +35,4 @@ ${ROWS.map(([no, title, date]) => `      <li><a href="#"><span class="intro-demo
     </ul>
   </section>
 </div>`,
-};
-
-// LLM 어시스턴트: 화면 전체가 아니라 전용 부품을 모은 작은 대화
-export const 대화 = {
-  globals: { brand: 'assistant' },
-  render: () => chat(message('승인된 브래킷 부품 찾아 줘') + tool() + answer() + '<div>' + status('on') + '</div>' + composer()),
 };

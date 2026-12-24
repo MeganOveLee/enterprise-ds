@@ -11,5 +11,6 @@ export default {
 };
 
 export const 기본 = show(message('승인된 브래킷 부품 찾아 줘'));
+export const 마우스_올림 = show(message('승인된 브래킷 부품 찾아 줘', { hover: true }));
 export const 긴_글 = show(message('승인된 브래킷 부품 중에 알루미늄으로 만든 것만 찾고, 최근 한 달 안에 수정한 부품을 먼저 보여 줘. 부품마다 들어간 도면 번호도 같이 적어 줘'));
-export const 고치는_중 = show(messageEdit('승인된 브래킷 부품 찾아 줘'));
+export const 고치는_중 = show(messageEdit('승인된 브래킷 부품만 찾아 줘'));

@@ -3,7 +3,6 @@
 import React from 'react';
 import { Story, Source } from '@storybook/addon-docs/blocks';
 import { addons } from 'storybook/preview-api';
-import resolved from '../tokens/build/resolved.json';
 import componentsCss from '../css/components.css?raw';
 import mobilityBlocksCss from '../css/blocks/mobility.css?raw';
 import assistantBlocksCss from '../css/blocks/assistant.css?raw';
@@ -215,42 +214,4 @@ export const Toolbar = ({ figmaIcon }) => {
     hint ? h('span', { className: 'ds-tb__hint', 'aria-hidden': true }, '눌러서 직접 선택합니다') : null,
     h('span', { className: 'ds-tb__deco ds-tb__end', 'aria-hidden': true }, deco('full')));
   return h('div', { className: 'ds-tbrow' }, bar);
-};
-
-// 소개 첫 화면: 예시 한 장 + 제품 버튼. brands = [브랜드, 제품 이름, 그 제품의 스토리]
-// 버튼을 누르면 그 제품의 화면으로 바꾸고, 맨 위 도구 막대의 브랜드도 같이 바꾼다(updateGlobals)
-// 버튼 색 = 각 브랜드 라이트 모드의 color-bg-brand · color-text-on-color(tokens/build/resolved.json). 클래스 규칙으로 한 번만 넣는다
-const brandSwatchCss = (brands) => brands.map(([v]) => {
-  const t = resolved[v + '/light'] || {};
-  return '.ds-brandsw__btn[data-brand="' + v + '"] { --ds-sw-brand: ' + t['color-bg-brand'] + '; --ds-sw-on: ' + t['color-text-on-color'] + '; }';
-}).join('\n');
-// 고른 값은 모듈에 둔다: 제품 스토리가 <html> 클래스를 자기 브랜드로 고정하므로 클래스에서 읽으면 다시 그려질 때 첫 제품으로 돌아간다
-let picked = (() => { try { return (/(?:^|;)brand:(\w+)/.exec(new URLSearchParams(window.location.search).get('globals') || '') || [])[1] || 'default'; } catch (e) { return 'default'; } })();
-// 소개가 닫혀 있을 때 바꾼 제품도 기억한다. 제품 전용 문서는 자기 브랜드로 고정돼 globals 가 안 바뀌므로 사용자가 고른 값(userGlobals)을 본다
-const chosen = ({ userGlobals, globals }) => (userGlobals || globals).brand || 'default';
-addons.ready().then((ch) => ch.on('globalsUpdated', (e) => { picked = chosen(e); }));
-export const BrandCard = ({ title, brands }) => {
-  const [brand, setBrand] = React.useState(() => picked);
-  React.useEffect(() => {
-    let el = document.getElementById('ds-brandsw-colors');
-    if (!el) { el = document.createElement('style'); el.id = 'ds-brandsw-colors'; document.head.appendChild(el); }
-    el.textContent = brandSwatchCss(brands);
-  }, [brands.map(([v]) => v).join()]);
-  React.useEffect(() => {
-    const ch = addons.getChannel();
-    const on = (e) => { picked = chosen(e); setBrand(picked); };
-    ch.on('globalsUpdated', on);
-    return () => ch.off('globalsUpdated', on);
-  }, []);
-  const pick = (v) => { picked = v; addons.getChannel().emit('updateGlobals', { globals: { brand: v } }); setBrand(v); };
-  const [shown, , of] = brands.find(([v]) => v === brand) || brands[0];   // 화면이 없는 브랜드를 골라 두었으면 첫 제품
-  return h('section', { className: 'ds-card ds-showcase' },
-    h('header', { className: 'ds-showcase__head' },
-      h('h2', { className: 'ds-showcase__title' }, title),
-      h('div', { className: 'ds-brandsw' },
-        h('span', { className: 'ds-brandsw__label', id: 'ds-brandsw-label' }, '제품'),
-        h('div', { className: 'ds-brandsw__list', role: 'group', 'aria-labelledby': 'ds-brandsw-label' },
-          brands.map(([v, t]) => h('button', { key: v, type: 'button', className: 'ds-brandsw__btn', 'data-brand': v, 'aria-pressed': shown === v, onClick: () => pick(v) },
-            h('span', { className: 'ds-brandsw__dot', 'aria-hidden': true }), t))))),
-    h('div', { className: 'ds-card__body' }, h(Story, { key: shown, of })));
 };

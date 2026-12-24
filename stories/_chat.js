@@ -10,16 +10,20 @@ const I = {
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   redo: '<path d="M20 11a8 8 0 1 0-2.3 6.7M20 5v6h-6"/>',
   up: '<path d="M7 10.5V20H4.5A1.5 1.5 0 0 1 3 18.5V12a1.5 1.5 0 0 1 1.5-1.5zM7 10.5 11 3a2.5 2.5 0 0 1 2.5 2.5V9h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7"/>',
+  edit: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/>',
   attach: '<path d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/>',
   send: '<path d="M12 19V5M6 11l6-6 6 6"/>',
 };
-const DOTS = '<span class="dots-loader dots-loader--sm dots-loader--flip" aria-hidden="true"><i></i><i></i><i></i></span>';
+const dots = (motion) => '<span class="dots-loader dots-loader--sm dots-loader--' + motion + '" aria-hidden="true"><i></i><i></i><i></i></span>';
+const DOTS = dots('flip');
 const iconBtn = (icon, label, attrs = '') => '<button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="' + label + '"' + attrs + '>' + icon + '</button>';
 
 // ── 보낸 말 ──
-export const message = (text) => '<div class="chat-message"><p class="chat-message__text">' + text + '</p></div>';
-export const messageEdit = (text) => '<div class="chat-message chat-message--editing"><textarea class="chat-message__edit" rows="2" aria-label="보낸 말 고치기">' + text + '</textarea>' +
-  '<div class="chat-message__actions"><button type="button" class="btn btn--secondary btn--transparent">취소</button><button type="button" class="btn btn--primary btn--filled">보내기</button></div></div>';
+const smallIcon = (icon, label) => iconBtn(svg(icon), label).replace('btn--icon', 'btn--icon btn--sm');
+export const message = (text, { hover = false } = {}) => '<div class="chat-message"><p class="chat-message__text">' + text + '</p></div>' +
+  '<div class="chat-message-actions' + (hover ? ' ps-hover' : '') + '"><time datetime="2026-11-20T14:05">3분 전</time>' + smallIcon(I.redo, '다시 시도') + smallIcon(I.edit, '편집') + smallIcon(I.copy, '복사') + '</div>';
+export const messageEdit = (text) => '<div class="chat-message chat-message--editing"><textarea class="chat-message__edit" rows="2" aria-label="보낸 말 고치기">' + text + '</textarea></div>' +
+  '<div class="chat-message-actions chat-message-actions--edit"><button type="button" class="btn btn--secondary btn--outlined">취소</button><button type="button" class="btn btn--primary btn--filled">보내기</button></div>';
 
 // ── 도구 실행 줄 ──
 const step = (icon, title, body) => '<li class="chat-tool__step"><span class="chat-tool__icon">' + svg(I[icon]) + '</span><b class="chat-tool__title">' + title + '</b><div class="chat-tool__body">' + body + '</div></li>';
@@ -46,7 +50,10 @@ export const answerActions = ({ liked = false } = {}) => '<div class="chat-answe
   '<button type="button" class="btn btn--secondary btn--transparent">' + fileIcon('a.docx') + 'Word</button><button type="button" class="btn btn--secondary btn--transparent">' + fileIcon('a.pdf') + 'PDF</button>' +
   '<button type="button" class="btn btn--secondary btn--transparent chat-answer__source">' + svg(I.tool) + '출처 1</button></div>';
 export const answer = ({ liked = false } = {}) => '<article class="chat-answer"><div class="chat-answer__body"><p>승인된 브래킷 부품은 <b>3건</b>입니다. 가장 최근에 수정한 부품은 브래킷 어셈블리입니다.</p>' + partsTable + '</div>' + answerActions({ liked }) + '</article>';
-export const answerWaiting = () => '<article class="chat-answer" aria-busy="true"><span class="loading loading--inline" role="status">' + DOTS + '<span class="loading__text text-shimmer">생각하는 중 · 4초</span></span></article>';
+export const answerWaiting = ({ motion = 'flip', text = '생각하는 중 · 4초', body = '' } = {}) => '<article class="chat-answer" aria-busy="true"><span class="loading loading--inline" role="status">' + dots(motion) + '<span class="loading__text text-shimmer">' + text + '</span></span>' +
+  (body ? '<div class="chat-answer__body"><p>' + body + '</p></div>' : '') + '</article>';
+const bone = '<span class="skeleton-block" aria-hidden="true"></span>';
+export const listSkeleton = () => '<div class="chat-skeleton" role="status" aria-label="목록을 불러오는 중"><div class="chat-skeleton__head">' + bone.repeat(2) + '</div>' + ('<div class="chat-skeleton__row">' + bone.repeat(3) + '</div>').repeat(4) + '</div>';
 
 // ── 입력칸 ──
 export const composer = ({ value = '', busy = false } = {}) => '<form class="chat-composer"><textarea class="chat-composer__field" rows="2" aria-label="메시지" placeholder="메시지 보내기">' + value + '</textarea>' +
