@@ -59,3 +59,10 @@
 .sb-ghost--insert { top: 240px; left: 800px; }
 .sb-ghost--append { top: 360px; left: 860px; }
 .sb-ghost--empty { top: 250px; left: 860px; }
+
+/* Save Conflict 예시: 본문 묶음 사이 12, 표 칸 너비(변경 내용이 남은 너비를 차지) */
+.flow__inner > .main-content.sc-body { display: flex; flex-direction: column; gap: var(--spacing-12); }
+.sc-col--no { width: 56px; }
+.sc-col--code { width: 120px; }
+.sc-col--name { width: 160px; }
+.sc-col--who, .sc-col--state { width: 96px; }
