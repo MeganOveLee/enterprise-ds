@@ -6,7 +6,7 @@
  *
  * 선택자: :root.theme-assistant  →  <html class="theme-assistant">
  * 정체성: 채도 없는 순회색 램프 · 옅은 회색 표 머리(머리 세로선 없음) · 시스템 글꼴(Segoe UI).
- *   모서리 · 컨트롤 높이 · 글자 크기 · 간격은 덮지 않는다: DS 단계 그대로(간격 단계는 브랜드가 열지 않음, DS-ADR-047).
+ *   작은 버튼 높이만 24로 낮추고 모서리 · 기본 컨트롤 높이 · 글자 크기 · 간격은 덮지 않는다: DS 단계 그대로(간격 단계는 브랜드가 열지 않음, DS-ADR-047).
  *
  * 이 파일이 여는 토큰 (DS-ADR-003 · 020 · 047 · 091 · 107)
  *   색(필수)   --brand-50~900 · --accent-500   (목록은 _template.json)
@@ -71,6 +71,9 @@
 
   /* --- 글꼴 (DS-ADR-047): Windows 시스템 글꼴 Segoe UI, 한글은 뒤의 대체 글꼴(맑은 고딕)이 받음. 시스템 글꼴이라 등록 파일(css/fonts)을 두지 않음 ---------- */
   --font-family-base: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', Helvetica, Arial, sans-serif;
+
+  /* --- 크기 (DS-ADR-020): 대화 아래 작은 버튼 · 연결 상태가 쓰는 높이 ---------- */
+  --size-btn-sm: 24px;                        /* 작은 버튼. 기본 26보다 낮게 */
 
   /* --- 그림 자산 (DS-ADR-037): 하나만 block -------------------------------- */
   --art-solid: block;
