@@ -6,6 +6,7 @@ import { addons } from 'storybook/preview-api';
 import resolved from '../tokens/build/resolved.json';
 import componentsCss from '../css/components.css?raw';
 import mobilityBlocksCss from '../css/blocks/mobility.css?raw';
+import assistantBlocksCss from '../css/blocks/assistant.css?raw';
 
 const h = React.createElement;
 
@@ -52,7 +53,7 @@ const useBrand = () => {
 // 선택자 하나에 든 클래스가 모두 미리보기에 있을 때만 고른다(.tab.is-active 는 .tab 이 있을 때만). 열 때 한 번 계산
 const CSS_SHEETS = (() => {
   const out = [];
-  [['css/components.css', componentsCss], ['css/blocks/mobility.css', mobilityBlocksCss]].forEach(([file, text]) => {
+  [['css/components.css', componentsCss], ['css/blocks/mobility.css', mobilityBlocksCss], ['css/blocks/assistant.css', assistantBlocksCss]].forEach(([file, text]) => {
     try { const sh = new CSSStyleSheet(); sh.replaceSync(text); out.push([file, sh]); } catch (e) { /* 읽지 못하면 그 파일은 건너뜀 */ }
   });
   return out;
@@ -134,7 +135,7 @@ const DECO = {
 };
 const deco = (k) => h('span', { key: k, className: 'ds-tb__ico' }, h('svg', { width: 14, height: 14, viewBox: '0 0 14 14', fill: 'none' }, DECO[k].map((d, i) => h('path', { key: i, fillRule: 'evenodd', clipRule: 'evenodd', d, fill: 'currentColor' }))));
 const TOOLS = [   // 글자 = .storybook/manager.js 도구 막대와 같게(DS-ADR-055: 기기가 맨 앞, 브랜드 목록은 기기를 따름)
-  { key: 'brand', label: '브랜드', byDevice: { web: [['default', 'Default'], ['ootb', 'OOTB · Windchill 화면 리디자인'], ['assistant', 'LLM 어시스턴트']] } },   // 모바일 앱(Mobility)은 닫아 둠
+  { key: 'brand', label: '제품', byDevice: { web: [['default', 'PLM 웹 · Default'], ['ootb', 'Windchill · OOTB'], ['assistant', 'LLM 어시스턴트']] } },   // 모바일 앱(Mobility)은 닫아 둠
   { key: 'mode', label: '화면 모드', items: [['light', '라이트'], ['dark', '다크']] },
 ];
 const BRAND_DEVICE = { default: 'web', ootb: 'web', assistant: 'web', mobility: 'mobile' };
@@ -225,6 +226,9 @@ const brandSwatchCss = (brands) => brands.map(([v]) => {
 }).join('\n');
 // 고른 값은 모듈에 둔다: 제품 스토리가 <html> 클래스를 자기 브랜드로 고정하므로 클래스에서 읽으면 다시 그려질 때 첫 제품으로 돌아간다
 let picked = (() => { try { return (/(?:^|;)brand:(\w+)/.exec(new URLSearchParams(window.location.search).get('globals') || '') || [])[1] || 'default'; } catch (e) { return 'default'; } })();
+// 소개가 닫혀 있을 때 바꾼 제품도 기억한다. 제품 전용 문서는 자기 브랜드로 고정돼 globals 가 안 바뀌므로 사용자가 고른 값(userGlobals)을 본다
+const chosen = ({ userGlobals, globals }) => (userGlobals || globals).brand || 'default';
+addons.ready().then((ch) => ch.on('globalsUpdated', (e) => { picked = chosen(e); }));
 export const BrandCard = ({ title, brands }) => {
   const [brand, setBrand] = React.useState(() => picked);
   React.useEffect(() => {
@@ -234,7 +238,7 @@ export const BrandCard = ({ title, brands }) => {
   }, [brands.map(([v]) => v).join()]);
   React.useEffect(() => {
     const ch = addons.getChannel();
-    const on = ({ globals }) => { picked = globals.brand; setBrand(picked); };
+    const on = (e) => { picked = chosen(e); setBrand(picked); };
     ch.on('globalsUpdated', on);
     return () => ch.off('globalsUpdated', on);
   }, []);

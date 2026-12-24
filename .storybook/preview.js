@@ -9,6 +9,7 @@ import '../css/fonts/ibm-plex-sans-kr.css';   // OOTB 본문 글꼴 등록: 브�
 import '../css/globals.css';
 import '../css/components.css';
 import '../css/blocks/mobility.css';   // 모바일 앱 전용 Blocks: PLM 화면은 링크하지 않음
+import '../css/blocks/assistant.css';   // LLM 어시스턴트 전용 부품: 다른 제품은 링크하지 않음
 import './fonts.css';
 
 /** 브랜드 = <html class="theme-*">, 다크 = <body class="dark-mode">: 실제 화면과 같은 스위치 */
@@ -40,7 +41,7 @@ export default {
     layout: 'fullscreen',
     // 왼쪽 메뉴 순서: 문서(소개 · 시작하기) → 공통 → 제품(PLM 웹 · Windchill). 공통 안은 조합(Blocks) → 컴포넌트 분류 → 기본 요소(Foundation, 맨 아래)
     // 공통 = 두 제품 이상이 쓰는 부품, 브랜드를 바꿔 봄. 제품 = 그 제품의 화면과 전용 부품, 브랜드는 스토리 파일 globals 로 고정
-    options: { storySort: { order: ['소개', '시작하기', '공통', ['Blocks', ['SearchForm', 'BomCompare', 'ApprovalLine', '*'], 'Form', ['고르는 법', '*'], 'Navigation', 'Overlay', 'Data Display', 'Feedback', ['고르는 법', '*'], 'Foundation', ['Color', 'Typography', 'Spacing · Radius · Size', 'Shadow', 'Motion', 'Interaction', 'State']], 'PLM 웹', 'Windchill'] } },
+    options: { storySort: { order: ['소개', '시작하기', '공통', ['Blocks', ['SearchForm', 'BomCompare', 'ApprovalLine', '*'], 'Form', ['고르는 법', '*'], 'Navigation', 'Overlay', 'Data Display', 'Feedback', ['고르는 법', '*'], 'Foundation', ['Color', 'Typography', 'Spacing · Radius · Size', 'Shadow', 'Motion', 'Interaction', 'State']], 'PLM 웹', 'Windchill', 'LLM 어시스턴트', ['Message', 'Tool Call', 'Answer', 'Composer', 'Connection Status']] } },
     controls: { expanded: true },
     a11y: { test: 'todo' },
   },
