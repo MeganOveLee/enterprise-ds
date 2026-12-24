@@ -1,6 +1,6 @@
 {
   "file": "Enterprise DS v1.0 · Foundation",
-  "exportedAt": "2026-11-07T04:51:52.517Z",
+  "exportedAt": "2026-12-24T12:25:00.000Z",
   "collections": [
     {
       "name": ".Primitive : Colors",
@@ -1027,7 +1027,8 @@
       "modes": [
         "Default",
         "Mobility",
-        "OOTB"
+        "OOTB",
+        "LLM Assistant"
       ],
       "variables": [
         {
@@ -1044,6 +1045,10 @@
             },
             "OOTB": {
               "hex": "#EDF9FA",
+              "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#EBF3FC",
               "alpha": 1
             }
           }
@@ -1063,6 +1068,10 @@
             "OOTB": {
               "hex": "#D7F1F4",
               "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#CFE4FA",
+              "alpha": 1
             }
           }
         },
@@ -1080,6 +1089,10 @@
             },
             "OOTB": {
               "hex": "#A0DDE3",
+              "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#B4D6FA",
               "alpha": 1
             }
           }
@@ -1099,6 +1112,10 @@
             "OOTB": {
               "hex": "#2FCFE1",
               "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#77B7F7",
+              "alpha": 1
             }
           }
         },
@@ -1116,6 +1133,10 @@
             },
             "OOTB": {
               "hex": "#009DAE",
+              "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#479EF5",
               "alpha": 1
             }
           }
@@ -1135,6 +1156,10 @@
             "OOTB": {
               "hex": "#007380",
               "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#0F6CBD",
+              "alpha": 1
             }
           }
         },
@@ -1152,6 +1177,10 @@
             },
             "OOTB": {
               "hex": "#006570",
+              "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#115EA3",
               "alpha": 1
             }
           }
@@ -1172,6 +1201,10 @@
             "OOTB": {
               "hex": "#004A52",
               "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#0F548C",
+              "alpha": 1
             }
           }
         },
@@ -1190,6 +1223,10 @@
             },
             "OOTB": {
               "hex": "#003A40",
+              "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#0C3B5E",
               "alpha": 1
             }
           }
@@ -1210,6 +1247,10 @@
             "OOTB": {
               "hex": "#00292D",
               "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#0A2E4A",
+              "alpha": 1
             }
           }
         },
@@ -1228,6 +1269,10 @@
             },
             "OOTB": {
               "hex": "#D369A5",
+              "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#038387",
               "alpha": 1
             }
           }
@@ -1248,6 +1293,10 @@
             "OOTB": {
               "hex": "#007380",
               "alpha": 0.3
+            },
+            "LLM Assistant": {
+              "hex": "#0F6CBD",
+              "alpha": 0.3
             }
           }
         },
@@ -1266,6 +1315,10 @@
             },
             "OOTB": {
               "hex": "#007380",
+              "alpha": 0.22
+            },
+            "LLM Assistant": {
+              "hex": "#0F6CBD",
               "alpha": 0.22
             }
           }
@@ -1286,6 +1339,10 @@
             "OOTB": {
               "hex": "#1E3237",
               "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#25323E",
+              "alpha": 1
             }
           }
         },
@@ -1304,6 +1361,10 @@
             },
             "OOTB": {
               "hex": "#007380",
+              "alpha": 0.2
+            },
+            "LLM Assistant": {
+              "hex": "#0F6CBD",
               "alpha": 0.2
             }
           }
@@ -1324,6 +1385,10 @@
             "OOTB": {
               "hex": "#007380",
               "alpha": 0.32
+            },
+            "LLM Assistant": {
+              "hex": "#0F6CBD",
+              "alpha": 0.32
             }
           }
         },
@@ -1342,6 +1407,10 @@
             },
             "OOTB": {
               "hex": "#007380",
+              "alpha": 0.35
+            },
+            "LLM Assistant": {
+              "hex": "#0F6CBD",
               "alpha": 0.35
             }
           }
@@ -1362,6 +1431,10 @@
             "OOTB": {
               "hex": "#007380",
               "alpha": 0.45
+            },
+            "LLM Assistant": {
+              "hex": "#0F6CBD",
+              "alpha": 0.45
             }
           }
         },
@@ -1381,6 +1454,10 @@
             "OOTB": {
               "hex": "#007380",
               "alpha": 0.55
+            },
+            "LLM Assistant": {
+              "hex": "#0F6CBD",
+              "alpha": 0.55
             }
           }
         },
@@ -1397,6 +1474,9 @@
             },
             "OOTB": {
               "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/md"
             }
           }
         },
@@ -1413,6 +1493,9 @@
             },
             "OOTB": {
               "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/sm"
             }
           }
         },
@@ -1429,6 +1512,9 @@
             },
             "OOTB": {
               "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/sm"
             }
           }
         },
@@ -1445,6 +1531,9 @@
             },
             "OOTB": {
               "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/rounded"
             }
           }
         },
@@ -1461,6 +1550,9 @@
             },
             "OOTB": {
               "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/sm"
             }
           }
         },
@@ -1477,6 +1569,9 @@
             },
             "OOTB": {
               "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/lg"
             }
           }
         },
@@ -1493,6 +1588,9 @@
             },
             "OOTB": {
               "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/md"
             }
           }
         },
@@ -1509,6 +1607,9 @@
             },
             "OOTB": {
               "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/md"
             }
           }
         },
@@ -1525,6 +1626,9 @@
             },
             "OOTB": {
               "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/sm"
             }
           }
         },
@@ -1540,7 +1644,10 @@
               "alias": ".Primitive : Measurement/unit/44"
             },
             "OOTB": {
-              "alias": ".Primitive : Measurement/unit/32"
+              "alias": ".Primitive : Measurement/unit/28"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Measurement/unit/28"
             }
           }
         },
@@ -1556,7 +1663,10 @@
               "alias": ".Primitive : Measurement/unit/44"
             },
             "OOTB": {
-              "alias": ".Primitive : Measurement/unit/32"
+              "alias": ".Primitive : Measurement/unit/28"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Measurement/unit/28"
             }
           }
         },
@@ -1572,7 +1682,10 @@
               "alias": ".Primitive : Measurement/unit/26"
             },
             "OOTB": {
-              "alias": ".Primitive : Measurement/unit/28"
+              "alias": ".Primitive : Measurement/unit/26"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Measurement/unit/24"
             }
           }
         },
@@ -1592,6 +1705,10 @@
             "OOTB": {
               "hex": "#009DAE",
               "alpha": 0.35
+            },
+            "LLM Assistant": {
+              "hex": "#479EF5",
+              "alpha": 0.35
             }
           }
         },
@@ -1602,7 +1719,8 @@
           "values": {
             "Default": true,
             "Mobility": false,
-            "OOTB": false
+            "OOTB": true,
+            "LLM Assistant": true
           }
         },
         {
@@ -1612,7 +1730,8 @@
           "values": {
             "Default": false,
             "Mobility": true,
-            "OOTB": true
+            "OOTB": false,
+            "LLM Assistant": false
           }
         },
         {
@@ -1622,7 +1741,8 @@
           "values": {
             "Default": 34,
             "Mobility": 34,
-            "OOTB": 34
+            "OOTB": 34,
+            "LLM Assistant": 34
           }
         },
         {
@@ -1632,7 +1752,8 @@
           "values": {
             "Default": 30,
             "Mobility": 30,
-            "OOTB": 30
+            "OOTB": 30,
+            "LLM Assistant": 30
           }
         },
         {
@@ -1642,7 +1763,8 @@
           "values": {
             "Default": 40,
             "Mobility": 40,
-            "OOTB": 40
+            "OOTB": 40,
+            "LLM Assistant": 40
           }
         },
         {
@@ -1657,6 +1779,9 @@
               "alias": ".Primitive : Measurement/unit/64"
             },
             "OOTB": {
+              "alias": ".Primitive : Measurement/unit/44"
+            },
+            "LLM Assistant": {
               "alias": ".Primitive : Measurement/unit/44"
             }
           }
@@ -1674,6 +1799,9 @@
             },
             "OOTB": {
               "alias": ".Primitive : Measurement/unit/32"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Measurement/unit/28"
             }
           }
         },
@@ -1690,6 +1818,9 @@
             },
             "OOTB": {
               "alias": ".Primitive : Typography/font style/normal/semi bold"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Typography/font style/normal/semi bold"
             }
           }
         },
@@ -1700,7 +1831,8 @@
           "values": {
             "Default": 1.7999999523162842,
             "Mobility": 2.4000000953674316,
-            "OOTB": 1.7999999523162842
+            "OOTB": 1.7999999523162842,
+            "LLM Assistant": 1.7999999523162842
           }
         },
         {
@@ -1713,6 +1845,9 @@
             },
             "Mobility": 36,
             "OOTB": {
+              "alias": ".Primitive : Typography/font size/800"
+            },
+            "LLM Assistant": {
               "alias": ".Primitive : Typography/font size/800"
             }
           }
@@ -1728,6 +1863,9 @@
             "Mobility": 30,
             "OOTB": {
               "alias": ".Primitive : Typography/font size/700"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Typography/font size/700"
             }
           }
         },
@@ -1741,6 +1879,9 @@
             },
             "Mobility": 26,
             "OOTB": {
+              "alias": ".Primitive : Typography/font size/600"
+            },
+            "LLM Assistant": {
               "alias": ".Primitive : Typography/font size/600"
             }
           }
@@ -1756,6 +1897,9 @@
             "Mobility": 22,
             "OOTB": {
               "alias": ".Primitive : Typography/font size/500"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Typography/font size/500"
             }
           }
         },
@@ -1769,6 +1913,9 @@
             },
             "Mobility": 20,
             "OOTB": {
+              "alias": ".Primitive : Typography/font size/400"
+            },
+            "LLM Assistant": {
               "alias": ".Primitive : Typography/font size/400"
             }
           }
@@ -1784,6 +1931,9 @@
             "Mobility": 18,
             "OOTB": {
               "alias": ".Primitive : Typography/font size/350"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Typography/font size/350"
             }
           }
         },
@@ -1797,6 +1947,9 @@
             },
             "Mobility": 20,
             "OOTB": {
+              "alias": ".Primitive : Typography/font size/400"
+            },
+            "LLM Assistant": {
               "alias": ".Primitive : Typography/font size/400"
             }
           }
@@ -1812,6 +1965,9 @@
             "Mobility": 18,
             "OOTB": {
               "alias": ".Primitive : Typography/font size/350"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Typography/font size/350"
             }
           }
         },
@@ -1826,6 +1982,9 @@
             "Mobility": 16,
             "OOTB": {
               "alias": ".Primitive : Typography/font size/300"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Typography/font size/300"
             }
           }
         },
@@ -1839,6 +1998,9 @@
             },
             "Mobility": 14,
             "OOTB": {
+              "alias": ".Primitive : Typography/font size/275"
+            },
+            "LLM Assistant": {
               "alias": ".Primitive : Typography/font size/275"
             }
           }
@@ -1856,6 +2018,9 @@
             },
             "OOTB": {
               "alias": "Brand/brand/500"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/brand/500"
             }
           }
         },
@@ -1871,6 +2036,9 @@
               "alias": "Brand/brand/200"
             },
             "OOTB": {
+              "alias": "Brand/brand/300"
+            },
+            "LLM Assistant": {
               "alias": "Brand/brand/300"
             }
           }
@@ -1888,6 +2056,9 @@
             },
             "OOTB": {
               "alias": ".Primitive : Colors/neutral/950"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/neutral/950"
             }
           }
         },
@@ -1904,6 +2075,9 @@
             },
             "OOTB": {
               "alias": ".Primitive : Colors/neutral/950"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/neutral/950"
             }
           }
         },
@@ -1919,6 +2093,9 @@
               "alias": ".Primitive : Typography/font style/normal/bold"
             },
             "OOTB": {
+              "alias": ".Primitive : Typography/font style/normal/semi bold"
+            },
+            "LLM Assistant": {
               "alias": ".Primitive : Typography/font style/normal/semi bold"
             }
           }
@@ -1936,6 +2113,9 @@
             },
             "OOTB": {
               "alias": ".Primitive : Typography/font style/normal/bold"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Typography/font style/normal/bold"
             }
           }
         },
@@ -1948,8 +2128,794 @@
               "alias": ".Primitive : Typography/font family/typeface/sans"
             },
             "Mobility": "NanumSquare Neo",
+            "OOTB": "IBM Plex Sans KR",
+            "LLM Assistant": "Segoe UI"
+          }
+        },
+        {
+          "name": "color/bg/grid-header-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Brand/brand/700"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/800"
+            },
             "OOTB": {
-              "alias": ".Primitive : Typography/font family/typeface/sans"
+              "alias": ".Primitive : Colors/neutral/300"
+            },
+            "LLM Assistant": {
+              "hex": "#F0F0F0",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "color/text/grid-header-light-mode",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/text/on-color"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/text/on-color"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/900"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/neutral/600"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-header-hover-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Brand/brand/600"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/750"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/400"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/neutral/200"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-header-selected-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/700"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/700"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/400"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/neutral/700"
+            }
+          }
+        },
+        {
+          "name": "color/text/label-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/750"
+            },
+            "Mobility": {
+              "alias": "Brand/brand/600"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/text/base"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/neutral/750"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-edit-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/100"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/100"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/50"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/neutral/100"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-edit-alt-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/200"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/200"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/100"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/neutral/200"
+            }
+          }
+        },
+        {
+          "name": "color/bg/gnb-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "hex": "#FFFFFF",
+              "alpha": 0
+            },
+            "Mobility": {
+              "hex": "#FFFFFF",
+              "alpha": 0
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/bg/inverse"
+            },
+            "LLM Assistant": {
+              "hex": "#FFFFFF",
+              "alpha": 0
+            }
+          }
+        },
+        {
+          "name": "color/bg/rail-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/bg/base"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/bg/base"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/bg/inverse"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/bg/base"
+            }
+          }
+        },
+        {
+          "name": "color/text/gnb-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/text/base"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/text/base"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/text/inverse"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/text/base"
+            }
+          }
+        },
+        {
+          "name": "color/text/gnb-muted-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/text/muted"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/text/muted"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/300"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/text/muted"
+            }
+          }
+        },
+        {
+          "name": "color/icon/gnb-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/icon/base"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/icon/base"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/icon/inverse"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/icon/base"
+            }
+          }
+        },
+        {
+          "name": "color/bg/gnb-count-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/bg/inverse"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/bg/inverse"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/bg/base"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/bg/inverse"
+            }
+          }
+        },
+        {
+          "name": "color/text/gnb-count-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/text/inverse"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/text/inverse"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/text/base"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/text/inverse"
+            }
+          }
+        },
+        {
+          "name": "color/border/grid-header-bottom-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Brand/brand/800"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/border/base"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/border/base"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/neutral/200"
+            }
+          }
+        },
+        {
+          "name": "color/border/grid-header-cell-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Brand/brand/600"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/border/grid-cell"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/border/grid-cell"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/bg/grid-header"
+            }
+          }
+        },
+        {
+          "name": "color/border/grid-column-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/border/subtle"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/border/grid-cell"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/border/grid-cell"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/border/subtle"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-highlight-header-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/bg/warning"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/bg/warning"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/bg/warning"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/bg/warning"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-highlight-header-hover-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "hex": "#E09D18",
+              "alpha": 1
+            },
+            "Mobility": {
+              "hex": "#E09D18",
+              "alpha": 1
+            },
+            "OOTB": {
+              "hex": "#E09D18",
+              "alpha": 1
+            },
+            "LLM Assistant": {
+              "hex": "#E29E19",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "color/text/grid-highlight-header-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/text/base"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/text/base"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/text/base"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/text/base"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-highlight-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Semantic : Colors/color/bg/warning-subtle"
+            },
+            "Mobility": {
+              "alias": "Semantic : Colors/color/bg/warning-subtle"
+            },
+            "OOTB": {
+              "alias": "Semantic : Colors/color/bg/warning-subtle"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Colors/color/bg/warning-subtle"
+            }
+          }
+        },
+        {
+          "name": "color/border/grid-header-sorted-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Brand/brand/300"
+            },
+            "Mobility": {
+              "hex": "#000000",
+              "alpha": 0
+            },
+            "OOTB": {
+              "hex": "#000000",
+              "alpha": 0
+            },
+            "LLM Assistant": {
+              "hex": "#000000",
+              "alpha": 0
+            }
+          }
+        },
+        {
+          "name": "radius/table",
+          "type": "FLOAT",
+          "web": "var(--radius-table)",
+          "values": {
+            "Default": {
+              "alias": "Semantic : Measurement/radius/none"
+            },
+            "Mobility": {
+              "alias": "Semantic : Measurement/radius/lg"
+            },
+            "OOTB": {
+              "alias": "Semantic : Measurement/radius/none"
+            },
+            "LLM Assistant": {
+              "alias": "Semantic : Measurement/radius/none"
+            }
+          }
+        },
+        {
+          "name": "neutral/50",
+          "type": "COLOR",
+          "web": "var(--neutral-50)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/50"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/50"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/50"
+            },
+            "LLM Assistant": {
+              "hex": "#FAFAFA",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/100",
+          "type": "COLOR",
+          "web": "var(--neutral-100)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/100"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/100"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/100"
+            },
+            "LLM Assistant": {
+              "hex": "#F5F5F5",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/200",
+          "type": "COLOR",
+          "web": "var(--neutral-200)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/200"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/200"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/200"
+            },
+            "LLM Assistant": {
+              "hex": "#E0E0E0",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/300",
+          "type": "COLOR",
+          "web": "var(--neutral-300)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/300"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/300"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/300"
+            },
+            "LLM Assistant": {
+              "hex": "#D1D1D1",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/400",
+          "type": "COLOR",
+          "web": "var(--neutral-400)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/400"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/400"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/400"
+            },
+            "LLM Assistant": {
+              "hex": "#BDBDBD",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/500",
+          "type": "COLOR",
+          "web": "var(--neutral-500)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/500"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/500"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/500"
+            },
+            "LLM Assistant": {
+              "hex": "#757575",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/600",
+          "type": "COLOR",
+          "web": "var(--neutral-600)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/600"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/600"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/600"
+            },
+            "LLM Assistant": {
+              "hex": "#616161",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/700",
+          "type": "COLOR",
+          "web": "var(--neutral-700)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/700"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/700"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/700"
+            },
+            "LLM Assistant": {
+              "hex": "#424242",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/750",
+          "type": "COLOR",
+          "web": "var(--neutral-750)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/750"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/750"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/750"
+            },
+            "LLM Assistant": {
+              "hex": "#333333",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/800",
+          "type": "COLOR",
+          "web": "var(--neutral-800)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/800"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/800"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/800"
+            },
+            "LLM Assistant": {
+              "hex": "#292929",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/850",
+          "type": "COLOR",
+          "web": "var(--neutral-850)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/850"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/850"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/850"
+            },
+            "LLM Assistant": {
+              "hex": "#262626",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/900",
+          "type": "COLOR",
+          "web": "var(--neutral-900)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/900"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/900"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/900"
+            },
+            "LLM Assistant": {
+              "hex": "#242424",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "neutral/950",
+          "type": "COLOR",
+          "web": "var(--neutral-950)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/neutral/950"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/neutral/950"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/neutral/950"
+            },
+            "LLM Assistant": {
+              "hex": "#1F1F1F",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "color/dots-1-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Brand/brand/500"
+            },
+            "Mobility": {
+              "alias": "Brand/brand/500"
+            },
+            "OOTB": {
+              "alias": "Brand/brand/500"
+            },
+            "LLM Assistant": {
+              "hex": "#0064E0",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "color/dots-2-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Brand/brand/400"
+            },
+            "Mobility": {
+              "alias": "Brand/brand/400"
+            },
+            "OOTB": {
+              "alias": "Brand/brand/400"
+            },
+            "LLM Assistant": {
+              "hex": "#0097E6",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "color/dots-3-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": "Brand/brand/300"
+            },
+            "Mobility": {
+              "alias": "Brand/brand/300"
+            },
+            "OOTB": {
+              "alias": "Brand/brand/300"
+            },
+            "LLM Assistant": {
+              "hex": "#00B8C4",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "font weight/medium",
+          "type": "FLOAT",
+          "web": "var(--font-weight-medium)",
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Typography/font style/normal/medium"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Typography/font style/normal/medium"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Typography/font style/normal/medium"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Typography/font style/normal/regular"
             }
           }
         }
@@ -1968,10 +2934,10 @@
           "web": "var(--color-text-base)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/900"
+              "alias": "Brand/neutral/900"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/200"
+              "alias": "Brand/neutral/200"
             }
           }
         },
@@ -1981,10 +2947,10 @@
           "web": "var(--color-text-muted)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/600"
+              "alias": "Brand/neutral/600"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/400"
+              "alias": "Brand/neutral/400"
             }
           }
         },
@@ -2098,10 +3064,10 @@
           "web": "var(--color-text-disabled)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/400"
+              "alias": "Brand/neutral/400"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/600"
+              "alias": "Brand/neutral/600"
             }
           }
         },
@@ -2150,10 +3116,10 @@
           "web": "var(--color-text-interactive-secondary)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/600"
+              "alias": "Brand/neutral/600"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/200"
+              "alias": "Brand/neutral/200"
             }
           }
         },
@@ -2163,10 +3129,10 @@
           "web": "var(--color-text-interactive-secondary-hover)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/800"
+              "alias": "Brand/neutral/800"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/100"
+              "alias": "Brand/neutral/100"
             }
           }
         },
@@ -2176,10 +3142,10 @@
           "web": "var(--color-text-interactive-secondary-pressed)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/900"
+              "alias": "Brand/neutral/900"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/50"
+              "alias": "Brand/neutral/50"
             }
           }
         },
@@ -2189,10 +3155,10 @@
           "web": "var(--color-text-link-visited)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/500"
+              "alias": "Brand/neutral/500"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/400"
+              "alias": "Brand/neutral/400"
             }
           }
         },
@@ -2218,7 +3184,7 @@
               "alias": ".Primitive : Colors/base/white"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/800"
+              "alias": "Brand/neutral/800"
             }
           }
         },
@@ -2228,10 +3194,10 @@
           "web": "var(--color-bg-muted)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/50"
+              "alias": "Brand/neutral/50"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/750"
             }
           }
         },
@@ -2241,10 +3207,10 @@
           "web": "var(--color-bg-header)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/100"
+              "alias": "Brand/neutral/100"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/850"
+              "alias": "Brand/neutral/850"
             }
           }
         },
@@ -2371,10 +3337,10 @@
           "web": "var(--color-bg-inverse-soft)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/750"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/200"
+              "alias": "Brand/neutral/200"
             }
           }
         },
@@ -2384,10 +3350,10 @@
           "web": "var(--color-bg-inverse)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/800"
+              "alias": "Brand/neutral/800"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/100"
+              "alias": "Brand/neutral/100"
             }
           }
         },
@@ -2397,10 +3363,10 @@
           "web": "var(--color-bg-disabled)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/300"
+              "alias": "Brand/neutral/300"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/750"
             }
           }
         },
@@ -2410,10 +3376,10 @@
           "web": "var(--color-bg-grid-header)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/800"
+              "alias": "Brand/color/bg/grid-header-light"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/850"
+              "alias": "Brand/neutral/850"
             }
           }
         },
@@ -2462,10 +3428,10 @@
           "web": "var(--color-bg-interactive-secondary)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/100"
+              "alias": "Brand/neutral/100"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/750"
             }
           }
         },
@@ -2475,10 +3441,10 @@
           "web": "var(--color-bg-interactive-secondary-hover)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/200"
+              "alias": "Brand/neutral/200"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/700"
+              "alias": "Brand/neutral/700"
             }
           }
         },
@@ -2488,10 +3454,10 @@
           "web": "var(--color-bg-interactive-secondary-pressed)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/300"
+              "alias": "Brand/neutral/300"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/600"
+              "alias": "Brand/neutral/600"
             }
           }
         },
@@ -2543,7 +3509,7 @@
               "alias": "Brand/brand/50"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/700"
+              "alias": "Brand/neutral/700"
             }
           }
         },
@@ -2556,7 +3522,7 @@
               "alias": "Brand/brand/100"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/600"
+              "alias": "Brand/neutral/600"
             }
           }
         },
@@ -2569,7 +3535,7 @@
               "alias": "Brand/brand/200"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/500"
+              "alias": "Brand/neutral/500"
             }
           }
         },
@@ -2579,10 +3545,10 @@
           "web": "var(--color-icon-base)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/900"
+              "alias": "Brand/neutral/900"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/100"
+              "alias": "Brand/neutral/100"
             }
           }
         },
@@ -2592,10 +3558,10 @@
           "web": "var(--color-icon-muted)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/700"
+              "alias": "Brand/neutral/700"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/300"
+              "alias": "Brand/neutral/300"
             }
           }
         },
@@ -2657,10 +3623,10 @@
           "web": "var(--color-icon-disabled)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/400"
+              "alias": "Brand/neutral/400"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/600"
+              "alias": "Brand/neutral/600"
             }
           }
         },
@@ -2709,10 +3675,10 @@
           "web": "var(--color-icon-interactive-secondary)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/700"
+              "alias": "Brand/neutral/700"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/200"
+              "alias": "Brand/neutral/200"
             }
           }
         },
@@ -2722,10 +3688,10 @@
           "web": "var(--color-icon-interactive-secondary-hover)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/800"
+              "alias": "Brand/neutral/800"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/100"
+              "alias": "Brand/neutral/100"
             }
           }
         },
@@ -2735,10 +3701,10 @@
           "web": "var(--color-icon-interactive-secondary-pressed)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/900"
+              "alias": "Brand/neutral/900"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/50"
+              "alias": "Brand/neutral/50"
             }
           }
         },
@@ -2748,10 +3714,10 @@
           "web": "var(--color-icon-link-visited)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/500"
+              "alias": "Brand/neutral/500"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/500"
+              "alias": "Brand/neutral/500"
             }
           }
         },
@@ -2774,10 +3740,10 @@
           "web": "var(--color-border-strong)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/400"
+              "alias": "Brand/neutral/400"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/600"
+              "alias": "Brand/neutral/600"
             }
           }
         },
@@ -2787,10 +3753,10 @@
           "web": "var(--color-border-subtle)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/200"
+              "alias": "Brand/neutral/200"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/750"
             }
           }
         },
@@ -2865,10 +3831,10 @@
           "web": "var(--color-border-disabled)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/300"
+              "alias": "Brand/neutral/400"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/600"
             }
           }
         },
@@ -2917,10 +3883,10 @@
           "web": "var(--color-border-interactive-secondary)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/300"
+              "alias": "Brand/neutral/300"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/600"
+              "alias": "Brand/neutral/600"
             }
           }
         },
@@ -2930,10 +3896,10 @@
           "web": "var(--color-border-interactive-secondary-hover)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/400"
+              "alias": "Brand/neutral/400"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/500"
+              "alias": "Brand/neutral/500"
             }
           }
         },
@@ -2943,10 +3909,10 @@
           "web": "var(--color-border-interactive-secondary-pressed)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/500"
+              "alias": "Brand/neutral/500"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/400"
+              "alias": "Brand/neutral/400"
             }
           }
         },
@@ -3021,10 +3987,10 @@
           "web": "var(--color-bg-subtle)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/200"
+              "alias": "Brand/neutral/200"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/950"
+              "alias": "Brand/neutral/950"
             }
           }
         },
@@ -3034,10 +4000,10 @@
           "web": "var(--color-bg-readonly)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/200"
+              "alias": "Brand/neutral/100"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/750"
             }
           }
         },
@@ -3050,7 +4016,7 @@
               "alias": "Semantic : Colors/color/bg/base"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/900"
+              "alias": "Brand/neutral/900"
             }
           }
         },
@@ -3141,7 +4107,7 @@
               "alias": ".Primitive : Colors/base/white"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/900"
+              "alias": "Brand/neutral/900"
             }
           }
         },
@@ -3151,7 +4117,7 @@
           "web": "var(--color-text-label)",
           "values": {
             "Light": {
-              "alias": "Brand/brand/600"
+              "alias": "Brand/color/text/label-light"
             },
             "Dark": {
               "alias": "Brand/brand/300"
@@ -3164,10 +4130,10 @@
           "web": "var(--color-border-base)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/300"
+              "alias": "Brand/neutral/300"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/700"
+              "alias": "Brand/neutral/700"
             }
           }
         },
@@ -3180,7 +4146,7 @@
               "alias": ".Primitive : Colors/base/white"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/900"
+              "alias": "Brand/neutral/900"
             }
           }
         },
@@ -3216,10 +4182,10 @@
           "web": "var(--color-bg-row-alt)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/100"
+              "alias": "Brand/neutral/100"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/850"
+              "alias": "Brand/neutral/850"
             }
           }
         },
@@ -3245,7 +4211,7 @@
               "alias": "Brand/brand/50"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/750"
             }
           }
         },
@@ -3271,7 +4237,7 @@
               "alias": "Brand/brand/50"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/750"
             }
           }
         },
@@ -3452,7 +4418,7 @@
               "alias": "Semantic : Colors/color/border/base"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/750"
+              "alias": "Brand/neutral/750"
             }
           }
         },
@@ -3462,10 +4428,10 @@
           "web": "var(--color-border-grid-header-bottom)",
           "values": {
             "Light": {
-              "alias": "Semantic : Colors/color/border/base"
+              "alias": "Brand/color/border/grid-header-bottom-light"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/950"
+              "alias": "Brand/neutral/950"
             }
           }
         },
@@ -3647,7 +4613,7 @@
               "alpha": 1
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/500"
+              "alias": "Brand/neutral/500"
             }
           }
         },
@@ -3661,7 +4627,7 @@
               "alpha": 1
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/400"
+              "alias": "Brand/neutral/400"
             }
           }
         },
@@ -3701,10 +4667,10 @@
           "web": "var(--color-border-input)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/500"
+              "alias": "Brand/neutral/500"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/500"
+              "alias": "Brand/neutral/500"
             }
           }
         },
@@ -3714,10 +4680,10 @@
           "web": "var(--color-border-input-hover)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/700"
+              "alias": "Brand/neutral/700"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/400"
+              "alias": "Brand/neutral/400"
             }
           }
         },
@@ -3831,7 +4797,7 @@
           "web": "var(--color-text-grid-header)",
           "values": {
             "Light": {
-              "alias": "Semantic : Colors/color/text/on-color"
+              "alias": "Brand/color/text/grid-header-light-mode"
             },
             "Dark": {
               "alias": "Semantic : Colors/color/text/on-color"
@@ -3899,7 +4865,7 @@
               "alias": ".Primitive : Colors/base/white"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/950"
+              "alias": "Brand/neutral/950"
             }
           }
         },
@@ -3987,10 +4953,10 @@
           "web": "var(--color-text-on-place-home)",
           "values": {
             "Light": {
-              "alias": ".Primitive : Colors/neutral/950"
+              "alias": "Brand/neutral/950"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/950"
+              "alias": "Brand/neutral/950"
             }
           }
         },
@@ -4055,7 +5021,7 @@
               "alias": ".Primitive : Colors/base/white"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/950"
+              "alias": "Brand/neutral/950"
             }
           }
         },
@@ -4120,7 +5086,7 @@
               "alias": ".Primitive : Colors/base/white"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/950"
+              "alias": "Brand/neutral/950"
             }
           }
         },
@@ -4185,7 +5151,7 @@
               "alias": ".Primitive : Colors/base/white"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/950"
+              "alias": "Brand/neutral/950"
             }
           }
         },
@@ -4250,7 +5216,386 @@
               "alias": ".Primitive : Colors/base/white"
             },
             "Dark": {
-              "alias": ".Primitive : Colors/neutral/950"
+              "alias": "Brand/neutral/950"
+            }
+          }
+        },
+        {
+          "name": "color/bg/panel-header",
+          "type": "COLOR",
+          "web": "var(--color-bg-panel-header)",
+          "values": {
+            "Light": {
+              "alias": "Semantic : Colors/color/bg/muted"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/bg/muted"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-header-hover",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/grid-header-hover-light"
+            },
+            "Dark": {
+              "alias": "Brand/neutral/750"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-header-selected",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/grid-header-selected-light"
+            },
+            "Dark": {
+              "alias": "Brand/neutral/750"
+            }
+          }
+        },
+        {
+          "name": "color/bg/menu-item-hover",
+          "type": "COLOR",
+          "web": "var(--color-bg-menu-item-hover)",
+          "values": {
+            "Light": {
+              "alias": "Brand/brand/50"
+            },
+            "Dark": {
+              "alias": "Brand/neutral/750"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-edit",
+          "type": "COLOR",
+          "web": "var(--color-bg-grid-edit)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/grid-edit-light"
+            },
+            "Dark": {
+              "alias": "Brand/neutral/950"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-edit-alt",
+          "type": "COLOR",
+          "web": "var(--color-bg-grid-edit-alt)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/grid-edit-alt-light"
+            },
+            "Dark": {
+              "alias": "Brand/neutral/850"
+            }
+          }
+        },
+        {
+          "name": "color/bg/input-hover",
+          "type": "COLOR",
+          "web": "var(--color-bg-input-hover)",
+          "values": {
+            "Light": {
+              "alias": "Semantic : Colors/color/bg/muted"
+            },
+            "Dark": {
+              "alias": "Brand/neutral/800"
+            }
+          }
+        },
+        {
+          "name": "color/bg/gnb",
+          "type": "COLOR",
+          "web": "var(--color-bg-gnb)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/gnb-light"
+            },
+            "Dark": {
+              "hex": "#FFFFFF",
+              "alpha": 0
+            }
+          }
+        },
+        {
+          "name": "color/bg/rail",
+          "type": "COLOR",
+          "web": "var(--color-bg-rail)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/rail-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/bg/base"
+            }
+          }
+        },
+        {
+          "name": "color/text/gnb",
+          "type": "COLOR",
+          "web": "var(--color-text-gnb)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/text/gnb-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/text/base"
+            }
+          }
+        },
+        {
+          "name": "color/text/gnb-muted",
+          "type": "COLOR",
+          "web": "var(--color-text-gnb-muted)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/text/gnb-muted-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/text/muted"
+            }
+          }
+        },
+        {
+          "name": "color/icon/gnb",
+          "type": "COLOR",
+          "web": "var(--color-icon-gnb)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/icon/gnb-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/icon/base"
+            }
+          }
+        },
+        {
+          "name": "color/bg/gnb-count",
+          "type": "COLOR",
+          "web": "var(--color-bg-gnb-count)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/gnb-count-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/bg/inverse"
+            }
+          }
+        },
+        {
+          "name": "color/text/gnb-count",
+          "type": "COLOR",
+          "web": "var(--color-text-gnb-count)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/text/gnb-count-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/text/inverse"
+            }
+          }
+        },
+        {
+          "name": "color/bg/rail-logo",
+          "type": "COLOR",
+          "web": "var(--color-bg-rail-logo)",
+          "values": {
+            "Light": {
+              "alias": "Semantic : Colors/color/bg/rail"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/bg/rail"
+            }
+          }
+        },
+        {
+          "name": "color/border/grid-header-cell",
+          "type": "COLOR",
+          "web": "var(--color-border-grid-header-cell)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/border/grid-header-cell-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/border/grid-cell"
+            }
+          }
+        },
+        {
+          "name": "color/border/grid-column",
+          "type": "COLOR",
+          "web": "var(--color-border-grid-column)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/border/grid-column-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/border/grid-cell"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-highlight-header",
+          "type": "COLOR",
+          "web": "var(--color-bg-grid-highlight-header)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/grid-highlight-header-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/bg/warning"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-highlight-header-hover",
+          "type": "COLOR",
+          "web": "var(--color-bg-grid-highlight-header-hover)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/grid-highlight-header-hover-light"
+            },
+            "Dark": {
+              "hex": "#E5AC27",
+              "alpha": 1
+            }
+          }
+        },
+        {
+          "name": "color/text/grid-highlight-header",
+          "type": "COLOR",
+          "web": "var(--color-text-grid-highlight-header)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/text/grid-highlight-header-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/text/inverse"
+            }
+          }
+        },
+        {
+          "name": "color/bg/grid-highlight",
+          "type": "COLOR",
+          "web": "var(--color-bg-grid-highlight)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/bg/grid-highlight-light"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/bg/warning-subtle"
+            }
+          }
+        },
+        {
+          "name": "color/border/grid-header-sorted",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Light": {
+              "alias": "Brand/color/border/grid-header-sorted-light"
+            },
+            "Dark": {
+              "alias": "Brand/color/border/grid-header-sorted-light"
+            }
+          }
+        },
+        {
+          "name": "color/text/grid-header-light",
+          "type": "COLOR",
+          "web": "var(--color-text-grid-header-light)",
+          "values": {
+            "Light": {
+              "alias": "Brand/brand/800"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/text/brand"
+            }
+          }
+        },
+        {
+          "name": "color/border/grid-accent",
+          "type": "COLOR",
+          "web": "var(--color-border-grid-accent)",
+          "values": {
+            "Light": {
+              "alias": "Brand/brand/600"
+            },
+            "Dark": {
+              "alias": "Semantic : Colors/color/border/brand"
+            }
+          }
+        },
+        {
+          "name": "color/scrollbar/thumb",
+          "type": "COLOR",
+          "web": "var(--color-scrollbar-thumb)",
+          "values": {
+            "Light": {
+              "alias": "Brand/neutral/500"
+            },
+            "Dark": {
+              "alias": "Brand/neutral/500"
+            }
+          }
+        },
+        {
+          "name": "color/scrollbar/thumb-hover",
+          "type": "COLOR",
+          "web": "var(--color-scrollbar-thumb-hover)",
+          "values": {
+            "Light": {
+              "alias": "Brand/neutral/700"
+            },
+            "Dark": {
+              "alias": "Brand/neutral/300"
+            }
+          }
+        },
+        {
+          "name": "color/dots-1",
+          "type": "COLOR",
+          "web": "var(--color-dots-1)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/dots-1-light"
+            },
+            "Dark": {
+              "alias": "Brand/brand/400"
+            }
+          }
+        },
+        {
+          "name": "color/dots-2",
+          "type": "COLOR",
+          "web": "var(--color-dots-2)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/dots-2-light"
+            },
+            "Dark": {
+              "alias": "Brand/brand/300"
+            }
+          }
+        },
+        {
+          "name": "color/dots-3",
+          "type": "COLOR",
+          "web": "var(--color-dots-3)",
+          "values": {
+            "Light": {
+              "alias": "Brand/color/dots-3-light"
+            },
+            "Dark": {
+              "alias": "Brand/brand/200"
             }
           }
         }
@@ -4738,7 +6083,7 @@
           "web": "var(--font-weight-medium)",
           "values": {
             "Desktop": {
-              "alias": ".Primitive : Typography/font style/normal/medium"
+              "alias": "Brand/font weight/medium"
             }
           }
         },
@@ -5499,7 +6844,7 @@
         {
           "name": "border/width/sm",
           "type": "FLOAT",
-          "web": null,
+          "web": "var(--border-width-sm)",
           "values": {
             "Mode 1": {
               "alias": ".Primitive : Measurement/unit/1"
@@ -5509,7 +6854,7 @@
         {
           "name": "border/width/md",
           "type": "FLOAT",
-          "web": null,
+          "web": "var(--border-width-md)",
           "values": {
             "Mode 1": {
               "alias": ".Primitive : Measurement/unit/2"
@@ -5519,7 +6864,7 @@
         {
           "name": "border/width/lg",
           "type": "FLOAT",
-          "web": null,
+          "web": "var(--border-width-lg)",
           "values": {
             "Mode 1": {
               "alias": ".Primitive : Measurement/unit/4"
@@ -5674,6 +7019,14 @@
             "Mode 1": {
               "alias": "Brand/size/btn-lg"
             }
+          }
+        },
+        {
+          "name": "size/indicator-width",
+          "type": "FLOAT",
+          "web": "var(--size-indicator-width)",
+          "values": {
+            "Mode 1": 3
           }
         }
       ]

@@ -86,6 +86,7 @@ function same(f, css) {
   if (f.type === 'COLOR') {
     const c = rgba(css); if (!c) return false;
     const [r, g, b] = rgba(f.val.hex);
+    if (c[3] === 0 && f.val.alpha === 0) return true;   // 둘 다 완전히 투명하면 바탕 색값이 달라도 같은 값
     const near = (x, y) => Math.abs(x - y) <= 1;   // color-mix 를 계산할 때 반올림 차이(1/255)는 같은 값으로 봄 
     return near(c[0], r) && near(c[1], g) && near(c[2], b) && Math.abs(c[3] - f.val.alpha) < 0.01;
   }
