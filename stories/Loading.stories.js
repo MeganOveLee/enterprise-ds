@@ -1,6 +1,6 @@
 // Feedback/Loading: 문서 화면은 Loading.mdx. 여기 스토리는 MDX 카드 안에 들어가는 예시 · Playground
 // 브랜드 로더: Default = 마크 조각이 맞춰지는 로더(DS-ADR-043) · OOTB = 마크를 왼쪽부터 채우는 로더 · 그 밖 = 스피너 --lg
-// 마크 = 가상 제품 마크(Screens 레일과 같은 모양)의 심볼 조각 다섯(_lnbicons.js MARK_PATHS)
+// 마크 = 가상 제품 마크(App Shell 레일과 같은 모양)의 심볼 조각 다섯(_lnbicons.js MARK_PATHS)
 import { MARK_PATHS } from './_lnbicons.js';
 const MARK_PIECES = '<svg viewBox="0 0 130 129">' + MARK_PATHS.map((d, i) => '<path class="brand-loader__piece brand-loader__piece--' + (i + 1) + '" d="' + d + '"/>').join('') + '</svg>';
 const brandLoader = () => '<span class="brand-loader" aria-hidden="true">' + MARK_PIECES + '</span>';

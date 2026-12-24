@@ -1,4 +1,4 @@
-// LNB 레일 메뉴 아이콘 · 레일 로고 마크 · 검색 조건 헤더 아이콘: Figma 🧭 App Shell 「LNB/Rail」 · 🧱 Blocks 와 같은 모양. App Shell · Screens · Blocks 문서가 같이 씀
+// LNB 레일 메뉴 아이콘 · 레일 로고 마크 · 검색 조건 헤더 아이콘: Figma 🧭 App Shell 「LNB/Rail」 · 🧱 Blocks 와 같은 모양. App Shell · Blocks 문서가 같이 씀
 // 아이콘 = Figma Icons 라인 세트(lucide 모양, 24 칸 · 선 1.5). 세트 아이콘은 lucide 원본(24 칸 · 선 1.8)을 5/6로 줄인 모양이라
 //   viewBox 를 -2.4 ~ 26.4 로 넓혀 같은 크기 · 같은 선 굵기로 그린다. 설계 변경(file-search)만 세트에서 24 칸 · 선 1.5 그대로
 // 제품은 메뉴마다 그림 파일 경로를 --lnb-icon 에 넣는다(DS에는 그림 경로 없음): 여기서는 같은 그림을 data URI 로

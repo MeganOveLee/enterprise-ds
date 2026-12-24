@@ -180,11 +180,9 @@
   .ds-page .docblock-source { margin: 0; }
   .ds-props td:nth-child(2) code { font-size: 13px; }
   .ds-props td:nth-child(2) { white-space: nowrap; }
-  .ds-props--wrap td:nth-child(2) { white-space: normal; width: 34%; }   /* 클래스가 많은 자리(Screens 「쓰인 것」)는 줄바꿈: 설명 칸이 좁아지지 않게 */
+  .ds-props--wrap td:nth-child(2) { white-space: normal; width: 34%; }   /* 클래스가 많은 자리는 줄바꿈: 설명 칸이 좁아지지 않게 */
   .ds-after { margin-top: 12px; }
   .ds-table + .ds-card { margin-top: 24px; }
-  .ds-uses { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 12px; font-size: 13px; color: #59636e; }   /* Screens 섹션: 이 화면에 쓴 블록 · 컴포넌트 */
-  .ds-uses b { margin-right: 8px; font-weight: 600; color: #1f2328; }   /* 표 바로 아래 예시 카드: 붙어 보이던 것(Motion 인터랙션 표 → 처리 중 글자) */
   .ds-subhead { margin: 24px 0 0; padding: 10px 16px; background: #f6f8fa; border: 1px solid #e1e4e8; border-bottom: 0; border-radius: 6px 6px 0 0; font-size: 15px; font-weight: 600; color: #111418; }   /* 중제목: 바로 아래 상자(카드 · 표)의 머리 띠로 붙는다 */
   .ds-subhead + * { margin-top: 0 !important; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
   .ds-sec__body > .ds-subhead:first-child { margin-top: 0; }
@@ -225,7 +223,7 @@
   /* 소개 미리보기 (stories/IntroPreview.stories.js): 카드 안은 브랜드 · 모드를 따르므로 토큰만 쓴다 */
   .intro-demo__search { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-8); margin-bottom: var(--spacing-8); }
   .intro-demo__search .input { width: 200px; }
-  .intro-demo__search .select { width: 140px; }
+  .intro-demo__search :is(.select, .ui-select) { width: 140px; }   /* 선택 목록(js/select.js)이 감싼 상자까지 같은 폭 */
   .intro-demo__no { font-size: var(--body-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
   /* 소개 맨 위 「바로 보기」: 처음 보는 사람이 Figma 원본부터 열게 */
   /* 문서 안 도구 막대(Toolbar 블록): 화면 맨 위 Storybook 도구 막대에서 잰 값 그대로 */

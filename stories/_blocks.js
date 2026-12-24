@@ -216,7 +216,7 @@ export const Toolbar = ({ figmaIcon }) => {
   return h('div', { className: 'ds-tbrow' }, bar);
 };
 
-// 소개 첫 화면: 제품 화면 한 장 + 제품 버튼. brands = [브랜드, 제품 이름, 그 제품의 스토리]
+// 소개 첫 화면: 예시 한 장 + 제품 버튼. brands = [브랜드, 제품 이름, 그 제품의 스토리]
 // 버튼을 누르면 그 제품의 화면으로 바꾸고, 맨 위 도구 막대의 브랜드도 같이 바꾼다(updateGlobals)
 // 버튼 색 = 각 브랜드 라이트 모드의 color-bg-brand · color-text-on-color(tokens/build/resolved.json). 클래스 규칙으로 한 번만 넣는다
 const brandSwatchCss = (brands) => brands.map(([v]) => {

@@ -83,7 +83,7 @@ export const 보조_메뉴_패널 = { parameters: { docs: { source: { code: pane
 export const 바닥 = { render: () => frame('<footer class="gnb-footer">© 2026 Enterprise PLM</footer>') };
 
 // ── LNB 레일 · 서브 메뉴 ──
-// 아이콘 = Figma 「LNB/Rail」 아이콘(./_lnbicons.js, Screens 와 같음). mask 그림: 제품은 메뉴마다 그림 파일 경로를 --lnb-icon 에 넣음
+// 아이콘 = Figma 「LNB/Rail」 아이콘(./_lnbicons.js). mask 그림: 제품은 메뉴마다 그림 파일 경로를 --lnb-icon 에 넣음
 // 사용자 메뉴 행 아이콘도 같은 mask 방식(--row-icon)
 const railIcon = (d) => "url('data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>') + "')";
 const railItem = (ic, t, { current = false, liX = '', aX = '', spanStyle = '', color = false } = {}) =>

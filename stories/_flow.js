@@ -6,7 +6,7 @@ import './_flow.css';
 export const MARK = 'flow-mark';
 const DOWN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>';
 
-// 실제 크기(w × h)로 그리고 칸 너비에 맞게 줄임: Screens 화면 틀과 같은 방식
+// 실제 크기(w × h)로 그리고 칸 너비에 맞게 줄임
 const fit = (html, w, h) => {
   const el = document.createElement('div');
   el.className = 'flow__fit';
