@@ -1,6 +1,5 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, BrandCard } from './_blocks.js';
-import * as P from './IntroPreview.stories.js';
+import { PageHead, Section } from './_blocks.js';
 import figmaIcon from '../assets/links/figma.svg';
 import githubIcon from '../assets/links/github.svg';
 
@@ -16,7 +15,6 @@ import githubIcon from '../assets/links/github.svg';
 <li><a className="ds-quick__a" href="https://github.com/MeganOveLee/enterprise-ds" target="_blank" rel="noreferrer"><img src={githubIcon} alt="" width="18" height="18" />GitHub ↗</a></li>
 </ul>
 </PageHead>
-<BrandCard title="제품별 예시" brands={[['default', 'PLM 웹', P.Sample], ['ootb', 'Windchill', P.Sample], ['assistant', 'LLM 어시스턴트', P.대화]]} />
 <dl className="ds-brief ds-box" aria-label="목표 · 결과 · 내 기여">
 <div className="ds-brief__row"><dt>목표</dt><dd><p className="ds-brief__goal">서버 로직은 바꾸지 않고 화면 층(마크업의 클래스 · CSS)만 바꿉니다. 컴포넌트는 한 벌이고, 브랜드마다 토큰 값만 바꿔 디자인을 입힙니다.</p></dd></div>
 <div className="ds-brief__row">

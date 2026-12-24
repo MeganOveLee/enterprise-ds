@@ -10,12 +10,19 @@
 
 /* 보낸 말
  *   <div class="chat-message"><p class="chat-message__text">질문</p></div>
- *   고치는 중: .chat-message--editing 안에 textarea.chat-message__edit + .chat-message__actions */
+ *   바로 뒤에 <div class="chat-message-actions"> 시간 · 다시 시도 · 편집 · 복사 </div>: 상자나 버튼 줄에 마우스를 올리거나 키보드로 들어오면 보임
+ *   고치는 중: .chat-message--editing 안에 textarea.chat-message__edit, 바로 뒤에 .chat-message-actions--edit(취소 · 보내기)는 늘 보임 */
 .chat-message { align-self: flex-end; box-sizing: border-box; max-width: calc(100% - var(--spacing-48) - var(--spacing-32)); padding: var(--spacing-8) var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-subtle); border-radius: var(--radius-card); background: var(--color-bg-base); }
 .chat-message__text { margin: 0; line-height: var(--line-height-base); word-break: keep-all; overflow-wrap: anywhere; }
 .chat-message--editing { width: 100%; border-color: var(--color-border-brand); }
 .chat-message__edit { display: block; box-sizing: border-box; width: 100%; padding: 0; border: 0; outline: 2px solid transparent; resize: none; background: transparent; color: inherit; font: inherit; line-height: var(--line-height-base); }
-.chat-message__actions { display: flex; justify-content: flex-end; gap: var(--spacing-8); margin-top: var(--spacing-8); }
+.chat-message-actions { align-self: flex-end; display: flex; align-items: center; margin-top: calc(var(--spacing-8) * -1); padding-top: var(--spacing-2); color: var(--color-text-muted); font-size: var(--body-sm); opacity: 0; transition: opacity var(--duration-fast) ease; }   /* 자리는 늘 차지함: 나타날 때 아래 내용이 밀리지 않게 */
+.chat-message-actions > time { margin-right: var(--spacing-4); }
+.chat-message-actions .btn--icon svg { width: 14px; height: 14px; }
+.chat-message:hover + .chat-message-actions,
+.chat-message-actions:is(:hover, :focus-within, .ps-hover, .chat-message-actions--edit) { opacity: 1; }
+.chat-message-actions--edit { gap: var(--spacing-8); margin-top: 0; padding-top: 0; }
+@media (hover: none) { .chat-message-actions { opacity: 1; } }   /* 마우스가 없는 기기에서는 늘 보임 */
 
 /* 도구 실행 줄: 답변 앞에 붙는 한 줄. 누르면 요청과 결과가 펼쳐짐
  *   <details class="chat-tool"><summary class="chat-tool__line"> 아이콘 · <span>글</span> </summary>
@@ -46,10 +53,23 @@
 .chat-tool--failed .chat-tool__step:last-child .chat-tool__icon { color: var(--color-icon-danger); }
 .chat-tool--failed .chat-tool__result { padding: var(--spacing-8) var(--spacing-12); border-color: transparent; background: var(--color-bg-danger-subtle); color: var(--color-text-base); }
 
+/* 목록 뼈대: 목록을 조회하는 동안 도구 실행 줄 아래에 표 자리를 잡아 둠. 막대는 .skeleton-block
+ *   <div class="chat-skeleton" role="status" aria-label="목록을 불러오는 중"><div class="chat-skeleton__head"> 막대 둘 </div><div class="chat-skeleton__row"> 막대 셋 </div> … </div> */
+.chat-skeleton { margin: 0 var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-subtle); border-radius: var(--radius-panel); background: var(--color-bg-base); }
+.chat-skeleton__head { display: grid; gap: var(--spacing-4); padding: var(--spacing-12); border-bottom: var(--border-width-sm) solid var(--color-border-subtle); }
+.chat-skeleton__row { display: flex; gap: var(--spacing-16); padding: var(--spacing-12) var(--spacing-12) 0; }
+.chat-skeleton__row:last-child { padding-bottom: var(--spacing-12); }
+.chat-skeleton .skeleton-block { width: 72px; height: 12px; }
+.chat-skeleton__head .skeleton-block { width: 120px; height: 14px; }
+.chat-skeleton__head .skeleton-block + .skeleton-block { width: 220px; height: 10px; }
+.chat-skeleton__row .skeleton-block:first-child { width: 140px; }
+.chat-skeleton__row:nth-child(odd) .skeleton-block:first-child { width: 116px; }
+
 /* 답변: 상자 없이 대화 바탕 위에 바로 씀. 표는 표 상자(.table-panel) + 글 안 표(.grid-table--message)
  *   <article class="chat-answer"><div class="chat-answer__body"> … </div><div class="chat-answer__actions"> … </div></article> */
 .chat-answer { padding: var(--spacing-8) var(--spacing-12); }
 .chat-answer__body { line-height: var(--line-height-base); word-break: keep-all; overflow-wrap: anywhere; }
+.chat-answer > .loading + .chat-answer__body { margin-top: var(--spacing-8); }   /* 답변 쓰는 중: 안내 글자와 답변 사이 */
 .chat-answer__body > * { margin: 0 0 var(--spacing-12); }
 .chat-answer__body > :last-child { margin-bottom: 0; }
 .chat-answer__body :is(ul, ol) { padding-left: 1.5em; }
