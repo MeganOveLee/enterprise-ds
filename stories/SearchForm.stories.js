@@ -1,5 +1,5 @@
 // Blocks/Search Form: 문서 화면은 SearchForm.mdx. 검색 조건 영역 = 섹션 헤더(.seach_arm) + 조건 영역(.pro_table > .form-grid-2.form-grid--6)
-// 문서 = 방식별 섹션: A 칸 여러 줄(기본 · 접고 펴기) · B 조건 단추 한 줄 바(기본 · 필터 더 보기) · 고급 검색(조건 그룹). 한 행에 조건 최대 6칸. 동작은 ./_search.js (Screens 문서 검색과 같음)
+// 문서 = 방식별 섹션: A 칸 여러 줄(기본 · 접고 펴기) · B 조건 단추 한 줄 바(기본 · 필터 더 보기) · 고급 검색(조건 그룹). 한 행에 조건 최대 6칸. 동작은 ./_search.js
 // A · B 기본 본보기 = 칸 · 단추마다 상태를 다르게 둔 그림 + 번호 표시(data-no). 번호별 이름 · 클래스 표(해부표)는 SearchForm.mdx 기본 카드 아래 (Figma 🧱 Blocks 「Search Form」과 같은 구성)
 import './_flow.css';
 import { wireSearchDetail, EXPAND_LABEL, EXPAND_COUNT } from './_search.js';

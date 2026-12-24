@@ -3447,7 +3447,7 @@ body.dark-mode .section-box { background: var(--color-bg-base); }
 
 /* AUI Grid 트리 셀 안 dot prefix */
 .output-row { display: inline-flex; align-items: center; gap: var(--spacing-8); min-width: 0; }
-.output-dot { width: 8px; height: 8px; border-radius: var(--radius-rounded); flex-shrink: 0; }   /* 진행 상태 점: 바탕은 진행 상태 토큰(--color-progress-<상태>-end), 이름은 title · 범례 (구 Screens .scr-dot) */
+.output-dot { width: 8px; height: 8px; border-radius: var(--radius-rounded); flex-shrink: 0; }   /* 진행 상태 점: 바탕은 진행 상태 토큰(--color-progress-<상태>-end), 이름은 title · 범례 */
 .output-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* progress bar fill: 상태별 그라데이션 + width transition */
