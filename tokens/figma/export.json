@@ -1,6 +1,6 @@
 {
   "file": "Enterprise DS v1.0 · Foundation",
-  "exportedAt": "2026-12-24T12:25:00.000Z",
+  "exportedAt": "2026-12-24T13:04:00.000Z",
   "collections": [
     {
       "name": ".Primitive : Colors",
@@ -1798,7 +1798,7 @@
               "alias": ".Primitive : Measurement/unit/48"
             },
             "OOTB": {
-              "alias": ".Primitive : Measurement/unit/32"
+              "alias": ".Primitive : Measurement/unit/28"
             },
             "LLM Assistant": {
               "alias": ".Primitive : Measurement/unit/28"
@@ -3831,10 +3831,10 @@
           "web": "var(--color-border-disabled)",
           "values": {
             "Light": {
-              "alias": "Brand/neutral/400"
+              "alias": "Brand/neutral/300"
             },
             "Dark": {
-              "alias": "Brand/neutral/600"
+              "alias": "Brand/neutral/750"
             }
           }
         },
