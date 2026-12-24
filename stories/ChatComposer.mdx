@@ -1,0 +1,27 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './ChatComposer.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="LLM 어시스턴트" title="Composer" lead="질문을 쓰고 보내는 입력칸입니다. 글 쓰는 칸과 버튼 줄을 한 상자에 둡니다." />
+<Section title="예시" en="Examples">
+<Card of={S.비어_있음} title="비어 있음" desc="쓴 글이 없으면 보내기 버튼을 누를 수 없습니다." />
+<Card of={S.쓰는_중} title="글을 쓴 모습" desc="글을 쓰면 보내기 버튼이 켜집니다. 칸을 누르면 테두리가 브랜드색으로 바뀝니다." />
+<Card of={S.답변_받는_중} title="답변 받는 중" desc="보내기 자리가 멈춤 버튼으로 바뀝니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>상자</b></td><td><code>form.chat-composer</code></td><td>모서리는 <code>--radius-card</code>, 테두리는 <code>--color-border-input</code>입니다.</td></tr>
+<tr><td><b>글 칸</b></td><td><code>textarea.chat-composer__field</code></td><td>두 줄로 시작해 열 줄까지 늘어나고, 더 길면 칸 안에서 스크롤합니다.</td></tr>
+<tr><td><b>버튼 줄</b></td><td><code>.chat-composer__tools</code> › <code>.chat-send</code></td><td>왼쪽에 파일 첨부, 오른쪽에 32 크기의 둥근 보내기 버튼을 둡니다.</td></tr>
+<tr><td><b>파일</b></td><td><code>css/blocks/assistant.css</code></td><td>이 제품에서만 쓰는 부품이라 별도 파일에 둡니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>

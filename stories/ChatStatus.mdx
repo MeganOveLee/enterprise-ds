@@ -1,0 +1,27 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './ChatStatus.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="LLM 어시스턴트" title="Connection Status" lead="LLM이 쓰는 서버의 연결 상태입니다. 입력칸 위에 두고, 누르면 연결 설정이 열립니다." />
+<Section title="예시" en="Examples">
+<Card of={S.연결됨} title="연결됨" desc="서버 이름과 쓸 수 있는 도구 수를 적습니다." />
+<Card of={S.연결_중} title="연결 중" desc="서버에 연결하는 동안 보입니다." />
+<Card of={S.연결_실패} title="연결 실패" desc="연결하지 못한 서버 이름을 남겨 어디가 문제인지 알립니다." />
+<Card of={S.연결_안_됨} title="연결 안 됨" desc="연결한 서버가 없으면 점을 비워 둡니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>버튼</b></td><td><code>button.chat-status</code> › <code>__dot</code> · <code>b</code> · <code>span</code></td><td>높이는 <code>--size-btn-sm</code>입니다. 점, 서버 이름, 상태 글 순서로 둡니다.</td></tr>
+<tr><td><b>상태</b></td><td><code>.chat-status--on</code> · <code>.chat-status--busy</code> · <code>.chat-status--failed</code> · <code>.chat-status--off</code></td><td>점 색만으로 알리지 않고 상태를 글자로 적습니다.</td></tr>
+<tr><td><b>파일</b></td><td><code>css/blocks/assistant.css</code></td><td>이 제품에서만 쓰는 부품이라 별도 파일에 둡니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>

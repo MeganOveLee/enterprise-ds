@@ -1,0 +1,30 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './ChatTool.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="LLM 어시스턴트" title="Tool Call" lead="답변을 만들려고 실행한 도구를 한 줄로 보여 줍니다. 누르면 요청한 내용과 결과를 펼쳐 봅니다." />
+<Section title="예시" en="Examples">
+<Card of={S.접힘} title="실행을 마친 줄" desc="평소에는 접어 두고, 무엇을 몇 초 만에 했는지만 적습니다." />
+<Card of={S.실행_중} title="실행 중" desc="아이콘 자리에 점 로더가 돌고 글자에 빛이 지나갑니다." />
+<Card of={S.펼침} title="펼친 모습" desc="요청한 조건과 찾은 결과를 차례로 보여 줍니다." />
+<Card of={S.실패} title="실패" desc="줄 끝에 「실패」를 적고, 펼치면 이유를 옅은 빨간 상자에 보여 줍니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>줄</b></td><td><code>details.chat-tool</code> › <code>summary.chat-tool__line</code></td><td>높이는 <code>--size-btn-sm</code>입니다. 화살표는 접히면 오른쪽, 펼치면 아래를 향합니다.</td></tr>
+<tr><td><b>단계</b></td><td><code>.chat-tool__steps</code> › <code>__step</code> › <code>__title</code> · <code>__body</code></td><td>단계마다 아이콘과 제목을 두고 왼쪽 세로선으로 잇습니다.</td></tr>
+<tr><td><b>결과 상자</b></td><td><code>.chat-tool__result</code> › <code>__row</code> · <code>__row--head</code></td><td>머리 줄에 찾은 말과 개수를, 아래 줄에 이름과 번호를 적습니다.</td></tr>
+<tr><td><b>실패</b></td><td><code>.chat-tool--failed</code> · <code>.chat-tool__state</code></td><td>색만으로 알리지 않고 「실패」를 글자로 적습니다.</td></tr>
+<tr><td><b>실행 중</b></td><td><code>.dots-loader--flip</code> + <code>.text-shimmer</code></td><td>점 로더와 글자 빛은 <a className="ds-link" href="./?path=/docs/feedback-loading--docs" target="_top">Loading</a>의 것을 씁니다.</td></tr>
+<tr><td><b>파일</b></td><td><code>css/blocks/assistant.css</code></td><td>이 제품에서만 쓰는 부품이라 별도 파일에 둡니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>
