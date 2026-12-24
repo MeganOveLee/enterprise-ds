@@ -1,10 +1,18 @@
+import docArt from '../assets/file-icons/doc.svg?url&no-inline';
+import xlsArt from '../assets/file-icons/xls.svg?url&no-inline';
+import pptArt from '../assets/file-icons/ppt.svg?url&no-inline';
+import pdfArt from '../assets/file-icons/pdf.svg?url&no-inline';
+import dwgArt from '../assets/file-icons/dwg.svg?url&no-inline';
+import txtArt from '../assets/file-icons/txt.svg?url&no-inline';
+import zipArt from '../assets/file-icons/zip.svg?url&no-inline';
+import fileArt from '../assets/file-icons/file.svg?url&no-inline';
 // 그림 자산(DS-ADR-037): 첨부 파일 형식 아이콘 · 폴더 트리 아이콘. 두 모양(솔리드 · 라인)을 함께 내고,
-// 어느 쪽이 보일지는 브랜드 파일 토큰(--art-solid · --art-line)이 정한다. 두 svg 모두 aria-hidden: 뜻은 옆 파일 이름 · 폴더 이름이 맡음
+// 어느 쪽이 보일지는 브랜드 파일 토큰(--art-solid · --art-line)이 정한다. 둘 다 화면 읽기에서 뺌(img는 빈 alt, svg는 aria-hidden): 뜻은 옆 파일 이름 · 폴더 이름이 맡음
 
 // ── 첨부 파일 형식 아이콘 ── 파일 이름(또는 확장자)을 받아 형식마다 색 + 형식 글자
 // 상세 창 첨부 목록(.file-download-list) · 등록 창 업로더(.resumable) · 홈 최근 문서가 같이 씀
 // 색은 DS .file-icon--<형식>(components.css). 표에 없는 형식 = 흐린 회색 FILE
-//   솔리드 = Figma 「solid/dwg · file · memo」와 같은 모양: 색 종이(오른쪽 위 접힘) + 흰 줄 3개 + 아래 띠에 흰 형식 글자. 색 = --file-art · --file-art-band(형식별, components.css)
+//   솔리드 = Figma 「✨ 아이콘: 컬러」 › 「파일 형식 · 컬러 아이콘」 그림 그대로(색은 그림 안에 있음)
 //   라인   = Figma Icons 「file」 윤곽(아래는 열어 둠) + 아래에 형식 글자(형식 색)
 const TYPES = {
   pdf: ['pdf', 'PDF'],
@@ -17,13 +25,9 @@ const TYPES = {
   txt: ['txt', 'TXT'], log: ['txt', 'TXT'],
 };
 const label = (text, x, y, fill, size = 5) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + size + '" font-weight="700" font-family="Arial, sans-serif" style="fill:' + fill + '">' + text + '</text>';
-// 종이 · 띠 = Figma solid/file 벡터(20 격자)를 반올림. 줄 = 4.9 · 7.0 · 9.1 높이 0.85, 셋째 줄은 짧게
-const PAGE = 'M2.68 0h10.89c.21 0 .41.08.56.23l3.74 3.69c.15.15.24.35.24.57v14.7a.81.81 0 0 1-.81.81H2.68a.81.81 0 0 1-.81-.81V.81A.81.81 0 0 1 2.68 0z';
-const BAND = 'M1.87 13.66h16.26v5.53a.81.81 0 0 1-.81.81H2.68a.81.81 0 0 1-.81-.81z';
-const fileSolid = (text) => '<svg class="ds-art__solid" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">' +
-  '<path d="' + PAGE + '" style="fill:var(--file-art)"/><path d="' + BAND + '" style="fill:var(--file-art-band)"/>' +
-  '<g style="fill:#fff"><rect x="5.45" y="4.88" width="9.1" height=".85" rx=".42"/><rect x="5.45" y="6.99" width="9.1" height=".85" rx=".42"/><rect x="5.45" y="9.11" width="6.5" height=".85" rx=".42"/></g>' +
-  label(text, 10, 18.25, '#fff', 4.2) + '</svg>';
+// 솔리드 그림 = assets/file-icons/<형식>.svg. 그림이 없는 형식(동영상 · 한글 등)은 빈 종이 file.svg
+const ART = { doc: docArt, xls: xlsArt, ppt: pptArt, pdf: pdfArt, dwg: dwgArt, txt: txtArt, zip: zipArt };
+const fileSolid = (type) => '<img class="ds-art__solid" src="' + (ART[type] || fileArt) + '" width="20" height="20" alt="">';
 // 윤곽 = Figma Icons file(20 격자 · 선 1.25)의 가운데 선. 형식 글자 자리만큼 아래를 열어 둠
 const fileLine = (text) => '<svg class="ds-art__line" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">' +
   '<path d="M4.44 12V4.44a1.39 1.39 0 0 1 1.39-1.39h4.86l4.87 4.87V12M10.69 3.05v4.87h4.87" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -34,7 +38,7 @@ export const fileIcon = (name, { label = false } = {}) => {
   const ext = String(name).toLowerCase().split('.').pop();
   const [type, text] = TYPES[ext] || ['file', 'FILE'];
   const a11y = label ? ' role="img" aria-label="' + text + ' 파일"' : '';
-  return '<span class="file-icon file-icon--' + type + ' ds-art"' + a11y + '>' + fileSolid(text) + fileLine(text) + '</span>';
+  return '<span class="file-icon file-icon--' + type + ' ds-art"' + a11y + '>' + fileSolid(type) + fileLine(text) + '</span>';
 };
 
 // ── 폴더 트리 아이콘 ── 라인 색 = .tree__icon 글자색(--color-icon-warning). 솔리드는 자기 색
