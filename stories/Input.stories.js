@@ -297,7 +297,7 @@ export const 걸린_조건 = {
   parameters: html([filterSel('미결')]),
   render: () => matrix(['전체', '값을 고름'], [['미리보기', [filterSel('전체'), filterSel('미결')]]], { full: true }),
 };
-// 잠긴 칸 위계: 1 = 이전 버전(비활성 바탕이 읽기 전용보다 짙음) · 2 = 폼을 .form-disabled--subtle로 묶어 비활성을 읽기 전용보다 옅게(추천, DS-ADR-082)
+// 잠긴 칸 위계: 1 = 기존 시스템(비활성 바탕이 읽기 전용보다 짙음) · 2 = 폼을 .form-disabled--subtle로 묶어 비활성을 읽기 전용보다 옅게(추천, DS-ADR-082)
 // 열 = 상태(빈 칸 · 값을 넣은 칸 · 입력 중 · 읽기 전용 · 비활성 칸 · 비활성 셀렉트). 편집할 수 있는 세 상태를 함께 두어 잠긴 칸과 견준다
 // 비활성 칸은 안내 글자 없이 값만 둔다(안내 글자는 입력할 수 있는 칸으로 읽힘). 입력 중 = 정지 포커스(ps-focus, _pseudo.js)
 const LOCK_CELLS = [

@@ -5,7 +5,7 @@
  *   날짜를 고르면 입력칸에 채우고 바로 닫힘 / 바깥 누름 · Esc -> 닫힘 (확인 · 취소 버튼 없음)
  * calendar / month / year 디자인 반영.
  *
- * Enterprise DS v1.0 (DS-ADR-016): 이전 버전에서 직접 만든 달력에 접근성 · 키보드를 덧붙임
+ * Enterprise DS v1.0 (DS-ADR-016): 기존 시스템에서 직접 만든 달력에 접근성 · 키보드를 덧붙임
  *   - 팝업 role="dialog" + 날짜표 role="grid", 날짜 칸 aria-selected · aria-current="date" · aria-label("2026년 10월 6일 화요일")
  *   - 키보드(APG date picker dialog): ←→ 하루 · ↑↓ 일주일 · Home/End 주의 처음/끝(일 ∼ 토) · PageUp/Down 한 달(Shift = 1년)
  *     Enter/Space 선택 · Esc 닫고 입력칸으로 · Tab 은 달력 안에서만 돈다

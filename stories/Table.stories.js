@@ -175,7 +175,7 @@ const msgTable = '<div class="table_list"><div class="list"><table class="grid-t
   MSG_ROWS.map((r) => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('') + '</tbody></table></div></div>';
 export const 시안_글_안_표 = { parameters: optSrc(msgTable), render: () => '<div class="sb-field--table">' + msgTable + '</div>' };
 
-// ── 머리와 정렬: 1 짙은 머리 · 가운데 정렬(이전 버전 그리드와 같은 모양) · 2 옅은 머리 · 글 왼쪽 정렬(추천). 두 번째 행 선택 ──
+// ── 머리와 정렬: 1 짙은 머리 · 가운데 정렬(기존 시스템 그리드와 같은 모양) · 2 옅은 머리 · 글 왼쪽 정렬(추천). 두 번째 행 선택 ──
 const headTable = (cls) => '<div class="table_list"><div class="list">' + table(ROWS.map((r, i) => row(r, i, { sel: i === 1 })).join('')).replace('class="grid-table"', 'class="grid-table' + (cls ? ' ' + cls : '') + '"') + '</div></div>';
 export const 머리_짙게 = { parameters: optSrc(headTable('')), render: () => '<div class="sb-field--table">' + headTable('') + '</div>' };
 

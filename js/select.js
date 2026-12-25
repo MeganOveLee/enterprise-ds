@@ -4,19 +4,19 @@
  * 화면 전체에서 같은 목록(.ui-select)으로 바꾼다. 닫힌 상자는 .select 와 같은 모양.
  *
  * 사용:
- *   불러오기만 하면 화면의 보이는 단일 select 가 모두 바뀜(이전 버전과 같은 방식).
+ *   불러오기만 하면 화면의 보이는 단일 select 가 모두 바뀜(기존 시스템과 같은 방식).
  *   제외 = class="no-ui" · multiple(다중 선택은 multiselect.js) · 숨은 select(라이브러리가 자기 위젯으로 쓰는 것)
  *   나중에 그린 select 는 window.buildCustomSelect(select) 또는 window.enhanceSelects(영역) 으로 직접 바꿈
  *   값 · 이름 · 폼 제출 · onchange 는 원래 select 가 그대로 맡는다(숨겨서 둠). 고르면 select.value 를 바꾸고 change 를 보냄
  *   걸린 조건(DS-ADR-085): <select data-ds-filter> 는 첫 값(전체)이 아닌 값을 고르면 상자에 .is-applied
  *
- * Enterprise DS v1.0: 이전 버전 화면 스크립트(커스텀 단일 셀렉트)를 옮기고 접근성 · 키보드를 덧붙임
+ * Enterprise DS v1.0: 기존 시스템 화면 스크립트(커스텀 단일 셀렉트)를 옮기고 접근성 · 키보드를 덧붙임
  *   - 역할: 상자 role="combobox"(aria-haspopup="listbox" · aria-expanded · aria-controls) + 목록 role="listbox" + 항목 role="option"(aria-selected)
  *     이름은 select 의 <label for> · aria-labelledby · aria-label 을 그대로 잇고, aria-describedby · aria-invalid · aria-required · disabled 도 옮김
  *   - 키보드(APG select-only combobox): 닫힘 = ↓ ↑ Enter Space Alt+↓ 로 열기, Home/End, 글자 입력 = 열고 그 글자로 시작하는 항목으로
  *     열림 = ↑ ↓ Home End PageUp PageDown 으로 이동, Enter · Space 고르고 닫기, Esc 고르지 않고 닫기, Tab 고르고 다음 칸으로
  *     포커스는 상자에 두고 aria-activedescendant 로 지금 항목을 알림
- *   - 목록은 열 때 body 로 옮겨 fixed 로 띄움: 표 칸 · 창(.pop)처럼 넘침을 자르는 영역에서도 잘리지 않게(이전 버전과 같음)
+ *   - 목록은 열 때 body 로 옮겨 fixed 로 띄움: 표 칸 · 창(.pop)처럼 넘침을 자르는 영역에서도 잘리지 않게(기존 시스템과 같음)
  * ===================================================================== */
 (function () {
     'use strict';
@@ -291,7 +291,7 @@
         });
     }
 
-    window.buildCustomSelect = buildCustomSelect;   // 이전 버전 화면 코드와 같은 이름
+    window.buildCustomSelect = buildCustomSelect;   // 기존 시스템 화면 코드와 같은 이름
     window.enhanceSelects = enhanceSelects;
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { enhanceSelects(document); });

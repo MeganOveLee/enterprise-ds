@@ -10,7 +10,7 @@ const POP_TABS = ['기본 정보', '첨부 파일', '결재 이력', '관련 도
 const MANY_TABS = ['기본 정보', '첨부 파일', '결재 이력', '관련 도면', '관련 부품', '변경 이력', '배포 이력', '연관 프로젝트', '권한', '의견'];
 const btn = (t, cls) => '<button type="button" class="btn ' + cls + '">' + t + '</button>';
 
-// 팝업 탭: ul > li (이전 버전 마크업 그대로), 접근성 속성을 더해 키보드로도 고를 수 있게
+// 팝업 탭: ul > li (기존 시스템 마크업 그대로), 접근성 속성을 더해 키보드로도 고를 수 있게
 const popTabs = (tabs = POP_TABS, active = 0, { actions = true, liX = [] } = {}) =>
   '<div class="tab"><ul role="tablist" aria-label="문서 상세">' +
   tabs.map((t, i) => '<li role="tab" tabindex="' + (i === active ? 0 : -1) + '" aria-selected="' + (i === active) + '"' +
