@@ -679,8 +679,8 @@
     "$description": "모든 버튼: 크기와 상관없이 하나: 표준 · 아이콘(닫기 · 페이지 번호 · 달력 화살표 · 파일 받기) · 작은 버튼 · 달력 날짜 · 타일"
   },
   "radius-input": {
-    "$value": "{radius-sm}",
-    "$description": "입력칸 계열: .input · .select · .textarea · 날짜 · 다중 선택 · 트리 검색 · 읽기 전용 (DS-ADR-019)"
+    "$value": "{radius-md}",
+    "$description": "입력칸 계열: .input · .select · .textarea · 날짜 · 다중 선택 · 트리 검색 · 읽기 전용. 한 줄에 놓이는 버튼과 같은 모서리 (DS-ADR-108)"
   },
   "radius-checkbox": {
     "$value": "{radius-sm}",

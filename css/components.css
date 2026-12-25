@@ -360,7 +360,7 @@
     width: 100%;
     height: var(--size-input);   /* 같은 줄 입력칸 = 표준 높이 (구 32, DS-ADR-020) */
     border: 1px solid var(--color-border-input);
-    border-radius: var(--radius-input);   /* 입력칸 = 2px, 이전 버전 기준 (DS-ADR-019 · 011 1항 대체) */
+    border-radius: var(--radius-input);   /* 입력칸 = 버튼과 같은 모서리 (DS-ADR-108) */
     background: var(--color-bg-input);
     font-family: var(--font-family-base);
     font-size: var(--body-sm);
@@ -965,7 +965,7 @@
     flex: 1;
     min-width: 0;
     border: 1px solid var(--color-border-input);
-    border-radius: var(--radius-input);   /* 입력칸 = 2px, 이전 버전 기준 (DS-ADR-019) · 역할 토큰 (DS-ADR-020) */
+    border-radius: var(--radius-input);   /* 입력칸 = 버튼과 같은 모서리 (DS-ADR-108) · 역할 토큰 (DS-ADR-020) */
     background: var(--color-bg-input);
     overflow: hidden;
     box-sizing: border-box;
@@ -1954,7 +1954,7 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
     width: 100%; min-height: var(--size-input); box-sizing: border-box;
     background-color: var(--color-bg-readonly);
     border: 1px solid var(--color-border-base);
-    border-radius: var(--radius-input);   /* 입력칸 = 2px, 이전 버전 기준 (DS-ADR-019) · 역할 토큰 (DS-ADR-020) */
+    border-radius: var(--radius-input);   /* 입력칸 = 버튼과 같은 모서리 (DS-ADR-108) · 역할 토큰 (DS-ADR-020) */
     padding: 0 10px;
     color: var(--color-text-base); font-size: var(--body-sm); word-break: break-all;
     cursor: default;
@@ -2563,7 +2563,7 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
     width: 100%;
     box-sizing: border-box;
     border: 1px solid var(--color-border-input);   /* 3:1 전용 토큰 (DS-ADR-013) */
-    border-radius: var(--radius-input);   /* 입력칸 = 2px, 이전 버전 기준 (DS-ADR-019) · 역할 토큰 (DS-ADR-020) */
+    border-radius: var(--radius-input);   /* 입력칸 = 버튼과 같은 모서리 (DS-ADR-108) · 역할 토큰 (DS-ADR-020) */
     background-color: var(--color-bg-input);   /* shorthand 금지: .select 화살표(background-image) 보존 */
     color: var(--color-text-base);
     font-family: var(--font-family-base);
@@ -4052,7 +4052,7 @@ body.dark-mode .dropdown-content-top:has(.logoutBtn) .section-title > #theme-tog
     padding: 0 32px 0 var(--spacing-8);   /* .select 와 같은 화살표 자리 */
     box-sizing: border-box;
     border: 1px solid var(--color-border-input);
-    border-radius: var(--radius-input);   /* 입력칸 = 2px, 이전 버전 기준 (DS-ADR-019) · 역할 토큰 (DS-ADR-020) */
+    border-radius: var(--radius-input);   /* 입력칸 = 버튼과 같은 모서리 (DS-ADR-108) · 역할 토큰 (DS-ADR-020) */
     background-color: var(--color-bg-input);
     color: var(--color-text-base);
     font-size: var(--body-sm);   /* 셀렉트(.select)와 같은 12: 이전 버전 라벨 위 폼의 다중 선택 칸 */

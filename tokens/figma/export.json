@@ -1486,7 +1486,7 @@
           "web": "var(--radius-input)",
           "values": {
             "Default": {
-              "alias": "Semantic : Measurement/radius/sm"
+              "alias": "Semantic : Measurement/radius/md"
             },
             "Mobility": {
               "alias": "Semantic : Measurement/radius/lg"
@@ -1495,7 +1495,7 @@
               "alias": "Semantic : Measurement/radius/none"
             },
             "LLM Assistant": {
-              "alias": "Semantic : Measurement/radius/sm"
+              "alias": "Semantic : Measurement/radius/md"
             }
           }
         },
