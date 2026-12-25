@@ -27,11 +27,11 @@ export const 간격 = {
 };
 
 export const 모서리 = {
-  parameters: css(['/* 컴포넌트는 역할 이름을 쓴다: 값은 단계를 가리키고, 브랜드 파일이 바꿀 수 있다 */', '.btn   { border-radius: var(--radius-btn); }    /* 기본 = var(--radius-md) */', '.input { border-radius: var(--radius-input); }  /* 기본 = var(--radius-sm) */', ':root.theme-ootb { --radius-btn: var(--radius-none); --radius-input: var(--radius-none); }']),
+  parameters: css(['/* 컴포넌트는 역할 이름을 쓴다: 값은 단계를 가리키고, 브랜드 파일이 바꿀 수 있다 */', '.btn   { border-radius: var(--radius-btn); }    /* 기본 = var(--radius-md) */', '.input { border-radius: var(--radius-input); }  /* 기본 = var(--radius-md) */', ':root.theme-ootb { --radius-btn: var(--radius-none); --radius-input: var(--radius-none); }']),
   render: () => mount(`
     <section class="fd-group"><p class="fd-group__head">단계<span>값 사전입니다. 모든 브랜드가 같은 값을 씁니다.</span></p><div class="fd-group__body">
     <div class="fd-boxes">${[
-      ['none', '직각: 브랜드가 역할을 0으로 둘 때'], ['sm', '입력 필드 · 체크박스 · 작은 표식의 기본'], ['md', '버튼 · 영역 · 팝오버의 기본'], ['lg', '카드의 기본'], ['rounded', '완전 둥근 모서리: 칩 · 스위치'],
+      ['none', '직각: 브랜드가 역할을 0으로 둘 때'], ['sm', '체크박스 · 목록 행 · 작은 표식의 기본'], ['md', '버튼 · 입력 필드 · 영역 · 팝오버의 기본'], ['lg', '카드의 기본'], ['rounded', '완전 둥근 모서리: 칩 · 스위치'],
     ].map(([n, use]) => `
       <div class="fd-item">
         <div class="fd-sw fd-box" style="border-radius:var(--radius-${n})"></div>
