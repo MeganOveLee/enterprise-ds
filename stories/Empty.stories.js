@@ -90,7 +90,7 @@ const PG = {
 };
 export const Playground = {
   argTypes: {
-    reason: { control: 'inline-radio', options: Object.keys(PG), description: '유형: 일러스트 · 액션이 함께 바뀝니다' },
+    reason: { control: 'inline-radio', options: Object.keys(PG), description: '유형: 일러스트 · 버튼이 함께 바뀝니다' },
     place: { control: 'inline-radio', options: ['영역', '카드 안', '페이지'], description: '배치: 기본(영역 · 표 아래) · `.empty--card` · `.empty--page`' },
     title: { control: 'text', description: '제목(비우면 유형의 기본 문구를 표시합니다)' },
   },

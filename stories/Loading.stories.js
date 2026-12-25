@@ -138,7 +138,7 @@ export const 사용_지침 = {
     // ① 영역 로딩 = 그 영역에만 덮개
     { title: '영역 로딩은 해당 영역에만 덮개를 둡니다',
       do: [miniPage('table'),
-        '표를 다시 불러올 때는 표 영역에만 덮개를 둡니다. 검색 조건은 그대로 쓸 수 있습니다.'],
+        '표를 다시 불러올 때는 표 영역에만 덮개를 둡니다. 검색 조건은 계속 쓸 수 있습니다.'],
       dont: [miniPage('page'),
         '화면 전체를 덮으면 다시 불러오지 않는 검색 조건까지 막힙니다.'] },
     // ② 버튼 처리 중 = 버튼 안 스피너(.is-loading)
@@ -146,7 +146,7 @@ export const 사용_지침 = {
       do: [`<button type="button" class="btn btn--secondary btn--transparent">취소</button><button type="button" class="btn btn--primary btn--filled is-loading" aria-busy="true">${spin('sm', 'neutral')}저장 중</button>`,
         '누른 버튼의 처리 중 상태(.is-loading)로 버튼 안에 스피너를 둡니다.'],
       dont: [`<button type="button" class="btn btn--secondary btn--transparent">취소</button><button type="button" class="btn btn--primary btn--filled">저장</button>${spin('sm')}`,
-        '버튼 옆에 따로 스피너를 두면 어느 동작이 처리 중인지 알기 어렵고, 버튼을 다시 누를 수 있습니다.'] },
+        '버튼 옆에 스피너를 두면 어느 동작이 처리 중인지 알기 어렵고, 버튼을 다시 누를 수 있습니다.'] },
     // ③ 로고 로더 = 페이지 전체 첫 로딩에만
     { title: '로고 로더는 페이지 전체 첫 로딩에만 사용합니다',
       do: [ddCard(`${spin()}<span class="sr-only">불러오는 중</span>`),

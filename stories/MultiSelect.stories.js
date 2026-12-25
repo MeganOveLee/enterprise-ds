@@ -97,9 +97,9 @@ const group = '<div class="form-grid-2" style="grid-template-columns:1fr;width:2
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
-    { title: '「전체」 옵션은 따로 두지 않습니다',
+    { title: '「전체」 옵션은 두지 않습니다',
       do: [fit(box({ picked: [], open: true, search: false }), 200, 180),
-        '아무것도 선택하지 않으면 트리거가 「전체」로 표시되므로, 「전체」 옵션은 따로 두지 않습니다.'],
+        '아무것도 선택하지 않으면 트리거가 「전체」로 표시되므로, 「전체」 옵션은 두지 않습니다.'],
       dont: [fit(box({ items: ['전체'].concat(STATUS), picked: ['전체', '검토 중'], open: true, search: false }), 200, 208),
         '「전체」 체크박스를 두면 다른 옵션과 함께 선택되어, 무엇을 고른 것인지 알 수 없습니다.'] },
     { title: '옵션이 4개까지면 체크박스 그룹을 씁니다',

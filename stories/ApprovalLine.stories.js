@@ -212,7 +212,7 @@ export const 사용_지침 = {
       dont: [mini(lineOnly(ONE.승인)),
         '끌어다 놓기만 되면 마우스를 쓰지 못하는 사용자는 결재선을 지정할 수 없습니다.'] },
     { title: '빈 단계에는 빈 상태 안내를 둡니다',
-      do: [mini(lineOnly([], '수신')), '단계가 비면 표 아래 빈 자리에 그림과 안내를 두어 무엇을 하면 되는지 알립니다. 이 자리가 그대로 놓는 곳입니다.'],
+      do: [mini(lineOnly([], '수신')), '단계가 비면 표 아래 빈 자리에 그림과 안내를 두어 무엇을 하면 되는지 알립니다. 끌어온 사람을 이 자리에 놓습니다.'],
       dont: [mini(lineOnly([], '수신').replace(/<div class="pick-dropzone[\s\S]*?<\/div><\/div>/, '')), '머리만 남기면 비어 있는 것인지 불러오는 중인지 알 수 없습니다.'] },
     { title: '버튼 색은 업무 동작에 맞춰 정합니다',
       do: [mini(lineBtns('btn--destructive btn--outlined')), '지우는 동작([행 삭제])은 destructive로 구분하고, [행 추가] · [결재선 지정]은 secondary로 둡니다.'],

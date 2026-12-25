@@ -29,13 +29,13 @@ import * as S from './Input.stories.js';
 </Section>
 <Section title="잠긴 칸 위계" en="Locked fields">
 <Card of={S.잠긴_위계_옅게} title="2 · 옅은 비활성" tag="추천" why="값을 보여 주는 읽기 전용 칸이 지금 쓸 수 없는 칸보다 먼저 읽힙니다." desc="폼을 .form-disabled--subtle로 묶으면 비활성 칸의 바탕이 읽기 전용 칸보다 옅어집니다." basis="DS-ADR-082" />
-<Card of={S.잠긴_위계_짙게} title="1 · 짙은 비활성" desc="이전 버전 화면과 같은 모양이고, 클래스 없이 쓰는 기본입니다." basis="DS-ADR-082" />
+<Card of={S.잠긴_위계_짙게} title="1 · 짙은 비활성" desc="기존 PLM 화면과 모양이 같고, 클래스 없이 쓰는 기본입니다." basis="DS-ADR-082" />
 </Section>
 <Section title="쓰임" en="Usage">
 <Card of={S.Kind} title="종류" en="Kind" desc="한 줄 입력 · 옵션 목록에서 하나 선택 · 여러 줄 입력의 세 가지입니다. 고르는 기준은 Form › 고르는 법에 있습니다." />
 <Card of={S.Label} title="라벨" en="Label" desc="라벨을 위, 필드를 아래에 둔 한 쌍입니다. 검색 조건 · 등록 폼이 같은 쌍을 씁니다. 라벨은 값보다 작은 글자이고, 색(--color-text-label)과 굵기(--font-weight-label)는 브랜드가 바꿉니다. Default는 중립 진회색 중간 굵기, Mobility는 브랜드색 반굵게, OOTB는 본문색 반굵게입니다." />
 <Card of={S.라벨_고르는_칸} title="고르는 칸만 라벨색" en="Focus label" desc={<>기본보다 칸이 많아 라벨이 값보다 먼저 보이는 검색 조건에서 사용합니다. 칸을 묶은 격자에 <code>.form-grid--focus-label</code>을 붙이면 라벨은 평소 보조 글자색이고, 칸을 누르면 그 칸의 라벨만 라벨색 · 굵은 글자가 됩니다.</>} basis="지금 고르는 조건의 이름만 색으로 보이는 방식은 Lusha의 필터에서 가져왔습니다." />
-<Card of={S.지우기} title="값 지우기" en="Clear" desc="기본보다 조회 조건 칸에 값이 있을 때 사용합니다. 칸 오른쪽 ×로 값을 한 번에 비우고 포커스는 칸으로 돌아갑니다. 편집 폼 · 읽기 전용 칸(오른쪽)에는 붙지 않습니다. 이전 버전에는 없던 동작입니다(DS-ADR-042)." />
+<Card of={S.지우기} title="값 지우기" en="Clear" desc="기본보다 조회 조건 칸에 값이 있을 때 사용합니다. 칸 오른쪽 ×로 값을 한 번에 비우고 포커스는 칸으로 돌아갑니다. 편집 폼 · 읽기 전용 칸(오른쪽)에는 붙지 않습니다. 기존 PLM 화면에는 없던 동작입니다(DS-ADR-042)." />
 <Card of={S.칸_뒤_버튼} title="칸 뒤 아이콘 버튼" en="Field action" desc="기본보다 칸에 넣을 값을 다른 창에서 찾아 고를 때 사용합니다. 칸 안 오른쪽 아이콘 버튼 하나가 칸과 한 상자로 보입니다. 지우기(×)가 함께 붙으면 ×가 버튼 왼쪽에 섭니다(DS-ADR-056)." />
 <Card of={S.Locked} title="비활성 · 읽기 전용" en="Disabled · Readonly" desc="둘 다 편집할 수 없지만, 읽기 전용 값은 제출되고 비활성 값은 제출되지 않습니다." />
 <Card of={S.내용_보기_상자} title="내용 보기 상자" en="View box" desc="기본보다 변경 사유 · 의견처럼 읽기만 하는 긴 본문을 상세 화면에 보일 때 사용합니다. 읽기 전용 여러 줄 칸 오른쪽 위의 아이콘 버튼으로 본문을 크게 엽니다. 크게 여는 동작은 화면이 맡습니다(DS-ADR-072)." />
@@ -57,7 +57,7 @@ import * as S from './Input.stories.js';
 <tr><td><b>읽기 전용</b></td><td><code>readonly</code> · <code>.ff-readonly</code></td><td>값을 표시하지만 수정할 수 없는 필드입니다. 상자 모양은 다른 상태와 같고, 회색 바탕에 진한 글자입니다. Hovered 강조가 없고 키보드 포커스만 표시합니다. 값은 제출됩니다. 셀렉트는 readonly가 되지 않으므로 값만 표시할 때는 readonly 텍스트 필드를 씁니다.</td></tr>
 <tr><td><b>걸린 조건</b></td><td><code>data-ds-filter</code> → <code>.ui-select__trigger.is-applied</code></td><td>표를 거르는 셀렉트에서 첫 값(전체)이 아닌 값을 고르면 바탕 <code>--color-bg-brand-subtle</code> · 테두리 <code>--color-border-brand</code> · 값 글자와 꺾쇠 <code>--color-text-brand</code> 반굵게입니다.</td></tr>
 <tr><td><b>셀렉트 목록</b></td><td><code>js/select.js</code> → <code>.ui-select</code><span className="ds-muted">제외 = class="no-ui"</span></td><td>스크립트를 불러오면 화면의 단일 셀렉트가 DS 옵션 목록으로 바뀝니다. 값 · 이름 · 폼 제출 · change 이벤트는 숨긴 원래 select가 맡고, 라벨 · 오류 · 비활성 · 필수 속성도 함께 옮겨집니다. 여러 값을 선택할 때는 <a className="ds-link" href="./?path=/docs/form-multi-select--docs" target="_top">Multi Select</a>를 사용합니다.</td></tr>
-<tr><td><b>크기</b></td><td><code>.input--lg</code><span className="ds-muted">--size-input 28 · --size-input-lg 44</span></td><td>클래스가 없는 것이 기본(높이 28)입니다. 큰 필드(44)는 화면에 폼 하나만 있는 단독 폼: 로그인 · 임시 비밀번호 발급: 에만 쓰고, 짝이 되는 버튼은 <code>.btn--lg</code>입니다. 이전 버전도 로그인 · 임시 비밀번호 발급 두 화면에만 큰 칸 · 큰 버튼을 두었습니다. 기본 높이는 브랜드가 바꿀 수 있고(OOTB 32), 큰 필드 높이는 모든 브랜드에서 같습니다. 높이는 최소 높이라 글자가 커지면 칸도 함께 커집니다.</td></tr>
+<tr><td><b>크기</b></td><td><code>.input--lg</code><span className="ds-muted">--size-input 28 · --size-input-lg 44</span></td><td>클래스가 없는 것이 기본(높이 28)입니다. 큰 필드(44)는 로그인 · 임시 비밀번호 발급처럼 화면에 폼 하나만 있을 때 쓰고, 짝이 되는 버튼은 <code>.btn--lg</code>입니다. 기존 PLM 화면도 두 화면에만 큰 칸 · 큰 버튼을 두었습니다. 기본 높이는 브랜드가 바꿀 수 있고, 큰 필드 높이는 모든 브랜드에서 같습니다. 높이는 최소 높이라 글자가 커지면 칸도 함께 커집니다.</td></tr>
 <tr><td><b>지우기</b></td><td><code>data-ds-clear</code> · <code>.field-clear</code><span className="ds-muted">js/clear.js</span></td><td>조회 조건 칸에 값이 있으면 칸 오른쪽에 ×(누름 영역 24)가 생기고, 누르면 값을 비운 뒤 포커스를 칸으로 돌려줍니다. 이름은 「문서 번호 지우기」처럼 칸 라벨을 따릅니다. 검색 조건 영역(<code>.mainTable</code>) 안 칸은 속성 없이도 붙고, 편집 폼 · 읽기 전용 · 비활성 칸에는 붙지 않습니다.</td></tr>
 <tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-input</code> · <code>--radius-input</code> · 글자 · 색 토큰</td><td>칸 높이 · 모서리 · 글자 크기 · 색입니다. 라벨 자리(칸 위)는 모든 브랜드가 같습니다. 시안은 모든 브랜드 공통 A 윤곽 칸입니다. C 올라가는 라벨은 라벨이 작아져 글씨를 크게 키운 화면에서는 쓰지 않습니다.</td></tr>
 </tbody>
