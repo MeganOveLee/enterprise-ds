@@ -11,7 +11,7 @@ const css = (lines) => ({ docs: { source: { language: 'css', code: lines.join('\
 export const 간격 = {
   parameters: css(['.card { padding: var(--spacing-16); }', '.form-grid-2 { gap: var(--spacing-16) var(--spacing-24); }']),
   render: () => mount([
-    [2, '아이콘과 글자 사이 아주 좁게'],
+    [2, '아이콘과 글자 사이'],
     [4, '붙어 있는 요소 사이'],
     [8, '버튼 사이 · 라벨과 입력칸'],
     [12, '폼 항목 사이'],

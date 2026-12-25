@@ -47,7 +47,7 @@ import * as S from './DatePicker.stories.js';
 <tr><td><b>날짜 칸 상태</b></td><td><code>.datepicker__day</code><span className="ds-muted">.is-today · .is-selected · .is-in-range · .is-range-end · .is-disabled · .is-outside</span></td><td>오늘 · 고른 날 · 기간 사이 · 기간의 다른 쪽 끝 · 선택 가능 범위 밖 · 앞뒤 달 날짜입니다. 일요일은 빨간 글자(<code>.is-sunday</code>)입니다. 스크립트가 붙이며, 아래 「펼친 달력」에서 모습을 볼 수 있습니다.</td></tr>
 <tr><td><b>언어</b></td><td><code>lang="ko"</code><span className="ds-muted">입력칸이나 감싸는 요소에</span></td><td>달력 머리가 한국어가 됩니다. 연 · 월 순서로 「2026년」 「10월」을 보이고, 요일은 일 ∼ 토, 위 줄 버튼은 「날짜 선택 해제」 「오늘」입니다. lang이 없거나 ko가 아니면 영어(「October」 「2026」, Sun ∼ Sat, Clear date · Today)입니다. 날짜 칸의 낭독 이름(「2026년 10월 6일 화요일」)은 언어와 관계없이 한국어입니다.</td></tr>
 <tr><td><b>스크립트</b></td><td><code>js/datepicker.js</code><span className="ds-muted">페이지에 한 번</span></td><td>불러오면 <code>.ui-datepicker__input</code>마다 달력이 연결됩니다. 화면을 나중에 그렸다면 <code>datepickerInit()</code>을 호출합니다.</td></tr>
-<tr><td><b>동작</b></td><td><span className="ds-muted">열기 · 선택 · 닫기</span></td><td>필드를 누르면 달력이 열리고 포커스는 필드에 남아 키보드로 입력할 수 있습니다. 날짜를 누르면 값이 입력되고 달력이 닫힙니다(취소 · 적용 버튼은 없습니다). [날짜 선택 해제]는 값을 비우고 닫으며, 값이 없으면 비활성입니다.</td></tr>
+<tr><td><b>동작</b></td><td><span className="ds-muted">열기 · 선택 · 닫기</span></td><td>필드를 누르면 달력이 열리고 포커스는 필드에 남아 키보드로 입력할 수 있습니다. 날짜를 누르면 값이 입력되고 달력이 닫힙니다. 취소 · 적용 버튼은 없습니다. [날짜 선택 해제]는 값을 비우고 닫으며, 값이 없으면 비활성입니다.</td></tr>
 <tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-input</code> · <code>--radius-input</code> · 글자 · 색 토큰</td><td>칸 높이 · 모서리 · 글자 크기 · 색입니다. 달력의 날짜 칸 크기는 모든 브랜드가 같습니다. 시안은 Default · OOTB = A 칸 + 펼침 달력입니다. 생년월일처럼 아는 날짜는 브랜드와 관계없이 C 세 칸을 씁니다.</td></tr>
 </tbody>
 </table>

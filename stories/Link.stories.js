@@ -29,7 +29,7 @@ export const 그리드_링크 = {
     ['선택한 행 위', ['<table class="grid-table" style="width:auto"><tbody><tr class="is-selected" aria-selected="true"><td>' + idLink('DOC-2610-0012') + '</td></tr></tbody></table>',
       '<table class="grid-table" style="width:auto"><tbody><tr class="is-selected" aria-selected="true"><td>' + link('하우징 재질 변경 검토 보고서', 'ps-hover') + '</td></tr></tbody></table>']],
     ['클래스', ['<code>.grid-custom-rows-link</code>', '<code>.grid-link</code>']],
-    ['쓰임', [note('행마다 하나(문서 번호 · 품번)<br>늘 밑줄 · 브랜드 글자'), note('식별자가 아닌 링크(이름 · 버전 이력)<br>마우스 · 키보드가 올 때만 밑줄')]],
+    ['쓰임', [note('행마다 하나(문서 번호 · 품번)<br>밑줄 고정 · 브랜드 글자'), note('식별자가 아닌 링크(이름 · 버전 이력)<br>마우스 · 키보드가 올 때만 밑줄')]],
   ], { full: true }); },
 };
 
@@ -88,9 +88,9 @@ export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
     // 근거: Link.mdx 구성 「식별자 링크 · 일반 링크」 (그리드 링크 결정):  지금 두 개 그대로
-    { title: '늘 밑줄인 링크는 행마다 하나만 둡니다',
-      do: [ddTable((t) => idLink(t), (t) => link(t)), '식별자 열 하나만 늘 밑줄이고, 나머지는 마우스 · 키보드가 올 때만 밑줄입니다.'],
-      dont: [ddTable((t) => idLink(t), (t) => idLink(t)), '모든 링크가 늘 밑줄이면 마우스를 올린 것처럼 보입니다.'] },
+    { title: '밑줄을 켜 둔 링크는 행마다 하나만 둡니다',
+      do: [ddTable((t) => idLink(t), (t) => link(t)), '식별자 열 하나만 밑줄을 켜 두고, 나머지는 마우스 · 키보드가 올 때만 밑줄입니다.'],
+      dont: [ddTable((t) => idLink(t), (t) => idLink(t)), '모든 링크에 밑줄을 켜 두면 마우스를 올린 것처럼 보입니다.'] },
     // 근거: Link.mdx 구성 「본문 링크: 끝의 「↗」는 다른 창으로 열린다는 표시, 창이 열리지 않는 링크는 .no-arrow」
     { title: '↗는 다른 창으로 열 때만 붙입니다',
       do: [ddStack(tlink('PJT-2026-014 브레이크 캘리퍼 경량화 개발') + tlink('(양식) 사양서 양식.docx', 'no-arrow')), '창이 열리지 않는 링크(예: 내려받기)는 .no-arrow로 화살표를 뺍니다.'],

@@ -66,7 +66,7 @@ export const AFTER = [
 <thead><tr><th>단계</th><th>할 일</th><th>화면 코드 수정</th></tr></thead>
 <tbody>
 <tr><td><b>1. 교체</b></td><td>기존 전역 CSS를 빼고 네 파일을 불러옵니다.</td><td><span className="ds-tag ds-tag--ok">없음</span></td></tr>
-<tr><td><b>2. 화면 단위 전환</b></td><td>새 화면은 처음부터 새 클래스로 만들고, 기존 화면은 옛 클래스를 대응표에 따라 하나씩 바꿉니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">버튼 클래스 대응표(DS-ADR-009) ↗</a></td><td><span className="ds-tag ds-tag--warn">화면마다</span></td></tr>
+<tr><td><b>2. 화면 단위 전환</b></td><td>새 화면은 새 클래스로 만들고, 기존 화면은 옛 클래스를 대응표에 따라 하나씩 바꿉니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">버튼 클래스 대응표(DS-ADR-009) ↗</a></td><td><span className="ds-tag ds-tag--warn">화면마다</span></td></tr>
 <tr><td><b>3. 화면 CSS 정리</b></td><td>화면 CSS에 남은 색상 코드를 시맨틱 토큰(<code>--color-*</code>)으로 바꿉니다.</td><td><span className="ds-tag ds-tag--warn">화면 CSS</span></td></tr>
 <tr><td><b>4. 브랜드 · 다크 모드</b></td><td>브랜드 파일과 클래스를 적용하고 다크 모드를 켭니다.</td><td><span className="ds-tag ds-tag--ok">없음</span></td></tr>
 </tbody>
@@ -74,20 +74,20 @@ export const AFTER = [
 <div className="ds-group">
 <h3 className="ds-subhead">바뀌는 범위</h3>
 <div className="ds-group__body">
-<p className="ds-sec__desc">화면 코드의 동작: <code>id</code> · <code>name</code> · 이벤트 · 서버 주소: 은 바꾸지 않고, 클래스를 더하거나 감싸는 태그를 넣어 화면을 바꿉니다. 아래는 이전 버전 문서 검색 화면의 「문서 번호」 칸입니다.</p>
+<p className="ds-sec__desc">화면 동작을 맡는 <code>id</code> · <code>name</code> · 이벤트 · 서버 주소는 바꾸지 않고, 클래스를 더하거나 감싸는 태그를 넣어 화면을 바꿉니다. 아래는 기존 문서 검색 화면의 「문서 번호」 칸입니다.</p>
 <div className="ds-pair">
-<div><p className="ds-pair__label">이전 버전</p><Source language="html" code={BEFORE} /></div>
-<div><p className="ds-pair__label"><code>input</code> 클래스만 더한 디자인 시스템 적용</p><Source language="html" code={AFTER} /></div>
+<div><p className="ds-pair__label">기존 마크업</p><Source language="html" code={BEFORE} /></div>
+<div><p className="ds-pair__label"><code>.input</code> 클래스만 더한 마크업</p><Source language="html" code={AFTER} /></div>
 </div>
 <div className="ds-scope">
 <div><span className="ds-tag ds-tag--ok">화면 코드 수정 없음</span><h4>불러오기만 해도 바뀌는 것</h4><ul><li>글꼴 · 글자색</li><li>제목 <code>h1</code>~<code>h6</code></li><li>입력 필드 높이 <code>input</code> · <code>select</code></li><li>체크박스 색</li><li><code>select.js</code>를 함께 불러오면 화면의 모든 선택 목록</li></ul></div>
-<div><span className="ds-tag ds-tag--ok">화면 코드 수정 없음</span><h4>이전 버전과 이름이 같아 CSS만 불러오면 바뀌는 것</h4><ul><li>목록 표 <code>.table_list</code></li><li>등록 창 섹션 <code>.pro_table</code></li><li>다중 선택 <code>.checkSelect</code></li><li>첨부 <code>.resumable</code></li></ul></div>
+<div><span className="ds-tag ds-tag--ok">화면 코드 수정 없음</span><h4>기존 클래스와 이름이 같아 CSS만 불러오면 바뀌는 것</h4><ul><li>목록 표 <code>.table_list</code></li><li>등록 창 섹션 <code>.pro_table</code></li><li>다중 선택 <code>.checkSelect</code></li><li>첨부 <code>.resumable</code></li></ul></div>
 <div><span className="ds-tag ds-tag--warn">화면마다 클래스 수정</span><h4>새 클래스로 바꿔야 하는 것</h4><ul><li>버튼 <code>{'.btn_*'}</code> → <code>{'.btn--*'}</code></li><li>입력 필드 → <code>.input</code> · <code>.select</code> · <code>.textarea</code></li><li>체크박스 · 라디오 → <code>.checkbox</code> · <code>.radio</code></li></ul></div>
 </div>
 </div>
 </div>
 </Section>
-<Section title="지원 범위" en="What the system covers" desc="디자인 시스템은 화면의 모양(CSS 토큰 · 클래스)과 모양에 필요한 스크립트만 제공합니다. 마크업을 디자인 시스템이 정할 수 없는 곳은 아래처럼 나눠 맡습니다.">
+<Section title="지원 범위" en="What the system covers" desc="디자인 시스템은 화면의 모양(CSS 토큰 · 클래스)과 모양에 필요한 스크립트만 맡습니다. 마크업을 디자인 시스템이 정할 수 없는 곳은 아래처럼 나눠 맡습니다.">
 <table className="ds-table ds-table--wrap">
 <thead><tr><th>자리</th><th>디자인 시스템이 맡는 것</th><th>각 시스템이 맡는 것</th></tr></thead>
 <tbody>

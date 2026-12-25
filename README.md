@@ -2,15 +2,17 @@
 
 v1.0 · 설계 · 퍼블리싱 이세영
 
-엔터프라이즈 백오피스(PLM) 화면을 위한 CSS 디자인 시스템입니다. 기존 화면의 개발 코드는 바꾸지 않고, CSS 클래스만 붙여 적용합니다.
+엔터프라이즈 백오피스(PLM) 화면에 쓰는 CSS 디자인 시스템입니다. 기존 화면의 개발 코드는 바꾸지 않고, CSS 클래스만 붙여 적용합니다.
 
-**링크**: [Figma UI Kit (한 장 요약)](https://www.figma.com/design/99ff5JQYQPCdY3xRBWHHlO/?node-id=8111-5) · [Figma Foundation](https://www.figma.com/design/Mf4XTC6dNUOH0anjOMcRPi) · [Storybook](https://meganovelee.github.io/enterprise-ds/) · [결정 기록(ADR)](https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4)
+| 볼 곳 | 내용 |
+|---|---|
+| [Figma UI Kit](https://www.figma.com/design/99ff5JQYQPCdY3xRBWHHlO/?node-id=8111-5) | 컴포넌트 원본입니다. 첫 페이지에 전체 요약이 있습니다 |
+| [Figma Foundation](https://www.figma.com/design/Mf4XTC6dNUOH0anjOMcRPi) | 토큰(변수)과 글자 스타일 원본입니다 |
+| [Storybook](https://meganovelee.github.io/enterprise-ds/) | 같은 값을 CSS로 그린 견본입니다 |
+| [내려받기](https://meganovelee.github.io/enterprise-ds/enterprise-ds-v1.0.zip) | 화면에 적용할 CSS · JS와 README를 묶은 파일입니다. 스토리북과 같은 버전입니다 |
+| [결정 기록(ADR)](https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4) | 토큰 · 컴포넌트를 정할 때의 배경 · 선택지 · 근거입니다 |
 
-- **Figma**: [UI Kit](https://www.figma.com/design/99ff5JQYQPCdY3xRBWHHlO/?node-id=8111-5): 컴포넌트 원본, 첫 페이지가 한 장 요약 · [Foundation](https://www.figma.com/design/Mf4XTC6dNUOH0anjOMcRPi): 토큰(변수) · 글자 스타일 원본
-- **Storybook**: [meganovelee.github.io/enterprise-ds](https://meganovelee.github.io/enterprise-ds/), 같은 값을 실제 CSS로 그린 견본
-- **내려받기**: [enterprise-ds-v1.0.zip](https://meganovelee.github.io/enterprise-ds/enterprise-ds-v1.0.zip): 화면에 적용할 CSS · JS와 이 README를 묶은 파일, 스토리북과 같은 버전
-- **결정 기록(ADR)**: [Notion: 결정 기록](https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4): 토큰 · 컴포넌트를 정할 때의 배경 · 선택지 · 근거
-- 스타일은 CSS에서만 정합니다: 토큰(`--color-*` …) → 컴포넌트 클래스(`.btn`, `.input` …). 서버 렌더링 화면(JSP)에도 같은 클래스를 씁니다.
+- 스타일은 CSS에서만 정합니다. 토큰(`--color-*`)으로 값을 정하고, 컴포넌트 클래스(`.btn`, `.input`)가 토큰을 읽습니다. 서버 렌더링 화면(JSP)에도 같은 클래스를 씁니다.
 - 브랜드는 `<html class="theme-*">`, 다크 모드는 `<body class="dark-mode">` 하나로 바뀝니다.
 - 최소 폭은 창 틀에만 있습니다. 업무 화면 틀(`.main-layout`)은 1024px, 새 창(`.pop`)은 600px이고, 창이 더 좁으면 화면 전체가 가로로 스크롤합니다. 컴포넌트는 폭을 정하지 않고 놓인 칸에 맞춥니다. 카드는 한 줄 개수가 줄고, 검색 조건은 놓인 칸이 좁으면(480px 미만) 칸 수를 줄이며, 목록 표는 열을 줄이지 않고 가로로 스크롤합니다.
 
@@ -22,7 +24,7 @@ v1.0 · 설계 · 퍼블리싱 이세영
 | `css/tokens.css` | 공통 토큰 (원천 램프 → 시맨틱 → 다크): `tokens/`에서 만드는 생성 파일 |
 | `css/blocks/assistant.css` | LLM 어시스턴트 전용 부품(보낸 말 · 도구 실행 줄 · 답변 · 입력칸 · 연결 상태). 대화 화면만 `components.css` 다음에 불러옵니다 |
 | `css/blocks/mobility.css` | 보관 중인 모바일 앱 전용 Blocks입니다. 스토리북에는 싣지 않습니다 |
-| `css/brands/` | 브랜드 값 파일: `tokens/brands/`에서 만드는 생성 파일. 브랜드가 여는 토큰(색 · 형태 · 그림 자산 · 글자 크기 · 글꼴 · 회색 · 표 · 그림자) 목록은 `tokens/brands/_template.json`(새 브랜드 양식)에 있고, 지금 값은 스토리북 Foundation › Color(색) · Spacing · Radius · Size(형태 · 그림 자산)에서 브랜드를 바꿔 볼 수 있습니다. `default.css` = 기본 브랜드(그림 자산 솔리드), `ootb.css` = 시연용 가상 브랜드(Windchill OOTB 화면 비공식 리디자인 = 색 + 직각 · 높이 32, 그림 자산 라인). `mobility.css`는 보관 중인 브랜드라 스토리북에서 고를 수 없습니다 |
+| `css/brands/` | 브랜드 값 파일: `tokens/brands/`에서 만드는 생성 파일. 브랜드가 여는 토큰(색 · 형태 · 그림 자산 · 글자 크기 · 글꼴 · 회색 · 표 · 그림자) 목록은 `tokens/brands/_template.json`(새 브랜드 양식)에 있고, 지금 값은 스토리북 Foundation › Color(색) · Spacing · Radius · Size(형태 · 그림 자산)에서 브랜드를 바꿔 볼 수 있습니다. `default.css` = 기본 브랜드(그림 자산 솔리드), `ootb.css` = 시연용 가상 브랜드(Windchill OOTB 화면 비공식 리디자인 = 색 + 직각 모서리, 그림 자산 라인). `mobility.css`는 보관 중인 브랜드라 스토리북에서 고를 수 없습니다 |
 | `css/fonts/` | 브랜드 글꼴 등록 CSS: 기본 글꼴(Pretendard)과 다른 글꼴을 쓰는 브랜드만, 그 브랜드 CSS 옆에 링크합니다(`ibm-plex-sans-kr.css` = OOTB, LLM 어시스턴트는 시스템 글꼴이라 없음, `nanum-square-neo.css` = 보관 중인 Mobility) |
 | `css/globals.css` · `components.css` | 전역 · 컴포넌트 스타일입니다. 브랜드마다 다른 코드를 두지 않습니다 |
 | `js/select.js` | 선택 목록: 화면의 단일 select를 같은 모양의 목록(`.ui-select`)으로 바꿉니다 (APG Select-Only Combobox 패턴) |
@@ -64,7 +66,7 @@ v1.0 · 설계 · 퍼블리싱 이세영
 - 화면 CSS는 `--color-*` 시맨틱 토큰만 씁니다. 원천 램프(`--neutral-N`, `--brand-N`)는 참조하지 않습니다
 - 토큰 값은 `tokens/`의 JSON에서만 고칩니다. `css/tokens.css` · `css/brands/*.css`는 생성 파일이라 고치지 않습니다
 - 브랜드 값은 `tokens/brands/` 파일에만 둡니다
-- 결정마다 ADR(결정 기록)을 남깁니다: 코드 주석의 `DS-ADR-0NN`
+- 결정마다 ADR(결정 기록)을 남기고, 코드 주석에 `DS-ADR-0NN` 번호를 적습니다
 
 ## 로컬 실행
 
@@ -76,8 +78,8 @@ npm run storybook
 ## 토큰 고치기
 
 ```
-# 1. tokens/*.json 에서 값을 고친다 (참조는 {이름}, 설명은 $description)
-npm run tokens          # 2. css/tokens.css · css/brands/*.css 를 만든다
+# 1. tokens/*.json 에서 값을 고칩니다 (참조는 {이름}, 설명은 $description)
+npm run tokens          # 2. css/tokens.css · css/brands/*.css 를 만듭니다
 npm run tokens:check    # 3. 생성 파일 · 정의되지 않은 변수 검사 (CI 와 같음)
 ```
 
@@ -89,7 +91,7 @@ npm run tokens:check    # 3. 생성 파일 · 정의되지 않은 변수 검사 
 ## 다음 버전
 
 - Figma 가져오기: 같은 JSON을 Figma 변수에 반영하는 플러그인 버튼을 만듭니다. 지금은 내보내기 · 대조까지입니다.
-- 같은 JSON에서 리액트용 JS 토큰을 함께 만듭니다.
+- 같은 JSON에서 리액트용 JS 토큰도 만듭니다.
 
 ---
 

@@ -41,7 +41,7 @@ import * as S from './Tabs.stories.js';
 <tr><td><b>브랜드가 바꾸는 것</b></td><td>글자 · 색 토큰 · <code>--size-touch</code> · <code>--radius-btn</code></td><td>글자 크기 · 고른 탭 색 · 세그먼트 탭 높이와 모서리입니다. 기본은 Default · OOTB = A 밑줄 탭입니다.</td></tr>
 <tr><td><b>상자 탭</b></td><td><code>.tab.tab--box</code><span className="ds-muted">Default · OOTB</span></td><td>안 고른 탭은 회색 면에 좌우 · 위 테두리, 고른 탭은 흰 면에 위 굵은 브랜드 선과 굵은 글자이고 아래 선이 끊깁니다. 닫기 ×는 안 고른 탭에서 흐리고, 고른 탭 · 올린 탭에서 진합니다(DS-ADR-097).</td></tr>
 </tbody>
-<tr><td><b>닫기 · 더하기</b></td><td><code>.tab--box li.has-close</code> › <code>.tab__close</code> · <code>li.tab__add</code> › <code>.tab__add-btn</code></td><td>상자 탭에서 사용자가 열어 둔 화면을 탭으로 다룰 때 씁니다. 탭 이름 오른쪽에 닫기 ×, 탭 줄 끝에 더하기 +를 둡니다. 닫기 버튼은 누름 영역 24 이상이고 탭 높이는 그대로입니다. 더하기 칸은 탭이 아니어서 <code>role="presentation"</code>이고 테두리 · 바탕이 없습니다. 닫기 · 더하기 동작은 화면이 맡습니다. 아이콘 버튼 이름은 「공지사항 탭 닫기」 · 「탭 추가」처럼 대상을 붙입니다(DS-ADR-072).</td></tr>
+<tr><td><b>닫기 · 더하기</b></td><td><code>.tab--box li.has-close</code> › <code>.tab__close</code> · <code>li.tab__add</code> › <code>.tab__add-btn</code></td><td>상자 탭에서 사용자가 열어 둔 화면을 탭으로 다룰 때 씁니다. 탭 이름 오른쪽에 닫기 ×, 탭 줄 끝에 더하기 +를 둡니다. 닫기 버튼은 누름 영역 24 이상이고 탭 높이는 바뀌지 않습니다. 더하기 칸은 탭이 아니어서 <code>role="presentation"</code>이고 테두리 · 바탕이 없습니다. 닫기 · 더하기 동작은 화면이 맡습니다. 아이콘 버튼 이름은 「공지사항 탭 닫기」 · 「탭 추가」처럼 대상을 붙입니다(DS-ADR-072).</td></tr>
 <tr><td><b>밑줄 이동</b></td><td><code>.tab-indicator</code><span className="ds-muted">js/tabs.js</span></td><td>다른 탭을 고르면 밑줄 하나가 고른 탭 아래로 미끄러집니다. 어느 탭에서 어느 탭으로 왔는지 이어 보입니다. 스크립트가 없으면 고른 탭마다 밑줄이 그려집니다. 움직임 규칙은 <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a>에 있습니다.</td></tr>
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 Tabs와 짝입니다.</p>

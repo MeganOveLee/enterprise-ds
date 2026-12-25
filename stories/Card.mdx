@@ -19,7 +19,7 @@ import * as S from './Card.stories.js';
 </Card>
 </Section>
 <Section title="A · 테두리 카드" en="Outlined">
-<Card of={S.목록_카드} title="기본" tag="추천" why="테두리와 옅은 그림자로 경계가 보이고, 이전 버전 메인 화면 카드와 같은 층입니다." desc="헤더(제목 · 개수 · 전체 보기 링크)와 최근 5건을 보입니다." />
+<Card of={S.목록_카드} title="기본" tag="추천" why="테두리와 옅은 그림자로 경계가 보이고, 기존 PLM 메인 화면의 카드와 그림자 높이가 같습니다." desc="헤더(제목 · 개수 · 전체 보기 링크)와 최근 5건을 보입니다." />
 <Card of={S.빈_카드} title="빈 카드" en="Empty" desc="보일 항목이 없으면 목록 대신 빈 상태를 둡니다." />
 <Card of={S.카드_그리드} title="카드 그리드 3열" en="Grid" desc="대시보드 한 줄이고, 좁은 화면에서는 2열로 줄어듭니다." />
 </Section>
@@ -38,7 +38,7 @@ import * as S from './Card.stories.js';
 <tr><td><b>개수</b></td><td><code>.card-title-count</code></td><td>제목 옆 개수 배지입니다. 0도 표시합니다(GNB 업무 개수와 같은 숫자).</td></tr>
 <tr><td><b>목록</b></td><td><code>.card-list</code> › <code>li</code> › <code>a</code></td><td>행 전체가 링크(<code>&lt;li&gt;&lt;a href&gt;</code>)입니다. Tab으로 이동하고 포커스는 안쪽 이중 링, 글자는 링크색 없이 본문 글자입니다. 세 열: 앞(90, 상태는 <a className="ds-link" href="./?path=/docs/data-display-status-chip--docs" target="_top">Status Chip</a> · 파일은 형식 아이콘) · 제목(<code>.item-title</code>, 길면 말줄임 + <code>title</code> 속성에 전체 이름) · 날짜(<code>.item-date</code>, 숫자 폭 고정).</td></tr>
 <tr><td><b>읽음</b></td><td><code>.item-title.is-visited</code></td><td>이미 연 항목의 제목을 방문한 링크 색으로 표시합니다.</td></tr>
-<tr><td><b>비어 있음</b></td><td><code>.empty.empty--card</code></td><td>카드 안의 빈 상태입니다(여백 · 일러스트를 작게 둡니다). 일러스트는 브랜드 파일에 따라 솔리드 · 라인으로 바뀝니다. 일러스트 · 문구 규칙은 <a className="ds-link" href="./?path=/docs/feedback-empty--docs" target="_top">Empty</a> 문서를 따릅니다.</td></tr>
+<tr><td><b>비어 있음</b></td><td><code>.empty.empty--card</code></td><td>카드 안의 빈 상태이고, 여백과 일러스트를 작게 둡니다. 일러스트는 브랜드 파일에 따라 솔리드 · 라인으로 바뀝니다. 일러스트 · 문구 규칙은 <a className="ds-link" href="./?path=/docs/feedback-empty--docs" target="_top">Empty</a> 문서를 따릅니다.</td></tr>
 <tr><td><b>여러 장</b></td><td><code>.card-grid</code> · <code>.card-grid--3</code></td><td>기본은 칸 최소 460으로 자동 배치합니다(1440 화면 = 2열). 장 수가 정해진 화면(예: 대시보드)은 <code>--3</code>을 붙입니다(3열, 1200 미만 2열).</td></tr>
 <tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--radius-card</code> · <code>--shadow-core</code> · 글자 · 색 토큰</td><td>모서리 · 그림자 · 글자 크기 · 색입니다. 머리 · 목록 구성은 모든 브랜드가 같습니다. 시안은 Default · OOTB = A 테두리 카드입니다.</td></tr>
 </tbody>
