@@ -1,5 +1,5 @@
 // Form/Multi Select: 문서 화면은 MultiSelect.mdx. 여러 값을 고르는 드롭다운(.checkSelect)
-// Figma UI Kit 「Option」 · 「Option group」과 같은 짝. 여닫기 · 표시 글자는 js/multiselect.js(이전 버전 화면 스크립트에서 화면 동작만 옮김)
+// Figma UI Kit 「Option」 · 「Option group」과 같은 짝. 여닫기 · 표시 글자는 js/multiselect.js(기존 시스템 화면 스크립트에서 화면 동작만 옮김)
 // 「고른 값 줄여 보기」 카드는 그 스크립트로 바꾼 것, 나머지 카드는 같은 마크업을 짧은 스크립트(wire)로 눌러 볼 수 있게 함
 import { matrix } from './_matrix.js';
 import { enablePseudo } from './_pseudo.js';

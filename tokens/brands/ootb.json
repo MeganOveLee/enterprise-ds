@@ -110,7 +110,7 @@
         ]
       }
     },
-    "$description": "라벨 = 기본 글자색(브랜드색 라벨은 Default의 이전 버전 규칙)"
+    "$description": "라벨 = 기본 글자색(브랜드색 라벨은 Default의 기존 시스템 규칙)"
   },
   "radius-btn": {
     "$value": "0",

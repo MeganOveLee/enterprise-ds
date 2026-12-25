@@ -27,9 +27,9 @@ const actions = (a = 2, b = 0) => '<div class="header-actions">' + userBtn() + c
 const gnb = ({ list = ['Home', '문서 관리', '문서 검색'], a = 2, b = 0 } = {}) =>
   '<header class="gnb"><div style="display:flex;align-items:center">' + history() + crumbs(list) + '</div>' + actions(a, b) + '</header>';
 // 로고형 GNB: LNB 레일이 없는 화면 틀에서 GNB 왼쪽에 로고. 세 가지:
-//   워드마크 = 제품 이름이 든 로고 그림 한 장(.brand-logo) + 버전: 이전 버전 상단 바(로고 그림 + 버전 + 뒤로 · 앞으로)와 같은 구성
+//   워드마크 = 제품 이름이 든 로고 그림 한 장(.brand-logo) + 버전: 기존 시스템 상단 바(로고 그림 + 버전 + 뒤로 · 앞으로)와 같은 구성
 //   심볼 + 텍스트 = 마크 + 제품 이름 글자 + 버전: 로고 그림이 마크뿐인 제품. 글자 마크(.logo-mark)를 쓰는 제품도 같은 자리
-//   심볼 = 마크만, 제품 이름은 마크의 이름(aria-label): GNB 왼쪽 자리가 좁을 때(DS 제안, 이전 버전에 없음)
+//   심볼 = 마크만, 제품 이름은 마크의 이름(aria-label): GNB 왼쪽 자리가 좁을 때(DS 제안, 기존 시스템에 없음)
 // 워드마크 견본 그림 = 가상 제품 「Enterprise PLM」의 마크 + 글자를 한 장으로 그린 것(실제 회사 로고 아님)
 const wordmark = () => '<svg class="brand-logo" width="168" height="28" viewBox="0 0 168 28" role="img" aria-label="Enterprise PLM">' +
   '<g transform="scale(.8235)">' + lnbLogo('', '').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</g>' +

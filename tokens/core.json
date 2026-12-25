@@ -75,7 +75,7 @@
     "$extensions": {
       "eds": {
         "before": [
-          "/* --- Neutral (중립 회색: 면·보더·글자·다크 면 전부 이 한 벌) -------------------\n * v1.0 ADR \"중립 회색 통합\". 이전엔 gray(면·보더) · neutral(글자) · carbon(다크 면)\n * 세 벌이었으나 다크 화면 한 장에 색상각 248° / 무채색 / 286° 가 섞였고,\n * border-subtle 이 바탕과 대비 1.01 로 사라지는 문제가 있었음 → 한 벌로 합침.\n *\n *   온도는 이름이 아니라 값이 정한다. 브랜드가 쿨(그린·블루)이면 아래 쿨 값, 웜이면 웜 값으로 이 13줄만 교체.\n *   채도 상한 0.010(OKLCH): 이전 버전 때 \"글자에 색기 = 지저분\"의 원인은 채도(Open Color 0.015)였음.\n *   750 · 850 · 950 = 다크 면 위계용 중간 단계 (carbon 이 하던 일).\n *\n *   단계  L(OKLCH)  쿨(255°)   웜(75°)\n *    50    98.2    #F8F9FA   #FAF9F8\n *   100    96.5    #F2F3F5   #F5F3F1\n *   200    93.5    #E8EAEC   #EBE9E7\n *   300    87.0    #D2D4D8   #D6D4D0\n *   400    74.0    #A7ABB0   #AEAAA5\n *   500    55.5    #6F7379   #76726D\n *   600    46.0    #54585E   #5B5752\n *   700    38.0    #3F4348   #46423D\n *   750    32.0    #2F3338   #36322D\n *   800    27.0    #23272B   #292621\n *   850    24.0    #1C2024   #221F1A\n *   900    20.5    #14171B   #1A1713\n *   950    17.5    #0E1114   #13100C\n */"
+          "/* --- Neutral (중립 회색: 면·보더·글자·다크 면 전부 이 한 벌) -------------------\n * v1.0 ADR \"중립 회색 통합\". 이전엔 gray(면·보더) · neutral(글자) · carbon(다크 면)\n * 세 벌이었으나 다크 화면 한 장에 색상각 248° / 무채색 / 286° 가 섞였고,\n * border-subtle 이 바탕과 대비 1.01 로 사라지는 문제가 있었음 → 한 벌로 합침.\n *\n *   온도는 이름이 아니라 값이 정한다. 브랜드가 쿨(그린·블루)이면 아래 쿨 값, 웜이면 웜 값으로 이 13줄만 교체.\n *   채도 상한 0.010(OKLCH): 기존 시스템 때 \"글자에 색기 = 지저분\"의 원인은 채도(Open Color 0.015)였음.\n *   750 · 850 · 950 = 다크 면 위계용 중간 단계 (carbon 이 하던 일).\n *\n *   단계  L(OKLCH)  쿨(255°)   웜(75°)\n *    50    98.2    #F8F9FA   #FAF9F8\n *   100    96.5    #F2F3F5   #F5F3F1\n *   200    93.5    #E8EAEC   #EBE9E7\n *   300    87.0    #D2D4D8   #D6D4D0\n *   400    74.0    #A7ABB0   #AEAAA5\n *   500    55.5    #6F7379   #76726D\n *   600    46.0    #54585E   #5B5752\n *   700    38.0    #3F4348   #46423D\n *   750    32.0    #2F3338   #36322D\n *   800    27.0    #23272B   #292621\n *   850    24.0    #1C2024   #221F1A\n *   900    20.5    #14171B   #1A1713\n *   950    17.5    #0E1114   #13100C\n */"
         ]
       }
     },
@@ -567,7 +567,7 @@
   "line-height-base": {
     "$value": "1.6",
     "$type": "number",
-    "$description": "본문 글줄 간격 = body 기본값. 이전 버전 body 값. 고정 높이 컴포넌트(입력칸 · 버튼)는 자기 높이 그대로"
+    "$description": "본문 글줄 간격 = body 기본값. 기존 시스템 body 값. 고정 높이 컴포넌트(입력칸 · 버튼)는 자기 높이 그대로"
   },
   "radius-none": {
     "$value": "0",
@@ -770,7 +770,7 @@
   "size-input-lg": {
     "$value": "44px",
     "$type": "dimension",
-    "$description": "큰 칸: 화면에 폼 하나만 있는 단독 폼(로그인 · 임시 비밀번호 발급: 이전 버전 login.css 큰 칸 · 큰 버튼을 쓰던 두 화면) (제안 E). 브랜드가 바꾸지 않음(스태틱)"
+    "$description": "큰 칸: 화면에 폼 하나만 있는 단독 폼(로그인 · 임시 비밀번호 발급: 기존 시스템 login.css 큰 칸 · 큰 버튼을 쓰던 두 화면) (제안 E). 브랜드가 바꾸지 않음(스태틱)"
   },
   "size-btn-lg": {
     "$value": "44px",
@@ -821,7 +821,7 @@
   },
   "size-sidebar": {
     "$value": "calc(13.875rem - {size-sidebar-toggle})",
-    "$description": "LNB 폭 = 사이드 영역 222px − 손잡이.\n구 Layer 5 --sidebar-width/-toggle-width 를 치수 층으로 올림: 이름만 있고 아무도 안 쓰고\ncomponents 는 같은 숫자를 직접 적고 있었음 (Legacy 별칭 종결).\nsize 층에서 폭을 담는 토큰은 이 둘(sidebar · sidebar-toggle)뿐: 「size = 높이」의 예외.\n이름은 그대로 둔다: 바꾸면 이전 버전 덮어쓰기 파일도 같이 바꿔야 함"
+    "$description": "LNB 폭 = 사이드 영역 222px − 손잡이.\n구 Layer 5 --sidebar-width/-toggle-width 를 치수 층으로 올림: 이름만 있고 아무도 안 쓰고\ncomponents 는 같은 숫자를 직접 적고 있었음 (Legacy 별칭 종결).\nsize 층에서 폭을 담는 토큰은 이 둘(sidebar · sidebar-toggle)뿐: 「size = 높이」의 예외.\n이름은 그대로 둔다: 바꾸면 기존 시스템 덮어쓰기 파일도 같이 바꿔야 함"
   },
   "duration-fast": {
     "$value": ".12s",
@@ -829,7 +829,7 @@
     "$extensions": {
       "eds": {
         "before": [
-          "/* 모션: 값은 여기 한 곳. 컴포넌트 transition · animation 은 이 토큰을 쓴다.\n   fast · base = 이전 버전 tokens 의 모션 토큰 그대로(이전 버전에 함께 있던 ease-standard 는 쓰는 곳이 없어 안 옮김).\n   shimmer · pulse · loop = 반복 움직임. 무엇을 알려 주는 움직임인지는 스토리북 Foundation › Motion.\n   모션 줄이기(prefers-reduced-motion)는 컴포넌트마다: 빛 · 깜빡임은 멈춤, 스피너 · 로고 로더는 느리게만 */"
+          "/* 모션: 값은 여기 한 곳. 컴포넌트 transition · animation 은 이 토큰을 쓴다.\n   fast · base = 기존 시스템 tokens 의 모션 토큰 그대로(기존 시스템에 함께 있던 ease-standard 는 쓰는 곳이 없어 안 옮김).\n   shimmer · pulse · loop = 반복 움직임. 무엇을 알려 주는 움직임인지는 스토리북 Foundation › Motion.\n   모션 줄이기(prefers-reduced-motion)는 컴포넌트마다: 빛 · 깜빡임은 멈춤, 스피너 · 로고 로더는 느리게만 */"
         ]
       }
     },
@@ -1552,7 +1552,7 @@
   },
   "color-text-interactive-secondary": {
     "$value": "{neutral-600}",
-    "$description": "보조 버튼 글자 = 이전 버전 neutral-600 (규칙대로, 흰 바탕 AA). 구: 700"
+    "$description": "보조 버튼 글자 = 기존 시스템 neutral-600 (규칙대로, 흰 바탕 AA). 구: 700"
   },
   "color-text-interactive-secondary-hover": {
     "$value": "{neutral-800}"
@@ -1585,7 +1585,7 @@
       "eds": {
         "before": [
           "/* destructive = 삭제 등 되돌릴 수 없는 동작 */",
-          "/* 이전 버전 위험 버튼 = 채움 · 테두리 · 글자 모두 red-700(흰 바탕 6.0:1). 올림 · 누름은 한 단계씩 진하게. 구: 600 · 700 · 800 */"
+          "/* 기존 시스템 위험 버튼 = 채움 · 테두리 · 글자 모두 red-700(흰 바탕 6.0:1). 올림 · 누름은 한 단계씩 진하게. 구: 600 · 700 · 800 */"
         ]
       }
     }
@@ -2014,7 +2014,7 @@
     "$extensions": {
       "eds": {
         "before": [
-          "/* Shadow: 역할 3단계 (제안 A안: 값은 이전 버전 화면에서 쓰던 것을 모음). 모서리 역할(--radius-popover)과 같은 이름\n * core    = 카드 · 달력 화살표처럼 바닥에서 살짝 뜬 면\n * popover = 떠 있는 층: 드롭다운 · 달력 · 다중 선택 목록 · GNB 드롭다운 (구 rgba 직접 값 6곳)\n * modal   = 덮개 층: 인페이지 팝업 */"
+          "/* Shadow: 역할 3단계 (제안 A안: 값은 기존 시스템 화면에서 쓰던 것을 모음). 모서리 역할(--radius-popover)과 같은 이름\n * core    = 카드 · 달력 화살표처럼 바닥에서 살짝 뜬 면\n * popover = 떠 있는 층: 드롭다운 · 달력 · 다중 선택 목록 · GNB 드롭다운 (구 rgba 직접 값 6곳)\n * modal   = 덮개 층: 인페이지 팝업 */"
         ]
       }
     }

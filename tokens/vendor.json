@@ -24,7 +24,7 @@
     "$extensions": {
       "eds": {
         "before": [
-          "/* AUIGrid 테마(AUIGrid_custom_style.css)가 참조하는 이름 3개.\n   그리드 벤더 클래스와 물려 있어 이름 유지, 값만 이전 버전 시멘틱 참조. */",
+          "/* AUIGrid 테마(AUIGrid_custom_style.css)가 참조하는 이름 3개.\n   그리드 벤더 클래스와 물려 있어 이름 유지, 값만 기존 시스템 시멘틱 참조. */",
           "/* AUIGrid 셀 하이라이트 배경. 벤더가 헤더·필터·선택셀에 칠하는 자기 배경을 끄는 용도라 기본 transparent.\n   다크는 AUIGrid_custom_style.css 에서 #2E2E38, BOM편집기만 overrides 에서 연파랑으로 켬.\n   이름이 '헤더색2'라 역할과 안 맞지만 벤더 테마 25곳이 참조해 유지 */"
         ]
       }

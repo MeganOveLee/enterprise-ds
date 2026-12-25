@@ -3,15 +3,15 @@
  * <select class="checkSelect" multiple> 를 표시 상자 + 체크박스 목록(.checkSelect)으로 바꾼다. 모양은 components.css 「checkSelect」.
  *
  * 사용:
- *   불러오기만 하면 화면의 select.checkSelect[multiple] 이 모두 바뀜(이전 버전과 같은 방식)
+ *   불러오기만 하면 화면의 select.checkSelect[multiple] 이 모두 바뀜(기존 시스템과 같은 방식)
  *   목록 위 검색 칸 = data-searchBox="true"(옵션 안에서 거르기), 아무것도 고르지 않았을 때 글자 = placeholder(없으면 「전체」)
  *   보이는 모양 = data-display: 없음 = 칸(시안 A) · "chips" = 칸 아래 칩(시안 B) · "filter" = 라벨과 값이 한 단추(시안 C, 검색 조건 한 줄 바)
  *                 · "add" = 필터 더 보기 단추(옵션 = 조건 이름, 고르면 바에 그 조건 단추가 나타남: js/filter-panel.js)
  *   나중에 그린 select 는 window.buildMultiSelect(select) · window.enhanceMultiSelects(영역)
  *   값 · 이름 · 폼 제출은 원래 select 가 그대로 맡는다(숨겨서 둠, option.selected 를 맞춤). change 는 목록을 닫을 때 값이 바뀌었으면 한 번
- *   포함하지 않는 것: 서버에 물어 옵션을 채우는 사람 검색(이전 버전 data-url): 서버 주소 · 응답 형식이 시스템마다 달라 각 시스템이 맡음
+ *   포함하지 않는 것: 서버에 물어 옵션을 채우는 사람 검색(기존 시스템 data-url): 서버 주소 · 응답 형식이 시스템마다 달라 각 시스템이 맡음
  *
- * Enterprise DS v1.0: 이전 버전 화면 스크립트(다중 선택 변환)에서 화면 동작만 옮기고 접근성을 덧붙임
+ * Enterprise DS v1.0: 기존 시스템 화면 스크립트(다중 선택 변환)에서 화면 동작만 옮기고 접근성을 덧붙임
  *   - 표시 상자 = role="button" + aria-haspopup · aria-expanded · aria-controls, 목록 = role="group"(체크박스 묶음, 이름 = 칸 이름)
  *   - 표시 글자 = 하나면 그 값, 두 개 이상이면 「첫 값 외 N」(DS-ADR-022). 화면 읽기 이름 = 「칸 이름: 보이는 글자 (나머지 값)」, 고른 값 전체는 title
  *   - 키보드: 표시 상자 Enter · Space · ↓ = 열고 첫 칸(검색 또는 첫 옵션)으로 / 목록 ↑ ↓ = 옵션 사이 이동, Space = 고르기 · 풀기, Tab = 다음 옵션

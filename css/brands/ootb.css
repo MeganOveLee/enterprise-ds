@@ -48,7 +48,7 @@
   --color-bg-grid-edit-alt: var(--color-bg-row-alt); /* 짝수 줄 = 일반 표 짝수 줄과 같음 */
 
   /* --- 폼 라벨 (DS-ADR-059): Windchill 폼 라벨처럼 진한 기본 글자. 다크는 tokens.css 다크 값 그대로 ---------- */
-  --color-text-label: var(--color-text-base); /* 라벨 = 기본 글자색(브랜드색 라벨은 Default의 이전 버전 규칙) */
+  --color-text-label: var(--color-text-base); /* 라벨 = 기본 글자색(브랜드색 라벨은 Default의 기존 시스템 규칙) */
 
   /* --- 형태 ---------------------------------------------------------------- */
   --radius-btn: 0;

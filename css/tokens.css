@@ -43,7 +43,7 @@
    * border-subtle 이 바탕과 대비 1.01 로 사라지는 문제가 있었음 → 한 벌로 합침.
    *
    *   온도는 이름이 아니라 값이 정한다. 브랜드가 쿨(그린·블루)이면 아래 쿨 값, 웜이면 웜 값으로 이 13줄만 교체.
-   *   채도 상한 0.010(OKLCH): 이전 버전 때 "글자에 색기 = 지저분"의 원인은 채도(Open Color 0.015)였음.
+   *   채도 상한 0.010(OKLCH): 기존 시스템 때 "글자에 색기 = 지저분"의 원인은 채도(Open Color 0.015)였음.
    *   750 · 850 · 950 = 다크 면 위계용 중간 단계 (carbon 이 하던 일).
    *
    *   단계  L(OKLCH)  쿨(255°)   웜(75°)
@@ -193,7 +193,7 @@
   /* 제목 행간 = 스펙의 120%. 정의가 없어 제목 6곳(page h1·greeting h1·card-title·팝업 h3·
      검색폼 h4·mainTable th)의 line-height 선언이 무효였던 것 복구 */
   --line-height-tight: 1.2;
-  --line-height-base: 1.6;                    /* 본문 글줄 간격 = body 기본값. 이전 버전 body 값. 고정 높이 컴포넌트(입력칸 · 버튼)는 자기 높이 그대로 */
+  --line-height-base: 1.6;                    /* 본문 글줄 간격 = body 기본값. 기존 시스템 body 값. 고정 높이 컴포넌트(입력칸 · 버튼)는 자기 높이 그대로 */
 
   /* ==========================================================================
    * LAYER 3: MEASUREMENT
@@ -250,7 +250,7 @@
      input · btn 은 같은 줄에 놓이므로 같은 값. 앱 틀(GNB 막대 안 버튼)은 이 토큰을 쓰지 않고 높이 고정 */
   --size-input: 28px;                         /* 인풋 높이 */
   --size-btn: 28px;                           /* 버튼 기본 (인풋 매칭) · 아이콘 버튼 가로세로. 옛 md(32px)는 실사용 없어 삭제 */
-  --size-input-lg: 44px;                      /* 큰 칸: 화면에 폼 하나만 있는 단독 폼(로그인 · 임시 비밀번호 발급: 이전 버전 login.css 큰 칸 · 큰 버튼을 쓰던 두 화면) (제안 E). 브랜드가 바꾸지 않음(스태틱) */
+  --size-input-lg: 44px;                      /* 큰 칸: 화면에 폼 하나만 있는 단독 폼(로그인 · 임시 비밀번호 발급: 기존 시스템 login.css 큰 칸 · 큰 버튼을 쓰던 두 화면) (제안 E). 브랜드가 바꾸지 않음(스태틱) */
   --size-btn-lg: 44px;                        /* 큰 버튼: 단독 폼의 주 동작 · 모바일 화면의 주 행동(호출 · 즐겨찾기). 브랜드 파일이 덮을 수 있음(플렉시블, DS-ADR-049) */
   --size-btn-sm: 26px;                        /* 작은 버튼 = Figma 「Small Button」: .btn--sm · 첨부 삭제. 최소 누름 영역 24 이상 (DS-ADR-020) */
   --size-step: 112px;                         /* 단계 이름 한 줄(.approval-flow--label)의 단계 한 칸 폭 = Figma Step flow / Step */
@@ -266,10 +266,10 @@
                                                                    구 Layer 5 --sidebar-width/-toggle-width 를 치수 층으로 올림: 이름만 있고 아무도 안 쓰고
                                                                    components 는 같은 숫자를 직접 적고 있었음 (Legacy 별칭 종결).
                                                                    size 층에서 폭을 담는 토큰은 이 둘(sidebar · sidebar-toggle)뿐: 「size = 높이」의 예외.
-                                                                   이름은 그대로 둔다: 바꾸면 이전 버전 덮어쓰기 파일도 같이 바꿔야 함 */
+                                                                   이름은 그대로 둔다: 바꾸면 기존 시스템 덮어쓰기 파일도 같이 바꿔야 함 */
 
   /* 모션: 값은 여기 한 곳. 컴포넌트 transition · animation 은 이 토큰을 쓴다.
-     fast · base = 이전 버전 tokens 의 모션 토큰 그대로(이전 버전에 함께 있던 ease-standard 는 쓰는 곳이 없어 안 옮김).
+     fast · base = 기존 시스템 tokens 의 모션 토큰 그대로(기존 시스템에 함께 있던 ease-standard 는 쓰는 곳이 없어 안 옮김).
      shimmer · pulse · loop = 반복 움직임. 무엇을 알려 주는 움직임인지는 스토리북 Foundation › Motion.
      모션 줄이기(prefers-reduced-motion)는 컴포넌트마다: 빛 · 깜빡임은 멈춤, 스피너 · 로고 로더는 느리게만 */
   --duration-fast: .12s;                      /* 색 · 테두리 바뀜(메뉴 · 탭 · 입력 필드 포커스) · 툴팁 나타남 · 스위치 손잡이 */
@@ -497,7 +497,7 @@
   --color-bg-interactive-secondary: var(--neutral-100);
   --color-bg-interactive-secondary-hover: var(--neutral-200);
   --color-bg-interactive-secondary-pressed: var(--neutral-300);
-  --color-text-interactive-secondary: var(--neutral-600); /* 보조 버튼 글자 = 이전 버전 neutral-600 (규칙대로, 흰 바탕 AA). 구: 700 */
+  --color-text-interactive-secondary: var(--neutral-600); /* 보조 버튼 글자 = 기존 시스템 neutral-600 (규칙대로, 흰 바탕 AA). 구: 700 */
   --color-text-interactive-secondary-hover: var(--neutral-800);
   --color-text-interactive-secondary-pressed: var(--neutral-900);
   --color-icon-interactive-secondary: var(--neutral-700);
@@ -509,7 +509,7 @@
 
   /* destructive = 삭제 등 되돌릴 수 없는 동작 */
 
-  /* 이전 버전 위험 버튼 = 채움 · 테두리 · 글자 모두 red-700(흰 바탕 6.0:1). 올림 · 누름은 한 단계씩 진하게. 구: 600 · 700 · 800 */
+  /* 기존 시스템 위험 버튼 = 채움 · 테두리 · 글자 모두 red-700(흰 바탕 6.0:1). 올림 · 누름은 한 단계씩 진하게. 구: 600 · 700 · 800 */
   --color-bg-interactive-danger: var(--red-700);
   --color-bg-interactive-danger-hover: var(--red-800);
   --color-bg-interactive-danger-pressed: var(--red-900);
@@ -644,7 +644,7 @@
   --color-progress-hold-start: #FBBF24;
   --color-progress-hold-end: #F59E0B;
 
-  /* Shadow: 역할 3단계 (제안 A안: 값은 이전 버전 화면에서 쓰던 것을 모음). 모서리 역할(--radius-popover)과 같은 이름
+  /* Shadow: 역할 3단계 (제안 A안: 값은 기존 시스템 화면에서 쓰던 것을 모음). 모서리 역할(--radius-popover)과 같은 이름
    * core    = 카드 · 달력 화살표처럼 바닥에서 살짝 뜬 면
    * popover = 떠 있는 층: 드롭다운 · 달력 · 다중 선택 목록 · GNB 드롭다운 (구 rgba 직접 값 6곳)
    * modal   = 덮개 층: 인페이지 팝업 */
@@ -678,7 +678,7 @@ body,
   --grid-border-color: var(--color-border-base);
 
   /* AUIGrid 테마(AUIGrid_custom_style.css)가 참조하는 이름 3개.
-     그리드 벤더 클래스와 물려 있어 이름 유지, 값만 이전 버전 시멘틱 참조. */
+     그리드 벤더 클래스와 물려 있어 이름 유지, 값만 기존 시스템 시멘틱 참조. */
 
   /* AUIGrid 셀 하이라이트 배경. 벤더가 헤더·필터·선택셀에 칠하는 자기 배경을 끄는 용도라 기본 transparent.
      다크는 AUIGrid_custom_style.css 에서 #2E2E38, BOM편집기만 overrides 에서 연파랑으로 켬.
@@ -757,7 +757,7 @@ body.dark-mode,
 
   /* Foreground */
   --color-text-base: var(--neutral-200);      /* components.css:2333 에 !important 로 중복돼 있던 값 흡수 (구 neutral-100) */
-  --color-text-muted: var(--neutral-400);     /* 구 text-subtle 다크값. 구 muted(300)와 subtle(400)은 한 단계 차이라 구분되지 않았음: 이전 버전 다크에서는 대비 1.01 (DS-ADR-001 · 008) */
+  --color-text-muted: var(--neutral-400);     /* 구 text-subtle 다크값. 구 muted(300)와 subtle(400)은 한 단계 차이라 구분되지 않았음: 기존 시스템 다크에서는 대비 1.01 (DS-ADR-001 · 008) */
   --color-text-disabled: var(--neutral-600);
   --color-text-inverse: var(--neutral-900);
   --color-text-label: var(--brand-300);       /* 다크는 brand-800(잉크)이 배경에 묻혀서 밝은 단계로. 400은 카드 위 3.5 → 300 (5.5, DS-ADR-014) */

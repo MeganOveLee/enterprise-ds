@@ -1,10 +1,10 @@
 // Blocks/BOM Compare: 문서 화면은 BomCompare.mdx. 두 BOM을 나란히 놓고 같은 품목끼리 줄을 맞춰 차이를 보이는 화면
-// 근거 = 이전 버전 BOM 비교 화면: 부품 관리 메뉴 › BOM 조회 › BOM 비교로 여는 본문 화면(새 창 아님)
+// 근거 = 기존 시스템 BOM 비교 화면: 부품 관리 메뉴 › BOM 조회 › BOM 비교로 여는 본문 화면(새 창 아님)
 //   열마다 조건(BOM 유형 · 품목 번호 + 버전 · Baseline) + 표, 왼쪽 열에 비교 옵션(단일 · 멀티 레벨), 오른쪽 열에 조회 옵션(Identical · Unassigned · Similar)
 //   두 표는 같은 줄 = 같은 품목(한쪽에 없으면 빈 줄), 세로 스크롤을 서로 맞춤. 표 안 찾기(품목 번호) · 필터 초기화
-// 이전 버전과 다르게 한 것: 범례 색과 줄 색을 같은 토큰으로(이전: 범례 Unassigned 노랑 · 줄 빨강), 색만으로 알리지 않게 「비교」 칸에 글자,
+// 기존 시스템과 다르게 한 것: 범례 색과 줄 색을 같은 토큰으로(이전: 범례 Unassigned 노랑 · 줄 빨강), 색만으로 알리지 않게 「비교」 칸에 글자,
 //   열 머리 [검색]은 [찾기] secondary로(화면의 primary는 위 [검색] 하나), 범례 · 옵션 이름은 우리말(이전 이름은 구성 표에)
-// 배치 클래스 .ui-compare · .ui-field-addon · .compare-legend 는 components.css 「Blocks」(이전 버전과 같은 이름)
+// 배치 클래스 .ui-compare · .ui-field-addon · .compare-legend 는 components.css 「Blocks」(기존 시스템과 같은 이름)
 import { shot } from './_flow.js';
 import { doDont } from './_dodont.js';
 import { lnbSvg } from './_lnbicons.js';
