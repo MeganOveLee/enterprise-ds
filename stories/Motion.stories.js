@@ -123,8 +123,8 @@ export const 사용_지침 = {
     { title: '빛(Shimmer)은 지금 처리 중인 곳에만 씁니다',
       do: [wide(uploader(UP)), '올리는 중인 파일 막대에만 빛이 지나갑니다. 다 올린 파일 줄은 움직이지 않습니다.'],
       dont: [wide(uploader(UP_DONE_LIGHT)), '다 올린 파일 줄에도 빛이 지나가면 아직 올리는 중으로 읽힙니다.'] },
-    { title: '경고 박동은 화면의 대표 막대 한 곳에서만 뜁니다',
-      do: [delayDetail(CHIP), '맨 위 전체 진행률만 뜁니다. 태스크 줄의 지연은 상태 칩으로 알립니다.'],
-      dont: [delayDetail(status('delay')), '태스크 줄까지 함께 뛰면 어디를 먼저 봐야 할지 알 수 없습니다.'] },
+    { title: '경고 깜빡임은 화면의 대표 막대 한 곳에만 씁니다',
+      do: [delayDetail(CHIP), '맨 위 전체 진행률만 깜빡입니다. 태스크 줄의 지연은 상태 칩으로 알립니다.'],
+      dont: [delayDetail(status('delay')), '태스크 줄까지 함께 깜빡이면 어디를 먼저 봐야 할지 알 수 없습니다.'] },
   ]),
 };
