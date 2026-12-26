@@ -47,10 +47,9 @@ v1.0 · 설계 · 퍼블리싱 이세영
 ## 불러오는 순서
 
 ```html
-<html class="theme-ootb">   <!-- 클래스 없으면 기본 브랜드 -->
+<!-- PLM 웹 기준. Windchill · LLM 어시스턴트는 스토리북 「시작하기」의 제품 탭에 있습니다 -->
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/brands/ootb.css">
-<link rel="stylesheet" href="css/fonts/ibm-plex-sans-kr.css">   <!-- 브랜드가 글꼴을 바꾸면 그 등록 CSS 하나 -->
+<link rel="stylesheet" href="css/brands/default.css">
 <link rel="stylesheet" href="css/globals.css">
 <link rel="stylesheet" href="css/components.css">
 <script src="js/select.js"></script>        <!-- JS는 쓰는 컴포넌트 것만 -->

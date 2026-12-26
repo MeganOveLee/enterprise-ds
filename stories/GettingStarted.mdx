@@ -55,7 +55,7 @@ export const OOTB_LOAD = [
   '<link rel="stylesheet" href="css/tokens.css">',
   '<link rel="stylesheet" href="css/brands/ootb.css">',
   '<link rel="stylesheet" href="css/fonts/ibm-plex-sans-kr.css">',
-  '<link rel="stylesheet" href="css/windchill-map.css">   <!-- 연결 CSS -->',
+  '<link rel="stylesheet" href="css/windchill-map.css">   <!-- 토큰을 Windchill 클래스에 연결 -->',
 ].join('\n');
 
 export const OOTB_MAP = [
@@ -87,12 +87,12 @@ export const XAML_AFTER = '<TextBlock Text="연결됨" Foreground="{StaticResour
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Design System v1.0" title="시작하기" lead="제품에 디자인 시스템을 적용하는 방법을 안내합니다." />
+<PageHead eyebrow="Design System v1.0" title="시작하기" lead="디자인 시스템을 제품 화면에 적용하는 방법입니다." />
 <Section title="제품별 적용 방법" en="By product" desc="제품마다 화면을 만드는 기술이 달라 적용하는 방법도 다릅니다.">
 <Picks>
 <Pick art={plmArt} title="PLM 웹" label="불러오는 파일" value="토큰 · 브랜드 · 전역 · 컴포넌트 CSS">기존 전역 CSS를 빼고 디자인 시스템 CSS로 바꿉니다. 화면에는 컴포넌트 클래스를 붙입니다.</Pick>
-<Pick art={ootbArt} title="Windchill OOTB" label="불러오는 파일" value="토큰 · 브랜드 · 글꼴 · 연결 CSS">Windchill CSS는 바꾸지 않고, 토큰과 연결 CSS를 그 뒤에 불러옵니다.</Pick>
-<Pick art={llmArt} title="LLM 어시스턴트" label="불러오는 파일" value={<code>Tokens.xaml</code>}>CSS를 읽지 못하는 데스크톱 앱(XAML)이라 토큰 값을 앱의 리소스 파일로 옮깁니다.</Pick>
+<Pick art={ootbArt} title="Windchill OOTB" label="불러오는 파일" value={<>토큰 · 브랜드 · 글꼴 CSS · <code>windchill-map.css</code></>}>Windchill CSS는 수정하지 않습니다. 토큰을 Windchill 클래스에 연결하는 <code>windchill-map.css</code>를 만들어 마지막에 불러옵니다.</Pick>
+<Pick art={llmArt} title="LLM 어시스턴트" label="불러오는 파일" value={<code>Tokens.xaml</code>}>데스크톱 앱이라 CSS를 읽지 못합니다. 토큰 값을 <code>Tokens.xaml</code>에 옮겨 씁니다.</Pick>
 </Picks>
 <h3 className="ds-subhead">파일 내려받기</h3>
 <p className="ds-text"><a className="ds-link" href="./enterprise-ds-v1.0.zip" download>enterprise-ds-v1.0.zip</a></p>
@@ -106,8 +106,8 @@ export const XAML_AFTER = '<TextBlock Text="연결됨" Foreground="{StaticResour
 <thead><tr><th>단계</th><th>할 일</th><th>화면 코드 수정</th></tr></thead>
 <tbody>
 <tr><td><b>1. CSS 교체</b></td><td>공통 레이아웃에서 기존 전역 CSS를 빼고 아래 코드의 순서로 불러옵니다. 디자인 시스템과 클래스 이름이 겹치는 CSS 라이브러리는 함께 쓰지 않습니다.</td><td><span className="ds-tag ds-tag--ok">없음</span></td></tr>
-<tr><td><b>2. 클래스 적용</b></td><td>컴포넌트 문서의 「코드 · CSS」에서 마크업을 복사합니다. 기존 화면은 옛 클래스를 하나씩 바꿉니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">버튼 클래스 대응표 ↗</a></td><td><span className="ds-tag ds-tag--warn">화면마다</span></td></tr>
-<tr><td><b>3. 화면 CSS 정리</b></td><td>화면 CSS에 남은 색상 코드를 시맨틱 토큰(<code>{'--color-*'}</code>)으로 바꿉니다.</td><td><span className="ds-tag ds-tag--warn">화면 CSS</span></td></tr>
+<tr><td><b>2. 클래스 적용</b></td><td>컴포넌트 문서의 「코드 · CSS」에서 마크업을 복사합니다. 기존 화면은 옛 클래스를 하나씩 바꿉니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">버튼 클래스 대응표 ↗</a> 상태는 클래스가 아니라 <code>disabled</code> · <code>readonly</code> · <code>aria-invalid="true"</code> 같은 속성으로 표시합니다.</td><td><span className="ds-tag ds-tag--warn">클래스</span></td></tr>
+<tr><td><b>3. 화면 CSS 정리</b></td><td>화면 CSS에 남은 색상 코드를 시맨틱 토큰(<code>{'--color-*'}</code>)으로 바꿉니다.</td><td><span className="ds-tag ds-tag--warn">CSS</span></td></tr>
 <tr><td><b>4. 다크 모드</b></td><td>색상 코드를 모두 바꾼 뒤 <code>{'<body class="dark-mode">'}</code>로 켭니다. 쓰지 않으면 라이트 모드입니다.</td><td><span className="ds-tag ds-tag--ok">없음</span></td></tr>
 </tbody>
 </table>
@@ -121,7 +121,7 @@ export const XAML_AFTER = '<TextBlock Text="연결됨" Foreground="{StaticResour
 </div>
 <h3 className="ds-subhead">바뀌는 범위</h3>
 <div className="ds-scope">
-<div><h4>CSS만 불러와도 바뀌는 것</h4><ul><li>글꼴 · 글자색 · 제목</li><li>입력 필드 높이</li><li>체크박스 색</li><li>선택 목록 <code>select.js</code></li></ul></div>
+<div><h4>CSS만 불러와도 바뀌는 것</h4><ul><li>글꼴 · 글자색 · 제목</li><li>입력 필드 높이</li><li>체크박스 색</li></ul></div>
 <div><h4>클래스 이름이 같아 함께 바뀌는 것</h4><ul><li>목록 표 <code>.table_list</code></li><li>등록 창 섹션 <code>.pro_table</code></li><li>다중 선택 <code>.checkSelect</code></li><li>첨부 <code>.resumable</code></li></ul></div>
 <div><h4>클래스를 바꿔야 하는 것</h4><ul><li>버튼 <code>{'.btn--*'}</code></li><li>입력 필드 <code>.input</code> <code>.select</code> <code>.textarea</code></li><li>체크박스 <code>.checkbox</code></li><li>라디오 <code>.radio</code></li></ul></div>
 </div>
@@ -142,27 +142,27 @@ export const XAML_AFTER = '<TextBlock Text="연결됨" Foreground="{StaticResour
 <table className="ds-table">
 <thead><tr><th>단계</th><th>할 일</th></tr></thead>
 <tbody>
-<tr><td><b>1. CSS 추가</b></td><td>Windchill이 비워 둔 확장 파일에 CSS 링크와 브랜드 클래스를 넣습니다. Windchill 원본 파일은 수정하지 않습니다. <code>globals.css</code>와 <code>components.css</code>는 불러오지 않습니다.</td></tr>
-<tr><td><b>2. 연결 CSS 작성</b></td><td>Windchill의 변수와 클래스에 토큰을 넣는 파일입니다. 내려받는 파일에는 없어 화면에 맞춰 만듭니다. 값은 쓰지 않고 토큰 이름만 씁니다.</td></tr>
-<tr><td><b>3. 팝업 · 내부 프레임</b></td><td>생성 팝업, 구조 탭, 홈은 별도 문서라 CSS가 이어지지 않습니다. 확장 파일의 스크립트로 같은 CSS와 브랜드 클래스를 넣습니다.</td></tr>
+<tr><td><b>1. CSS 추가</b></td><td>Windchill이 사용자 CSS를 넣도록 비워 둔 확장 파일에 CSS 링크와 브랜드 클래스를 넣습니다. Windchill 원본 파일은 수정하지 않습니다. <code>globals.css</code>와 <code>components.css</code>는 불러오지 않습니다.</td></tr>
+<tr><td><b>2. windchill-map.css 작성</b></td><td>Windchill의 변수와 클래스에 토큰을 넣는 파일입니다. 내려받는 파일에는 없어 화면에 맞춰 만듭니다. 값은 쓰지 않고 토큰 이름만 씁니다.</td></tr>
+<tr><td><b>3. 팝업 · 내부 프레임</b></td><td>생성 팝업, 구조 탭, 홈은 따로 열리는 페이지라 CSS가 적용되지 않습니다. 확장 파일의 스크립트로 같은 CSS와 브랜드 클래스를 넣습니다.</td></tr>
 <tr><td><b>4. 확인</b></td><td>확장 파일을 바꾸면 Windchill을 다시 시작합니다. CSS만 바꿨으면 새로고침합니다.</td></tr>
 </tbody>
 </table>
 <h3 className="ds-subhead">불러오는 코드</h3>
 <CodeBox name="확장 파일" code={OOTB_LOAD} />
-<h3 className="ds-subhead">연결 CSS</h3>
+<h3 className="ds-subhead">토큰을 연결하는 코드</h3>
 <CodeBox name="windchill-map.css" code={OOTB_MAP} lang="css" />
 <h3 className="ds-subhead">바뀌는 범위</h3>
 <div className="ds-scope">
 <div><h4>변수로 바뀌는 것</h4><ul><li>글꼴</li><li>링크 색</li><li>표의 선택한 줄 색</li></ul></div>
-<div><h4>연결 CSS로 바뀌는 것</h4><ul><li>버튼 · 입력칸 모서리</li><li>입력칸 높이</li><li>표 머리 · 줄 높이</li></ul></div>
+<div><h4>클래스에 연결해야 바뀌는 것</h4><ul><li>버튼 · 입력칸 모서리</li><li>입력칸 높이</li><li>표 머리 · 줄 높이</li></ul></div>
 <div><h4>토큰으로 바뀌지 않는 것</h4><ul><li>탭 · 버튼 위치</li><li>속성 패널의 칸 구성</li><li>아이콘</li></ul></div>
 </div>
 <h3 className="ds-subhead">문제가 생겼을 때</h3>
 <table className="ds-table ds-table--name">
 <thead><tr><th>증상</th><th>해결 방법</th></tr></thead>
 <tbody>
-<tr><td><b>표 머리 · 입력칸 높이가 안 바뀔 때</b></td><td>Windchill CSS의 선택자가 연결 CSS보다 우선합니다. 연결 CSS의 선택자를 더 구체적으로 씁니다.</td></tr>
+<tr><td><b>표 머리 · 입력칸 높이가 안 바뀔 때</b></td><td>Windchill CSS의 선택자가 우선합니다. <code>windchill-map.css</code>의 선택자를 더 구체적으로 씁니다.</td></tr>
 <tr><td><b>홈 화면에 클래스가 적용되지 않을 때</b></td><td>홈은 shadow DOM으로 만들어져 클래스가 닿지 않습니다. Windchill 변수에 토큰을 넣습니다.</td></tr>
 </tbody>
 </table>
