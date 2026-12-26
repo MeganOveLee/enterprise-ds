@@ -1,9 +1,10 @@
-// Foundation/Motion: 문서 화면은 Motion.mdx. 움직임 세 가지 견본: 빛(지금 처리 중) · 깜빡임(봐야 할 경고 = 지연, 두근 박동) · 정지(저장된 값) + 기다림 두 가지(처리 중 글자 · 단계 목록) + 로고 로더. 한 번짜리 인터랙션은 Interaction.stories.js
+// Foundation/Motion: 문서 화면은 Motion.mdx. 움직임 세 가지 견본: 빛(지금 처리 중) · 깜빡임(봐야 할 경고 = 지연, 두근 박동) · 정지(저장된 값) + 기다림 네 가지(처리 중 글자 · 단계 목록 · 답변 기다리는 점 · 편집 중 점) + 로고 로더. 한 번짜리 인터랙션은 Interaction.stories.js
 // : 빛은 지금 처리 중일 때만, 첫 자리 = 첨부 업로더 올리는 중 막대. 값은 tokens.css 모션 토큰
 // 견본은 실제 컴포넌트 마크업 그대로(업로더 · 상태 표시 · 진행률 막대): 화면에서 보는 움직임과 같음
 import { fileIcon } from './_fileicon.js';
 import { MARK_PATHS } from './_lnbicons.js';
 import { doDont } from './_dodont.js';
+import { answerDots, editDots } from './_loops.js';
 
 const html = (code) => ({ docs: { source: { language: 'html', code } } });
 const box = (h, w = '560px') => '<div style="max-width:' + w + '">' + h + '</div>';
@@ -58,7 +59,7 @@ export const 정지 = {
   render: () => box(summary('progress', 72, 70), '720px'),
 };
 
-// ── 기다림 두 가지 (DS-ADR-041 · DS-ADR-053) ── 몇 초 걸리는 처리에서 멈춘 화면이 아님을 알림. 반복 움직임이라 Motion에 둠
+// ── 기다림 (DS-ADR-041 · DS-ADR-053) ── 몇 초 걸리는 처리에서 멈춘 화면이 아님을 알림. 반복 움직임이라 Motion에 둠
 const el = (h, w = '560px') => { const d = document.createElement('div'); d.style.maxWidth = w; d.innerHTML = h; return d; };
 const M = () => window.dsMotion;
 const btn = (t, cls, attrs = '') => '<button type="button" class="btn ' + cls + '"' + attrs + '>' + t + '</button>';
@@ -93,6 +94,10 @@ export const 단계_목록 = {
     return d;
   },
 };
+
+// 답변 기다리는 점 · 편집 중 점: 글자 앞에 두는 작은 점 셋
+export const 답변_기다리는_점 = { parameters: html(answerDots), render: () => el(answerDots) };
+export const 편집_중_점 = { parameters: html(editDots), render: () => el(editDots) };
 
 // ── 로고 로더 (DS-ADR-043 · 069) ── 페이지 전체 첫 로딩. 심볼 조각 다섯이 바깥에서 차례로 모여 맞물림
 const LOADER_PIECES = '<span class="brand-loader" aria-hidden="true">' + '<svg viewBox="0 0 130 129">' + MARK_PATHS.map((d, i) => '<path class="brand-loader__piece brand-loader__piece--' + (i + 1) + '" d="' + d + '"/>').join('') + '</svg>' + '</span>';

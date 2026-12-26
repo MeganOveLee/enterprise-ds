@@ -1,8 +1,9 @@
 // Foundation/Interaction: 문서 화면은 Interaction.mdx. 누른 결과 · 바뀐 곳을 알려 주는 한 번짜리 움직임 (DS-ADR-041 · DS-ADR-053)
-// 개요 격자(개요_격자)만 이 문서 안에서 비교하기 쉽게 되풀이하는 미리보기다. 제품 화면의 움직임은 그대로 한 번만
+// 개요 격자 둘: 개요_격자 = 한 번 움직이는 것(이 문서 안에서만 되풀이해 보임), 되풀이_격자 = 처리가 끝날 때까지 되풀이하는 것(설명은 Motion)
 // 견본마다 실제 컴포넌트 마크업 + 누르면 움직이는 짧은 스크립트(제품은 화면 스크립트가 dsMotion 을 부름)
 // 동작 줄이기 설정이면 움직이지 않고 결과만 보임(js/motion.js · components.css 「인터랙션」). 시간 · 곡선 토큰은 Foundation › Motion
 import { doDont } from './_dodont.js';
+import * as L from './_loops.js';
 
 const html = (code) => ({ docs: { source: { language: 'html', code } } });
 
@@ -175,6 +176,23 @@ export const 되돌리기_시간 = {
   },
 };
 
+// 결재 단계 넘어가기: 방금 지나온 구간 하나만 체크 → 선 → 고리 순서로 한 번 움직임 (DS-ADR-067)
+const FLOW_STEPS = [['작성', '김도윤'], ['검토', '이서연'], ['승인', '박지훈']];
+const FLOW_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const flowLine = (at) => '<ol class="approval-flow" aria-label="결재 진행">' + FLOW_STEPS.map(([role, name], i) => { const st = i < at ? 'done' : i === at ? 'current' : '';
+  return '<li class="approval-flow__step' + (st ? ' is-' + st : '') + '"' + (st === 'current' ? ' aria-current="step"' : '') + '><span class="approval-flow__mark" aria-hidden="true">' + (st === 'done' ? FLOW_CHECK : '') + '</span>' +
+    '<span class="approval-flow__role">' + role + '</span><span class="approval-flow__name">' + name + '</span><span class="approval-flow__state">' + (st === 'done' ? '완료' : st === 'current' ? '진행 중' : '예정') + '</span></li>'; }).join('') + '</ol>';
+export const 결재_단계 = {
+  parameters: html(flowLine(2)),
+  render: () => {
+    const d = el('<div data-flow>' + flowLine(1) + '</div>' + row(btn('검토 승인', 'btn--primary btn--filled')), '480px');
+    let at = 1;
+    const b = d.querySelector('.btn');
+    b.addEventListener('click', () => { at = at === 1 ? 2 : 1; d.querySelector('[data-flow]').innerHTML = flowLine(at); b.textContent = at === 1 ? '검토 승인' : '처음으로'; });
+    return d;
+  },
+};
+
 // Do · Don't: 근거: Toast 「되돌리기」 · Modal 시안 C(되돌릴 수 없는 동작만 확인 창) · 규칙 「뜻은 글자로 전달합니다」
 const UNDO_ICO = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5 3.5 8.5 7 12"/><path d="M3.5 8.5H12a4.5 4.5 0 0 1 0 9H9"/></svg>';
 const undoToast = '<div class="toast toast--undo" role="status" style="position:static;width:100%;box-shadow:none"><span class="toast__icon">' + UNDO_ICO + '</span><span class="toast__msg">첨부 1건이 삭제되었습니다.</span>' + btn('되돌리기', 'btn--secondary btn--transparent toast__action') + '</div>';
@@ -242,35 +260,64 @@ const IX = [
   { name: '되돌리기 시간', kind: '길 안내', tells: '삭제를 되돌릴 수 있는 남은 시간입니다. 확인 창 대신 토스트의 막대가 줄어듭니다.', use: 'Toast: 첨부 · 관련 객체 · 결재선 행 삭제', code: '.toast--undo · dsMotion.undoToast()', period: 3800,
     html: '<div class="toast-region" data-region></div>',
     make: (s) => { const region = s.querySelector('[data-region]'); const show = (ms) => M().undoToast({ region, message: '첨부 1건이 삭제되었습니다.', ms }); return { play: () => show(2800), end: () => show(600000) }; } },
+  { name: '결재 단계 넘어가기', kind: '길 안내', tells: '결재가 다음 단계로 넘어갔습니다. 체크, 선, 고리 순서로 방금 지나온 구간만 움직입니다.', use: 'Approval Line 결재 진행', code: '.approval-flow (클래스 추가 없음)', period: 3600,
+    html: '<div class="sb-ix__fill" data-flow></div>',
+    make: (s) => { const box = s.querySelector('[data-flow]'); let at = 1; const draw = () => { box.innerHTML = flowLine(at); }; return { init: draw, play: () => { at = at === 1 ? 2 : 1; draw(); }, end: () => { at = 2; draw(); } }; } },
 ];
+
+// ── 개요 격자: 카드 하나 = 움직임 하나. make 가 있으면 스크립트가 되풀이해 보이고, 없으면 CSS 가 스스로 되풀이함 ──
+const DOCS_URL = './?path=/docs/';
+const ixGrid = (list, { loop = false } = {}) => {
+  const reduced = !!(M() && M().reducedMotion());
+  const note = loop
+    ? (reduced ? '운영체제의 「동작 줄이기」가 켜져 있어 멈추거나 느리게 움직입니다.' : '제품 화면에서도 처리가 끝나거나 상태가 풀릴 때까지 되풀이합니다.')
+    : (reduced ? '운영체제의 「동작 줄이기」가 켜져 있어 움직이지 않고 결과 모양만 보입니다.' : '이 개요만 비교하기 쉽게 계속 되풀이합니다. 제품 화면에서는 한 번 움직이고 멈춥니다.');
+  const d = document.createElement('div');
+  d.className = 'sb-ix';
+  d.innerHTML = '<div class="sb-ix__bar"><button type="button" class="btn btn--secondary btn--outlined sb-ix__toggle"' + (reduced && !loop ? ' hidden' : '') + '>움직임 멈춤</button>' +
+    '<span class="sb-ix__note">' + note + '</span></div>' +
+    '<div class="sb-ix__grid">' + list.map((t) => '<article class="sb-ix__tile"><div class="sb-ix__stage" aria-hidden="true" inert>' + t.html + '</div><div class="sb-ix__info">' +
+      '<div class="sb-ix__head"><h4 class="sb-ix__name">' + t.name + '</h4><span class="sb-ix__kind">' + t.kind + '</span></div>' +
+      '<p class="sb-ix__desc">' + t.tells + '</p><p class="sb-ix__use"><b>사용처</b> ' + t.use + '</p><p class="sb-ix__code"><code>' + t.code + '</code></p>' +
+      (t.more ? '<p class="sb-ix__more"><a class="ds-link" href="' + DOCS_URL + t.more[1] + '" target="_top">' + t.more[0] + '</a></p>' : '') + '</div></article>').join('') + '</div>';
+  const stages = d.querySelectorAll('.sb-ix__stage');
+  const tiles = list.map((t, i) => { const x = { timers: [], loop: null, period: t.period || 2800 }; x.api = t.make ? t.make(stages[i], x) : null; return x; }).filter((x) => x.api);
+  let paused = false, visible = true, dead = false;
+  const stopAll = () => { dead = true; tiles.forEach((x) => { clearTimeout(x.loop); x.timers.forEach(clearTimeout); }); };
+  const tick = (x) => { x.loop = setTimeout(() => { if (dead) return; if (!d.isConnected) { stopAll(); return; } if (!paused && visible) x.api.play(); tick(x); }, x.period); };
+  const toggle = d.querySelector('.sb-ix__toggle');
+  toggle.addEventListener('click', () => { paused = !paused; d.classList.toggle('is-paused', paused); toggle.textContent = paused ? '움직임 재생' : '움직임 멈춤'; });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; }).observe(d);
+  let tries = 0;
+  const start = () => {
+    if (!d.isConnected) { if (++tries < 30) requestAnimationFrame(start); return; }
+    tiles.forEach((x) => { if (x.api.init) x.api.init(); });
+    if (reduced) { tiles.forEach((x) => { if (x.api.end) x.api.end(); }); return; }
+    tiles.forEach((x, i) => { x.timers.push(setTimeout(() => { if (dead) return; x.api.play(); tick(x); }, 300 + i * 320)); });
+  };
+  requestAnimationFrame(start);
+  return d;
+};
 
 export const 개요_격자 = {
   parameters: html('<!-- 이 문서 개요 전용 미리보기: 제품 화면의 움직임은 한 번만 일어나고 멈춥니다 -->'),
-  render: () => {
-    const reduced = !!(M() && M().reducedMotion());
-    const d = document.createElement('div');
-    d.className = 'sb-ix';
-    d.innerHTML = '<div class="sb-ix__bar"><button type="button" class="btn btn--secondary btn--outlined sb-ix__toggle"' + (reduced ? ' hidden' : '') + '>움직임 멈춤</button>' +
-      '<span class="sb-ix__note">' + (reduced ? '운영체제의 「동작 줄이기」가 켜져 있어 움직이지 않고 결과 모양만 보입니다.' : '이 개요만 비교하기 쉽게 계속 되풀이합니다. 제품 화면에서는 한 번 움직이고 멈춥니다.') + '</span></div>' +
-      '<div class="sb-ix__grid">' + IX.map((t) => '<article class="sb-ix__tile"><div class="sb-ix__stage" aria-hidden="true" inert>' + t.html + '</div><div class="sb-ix__info">' +
-        '<div class="sb-ix__head"><h4 class="sb-ix__name">' + t.name + '</h4><span class="sb-ix__kind">' + t.kind + '</span></div>' +
-        '<p class="sb-ix__desc">' + t.tells + '</p><p class="sb-ix__use"><b>사용처</b> ' + t.use + '</p><p class="sb-ix__code"><code>' + t.code + '</code></p></div></article>').join('') + '</div>';
-    const stages = d.querySelectorAll('.sb-ix__stage');
-    const tiles = IX.map((t, i) => { const x = { timers: [], loop: null, period: t.period || 2800 }; x.api = t.make(stages[i], x); return x; });
-    let paused = false, visible = true, dead = false;
-    const stopAll = () => { dead = true; tiles.forEach((x) => { clearTimeout(x.loop); x.timers.forEach(clearTimeout); }); };
-    const tick = (x) => { x.loop = setTimeout(() => { if (dead) return; if (!d.isConnected) { stopAll(); return; } if (!paused && visible) x.api.play(); tick(x); }, x.period); };
-    const toggle = d.querySelector('.sb-ix__toggle');
-    toggle.addEventListener('click', () => { paused = !paused; toggle.textContent = paused ? '움직임 재생' : '움직임 멈춤'; });
-    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; }).observe(d);
-    let tries = 0;
-    const start = () => {
-      if (!d.isConnected) { if (++tries < 30) requestAnimationFrame(start); return; }
-      tiles.forEach((x) => { if (x.api.init) x.api.init(); });
-      if (reduced) { tiles.forEach((x) => { if (x.api.end) x.api.end(); }); return; }
-      tiles.forEach((x, i) => { x.timers.push(setTimeout(() => { if (dead) return; x.api.play(); tick(x); }, 300 + i * 320)); });
-    };
-    requestAnimationFrame(start);
-    return d;
-  },
+  render: () => ixGrid(IX),
+};
+
+// 되풀이하는 움직임: 설명과 견본은 Foundation/Motion 과 컴포넌트 문서에 있고, 여기서는 한 화면에서 견줌
+const MOTION = ['Foundation › Motion', 'foundation-motion--docs'];
+const LOOPS = [
+  { name: '답변 기다리는 점', kind: '기다림', tells: '질문을 받았고 답을 만드는 중입니다. 점 셋이 자리를 바꾸며 돕니다.', use: 'LLM 어시스턴트 답변 · 도구 실행 줄', code: '.dots-loader--flip', html: L.answerDots, more: ['LLM 어시스턴트 › Answer', 'assistant-answer--docs'] },
+  { name: '편집 중 점', kind: '상태', tells: '다른 사람이 같은 문서를 편집하고 있습니다. 점 셋이 차례로 진해집니다.', use: '편집 창 제목 뒤', code: '.edit-presence__dots', html: L.editDots, more: ['Blocks › Save Conflict', 'blocks-save-conflict--docs'] },
+  { name: '처리 중 글자', kind: '기다림', tells: '몇 초 걸리는 처리가 진행 중입니다. 안내 문구에 빛이 지나갑니다.', use: 'BOM 비교 계산 · 일괄 처리 · 답변 생성', code: '.text-shimmer', html: L.shimmerText, more: MOTION },
+  { name: '스켈레톤', kind: '기다림', tells: '내용을 불러오는 중입니다. 내용이 놓일 자리에 빛이 지나갑니다.', use: '목록 · 카드 · 상세 화면의 첫 로딩', code: '.skeleton-title · .skeleton-line · .skeleton-block', html: L.skeleton, more: ['Feedback › Skeleton', 'feedback-skeleton--docs'] },
+  { name: '단계 목록', kind: '기다림', tells: '여러 단계 가운데 어디까지 왔는지입니다. 지금 단계는 고리가 돌고 이름에 빛이 지나갑니다.', use: '일괄 등록 · BOM 비교 · 배포', code: '.steps__item.is-current', html: L.stepList, more: MOTION },
+  { name: '첨부 올리는 중', kind: '기다림', tells: '파일을 올리는 중입니다. 채운 부분 안에서 흰 띠가 지나갑니다.', use: '첨부 업로더', code: '.fileList progress', html: L.uploading, more: MOTION },
+  { name: '스피너', kind: '기다림', tells: '처리 중입니다. 고리가 돕니다.', use: '버튼 · 셀 · 영역', code: '.spinner', html: L.spinner, more: ['Feedback › Loading', 'feedback-loading--docs'] },
+  { name: '로고 로더', kind: '기다림', tells: '페이지 전체를 처음 불러오는 중입니다. 심볼 조각 다섯이 차례로 맞물립니다.', use: '로그인 직후 · 화면 전환', code: '.brand-loader', html: L.logoLoader, more: MOTION },
+  { name: '지연 경고', kind: '경고', tells: '일정이 늦어졌습니다. 막대 다섯이 두 번 뛰고 쉽니다.', use: '프로젝트 상세의 진행 현황', code: '.status-segments--delay', html: L.delay, more: MOTION },
+];
+export const 되풀이_격자 = {
+  parameters: html('<!-- 이 문서 개요 전용 미리보기 -->'),
+  render: () => ixGrid(LOOPS, { loop: true }),
 };

@@ -11,6 +11,7 @@ export const LOAD = [
   '<!-- 기존 전역 CSS는 빼고 아래 순서로 불러옵니다 -->',
   '<link rel="stylesheet" href="css/tokens.css">',
   '<link rel="stylesheet" href="css/brands/default.css">   <!-- 기본 브랜드. 다른 브랜드는 css/brands/{이름}.css + html 클래스 -->',
+  '<link rel="stylesheet" href="css/fonts/ibm-plex-sans-kr.css">   <!-- OOTB 브랜드를 쓸 때만: 본문 글꼴 -->',
   '<link rel="stylesheet" href="css/globals.css">',
   '<link rel="stylesheet" href="css/components.css">',
   '<link rel="stylesheet" href="css/blocks/assistant.css">   <!-- LLM 어시스턴트 전용 부품을 쓸 때만 -->',
@@ -24,6 +25,7 @@ export const LOAD = [
   '<script src="js/clear.js"></script>         <!-- 조회 조건 칸 지우기(×) 사용 시 -->',
   '<script src="js/menu.js"></script>          <!-- 드롭다운 메뉴(.ui-menu) 사용 시 -->',
   '<script src="js/table.js"></script>         <!-- 표 왼쪽 열 고정 · 열 너비 조절 · 열 필터와 걸린 조건 칩 사용 시 -->',
+  '<script src="js/filter-panel.js"></script>  <!-- 검색 조건의 필터 패널 사용 시 -->',
   '',
   '<!-- 마크업에 컴포넌트 클래스를 적용합니다 -->',
   '<button type="button" class="btn btn--primary btn--filled">저장</button>',
@@ -109,9 +111,9 @@ export const AFTER = [
 <tbody>
 <tr><td><img className="ds-res-icon" src={figmaIcon} alt="" width="20" height="20" /><b>Figma UI Kit</b></td><td>컴포넌트 원본입니다. 첫 페이지에 전체 요약이 있습니다.</td><td><a className="ds-link" href="https://www.figma.com/design/99ff5JQYQPCdY3xRBWHHlO/?node-id=8111-5" target="_blank" rel="noreferrer">Figma: UI Kit ↗</a></td></tr>
 <tr><td><img className="ds-res-icon" src={figmaIcon} alt="" width="20" height="20" /><b>Figma Foundation</b></td><td>토큰(변수)과 글자 스타일 원본입니다. 브랜드와 라이트 · 다크 모드는 변수 모드로 전환합니다.</td><td><a className="ds-link" href="https://www.figma.com/design/Mf4XTC6dNUOH0anjOMcRPi" target="_blank" rel="noreferrer">Figma: Foundation ↗</a></td></tr>
-<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><b>저장소</b></td><td>소스 코드와 변경 이력</td><td><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds" target="_blank" rel="noreferrer">github.com/MeganOveLee/enterprise-ds</a></td></tr>
+<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><b>저장소</b></td><td>소스 코드와 변경 이력</td><td><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds" target="_blank" rel="noreferrer">github.com/MeganOveLee/enterprise-ds ↗</a></td></tr>
 
-<tr><td><img className="ds-res-icon ds-res-icon--light" src={notionIcon} alt="" width="20" height="20" /><b>결정 기록 (ADR)</b></td><td>디자인 시스템을 기획 · 설계하며 검토한 선택지와 결정 근거</td><td><a className="ds-link" href="https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4" target="_blank" rel="noreferrer">Notion: 결정 기록 (ADR)</a></td></tr>
+<tr><td><img className="ds-res-icon ds-res-icon--light" src={notionIcon} alt="" width="20" height="20" /><b>결정 기록 (ADR)</b></td><td>디자인 시스템을 기획 · 설계하며 검토한 선택지와 결정 근거</td><td><a className="ds-link" href="https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4" target="_blank" rel="noreferrer">Notion: 결정 기록 (ADR) ↗</a></td></tr>
 <tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><b>문의 · 제안</b></td><td>질문과 개선 제안은 GitHub 이슈로 등록합니다</td><td><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds/issues" target="_blank" rel="noreferrer">GitHub Issues ↗</a></td></tr>
 </tbody>
 </table>
