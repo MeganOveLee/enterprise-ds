@@ -1031,7 +1031,7 @@
     "$description": "카드 · 패널 머리 바탕(아래 선 = color-border-base). 세 브랜드 같은 값. 다크는 dark.json에서 다시 계산 (DS-ADR-057)"
   },
   "color-bg-gnb": {
-    "$value": "transparent",
+    "$value": "{color-bg-base}",
     "$extensions": {
       "eds": {
         "before": [
@@ -1039,7 +1039,7 @@
         ]
       }
     },
-    "$description": "GNB 바탕. 놓인 면(내용 영역)이 그대로 보임. OOTB는 반전 바탕"
+    "$description": "GNB 바탕. LNB 레일과 같은 바탕이라 회색은 내용 영역에만 남음. OOTB는 반전 바탕"
   },
   "color-bg-rail": {
     "$value": "{color-bg-base}",
