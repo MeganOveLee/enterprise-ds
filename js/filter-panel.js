@@ -1,6 +1,6 @@
 /* =====================================================================
  * filter-panel.js - 필터 패널(.filter-pop) 여닫기 · 조건 고르기 · 개수
- * 검색 조건이 많은 목록 화면에서 자주 쓰는 조건 두세 개는 조건 단추(.checkSelect--filter)로 바에 두고, 나머지는 「필터」 단추 하나의 두 칸 패널에 둔다.
+ * 검색 조건이 많은 목록 화면에서 자주 쓰는 조건 두세 개는 조건 버튼(.checkSelect--filter)로 바에 두고, 나머지는 「필터」 버튼 하나의 두 칸 패널에 둔다.
  * 모양은 components.css 「필터 패널」.
  *
  * 마크업:
@@ -16,13 +16,13 @@
  *   </div>
  *   불러오기만 하면 화면의 .filter-pop-wrap 이 모두 동작. 나중에 그린 것은 window.enhanceFilterPanels(영역)
  *
- * 개수: 조건 줄 배지 = 그 조건에 고른 값 수(체크 수, 입력칸 · 날짜 칸은 값이 든 칸마다 1). 「필터」 단추 = 값이 걸린 조건 수(Jira 업무 목록과 같음)
+ * 개수: 조건 줄 배지 = 그 조건에 고른 값 수(체크 수, 입력칸 · 날짜 칸은 값이 든 칸마다 1). 「필터」 버튼 = 값이 걸린 조건 수(Jira 업무 목록과 같음)
  * 고른 값: 조건 칸 맨 위 .filter-pop__picked 칩(Multi Select B 칩), 칩의 ×로 값 하나를 뺌. Jira 업무 목록 패널에는 없음(목록 체크로만 보임)
- * 자리: 단추 왼쪽 끝에 맞춰 열고, 오른쪽이 화면이나 넘침을 자르는 조상 상자 밖으로 나가면 오른쪽 끝에 맞춤(.filter-pop--end). 마크업에 --end 를 붙이면 늘 오른쪽 끝
- * 필터 더 보기(다른 방법): 바에 [필터 더 보기] 체크 목록(js/multiselect.js data-display="add")을 두고, 고른 조건의 단추(select[data-filter-field])만 바에 보인다
+ * 자리: 버튼 왼쪽 끝에 맞춰 열고, 오른쪽이 화면이나 넘침을 자르는 조상 상자 밖으로 나가면 오른쪽 끝에 맞춤(.filter-pop--end). 마크업에 --end 를 붙이면 늘 오른쪽 끝
+ * 필터 더 보기(다른 방법): 바에 [필터 더 보기] 체크 목록(js/multiselect.js data-display="add")을 두고, 고른 조건의 버튼(select[data-filter-field])만 바에 보인다
  * 조건 그룹(고급 검색): .criteria-group 안 조건 줄(속성 · 연산자 · 값, 속성 종류에 따라 값 칸이 바뀜)과 하위 그룹을 더하고 빼며, 맨 바깥 그룹 앞 .criteria-expr 에 괄호식을 쓴다
  * 닫기: [적용] · Esc · 바깥 누르기. 고른 값은 고르는 즉시 걸리고(개수 배지), 닫아도 남는다
- * 키보드: 「필터」 단추 Enter · Space = 열고 고른 조건으로 / 조건 목록 ↑ ↓ = 조건 바꾸기 / Esc = 닫고 「필터」 단추로 / 바깥을 누르면 닫힘
+ * 키보드: 「필터」 버튼 Enter · Space = 열고 고른 조건으로 / 조건 목록 ↑ ↓ = 조건 바꾸기 / Esc = 닫고 「필터」 버튼으로 / 바깥을 누르면 닫힘
  * ===================================================================== */
 (function () {
     'use strict';
@@ -89,7 +89,7 @@
         }
         function current() { var i = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; }); return i < 0 ? 0 : i; }
         function isOpen() { return !pop.hidden; }
-        function place() {   // 오른쪽이 화면 밖으로 나가면 단추 오른쪽 끝에 맞춰 왼쪽으로 펼침(.filter-pop--end)
+        function place() {   // 오른쪽이 화면 밖으로 나가면 버튼 오른쪽 끝에 맞춰 왼쪽으로 펼침(.filter-pop--end)
             if (autoEnd.fixed) return;
             pop.classList.remove('filter-pop--end');
             var edge = document.documentElement.clientWidth - 8;   // 넘침을 자르는 조상 상자(카드 · 창 · 패널)가 있으면 그 오른쪽 끝까지만
@@ -133,7 +133,7 @@
         });
         pop.addEventListener('change', update);
         pop.addEventListener('click', function (e) {
-            if (e.target.closest('[data-filter-apply]')) { close(true); return; }   // [적용] = 닫고 [필터] 단추로. 검색 실행은 화면 스크립트가 같은 click 으로 받음
+            if (e.target.closest('[data-filter-apply]')) { close(true); return; }   // [적용] = 닫고 [필터] 버튼으로. 검색 실행은 화면 스크립트가 같은 click 으로 받음
             var one = e.target.closest('[data-filter-clear]'), all = e.target.closest('[data-filter-clear-all]');
             if (!one && !all) return;
             (all ? panes : [one.closest('.filter-pop__pane')]).forEach(function (p) {
@@ -153,8 +153,8 @@
         if (isOpen()) place();   // 펼친 채 그린 것(문서 견본)
     }
 
-    // 필터 더 보기: <select class="checkSelect" multiple data-display="add"> 의 옵션 값 = 바에 숨겨 둔 조건 단추의 data-filter-field.
-    // 고르면 그 조건 단추가 나타나고, 풀면 단추가 빠지며 그 조건의 값도 비운다. 처음에 고르지 않은 조건 단추는 숨긴다
+    // 필터 더 보기: <select class="checkSelect" multiple data-display="add"> 의 옵션 값 = 바에 숨겨 둔 조건 버튼의 data-filter-field.
+    // 고르면 그 조건 버튼이 나타나고, 풀면 버튼이 빠지며 그 조건의 값도 비운다. 처음에 고르지 않은 조건 버튼은 숨긴다
     function syncAdd(sel) {
         var bar = sel.closest('.search-bar') || document;
         [].forEach.call(sel.options, function (o) {
@@ -169,7 +169,7 @@
 
     // 조건 그룹(.criteria-group, 고급 검색): 그룹 머리 = 및 · 또는 + [속성 추가](목록에서 고른 속성의 줄) · [조건 추가](첫 속성 줄) · [그룹 추가](안에 그룹) · [그룹 제거](하위 그룹만).
     // 줄 = 속성 · 연산자 · 값. 속성 옵션의 data-type 에 따라 연산자와 값 칸이 바뀐다(아래 OPS, 맨 바깥 그룹 안 template.criteria-template 의 [data-criteria-value]).
-    //   text 글자 · number 숫자 · bool 예/아니요 · list 목록(옵션 data-values="값|값") · user 사람(찾기 단추) · date 날짜(어제 · 오늘 · 내일 · 날짜 범위 선택 · 일 범위 선택)
+    //   text 글자 · number 숫자 · bool 예/아니요 · list 목록(옵션 data-values="값|값") · user 사람(찾기 버튼) · date 날짜(어제 · 오늘 · 내일 · 날짜 범위 선택 · 일 범위 선택)
     // 값이 바뀔 때마다 맨 바깥 그룹 앞 .criteria-expr 에 괄호식을 쓴다
     var OPS = { text: ['=', '≠'], number: ['=', '≠', '<', '≤', '>', '≥'], bool: ['=', '≠'], list: ['=', '≠'], user: ['=', '≠'], date: ['='] };
     function txt(el) {

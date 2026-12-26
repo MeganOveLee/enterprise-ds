@@ -1,6 +1,6 @@
 // Blocks/Search Form: 문서 화면은 SearchForm.mdx. 검색 조건 영역 = 섹션 헤더(.seach_arm) + 조건 영역(.pro_table > .form-grid-2.form-grid--6)
-// 문서 = 방식별 섹션: A 칸 여러 줄(기본 · 접고 펴기) · B 조건 단추 한 줄 바(기본 · 필터 더 보기) · 고급 검색(조건 그룹). 한 행에 조건 최대 6칸. 동작은 ./_search.js
-// A · B 기본 본보기 = 칸 · 단추마다 상태를 다르게 둔 그림 + 번호 표시(data-no). 번호별 이름 · 클래스 표(해부표)는 SearchForm.mdx 기본 카드 아래 (Figma 🧱 Blocks 「Search Form」과 같은 구성)
+// 문서 = 방식별 섹션: A 칸 여러 줄(기본 · 접고 펴기) · B 조건 버튼 한 줄 바(기본 · 필터 더 보기) · 고급 검색(조건 그룹). 한 행에 조건 최대 6칸. 동작은 ./_search.js
+// A · B 기본 본보기 = 칸 · 버튼마다 상태를 다르게 둔 그림 + 번호 표시(data-no). 번호별 이름 · 클래스 표(해부표)는 SearchForm.mdx 기본 카드 아래 (Figma 🧱 Blocks 「Search Form」과 같은 구성)
 import './_flow.css';
 import { wireSearchDetail, EXPAND_LABEL, EXPAND_COUNT } from './_search.js';
 import { lnbSvg } from './_lnbicons.js';
@@ -90,7 +90,7 @@ export const 펼치고_값_넣기 = {
 };
 const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });
 
-// ── B 조건 단추 한 줄 바: 기본(시안_한_줄_바, 칸 · 단추마다 상태 + 번호) · 필터 더 보기 ──
+// ── B 조건 버튼 한 줄 바: 기본(시안_한_줄_바, 칸 · 버튼마다 상태 + 번호) · 필터 더 보기 ──
 
 // 시안 B 결과 표: 결과 머리 = 결과 개수 + 아이콘 묶음(새로 고침 · 열 설정) | Excel, 표 = 옅은 머리(Table 머리와 정렬 2)
 const XLS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l4 6M11 9l-4 6M14.5 9H18M14.5 12H18M14.5 15H18"/></svg>';
@@ -103,10 +103,10 @@ const REFRESH = '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>';
 const COLUMNS = '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 5v14M15 5v14"/>';
 const iconBtn = (label, d) => '<button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="' + label + '">' + ico(d) + '</button>';
 
-// 시안 B = 한 줄 바: 검색 칸 + 조건 단추(Multi Select C, .checkSelect--filter) 한 줄, 오른쪽 끝 [검색] · [초기화]. 걸린 조건은 단추 색으로만 보이고, 결과 패널 머리에는 결과 개수만(Jira 서비스 큐와 같음)
+// 시안 B = 한 줄 바: 검색 칸 + 조건 버튼(Multi Select C, .checkSelect--filter) 한 줄, 오른쪽 끝 [검색] · [초기화]. 걸린 조건은 버튼 색으로만 보이고, 결과 패널 머리에는 결과 개수만(Jira 서비스 큐와 같음)
 const fsel = (name, items, picked = [], search = false) => '<select class="checkSelect" multiple data-display="filter" aria-label="' + name + '"' + (search ? ' data-searchBox="true"' : '') + '>' +
   items.map((t) => '<option' + (picked.includes(t) ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>';
-// 필터 패널: 바에 둔 조건 단추 밖의 나머지 조건(문서 검색 = 검색 칸 · 작업현황 · 등록자 + 아래 8개). open = 펼친 모습(예시 카드)
+// 필터 패널: 바에 둔 조건 버튼 밖의 나머지 조건(문서 검색 = 검색 칸 · 작업현황 · 등록자 + 아래 8개). open = 펼친 모습(예시 카드)
 const SLIDERS = '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>';
 let fpId = 0;
 const ck = (name, t, on = false) => '<label class="checkbox"><input type="checkbox"' + (on ? ' checked' : '') + '>' + t + '</label>';
@@ -138,14 +138,14 @@ const rankBar = () => '<section class="product" style="padding:0"><div class="se
   rankTable(' grid-table--subtle') + '</section></section>';
 const stageBar = (html, minH = 0) => { const el = stage(html); if (minH) el.style.minHeight = minH + 'px';
   setTimeout(() => { el.querySelectorAll('select.checkSelect').forEach((sel) => window.buildMultiSelect && window.buildMultiSelect(sel)); if (window.enhanceFilterPanels) window.enhanceFilterPanels(el); }, 0); return el; };
-// 시안 B 본보기: 조건 단추마다 값 없음 · 값 있음을 섞어 둠. 마우스 올림은 실제로 올려 본다
+// 시안 B 본보기: 조건 버튼마다 값 없음 · 값 있음을 섞어 둠. 마우스 올림은 실제로 올려 본다
 const demoSel = (name, items, picked, state, ps, search) => fsel(name, items, picked, search).replace('<select ', '<select data-demo-state="' + state + '"' + (ps ? ' data-demo-ps="' + ps + '"' : '') + ' ');
 const demoB = () => rankBar().replace(/<input class="input search-bar__query"[^>]*>/, '<input class="input search-bar__query" data-demo-state="값 있음" type="search" aria-label="문서 검색" placeholder="문서 번호 또는 문서 명" value="캘리" data-ds-clear>')
   .replace(fsel('작업현황', ['작업 중', '검토 중', '승인', '반려', '폐기'], ['검토 중']) + fsel('등록자', ['김도윤', '이서연', '박지호', '최민준', '정하은'], ['김도윤'], true),
-    demoSel('작업현황', ['작업 중', '검토 중', '승인', '반려', '폐기'], [], '값 없음') + demoSel('문서 분류', ['설계 문서', '시험 문서', '회의록'], [], '값 없음') +
+    demoSel('작업현황', ['작업 중', '검토 중', '승인', '반려', '폐기'], [], '값 없음') +
     demoSel('등록자', ['김도윤', '이서연', '박지호', '최민준', '정하은'], ['김도윤'], '값 있음', '', true) + demoSel('프로젝트', ['PJT-2601 전동 캘리퍼', 'PJT-2604 경량 하우징'], ['PJT-2601 전동 캘리퍼'], '값 있음', '', true));
 export const 시안_한_줄_바 = { parameters: optSrc(rankBar()), render: () => stageBar(demoB(), 460) };   // 460 = [필터]를 연 패널이 카드 안에 들어가는 높이
-// 필터 더 보기: [필터 더 보기] 체크 목록에서 조건 이름을 고르면 그 조건 단추가 바에 나타남(js/filter-panel.js). 처음 = 작업현황 · 등록자 + 문서 분류(골라 둠)
+// 필터 더 보기: [필터 더 보기] 체크 목록에서 조건 이름을 고르면 그 조건 버튼이 바에 나타남(js/filter-panel.js). 처음 = 작업현황 · 등록자 + 문서 분류(골라 둠)
 const fsel2 = (name, items, picked = [], search = false, on = true) => fsel(name, items, picked, search).replace('<select ', '<select data-filter-field="' + name + '" ');
 const MORE = [['문서 분류', ['설계 문서', '시험 문서', '회의록', '검토 보고서', '도면'], ['설계 문서'], true], ['수정자', ['김도윤', '이서연', '박지호', '최민준', '정하은'], [], true], ['프로젝트', ['PJT-2601 전동 캘리퍼', 'PJT-2604 경량 하우징', 'PJT-2607 커넥터 표준화'], [], true], ['담당 부서', ['설계1팀', '설계2팀', '시험팀', '품질팀', '생산기술팀'], [], false], ['버전', ['최신 버전', '모든 버전'], [], false]];
 const barMore = () => '<div class="search-bar"><input class="input search-bar__query" type="search" aria-label="문서 검색" placeholder="문서 번호 또는 문서 명">' +
@@ -155,7 +155,7 @@ const barMore = () => '<div class="search-bar"><input class="input search-bar__q
   '<div class="search-bar__actions"><button type="button" class="btn btn--primary btn--filled">' + ico(SEARCH) + '검색</button><button type="button" class="btn btn--secondary btn--transparent">' + ico(RESET) + '초기화</button></div></div>';
 export const 필터_더_보기 = { parameters: optSrc(barMore()), render: () => stageBar(barMore(), 320) };
 // 조건 그룹: 고급 검색의 「조건」(PLM 고급 검색과 같은 구성). 그룹 머리 = 및 · 또는 + [속성 추가] · [조건 추가] · [그룹 추가] · 하위 그룹만 [그룹 제거],
-// 줄 = 속성 · 연산자 · 값 + 빼기(×). 속성 종류(data-type)에 따라 연산자와 값 칸이 바뀜(js/filter-panel.js). 줄마다 빼기와 글자 단추는 Jira 업무 목록 필터 「고급」
+// 줄 = 속성 · 연산자 · 값 + 빼기(×). 속성 종류(data-type)에 따라 연산자와 값 칸이 바뀜(js/filter-panel.js). 줄마다 빼기와 글자 버튼은 Jira 업무 목록 필터 「고급」
 const PLUS = '<path d="M12 5v14M5 12h14"/>';
 const FOLDER_PLUS = '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/>';
 const TRASH = '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>';

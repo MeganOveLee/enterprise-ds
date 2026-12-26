@@ -179,7 +179,7 @@ export const 시안_글_안_표 = { parameters: optSrc(msgTable), render: () => 
 const headTable = (cls) => '<div class="table_list"><div class="list">' + table(ROWS.map((r, i) => row(r, i, { sel: i === 1 })).join('')).replace('class="grid-table"', 'class="grid-table' + (cls ? ' ' + cls : '') + '"') + '</div></div>';
 export const 머리_짙게 = { parameters: optSrc(headTable('')), render: () => '<div class="sb-field--table">' + headTable('') + '</div>' };
 
-// 머리 칸: 정렬되는 머리(.is-sortable + aria-sort) · 정렬 화살표(.grid-sort) · 열 메뉴 단추(.grid-col-menu). 마우스를 올리면 머리 바탕이 한 단계 진해짐
+// 머리 칸: 정렬되는 머리(.is-sortable + aria-sort) · 정렬 화살표(.grid-sort) · 열 메뉴 버튼(.grid-col-menu). 마우스를 올리면 머리 바탕이 한 단계 진해짐
 const ARROW_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>';
 const CHEVRON_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 const sortTh = (t, sort) => '<th class="is-sortable" tabindex="0"' + (sort ? ' aria-sort="' + sort + '"' : '') + '>' + t + '<span class="grid-sort" aria-hidden="true">' + ARROW_DOWN + '</span></th>';

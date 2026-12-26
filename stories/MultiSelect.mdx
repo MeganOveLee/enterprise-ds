@@ -8,9 +8,9 @@ import * as S from './MultiSelect.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Form" title="Multi Select" lead="옵션 목록에서 여러 값을 선택하는 다중 선택 드롭다운입니다. 하나만 선택할 때는 Input의 셀렉트를 씁니다." />
 <Section title="고르는 기준" en="Which to use" desc="고른 값을 어디에 보일지에 따라 고릅니다.">
-<Card title="A · 첫 값 외 N, B · 칸 아래 칩, C · 조건 단추" code={false}>
+<Card title="A · 첫 값 외 N, B · 칸 아래 칩, C · 조건 버튼" code={false}>
 <table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 첫 값 외 N</th><th>B · 칸 아래 칩</th><th>C · 조건 단추</th></tr></thead>
+<thead><tr><th>항목</th><th>A · 첫 값 외 N</th><th>B · 칸 아래 칩</th><th>C · 조건 버튼</th></tr></thead>
 <tbody>
 <tr><td><b>언제 쓰나</b></td><td>검색 조건처럼 칸 높이를 한 줄로 지켜야 할 때입니다.</td><td>결재선 · 권한처럼 고른 값을 보며 하나씩 뺄 때입니다.</td><td>검색 조건을 한 줄 바에 늘어놓을 때입니다.</td></tr>
 <tr><td><b>브랜드 기본</b></td><td>Default</td><td>OOTB</td><td>모든 브랜드의 검색 조건 한 줄 바</td></tr>
@@ -26,8 +26,8 @@ import * as S from './MultiSelect.stories.js';
 <Section title="B · 칸 아래 칩" en="Chips below">
 <Card of={S.시안_칸_아래_칩} title="기본" desc="고른 값을 칸 아래 칩으로 두고 하나씩 뺍니다." basis="Carbon Multiselect · Ant Design Select" />
 </Section>
-<Section title="C · 조건 단추" en="Filter button">
-<Card of={S.시안_조건_단추} title="기본" desc="라벨과 값이 한 단추이고, 값을 고른 단추는 옅은 브랜드 바탕입니다." basis="Jira 목록 필터 단추" />
+<Section title="C · 조건 버튼" en="Filter button">
+<Card of={S.시안_조건_단추} title="기본" desc="라벨과 값이 한 버튼이고, 값을 고른 버튼은 옅은 브랜드 바탕입니다." basis="Jira 목록 필터 버튼" />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
@@ -38,11 +38,11 @@ import * as S from './MultiSelect.stories.js';
 <tr><td><b>옵션 목록</b></td><td><code>.options</code> · <code>.show</code><span className="ds-muted">Figma Option group</span></td><td>트리거 아래에 붙는 팝오버입니다. 포커스 테두리 색 1px로 트리거와 이어져 보입니다. 안쪽 여백 없이 옵션 행이 테두리에 붙습니다. 최대 높이 220이고, 넘으면 목록만 스크롤합니다.</td></tr>
 <tr><td><b>검색</b></td><td><code>data-searchBox="true"</code> → <code>.search-text</code><span className="ds-muted">선택 사항</span></td><td>옵션이 많을 때 목록 위에 두는 검색 필드입니다. 원래 select에 속성을 붙이면 스크립트가 만듭니다. 포커스는 아래 선만 브랜드색이고, 스크롤해도 위에 남습니다.</td></tr>
 <tr><td><b>옵션</b></td><td><code>.option</code> = label + 체크박스 + 글자<span className="ds-muted">Figma Option Type=Check · 높이 28</span></td><td>체크박스 16으로 여러 개를 선택하는 목록임을 표시합니다. 행 어디를 눌러도 선택 · 해제됩니다. 선택한 항목 = 옅은 브랜드 바탕(<code>--color-bg-brand-subtle</code>) + 반굵은 글자입니다. 가리키는 항목(<code>.is-active</code>) = 바탕(<code>--color-bg-grid-row-hover</code>) + 왼쪽 브랜드 선이고, 마우스를 올린 옵션과 키보드로 옮긴 옵션 하나에 붙습니다. 선택한 항목을 가리키면 바탕은 두고 왼쪽 선만 더합니다. 누르는 동안은 회색 바탕입니다.</td></tr>
-<tr><td><b>조건 단추</b></td><td><code>data-display="filter"</code> → <code>.checkSelect--filter</code> › <code>.selected-text__label</code> · <code>.selected-text__value</code> · <code>.is-applied</code><span className="ds-muted">시안 C</span></td><td>라벨과 값을 한 단추에 둡니다. 값을 고르면 <code>.is-applied</code>가 붙어 바탕 <code>--color-bg-brand-subtle</code> · 테두리 <code>--color-border-brand</code> · 글자 <code>--color-text-brand</code>가 됩니다. 목록은 단추에 붙지 않고 4 띄워 떠 있는 카드입니다.</td></tr>
+<tr><td><b>조건 버튼</b></td><td><code>data-display="filter"</code> → <code>.checkSelect--filter</code> › <code>.selected-text__label</code> · <code>.selected-text__value</code> · <code>.is-applied</code><span className="ds-muted">시안 C</span></td><td>라벨과 값을 한 버튼에 둡니다. 값을 고르면 <code>.is-applied</code>가 붙어 바탕 <code>--color-bg-brand-subtle</code> · 테두리 <code>--color-border-brand</code> · 글자 <code>--color-text-brand</code>가 됩니다. 목록은 버튼에 붙지 않고 4 띄워 떠 있는 카드입니다.</td></tr>
 <tr><td><b>비활성</b></td><td><code>disabled</code><span className="ds-muted">원래 select · option에</span></td><td>select에 붙이면 트리거가 비활성 모양(<code>aria-disabled="true"</code>)이 되고 열리지 않습니다. option에 붙이면 해당 행의 체크박스만 비활성입니다.</td></tr>
 <tr><td><b>원래 select</b></td><td><code>{'<select class="checkSelect" multiple>'}</code></td><td>스크립트가 원래 select를 트리거와 체크박스 목록으로 바꿉니다. 값 · 이름 · 폼 제출은 숨긴 원래 select가 맡고, 목록을 닫을 때 값이 바뀌었으면 change를 한 번 보냅니다.</td></tr>
 <tr><td><b>접근성</b></td><td><code>role="button"</code> · <code>aria-expanded</code> · <code>aria-label</code> · <code>title</code></td><td>트리거의 이름은 보이는 글자에 나머지 값을 괄호로 붙입니다(「작업현황: 작업 중 외 2 (검토 중, 승인)」). 선택한 값 전체는 <code>title</code>에도 넣어 마우스를 올리면 보입니다.</td></tr>
-<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-input</code> · <code>--radius-input</code> · <code>--radius-chip</code> · 글자 · 색 토큰</td><td>칸 높이 · 모서리 · 칩 모서리 · 글자 크기 · 색입니다. 시안은 Default = A 첫 값 외 N, OOTB = B 칸 아래 칩입니다. C 조건 단추는 모든 브랜드가 검색 조건 한 줄 바에서 씁니다.</td></tr>
+<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-input</code> · <code>--radius-input</code> · <code>--radius-chip</code> · 글자 · 색 토큰</td><td>칸 높이 · 모서리 · 칩 모서리 · 글자 크기 · 색입니다. 시안은 Default = A 첫 값 외 N, OOTB = B 칸 아래 칩입니다. C 조건 버튼은 모든 브랜드가 검색 조건 한 줄 바에서 씁니다.</td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 「Option」(행) · 「Option group」(옵션 목록)과 짝입니다.</p>
