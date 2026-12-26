@@ -85,6 +85,7 @@ npm run tokens:check    # 3. 생성 파일 · 정의되지 않은 변수 검사 
 
 - JSON과 생성 CSS를 함께 커밋합니다. 둘이 다르면 CI(토큰 검사)가 실패합니다.
 - 참조가 끊기면(없는 이름을 가리키면) 만들기에서 실패합니다.
+- `_template.json` 목록에 없는 값을 브랜드가 바꿔야 하면 결정 기록(DS-ADR)으로 먼저 정한 뒤 목록에 올립니다.
 - Figma 변수는 `figma-plugin/token-export`로 내보내 `tokens/figma/export.json`에 넣으면, CI가 브랜드 × 라이트 · 다크 최종 값(`tokens/build/resolved.json`)과 대조해 다른 곳을 표로 남깁니다. 로컬에서는 `npm run tokens:figma`로 대조합니다.
 - 결정 기록: DS-ADR-045 「토큰 원본 = tokens.json」
 
