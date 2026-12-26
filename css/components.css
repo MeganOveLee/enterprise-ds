@@ -1634,7 +1634,7 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 .pop .top-tools { display: flex; align-items: center; gap: var(--spacing-4); margin-left: auto; }
 
 /* 편집 중 표시: 다른 사람이 같은 문서를 편집하는 동안 헤더 줄 제목 뒤에 둔다.
- *   점 셋이 차례로 진해짐(옆에서 본 스피너) · 옅은 글자 · 지난 시간 · 꺾쇠. 누르면 누가 언제부터 편집 중인지 펼친다(.edit-presence__panel) */
+ *   점 셋이 차례로 진해짐(옆에서 본 스피너) · 본문색 반굵은 글자 · 지난 시간 · 글자와 같은 색 꺾쇠. 누르면 누가 언제부터 편집 중인지 펼친다(.edit-presence__panel) */
 .edit-presence {
     display: inline-flex;
     align-items: center;
@@ -1647,17 +1647,18 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
     background: transparent;
     font: inherit;
     font-size: var(--body-sm);
-    color: var(--color-text-muted);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-base);
     cursor: pointer;
 }
 .edit-presence:hover { background: var(--color-bg-muted); }
 .edit-presence:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 3px var(--color-focus-ring); }
 .edit-presence__dots { display: inline-flex; gap: 3px; }
-.edit-presence__dots i { width: 4px; height: 4px; border-radius: var(--radius-rounded); background: var(--color-icon-brand); opacity: .3; animation: ds-presence var(--duration-pulse) var(--ease-standard) infinite; }
+.edit-presence__dots i { width: 5px; height: 5px; border-radius: var(--radius-rounded); background: var(--color-icon-brand); opacity: .5; animation: ds-presence var(--duration-pulse) var(--ease-standard) infinite; }
 .edit-presence__dots i:nth-child(2) { animation-delay: calc(var(--duration-pulse) / 6); }
 .edit-presence__dots i:nth-child(3) { animation-delay: calc(var(--duration-pulse) / 3); }
-@keyframes ds-presence { 0%, 100% { opacity: .3; } 40% { opacity: 1; } }
-.edit-presence__chev { display: inline-flex; color: var(--color-icon-muted); transition: transform var(--duration-base) var(--ease-standard); }
+@keyframes ds-presence { 0%, 100% { opacity: .5; } 40% { opacity: 1; } }
+.edit-presence__chev { display: inline-flex; color: inherit; transition: transform var(--duration-base) var(--ease-standard); }
 .edit-presence__chev svg { width: 16px; height: 16px; }
 .edit-presence[aria-expanded="true"] .edit-presence__chev { transform: rotate(180deg); }
 .edit-presence__wrap { position: relative; display: inline-flex; }
