@@ -1,34 +1,39 @@
-import { Meta, Unstyled, Source } from '@storybook/addon-docs/blocks';
-import { PageHead, Section } from './_blocks.js';
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Picks, Pick, Tabs } from './_blocks.js';
+import { CodeBox } from './_code.js';
 import githubIcon from '../assets/links/github.svg';
 import figmaIcon from '../assets/links/figma.svg';
 import notionIcon from '../assets/links/notion.svg';
+import plmArt from '../assets/products/plm-web.webp';
+import ootbArt from '../assets/products/windchill-ootb.webp';
+import llmArt from '../assets/products/llm-assistant.webp';
 
 <Meta title="시작하기" />
 
+export const PRODUCTS = [
+  { id: 'plm', title: 'PLM 웹', viewBox: '122 26 116 116', icon: '<rect x="122" y="90" width="32" height="48" rx="9"/><rect x="164" y="60" width="32" height="78" rx="9"/><rect x="206" y="30" width="32" height="108" rx="9"/>' },
+  { id: 'ootb', title: 'Windchill OOTB', viewBox: '122 26 116 116', icon: '<rect x="122" y="30" width="116" height="30" rx="8"/><rect x="122" y="70" width="53" height="30" rx="7"/><rect x="185" y="70" width="53" height="30" rx="7"/><rect x="122" y="110" width="53" height="30" rx="7"/><rect x="185" y="110" width="53" height="30" rx="7"/>' },
+  { id: 'llm', title: 'LLM 어시스턴트', viewBox: '114 18 132 132', icon: '<path d="M180 20C185 62 202 79 244 84 202 89 185 106 180 148 175 106 158 89 116 84 158 79 175 62 180 20Z"/>' },
+];
 
 export const LOAD = [
   '<!-- 기존 전역 CSS는 빼고 아래 순서로 불러옵니다 -->',
   '<link rel="stylesheet" href="css/tokens.css">',
-  '<link rel="stylesheet" href="css/brands/default.css">   <!-- 기본 브랜드. 다른 브랜드는 css/brands/{이름}.css + html 클래스 -->',
-  '<link rel="stylesheet" href="css/fonts/ibm-plex-sans-kr.css">   <!-- OOTB 브랜드를 쓸 때만: 본문 글꼴 -->',
+  '<link rel="stylesheet" href="css/brands/default.css">',
   '<link rel="stylesheet" href="css/globals.css">',
   '<link rel="stylesheet" href="css/components.css">',
-  '<link rel="stylesheet" href="css/blocks/assistant.css">   <!-- LLM 어시스턴트 전용 부품을 쓸 때만 -->',
-  '<!-- JS는 쓰는 컴포넌트 것만 -->',
-  '<script src="js/select.js"></script>        <!-- 선택(select) 목록을 같은 모양으로 -->',
-  '<script src="js/multiselect.js"></script>   <!-- 다중 선택 사용 시 -->',
-  '<script src="js/datepicker.js"></script>    <!-- 날짜 선택 사용 시 -->',
-  '<script src="js/tabs.js"></script>          <!-- 팝업 탭 사용 시 -->',
-  '<script src="js/modal.js"></script>         <!-- 확인 창 사용 시 -->',
-  '<script src="js/motion.js"></script>        <!-- 인터랙션(처리 끝 체크 · 방금 바뀐 행 등) 사용 시 -->',
-  '<script src="js/clear.js"></script>         <!-- 조회 조건 칸 지우기(×) 사용 시 -->',
-  '<script src="js/menu.js"></script>          <!-- 드롭다운 메뉴(.ui-menu) 사용 시 -->',
-  '<script src="js/table.js"></script>         <!-- 표 왼쪽 열 고정 · 열 너비 조절 · 열 필터와 걸린 조건 칩 사용 시 -->',
-  '<script src="js/filter-panel.js"></script>  <!-- 검색 조건의 필터 패널 사용 시 -->',
   '',
-  '<!-- 마크업에 컴포넌트 클래스를 적용합니다 -->',
-  '<button type="button" class="btn btn--primary btn--filled">저장</button>',
+  '<!-- JS는 쓰는 컴포넌트 것만 불러옵니다 -->',
+  '<script src="js/select.js"></script>        <!-- 선택 목록 -->',
+  '<script src="js/multiselect.js"></script>   <!-- 다중 선택 -->',
+  '<script src="js/datepicker.js"></script>    <!-- 날짜 선택 -->',
+  '<script src="js/tabs.js"></script>          <!-- 팝업 탭 -->',
+  '<script src="js/modal.js"></script>         <!-- 확인 창 -->',
+  '<script src="js/motion.js"></script>        <!-- 인터랙션 -->',
+  '<script src="js/clear.js"></script>         <!-- 조회 조건 지우기 -->',
+  '<script src="js/menu.js"></script>          <!-- 드롭다운 메뉴 -->',
+  '<script src="js/table.js"></script>         <!-- 표 열 고정 · 너비 조절 · 필터 -->',
+  '<script src="js/filter-panel.js"></script>  <!-- 필터 패널 -->',
 ].join('\n');
 
 export const BEFORE = [
@@ -36,85 +41,180 @@ export const BEFORE = [
   '  <input id="number" name="number" class="onKeySearch" data-url="/doc/searchNumber">',
   '</div>',
 ].join('\n');
+
 export const AFTER = [
   '<div class="td over">',
   '  <input id="number" name="number" class="onKeySearch input" data-url="/doc/searchNumber">',
   '</div>',
 ].join('\n');
 
+export const OOTB_LOAD = [
+  '<html class="theme-ootb">',
+  '',
+  '<!-- Windchill CSS 다음에 불러옵니다 -->',
+  '<link rel="stylesheet" href="css/tokens.css">',
+  '<link rel="stylesheet" href="css/brands/ootb.css">',
+  '<link rel="stylesheet" href="css/fonts/ibm-plex-sans-kr.css">',
+  '<link rel="stylesheet" href="css/windchill-map.css">   <!-- 연결 CSS -->',
+].join('\n');
+
+export const OOTB_MAP = [
+  '/* 1. Windchill 변수가 있으면 변수에 토큰을 넣습니다 */',
+  ':root.theme-ootb {',
+  '  --{Windchill 글꼴 변수}: var(--font-family-base);',
+  '  --{Windchill 링크 색 변수}: var(--brand-500);',
+  '}',
+  '',
+  '/* 2. 변수가 없는 곳만 클래스에 토큰을 넣습니다 */',
+  '.theme-ootb .{Windchill 표 머리 클래스} {',
+  '  height: var(--size-grid-header);',
+  '  background: var(--color-bg-grid-header);',
+  '}',
+].join('\n');
+
+export const XAML_TOKENS = [
+  '<!-- 색상 값은 이 파일에만 씁니다 -->',
+  '<Color x:Key="Brand.Primary.Color">#0F6CBD</Color>',
+  '<Color x:Key="Text.Muted.Color">#616161</Color>',
+  '',
+  '<!-- 화면에서 부르는 이름입니다 -->',
+  '<SolidColorBrush x:Key="Brand.Primary" Color="{StaticResource Brand.Primary.Color}"/>',
+  '<SolidColorBrush x:Key="Text.Muted" Color="{StaticResource Text.Muted.Color}"/>',
+].join('\n');
+
+export const XAML_BEFORE = '<TextBlock Text="연결됨" Foreground="#616161"/>';
+export const XAML_AFTER = '<TextBlock Text="연결됨" Foreground="{StaticResource Text.Muted}"/>';
+
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Design System v1.0" title="시작하기" lead="개발 화면에 디자인 시스템을 적용하는 방법을 안내합니다. 제품과 화면 모드는 상단 도구 막대에서 바꿉니다." />
-<Section title="개발자" en="Developers" desc="파일을 내려받아 서버 렌더링 화면(JSP · HTML)에 세 단계로 적용합니다.">
+<PageHead eyebrow="Design System v1.0" title="시작하기" lead="제품에 디자인 시스템을 적용하는 방법을 안내합니다." />
+<Section title="제품별 적용 방법" en="By product" desc="제품마다 화면을 만드는 기술이 달라 적용하는 방법도 다릅니다.">
+<Picks>
+<Pick art={plmArt} title="PLM 웹" label="불러오는 파일" value="토큰 · 브랜드 · 전역 · 컴포넌트 CSS">기존 전역 CSS를 빼고 디자인 시스템 CSS로 바꿉니다. 화면에는 컴포넌트 클래스를 붙입니다.</Pick>
+<Pick art={ootbArt} title="Windchill OOTB" label="불러오는 파일" value="토큰 · 브랜드 · 글꼴 · 연결 CSS">Windchill CSS는 바꾸지 않고, 토큰과 연결 CSS를 그 뒤에 불러옵니다.</Pick>
+<Pick art={llmArt} title="LLM 어시스턴트" label="불러오는 파일" value={<code>Tokens.xaml</code>}>CSS를 읽지 못하는 데스크톱 앱(XAML)이라 토큰 값을 앱의 리소스 파일로 옮깁니다.</Pick>
+</Picks>
 <h3 className="ds-subhead">파일 내려받기</h3>
-<dl className="ds-dl">
-<div><dt>디자인 시스템 파일</dt><dd><a className="ds-link" href="./enterprise-ds-v1.0.zip" download>enterprise-ds-v1.0.zip</a>: 화면에 적용할 CSS · JS와 불러오는 순서를 적은 README를 zip 하나로 묶었습니다. 이 스토리북과 같은 버전입니다.</dd></div>
-</dl>
-<h3 className="ds-subhead">적용하는 세 단계</h3>
-<table className="ds-table">
-<thead><tr><th>단계</th><th>할 일</th></tr></thead>
-<tbody>
-<tr><td><b>1. 불러오기</b><span className="ds-muted">필수</span></td><td>공통 레이아웃에서 기존 전역 CSS를 빼고, CSS 네 파일을 아래 코드의 순서(토큰 → 브랜드 → 전역 → 컴포넌트)로 불러옵니다. 글꼴(Pretendard) 파일은 저장소에 포함되어 있지 않습니다. 경로가 맞지 않으면 시스템 글꼴로 표시되므로 <code>globals.css</code>의 <code>@font-face</code> 경로를 화면 폴더 구조에 맞춥니다. JS는 쓰는 컴포넌트의 파일만 불러옵니다. 파일별 용도는 아래 「불러오는 코드」에 있습니다.</td></tr>
-<tr><td><b>2. 클래스 적용</b><span className="ds-muted">필수</span></td><td>컴포넌트 문서 예시 카드의 「코드 보기」 마크업을 복사해 사용합니다. 상태는 클래스가 아닌 HTML 속성으로 표현합니다: <code>disabled</code> · <code>readonly</code> · <code>aria-invalid="true"</code> · <code>aria-expanded</code> · <code>aria-pressed</code>.</td></tr>
-<tr><td><b>3. 브랜드 · 화면 모드</b><span className="ds-muted">선택: 적용하지 않으면 Default · 라이트</span></td><td>브랜드는 브랜드 파일(<code>{'css/brands/*.css'}</code>)과 <code>{'<html class="theme-*">'}</code>를 함께, 다크 모드는 <code>{'<body class="dark-mode">'}</code>로 적용합니다. 화면에 CSS를 추가할 때는 색상에 시맨틱 토큰(<code>--color-*</code>)만 사용하고, 원천 색(<code>--neutral-N</code> · <code>--brand-N</code>)이나 색상 값을 쓰지 않습니다.</td></tr>
-</tbody>
-</table>
-<h3 className="ds-subhead">불러오는 코드</h3>
-<Source language="html" code={LOAD} />
+<p className="ds-text"><a className="ds-link" href="./enterprise-ds-v1.0.zip" download>enterprise-ds-v1.0.zip</a></p>
+<p className="ds-text">CSS · JS와 불러오는 순서를 적은 README가 들어 있습니다. 스토리북과 같은 버전입니다.</p>
 </Section>
-<Section title="기존 화면에 적용할 때" en="Adopting in existing screens" desc="화면 코드를 한 번에 바꾸지 않고 네 단계로 나누어 적용합니다. 화면에 색상 코드가 남아 있으면 다크 모드에서 색상 코드가 있는 부분만 밝게 남으므로, 다크 모드는 마지막에 적용합니다.">
-<h3 className="ds-subhead">적용 단계</h3>
+<Section title="적용하기" en="How to apply" desc="제품을 고르면 해당 제품의 적용 방법만 보입니다.">
+<Tabs label="제품" items={PRODUCTS}>
+<div>
+<h3 className="ds-subhead">적용 순서</h3>
 <table className="ds-table">
 <thead><tr><th>단계</th><th>할 일</th><th>화면 코드 수정</th></tr></thead>
 <tbody>
-<tr><td><b>1. 교체</b></td><td>기존 전역 CSS를 빼고 네 파일을 불러옵니다.</td><td><span className="ds-tag ds-tag--ok">없음</span></td></tr>
-<tr><td><b>2. 화면 단위 전환</b></td><td>새 화면은 새 클래스로 만들고, 기존 화면은 옛 클래스를 대응표에 따라 하나씩 바꿉니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">버튼 클래스 대응표(DS-ADR-009) ↗</a></td><td><span className="ds-tag ds-tag--warn">화면마다</span></td></tr>
-<tr><td><b>3. 화면 CSS 정리</b></td><td>화면 CSS에 남은 색상 코드를 시맨틱 토큰(<code>--color-*</code>)으로 바꿉니다.</td><td><span className="ds-tag ds-tag--warn">화면 CSS</span></td></tr>
-<tr><td><b>4. 브랜드 · 다크 모드</b></td><td>브랜드 파일과 클래스를 적용하고 다크 모드를 켭니다.</td><td><span className="ds-tag ds-tag--ok">없음</span></td></tr>
+<tr><td><b>1. CSS 교체</b></td><td>공통 레이아웃에서 기존 전역 CSS를 빼고 아래 코드의 순서로 불러옵니다. 디자인 시스템과 클래스 이름이 겹치는 CSS 라이브러리는 함께 쓰지 않습니다.</td><td><span className="ds-tag ds-tag--ok">없음</span></td></tr>
+<tr><td><b>2. 클래스 적용</b></td><td>컴포넌트 문서의 「코드 · CSS」에서 마크업을 복사합니다. 기존 화면은 옛 클래스를 하나씩 바꿉니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">버튼 클래스 대응표 ↗</a></td><td><span className="ds-tag ds-tag--warn">화면마다</span></td></tr>
+<tr><td><b>3. 화면 CSS 정리</b></td><td>화면 CSS에 남은 색상 코드를 시맨틱 토큰(<code>{'--color-*'}</code>)으로 바꿉니다.</td><td><span className="ds-tag ds-tag--warn">화면 CSS</span></td></tr>
+<tr><td><b>4. 다크 모드</b></td><td>색상 코드를 모두 바꾼 뒤 <code>{'<body class="dark-mode">'}</code>로 켭니다. 쓰지 않으면 라이트 모드입니다.</td><td><span className="ds-tag ds-tag--ok">없음</span></td></tr>
 </tbody>
 </table>
-<div className="ds-group">
-<h3 className="ds-subhead">바뀌는 범위</h3>
-<div className="ds-group__body">
-<p className="ds-sec__desc">화면 동작을 맡는 <code>id</code> · <code>name</code> · 이벤트 · 서버 주소는 바꾸지 않고, 클래스를 더하거나 감싸는 태그를 넣어 화면을 바꿉니다. 아래는 기존 문서 검색 화면의 「문서 번호」 칸입니다.</p>
+<h3 className="ds-subhead">불러오는 코드</h3>
+<CodeBox name="공통 레이아웃" code={LOAD} />
+<h3 className="ds-subhead">마크업에서 바뀌는 것</h3>
+<p className="ds-text"><code>id</code> · <code>name</code> · 이벤트 · 서버 주소는 바꾸지 않고 클래스만 더합니다. 문서 검색 화면의 「문서 번호」 칸을 예로 들면 다음과 같습니다.</p>
 <div className="ds-pair">
-<div><p className="ds-pair__label">기존 마크업</p><Source language="html" code={BEFORE} /></div>
-<div><p className="ds-pair__label"><code>.input</code> 클래스만 더한 마크업</p><Source language="html" code={AFTER} /></div>
+<CodeBox name="기존" code={BEFORE} />
+<CodeBox name="적용 후" code={AFTER} added=" input" />
 </div>
+<h3 className="ds-subhead">바뀌는 범위</h3>
 <div className="ds-scope">
-<div><span className="ds-tag ds-tag--ok">화면 코드 수정 없음</span><h4>불러오기만 해도 바뀌는 것</h4><ul><li>글꼴 · 글자색</li><li>제목 <code>h1</code>~<code>h6</code></li><li>입력 필드 높이 <code>input</code> · <code>select</code></li><li>체크박스 색</li><li><code>select.js</code>를 함께 불러오면 화면의 모든 선택 목록</li></ul></div>
-<div><span className="ds-tag ds-tag--ok">화면 코드 수정 없음</span><h4>기존 클래스와 이름이 같아 CSS만 불러오면 바뀌는 것</h4><ul><li>목록 표 <code>.table_list</code></li><li>등록 창 섹션 <code>.pro_table</code></li><li>다중 선택 <code>.checkSelect</code></li><li>첨부 <code>.resumable</code></li></ul></div>
-<div><span className="ds-tag ds-tag--warn">화면마다 클래스 수정</span><h4>새 클래스로 바꿔야 하는 것</h4><ul><li>버튼 <code>{'.btn_*'}</code> → <code>{'.btn--*'}</code></li><li>입력 필드 → <code>.input</code> · <code>.select</code> · <code>.textarea</code></li><li>체크박스 · 라디오 → <code>.checkbox</code> · <code>.radio</code></li></ul></div>
+<div><h4>CSS만 불러와도 바뀌는 것</h4><ul><li>글꼴 · 글자색 · 제목</li><li>입력 필드 높이</li><li>체크박스 색</li><li>선택 목록 <code>select.js</code></li></ul></div>
+<div><h4>클래스 이름이 같아 함께 바뀌는 것</h4><ul><li>목록 표 <code>.table_list</code></li><li>등록 창 섹션 <code>.pro_table</code></li><li>다중 선택 <code>.checkSelect</code></li><li>첨부 <code>.resumable</code></li></ul></div>
+<div><h4>클래스를 바꿔야 하는 것</h4><ul><li>버튼 <code>{'.btn--*'}</code></li><li>입력 필드 <code>.input</code> <code>.select</code> <code>.textarea</code></li><li>체크박스 <code>.checkbox</code></li><li>라디오 <code>.radio</code></li></ul></div>
 </div>
-</div>
-</div>
-</Section>
-<Section title="지원 범위" en="What the system covers" desc="디자인 시스템은 화면의 모양(CSS 토큰 · 클래스)과 모양에 필요한 스크립트만 맡습니다. 마크업을 디자인 시스템이 정할 수 없는 곳은 아래처럼 나눠 맡습니다.">
-<table className="ds-table ds-table--wrap">
-<thead><tr><th>자리</th><th>디자인 시스템이 맡는 것</th><th>각 시스템이 맡는 것</th></tr></thead>
+<h3 className="ds-subhead">문제가 생겼을 때</h3>
+<table className="ds-table ds-table--name">
+<thead><tr><th>증상</th><th>해결 방법</th></tr></thead>
 <tbody>
-<tr><td><b>그리드 라이브러리가 그리는 표</b></td><td>바깥 틀(<code>.table_list</code> › <code>.list</code>) · 그리드 토큰(<code>--color-bg-grid-header</code> 등) · 선택 체크박스 모양</td><td>라이브러리가 만드는 마크업은 바꾸지 않고, 그리드 사용자 스타일 파일(<code>AUIGrid_custom_style.css</code>)에서 그리드 토큰으로 덮어씁니다.</td></tr>
-<tr><td><b>선택 목록 · 날짜</b></td><td><code>select.js</code> · <code>datepicker.js</code>가 원래 요소 위에 디자인 시스템 목록 · 달력을 만듭니다. <a className="ds-link" href="https://app.notion.com/p/3fea8196682d8130928dc7e0c7dcad6e" target="_blank" rel="noreferrer">DS-ADR-033 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3f1a8196682d81798072f56cec921405" target="_blank" rel="noreferrer">016 ↗</a></td><td>값 · 이름 · 제출은 원래 <code>select</code> · <code>input</code>이 맡습니다.</td></tr>
-<tr><td><b>첨부 · 사람 검색</b></td><td>모양(CSS): 첨부 <code>.resumable</code> · 다중 선택 <code>.checkSelect</code></td><td>서버와 묶인 스크립트인 파일 올리기와, 서버에 물어 옵션을 채우는 사람 검색을 맡습니다.</td></tr>
-<tr><td><b>CSS 밖에서 색을 그리는 곳</b></td><td>없음</td><td>그리드의 엑셀 내보내기처럼 브라우저 밖에서 만드는 파일은 CSS 변수를 읽지 못하므로, 토큰 이름이 아니라 계산된 값(<code>getComputedStyle</code>)을 넘깁니다.</td></tr>
+<tr><td><b>글꼴이 다르게 보일 때</b></td><td>글꼴 Pretendard 파일은 따로 받습니다. <code>globals.css</code>의 <code>@font-face</code> 경로를 화면 폴더 구조에 맞춥니다.</td></tr>
+<tr><td><b>그리드 표의 색이 안 바뀔 때</b></td><td>그리드 라이브러리의 마크업에는 컴포넌트 클래스를 붙일 수 없습니다. <code>AUIGrid_custom_style.css</code>에서 그리드 토큰(<code>--color-bg-grid-header</code>)으로 덮어씁니다.</td></tr>
+<tr><td><b>엑셀로 내보내면 색이 빠질 때</b></td><td>엑셀 파일은 CSS 변수를 읽지 못합니다. 토큰 이름 대신 <code>getComputedStyle</code>로 읽은 색상 값을 넘깁니다.</td></tr>
+<tr><td><b>다크 모드에서 일부가 밝게 남을 때</b></td><td>화면 CSS에 색상 코드가 남아 있습니다. 시맨틱 토큰(<code>{'--color-*'}</code>)으로 바꿉니다.</td></tr>
+<tr><td><b>선택 목록 · 날짜의 값이 읽히지 않을 때</b></td><td>화면에 보이는 목록과 달력은 스크립트가 그린 모양입니다. 값은 원래 <code>select</code> · <code>input</code>에서 읽습니다.</td></tr>
 </tbody>
 </table>
-<h3 className="ds-subhead">적용 단위</h3>
-<dl className="ds-dl">
-<div><dt>적용 범위</dt><dd>태그 기본값까지 화면 전체에 적용됩니다.</dd></div>
-<div><dt>브랜드 · 모드</dt><dd>페이지 단위로 적용됩니다(<code>html</code> · <code>body</code> 클래스). 화면 일부만 다른 브랜드로 표시할 수 없습니다.</dd></div>
-<div><dt>함께 쓰지 않는 것</dt><dd>디자인 시스템과 클래스 이름이 겹치는 CSS 라이브러리와 함께 쓰지 않습니다. 이름이 겹쳐 스타일이 섞입니다.</dd></div>
-</dl>
+</div>
+<div>
+<h3 className="ds-subhead">적용 순서</h3>
+<table className="ds-table">
+<thead><tr><th>단계</th><th>할 일</th></tr></thead>
+<tbody>
+<tr><td><b>1. CSS 추가</b></td><td>Windchill이 비워 둔 확장 파일에 CSS 링크와 브랜드 클래스를 넣습니다. Windchill 원본 파일은 수정하지 않습니다. <code>globals.css</code>와 <code>components.css</code>는 불러오지 않습니다.</td></tr>
+<tr><td><b>2. 연결 CSS 작성</b></td><td>Windchill의 변수와 클래스에 토큰을 넣는 파일입니다. 내려받는 파일에는 없어 화면에 맞춰 만듭니다. 값은 쓰지 않고 토큰 이름만 씁니다.</td></tr>
+<tr><td><b>3. 팝업 · 내부 프레임</b></td><td>생성 팝업, 구조 탭, 홈은 별도 문서라 CSS가 이어지지 않습니다. 확장 파일의 스크립트로 같은 CSS와 브랜드 클래스를 넣습니다.</td></tr>
+<tr><td><b>4. 확인</b></td><td>확장 파일을 바꾸면 Windchill을 다시 시작합니다. CSS만 바꿨으면 새로고침합니다.</td></tr>
+</tbody>
+</table>
+<h3 className="ds-subhead">불러오는 코드</h3>
+<CodeBox name="확장 파일" code={OOTB_LOAD} />
+<h3 className="ds-subhead">연결 CSS</h3>
+<CodeBox name="windchill-map.css" code={OOTB_MAP} lang="css" />
+<h3 className="ds-subhead">바뀌는 범위</h3>
+<div className="ds-scope">
+<div><h4>변수로 바뀌는 것</h4><ul><li>글꼴</li><li>링크 색</li><li>표의 선택한 줄 색</li></ul></div>
+<div><h4>연결 CSS로 바뀌는 것</h4><ul><li>버튼 · 입력칸 모서리</li><li>입력칸 높이</li><li>표 머리 · 줄 높이</li></ul></div>
+<div><h4>토큰으로 바뀌지 않는 것</h4><ul><li>탭 · 버튼 위치</li><li>속성 패널의 칸 구성</li><li>아이콘</li></ul></div>
+</div>
+<h3 className="ds-subhead">문제가 생겼을 때</h3>
+<table className="ds-table ds-table--name">
+<thead><tr><th>증상</th><th>해결 방법</th></tr></thead>
+<tbody>
+<tr><td><b>표 머리 · 입력칸 높이가 안 바뀔 때</b></td><td>Windchill CSS의 선택자가 연결 CSS보다 우선합니다. 연결 CSS의 선택자를 더 구체적으로 씁니다.</td></tr>
+<tr><td><b>홈 화면에 클래스가 적용되지 않을 때</b></td><td>홈은 shadow DOM으로 만들어져 클래스가 닿지 않습니다. Windchill 변수에 토큰을 넣습니다.</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<h3 className="ds-subhead">적용 순서</h3>
+<table className="ds-table">
+<thead><tr><th>단계</th><th>할 일</th></tr></thead>
+<tbody>
+<tr><td><b>1. 토큰 값 옮기기</b></td><td>LLM 어시스턴트 브랜드 파일(<code>css/brands/assistant.css</code>)의 색상 값을 <code>Tokens.xaml</code>에 옮깁니다.</td></tr>
+<tr><td><b>2. 앱에 등록</b></td><td><code>App.xaml</code>의 리소스 목록 맨 앞에 <code>Tokens.xaml</code>을 넣습니다. 뒤에 오는 스타일이 토큰을 읽습니다.</td></tr>
+<tr><td><b>3. 화면 코드 수정</b></td><td>화면에 적힌 색상 코드를 <code>{'{StaticResource 이름}'}</code>으로 바꿉니다.</td></tr>
+<tr><td><b>4. 확인</b></td><td>앱을 다시 실행합니다.</td></tr>
+</tbody>
+</table>
+<h3 className="ds-subhead">토큰 파일</h3>
+<CodeBox name="Tokens.xaml" code={XAML_TOKENS} />
+<h3 className="ds-subhead">화면에서 바뀌는 것</h3>
+<div className="ds-pair">
+<CodeBox name="기존" code={XAML_BEFORE} />
+<CodeBox name="적용 후" code={XAML_AFTER} added="{StaticResource Text.Muted}" />
+</div>
+<h3 className="ds-subhead">토큰 대응표</h3>
+<table className="ds-table">
+<thead><tr><th>CSS 토큰</th><th>XAML 이름</th><th>값</th><th>쓰는 곳</th></tr></thead>
+<tbody>
+<tr><td><code>--brand-500</code></td><td><code>Brand.Primary</code></td><td><code>#0F6CBD</code></td><td>보내기 버튼</td></tr>
+<tr><td><code>--brand-600</code></td><td><code>Brand.PrimaryHover</code></td><td><code>#115EA3</code></td><td>버튼에 마우스를 올렸을 때</td></tr>
+<tr><td><code>--neutral-900</code></td><td><code>Text.Strong</code></td><td><code>#242424</code></td><td>본문</td></tr>
+<tr><td><code>--neutral-600</code></td><td><code>Text.Muted</code></td><td><code>#616161</code></td><td>보조 글자</td></tr>
+<tr><td><code>--neutral-300</code></td><td><code>Border.Default</code></td><td><code>#D1D1D1</code></td><td>테두리</td></tr>
+<tr><td><code>--neutral-50</code></td><td><code>Surface.Canvas</code></td><td><code>#FAFAFA</code></td><td>대화 바탕</td></tr>
+</tbody>
+</table>
+<h3 className="ds-subhead">바뀌는 범위</h3>
+<div className="ds-scope">
+<div><h4>토큰 값으로 맞추는 것</h4><ul><li>브랜드 색</li><li>글자 색</li><li>바탕 · 테두리 색</li></ul></div>
+<div><h4>XAML 스타일로 만드는 것</h4><ul><li>버튼 · 입력칸 모양</li><li>여백 · 모서리</li><li>마우스를 올린 상태</li></ul></div>
+</div>
+<h3 className="ds-subhead">문제가 생겼을 때</h3>
+<p className="ds-text">토큰을 고쳐도 앱이 바뀌지 않으면 <code>Tokens.xaml</code>의 값을 확인합니다. 앱은 CSS 파일을 읽지 않으므로, 이 파일의 값도 고치고 앱을 다시 실행합니다.</p>
+</div>
+</Tabs>
 </Section>
 <Section title="참고 자료 · 문의" en="Resources">
-<table className="ds-table">
+<table className="ds-table ds-table--name">
 <tbody>
-<tr><td><img className="ds-res-icon" src={figmaIcon} alt="" width="20" height="20" /><b>Figma UI Kit</b></td><td>컴포넌트 원본입니다. 첫 페이지에 전체 요약이 있습니다.</td><td><a className="ds-link" href="https://www.figma.com/design/99ff5JQYQPCdY3xRBWHHlO/?node-id=8111-5" target="_blank" rel="noreferrer">Figma: UI Kit ↗</a></td></tr>
-<tr><td><img className="ds-res-icon" src={figmaIcon} alt="" width="20" height="20" /><b>Figma Foundation</b></td><td>토큰(변수)과 글자 스타일 원본입니다. 브랜드와 라이트 · 다크 모드는 변수 모드로 전환합니다.</td><td><a className="ds-link" href="https://www.figma.com/design/Mf4XTC6dNUOH0anjOMcRPi" target="_blank" rel="noreferrer">Figma: Foundation ↗</a></td></tr>
-<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><b>저장소</b></td><td>소스 코드와 변경 이력</td><td><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds" target="_blank" rel="noreferrer">github.com/MeganOveLee/enterprise-ds ↗</a></td></tr>
-
-<tr><td><img className="ds-res-icon ds-res-icon--light" src={notionIcon} alt="" width="20" height="20" /><b>결정 기록 (ADR)</b></td><td>디자인 시스템을 기획 · 설계하며 검토한 선택지와 결정 근거</td><td><a className="ds-link" href="https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4" target="_blank" rel="noreferrer">Notion: 결정 기록 (ADR) ↗</a></td></tr>
-<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><b>문의 · 제안</b></td><td>질문과 개선 제안은 GitHub 이슈로 등록합니다</td><td><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds/issues" target="_blank" rel="noreferrer">GitHub Issues ↗</a></td></tr>
+<tr><td><img className="ds-res-icon" src={figmaIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://www.figma.com/design/99ff5JQYQPCdY3xRBWHHlO/?node-id=8111-5" target="_blank" rel="noreferrer">Figma UI Kit ↗</a></td><td>컴포넌트 원본입니다. 첫 페이지에 전체 요약이 있습니다.</td></tr>
+<tr><td><img className="ds-res-icon" src={figmaIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://www.figma.com/design/Mf4XTC6dNUOH0anjOMcRPi" target="_blank" rel="noreferrer">Figma Foundation ↗</a></td><td>토큰(변수)과 글자 스타일 원본입니다. 브랜드와 라이트 · 다크 모드는 변수 모드로 전환합니다.</td></tr>
+<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds" target="_blank" rel="noreferrer">저장소 ↗</a></td><td>소스 코드와 변경 이력</td></tr>
+<tr><td><img className="ds-res-icon ds-res-icon--light" src={notionIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4" target="_blank" rel="noreferrer">결정 기록 (ADR) ↗</a></td><td>디자인 시스템을 기획 · 설계하며 검토한 선택지와 결정 근거</td></tr>
+<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds/issues" target="_blank" rel="noreferrer">문의 · 제안 ↗</a></td><td>질문과 개선 제안은 GitHub 이슈로 등록합니다</td></tr>
 </tbody>
 </table>
 </Section>

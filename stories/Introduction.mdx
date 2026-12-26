@@ -2,6 +2,7 @@ import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
 import { PageHead, Section } from './_blocks.js';
 import figmaIcon from '../assets/links/figma.svg';
 import githubIcon from '../assets/links/github.svg';
+import { EnvArt } from './_envart.js';
 
 <Meta title="소개" />
 
@@ -15,89 +16,91 @@ import githubIcon from '../assets/links/github.svg';
 <li><a className="ds-quick__a" href="https://github.com/MeganOveLee/enterprise-ds" target="_blank" rel="noreferrer"><img src={githubIcon} alt="" width="18" height="18" />GitHub ↗</a></li>
 </ul>
 </PageHead>
-<dl className="ds-brief ds-box" aria-label="목표 · 결과 · 내 기여">
-<div className="ds-brief__row"><dt>목표</dt><dd><p className="ds-brief__goal">고객사마다 다른 화면을 한 벌의 컴포넌트로 만들기 위해 디자인 시스템을 만들었습니다. 서버 로직은 바꾸지 않고, 브랜드 파일의 토큰 값을 수정하면 적용된 화면 전체가 함께 바뀝니다.</p></dd></div>
-<div className="ds-brief__row">
+<dl className="ds-dl ds-dl--brief" aria-label="목표 · 결과 · 내 기여">
+<div><dt>목표</dt><dd><p className="ds-dl__goal">고객사마다 다른 화면을 한 벌의 컴포넌트로 만들기 위해 디자인 시스템을 만들었습니다. 서버 로직은 바꾸지 않고, 브랜드 파일의 토큰 값을 수정하면 적용된 화면 전체가 함께 바뀝니다.</p></dd></div>
+<div>
 <dt>결과</dt>
 <dd>
 <ul className="ds-keys" aria-label="결과: 핵심 키워드">
-<li><b>기존 시스템에 얹기</b><span className="ds-keys__en">Non-invasive</span><p>서버 코드와 화면 동작(<code>id</code> · <code>name</code> · 이벤트)은 바꾸지 않고, 마크업에는 클래스를 더하거나 감싸는 태그만 넣어 운영 중인 시스템 화면을 바꿉니다.</p><a className="ds-keys__link" href="https://app.notion.com/p/3fea8196682d81a68e89e1b3cbfb8194" target="_blank" rel="noreferrer">DS-ADR-032 ↗</a></li>
-<li><b>멀티 브랜드</b><span className="ds-keys__en">Multi-brand</span><p>모든 브랜드가 컴포넌트 한 벌을 함께 쓰고, 브랜드 파일 하나(<code>{'css/brands/{브랜드}.css'}</code>)만 바꾸면 색 · 모서리 · 높이 · 그림 자산이 바뀝니다.</p><a className="ds-keys__link" href="https://app.notion.com/p/3f8a8196682d8140b3e6fa865faa6fb8" target="_blank" rel="noreferrer">DS-ADR-020 ↗</a></li>
-<li><b>Figma = CSS 한 기준</b><span className="ds-keys__en">Single source</span><p>Figma 변수와 CSS 토큰은 같은 이름 · 같은 값을 쓰고, 다르게 둔 곳은 이유를 결정 기록에 남겼습니다.</p><a className="ds-keys__link" href="https://app.notion.com/p/3ffa8196682d81faae5cdf9867c03238" target="_blank" rel="noreferrer">DS-ADR-038 ↗</a></li>
-<li><b>계산으로 지키는 접근성</b><span className="ds-keys__en">Accessibility by calculation</span><p>WCAG 2.1 AA 기준을 대비 계산과 자동 검사로 모든 브랜드 × 라이트 · 다크에서 확인합니다.</p><a className="ds-keys__link" href="https://app.notion.com/p/3f1a8196682d813e88aac97cf15d7267" target="_blank" rel="noreferrer">DS-ADR-013 ↗</a></li>
+<li><div><b>기존 시스템에 얹기</b><span className="ds-keys__en">Non-invasive</span></div><p>서버 코드와 화면 동작(<code>id</code> · <code>name</code> · 이벤트)은 바꾸지 않고, 마크업에는 클래스를 더하거나 감싸는 태그만 넣어 운영 중인 시스템 화면을 바꿉니다.</p><a className="ds-link" href="https://app.notion.com/p/3fea8196682d81a68e89e1b3cbfb8194" target="_blank" rel="noreferrer">DS-ADR-032 ↗</a></li>
+<li><div><b>멀티 브랜드</b><span className="ds-keys__en">Multi-brand</span></div><p>모든 브랜드가 컴포넌트 한 벌을 함께 쓰고, 브랜드 파일 하나(<code>{'css/brands/{브랜드}.css'}</code>)만 바꾸면 색 · 모서리 · 높이 · 그림 자산이 바뀝니다.</p><a className="ds-link" href="https://app.notion.com/p/3f8a8196682d8140b3e6fa865faa6fb8" target="_blank" rel="noreferrer">DS-ADR-020 ↗</a></li>
+<li><div><b>Figma = CSS 한 기준</b><span className="ds-keys__en">Single source</span></div><p>Figma 변수와 CSS 토큰은 같은 이름 · 같은 값을 쓰고, 다르게 둔 곳은 이유를 결정 기록에 남겼습니다.</p><a className="ds-link" href="https://app.notion.com/p/3ffa8196682d81faae5cdf9867c03238" target="_blank" rel="noreferrer">DS-ADR-038 ↗</a></li>
+<li><div><b>계산으로 지키는 접근성</b><span className="ds-keys__en">Accessibility by calculation</span></div><p>WCAG 2.1 AA 기준을 대비 계산과 자동 검사로 모든 브랜드 × 라이트 · 다크에서 확인합니다.</p><a className="ds-link" href="https://app.notion.com/p/3f1a8196682d813e88aac97cf15d7267" target="_blank" rel="noreferrer">DS-ADR-013 ↗</a></li>
 </ul>
 </dd>
 </div>
-<div className="ds-brief__row"><dt>내 기여</dt><dd><p>사용자 인터뷰와 요청 기록에서 불편을 찾고, Figma로 화면 프로토타입과 컴포넌트를 만들었습니다. 토큰 구조를 설계해 화면에 적용(퍼블리싱)하고 확인 · 커밋까지 맡았으며, 결정은 근거와 함께 기록했습니다.</p></dd></div>
+<div><dt>내 기여</dt><dd><p>사용자 인터뷰와 요청 기록에서 불편을 찾고, Figma로 화면 프로토타입과 컴포넌트를 만들었습니다. 토큰 구조를 설계해 화면에 적용(퍼블리싱)하고 확인 · 커밋까지 맡았으며, 결정은 근거와 함께 기록했습니다.</p></dd></div>
 </dl>
 <Section title="어려웠던 점" en="Challenges" desc="기존 PLM 화면을 리디자인하며 부딪힌 문제 세 가지와 푼 방법입니다.">
 <ol className="ds-hard">
-<li><span className="ds-hard__no">01</span><h3>화면 목록을 미리 알 수 없었습니다</h3><p className="ds-hard__q">버튼을 누를 때마다 새 창이 열리는 구조라 전체 화면 목록을 미리 파악하기 어려웠고, 일정도 가늠하기 힘들었습니다.</p><p className="ds-hard__a">화면 단위가 아니라 태그 기본값과 공통 클래스 단위로 적용 범위를 잡아, 새 창이 더 나와도 불러오기만 하면 같은 모양이 되게 했습니다.</p><a className="ds-link" href="https://app.notion.com/p/3fea8196682d81a68e89e1b3cbfb8194" target="_blank" rel="noreferrer">DS-ADR-032 ↗</a></li>
-<li><span className="ds-hard__no">02</span><h3>개편을 거치며 화면마다 예외가 쌓였습니다</h3><p className="ds-hard__q">두 번의 개편을 거치며 화면마다 생긴 예외(버튼 · 입력 칸 모양)를 하나로 묶기 어려웠습니다.</p><p className="ds-hard__a">버튼은 중요도 × 모양 한 체계로, 입력 칸은 클래스 하나로 묶었습니다. 만든 것은 지우지 않고 묶되, 새 컴포넌트는 늘리지 않는다는 기준을 세웠습니다.</p><span><a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">DS-ADR-009 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3fca8196682d81fa89aaf20f87e86732" target="_blank" rel="noreferrer">028 ↗</a></span></li>
-<li><span className="ds-hard__no">03</span><h3>개발과 디자인을 동시에 진행했습니다</h3><p className="ds-hard__q">개발자와 디자이너가 같은 파일을 동시에 수정하면 먼저 저장한 작업이 유실될 수 있었습니다.</p><p className="ds-hard__a">화면 층(마크업의 클래스 · CSS)은 디자인 브랜치에서 디자이너가, 로직은 개발자가 맡도록 경계를 나누고, 바뀐 범위를 기록으로 공유했습니다.</p></li>
+<li><span className="ds-hard__no">01</span><h3>화면 목록을 미리 알 수 없었습니다</h3><p className="ds-hard__q">버튼을 누를 때마다 새 창이 열리는 구조라 전체 화면 목록을 미리 파악하기 어려웠고, 일정도 가늠하기 힘들었습니다.</p><h4>푼 방법</h4><p>화면 단위가 아니라 태그 기본값과 공통 클래스 단위로 적용 범위를 잡아, 새 창이 더 나와도 불러오기만 하면 같은 모양이 되게 했습니다.</p><span className="ds-hard__link"><a className="ds-link" href="https://app.notion.com/p/3fea8196682d81a68e89e1b3cbfb8194" target="_blank" rel="noreferrer">DS-ADR-032 ↗</a></span></li>
+<li><span className="ds-hard__no">02</span><h3>개편을 거치며 화면마다 예외가 쌓였습니다</h3><p className="ds-hard__q">두 번의 개편을 거치며 화면마다 생긴 예외(버튼 · 입력 칸 모양)를 하나로 묶기 어려웠습니다.</p><h4>푼 방법</h4><p>버튼은 중요도 × 모양 한 체계로, 입력 칸은 클래스 하나로 묶었습니다. 만든 것은 지우지 않고 묶되, 새 컴포넌트는 늘리지 않는다는 기준을 세웠습니다.</p><span className="ds-hard__link"><a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">DS-ADR-009 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3fca8196682d81fa89aaf20f87e86732" target="_blank" rel="noreferrer">028 ↗</a></span></li>
+<li><span className="ds-hard__no">03</span><h3>개발과 디자인을 동시에 진행했습니다</h3><p className="ds-hard__q">개발자와 디자이너가 같은 파일을 동시에 수정하면 먼저 저장한 작업이 유실될 수 있었습니다.</p><h4>푼 방법</h4><p>화면 층(마크업의 클래스 · CSS)은 디자인 브랜치에서 디자이너가, 로직은 개발자가 맡도록 경계를 나누고, 바뀐 범위를 기록으로 공유했습니다.</p></li>
 </ol>
 </Section>
 <Section title="기존 화면과 비교" en="Before and after" desc="문서 검색 화면 기준입니다.">
-<table className="ds-table">
-<tbody>
-<tr><td><b>바꾼 것</b></td><td>모든 조건을 펼친 두 줄 검색 조건 → 자주 쓰는 조건 한 줄 + [상세 검색 펼치기]. 모든 상태가 같은 빨간 글자이던 작업현황 → 상태마다 색이 다른 상태 칩. 같은 그림이던 파일 열 → 형식별 아이콘.</td></tr>
-<tr><td><b>지킨 것</b></td><td>화면 배치(LNB 레일 · 서브 패널 · 검색 조건 · 결과 표)와 클래스 이름(<code>.mainTable</code> · <code>.seach_arm</code> · <code>.table_list</code>), 표 밀도(머리 34 · 줄 30, 기존 그리드와 같은 값). <a className="ds-link" href="https://app.notion.com/p/3fca8196682d812c989fcaa39abcef25" target="_blank" rel="noreferrer">DS-ADR-030 ↗</a></td></tr>
-<tr><td><b>잘라낸 것</b></td><td>화면별 버튼 클래스와 옛 이름 별칭: 버튼은 <code>.btn</code> 하나에 중요도 × 모양으로 정리했습니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">DS-ADR-009 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3eda8196682d81de90ebe6eae0a32d30" target="_blank" rel="noreferrer">002 ↗</a></td></tr>
-<tr><td><b>규칙을 굽힌 곳</b></td><td>조회 버튼은 보조(secondary)가 규칙이지만, 검색 조건 영역에서는 [검색]이 핵심 동작이라 [검색]만 주 버튼(primary)으로 둡니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">DS-ADR-009 ↗</a></td></tr>
-</tbody>
-</table>
+<dl className="ds-dl">
+<div><dt>바꾼 것</dt><dd>모든 조건을 펼친 두 줄 검색 조건 → 자주 쓰는 조건 한 줄 + [상세 검색 펼치기]. 모든 상태가 같은 빨간 글자이던 작업현황 → 상태마다 색이 다른 상태 칩. 같은 그림이던 파일 열 → 형식별 아이콘.</dd></div>
+<div><dt>지킨 것</dt><dd>화면 배치(LNB 레일 · 서브 패널 · 검색 조건 · 결과 표)와 클래스 이름(<code>.mainTable</code> · <code>.seach_arm</code> · <code>.table_list</code>), 표 밀도(머리 34 · 줄 30, 기존 그리드와 같은 값). <a className="ds-link" href="https://app.notion.com/p/3fca8196682d812c989fcaa39abcef25" target="_blank" rel="noreferrer">DS-ADR-030 ↗</a></dd></div>
+<div><dt>잘라낸 것</dt><dd>화면별 버튼 클래스와 옛 이름 별칭: 버튼은 <code>.btn</code> 하나에 중요도 × 모양으로 정리했습니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">DS-ADR-009 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3eda8196682d81de90ebe6eae0a32d30" target="_blank" rel="noreferrer">002 ↗</a></dd></div>
+<div><dt>규칙을 굽힌 곳</dt><dd>조회 버튼은 보조(secondary)가 규칙이지만, 검색 조건 영역에서는 [검색]이 핵심 동작이라 [검색]만 주 버튼(primary)으로 둡니다. <a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">DS-ADR-009 ↗</a></dd></div>
+</dl>
 </Section>
 <Section title="운영 방식" en="How we work" desc="단계별로 디자이너와 AI의 역할을 나눴습니다. 반복 작업과 검사는 AI에게 맡기고, 판단과 최종 확인은 디자이너가 합니다.">
-<div className="ds-box">
-<div className="ds-tl-wrap"><div className="ds-tl" aria-label="운영 방식 7단계"><div className="ds-tl__start">시작</div><div className="ds-tl__head"><div className="ds-tl__no-circle">1</div><div className="ds-tl__num">01</div><div className="ds-tl__title">사용자 분석</div></div><div className="ds-tl__head"><div className="ds-tl__no-circle">2</div><div className="ds-tl__num">02</div><div className="ds-tl__title">기준 수립</div></div><div className="ds-tl__head"><div className="ds-tl__no-circle">3</div><div className="ds-tl__num">03</div><div className="ds-tl__title">파운데이션</div></div><div className="ds-tl__head"><div className="ds-tl__no-circle">4</div><div className="ds-tl__num">04</div><div className="ds-tl__title">UI Kit · 화면 목업</div></div><div className="ds-tl__head"><div className="ds-tl__no-circle">5</div><div className="ds-tl__num">05</div><div className="ds-tl__title">퍼블리싱</div></div><div className="ds-tl__head"><div className="ds-tl__no-circle">6</div><div className="ds-tl__num">06</div><div className="ds-tl__title">접근성 · 검증</div></div><div className="ds-tl__head"><div className="ds-tl__no-circle">7</div><div className="ds-tl__num">07</div><div className="ds-tl__title">문서화 · 기록</div></div><div className="ds-tl__lg">디자이너<span>방향 · 기획 · 적용 · 확인</span></div><div className="ds-tl__card ds-tl__card--human">레퍼런스 조사, 사용자 인터뷰, 요청 기록 정리</div><div className="ds-tl__card ds-tl__card--human">디자인 원칙 확정</div><div className="ds-tl__card ds-tl__card--human">토큰 구조 · 명명 규칙 결정</div><div className="ds-tl__card ds-tl__card--human">Figma 컴포넌트 제작, 상태 정의, 화면 흐름 설계</div><div className="ds-tl__card ds-tl__card--human">코드 적용, 화면 검수</div><div className="ds-tl__card ds-tl__card--human">위반 판단, 예외 결정</div><div className="ds-tl__card ds-tl__card--human">TD 검토 · 승인<small>TD: 의사결정이 필요한 작업 항목</small></div><div className="ds-tl__lg">AI<span>조사 · 초안 · 검증 · 관리</span></div><div className="ds-tl__card ds-tl__card--ai">레퍼런스별 비교표 작성</div><div className="ds-tl__card ds-tl__card--ai">원칙 초안 작성</div><div className="ds-tl__card ds-tl__card--ai">대비 계산, Figma 변수 · CSS 대조</div><div className="ds-tl__card ds-tl__card--ai">파운데이션 · 컴포넌트 연결 관리</div><div className="ds-tl__card ds-tl__card--ai">Figma 목업 기반 코드 초안, 커스텀 JS 작성</div><div className="ds-tl__card ds-tl__card--ai">접근성 자동 검사, 계산값 비교</div><div className="ds-tl__card ds-tl__card--ai">TD · ADR 작성, 점검 보고<small>ADR: 설계 결정 기록</small></div></div></div>
-<table className="ds-table ds-after ds-compare">
-<caption className="sr-only">이 방식으로 달라진 것: PLM 화면 디자인 프로젝트 두 번 비교</caption>
-<thead><tr><th scope="col">PLM 화면 디자인 프로젝트</th><th scope="col">적용 방식</th><th scope="col" className="ds-compare__key">기간</th><th scope="col">다크 모드 적용</th></tr></thead>
+<table className="ds-table ds-table--people">
+<thead><tr><th scope="col">단계</th><th scope="col">디자이너<small>방향 · 기획 · 적용 · 확인</small></th><th scope="col">AI<small>조사 · 초안 · 검증 · 관리</small></th></tr></thead>
 <tbody>
-<tr><th scope="row">첫 개편 (2025)</th><td>Figma 시안을 전달해 화면(JSP)마다 스타일 적용</td><td className="ds-compare__key">6개월</td><td>일부 화면</td></tr>
-<tr className="is-now"><th scope="row">두 번째 개편 (2026)</th><td><b>디자이너가 퍼블리싱하고 저장소에 커밋</b> (개발 로직 수정 없음)</td><td className="ds-compare__key"><b>8주</b></td><td><b>전 화면</b></td></tr>
+<tr><th scope="row"><span className="ds-step">01</span>사용자 분석</th><td>레퍼런스 조사, 사용자 인터뷰, 요청 기록 정리</td><td>레퍼런스별 비교표 작성</td></tr>
+<tr><th scope="row"><span className="ds-step">02</span>기준 수립</th><td>디자인 원칙 확정</td><td>원칙 초안 작성</td></tr>
+<tr><th scope="row"><span className="ds-step">03</span>파운데이션</th><td>토큰 구조 · 명명 규칙 결정</td><td>대비 계산, Figma 변수 · CSS 대조</td></tr>
+<tr><th scope="row"><span className="ds-step">04</span>UI Kit · 화면 목업</th><td>Figma 컴포넌트 제작, 상태 정의, 화면 흐름 설계</td><td>파운데이션 · 컴포넌트 연결 관리</td></tr>
+<tr><th scope="row"><span className="ds-step">05</span>퍼블리싱</th><td>코드 적용, 화면 검수</td><td>Figma 목업 기반 코드 초안, 커스텀 JS 작성</td></tr>
+<tr><th scope="row"><span className="ds-step">06</span>접근성 · 검증</th><td>위반 판단, 예외 결정</td><td>접근성 자동 검사, 계산값 비교</td></tr>
+<tr><th scope="row"><span className="ds-step">07</span>문서화 · 기록<span className="ds-done">v1.0 완료</span></th><td>TD 검토 · 승인<span className="ds-muted">TD: 의사결정이 필요한 작업 항목</span></td><td>TD · ADR 작성, 점검 보고<span className="ds-muted">ADR: 설계 결정 기록</span></td></tr>
 </tbody>
 </table>
-</div>
+<table className="ds-table ds-table--compare">
+<caption className="sr-only">이 방식으로 달라진 것: PLM 화면 디자인 프로젝트 두 번 비교</caption>
+<thead><tr><th scope="col">PLM 화면 디자인 프로젝트</th><th scope="col">적용 방식</th><th scope="col">기간</th><th scope="col">다크 모드 적용</th></tr></thead>
+<tbody>
+<tr><th scope="row">첫 개편 (2025)</th><td>Figma 시안을 전달해 화면(JSP)마다 스타일 적용</td><td>6개월</td><td>일부 화면</td></tr>
+<tr><th scope="row">두 번째 개편 (2026)</th><td><b>디자이너가 퍼블리싱하고 저장소에 커밋</b> (개발 로직 수정 없음)</td><td><b>8주</b></td><td><b>전 화면</b></td></tr>
+</tbody>
+</table>
 </Section>
 <Section title="구성" en="Categories" desc="기본 요소(Foundation)의 토큰 → 컴포넌트 → 블록(Blocks) 순서로 쌓입니다. 각 층은 아래층의 요소만 사용합니다. 한 제품에서만 쓰는 부품은 맨 위에 나눠 둡니다.">
-<div className="ds-box">
 <div className="ds-layer">
-<p className="ds-layer__label">제품 전용<span>Products</span></p>
-<div className="ds-cats ds-cats--wide">
-<div className="ds-cat"><h3>PLM 웹<span>Default 브랜드</span></h3><p>PLM 웹에서만 쓰는 도면 등록 창입니다.</p><ul><li><a href="./?path=/docs/screens-drawing-register--docs" target="_top">Drawing Register</a></li></ul></div>
-<div className="ds-cat"><h3>LLM 어시스턴트<span>LLM 어시스턴트 브랜드</span></h3><p>대화 화면에서만 쓰는 부품입니다.</p><ul><li><a href="./?path=/docs/assistant-chat-message--docs" target="_top">Message</a></li><li><a href="./?path=/docs/assistant-tool-call--docs" target="_top">Tool Call</a></li><li><a href="./?path=/docs/assistant-answer--docs" target="_top">Answer</a></li><li><a href="./?path=/docs/assistant-composer--docs" target="_top">Composer</a></li><li><a href="./?path=/docs/assistant-connection-status--docs" target="_top">Connection Status</a></li></ul></div>
+<div className="ds-layer__name"><h3>제품 전용</h3><p>Products</p></div>
+<div>
+<div className="ds-cat"><div><h4>PLM 웹<span>Default 브랜드</span></h4><p>PLM 웹에서만 쓰는 도면 등록 창입니다.</p></div><ul><li><a className="ds-link" href="./?path=/docs/screens-drawing-register--docs" target="_top">Drawing Register</a></li></ul></div>
+<div className="ds-cat"><div><h4>LLM 어시스턴트<span>LLM 어시스턴트 브랜드</span></h4><p>대화 화면에서만 쓰는 부품입니다.</p></div><ul><li><a className="ds-link" href="./?path=/docs/assistant-chat-message--docs" target="_top">Message</a></li><li><a className="ds-link" href="./?path=/docs/assistant-tool-call--docs" target="_top">Tool Call</a></li><li><a className="ds-link" href="./?path=/docs/assistant-answer--docs" target="_top">Answer</a></li><li><a className="ds-link" href="./?path=/docs/assistant-composer--docs" target="_top">Composer</a></li><li><a className="ds-link" href="./?path=/docs/assistant-connection-status--docs" target="_top">Connection Status</a></li></ul></div>
 </div>
 </div>
-<p className="ds-layer__arrow">↑ 블록과 컴포넌트를 조합해 제품 전용 부품을 구성합니다</p>
 <div className="ds-layer">
-<p className="ds-layer__label">조합<span>Blocks</span></p>
-<div className="ds-cats ds-cats--wide">
-<div className="ds-cat"><h3>Blocks<span>조합</span></h3><p>여러 컴포넌트를 조합한 화면 단위 블록입니다. 화면에 배치해 사용합니다.</p><ul><li><a href="./?path=/docs/blocks-search-form--docs" target="_top">Search Form</a></li><li><a href="./?path=/docs/blocks-bom-compare--docs" target="_top">BOM Compare</a></li><li><a href="./?path=/docs/blocks-approval-line--docs" target="_top">Approval Line</a></li><li><a href="./?path=/docs/blocks-save-conflict--docs" target="_top">Save Conflict</a></li><li><a href="./?path=/docs/blocks-item-picker--docs" target="_top">Item Picker</a></li></ul></div>
+<div className="ds-layer__name"><h3>조합</h3><p>Blocks</p></div>
+<div>
+<div className="ds-cat"><div><h4>Blocks<span>조합</span></h4><p>여러 컴포넌트를 조합한 화면 단위 블록입니다. 화면에 배치해 사용합니다.</p></div><ul><li><a className="ds-link" href="./?path=/docs/blocks-search-form--docs" target="_top">Search Form</a></li><li><a className="ds-link" href="./?path=/docs/blocks-bom-compare--docs" target="_top">BOM Compare</a></li><li><a className="ds-link" href="./?path=/docs/blocks-approval-line--docs" target="_top">Approval Line</a></li><li><a className="ds-link" href="./?path=/docs/blocks-save-conflict--docs" target="_top">Save Conflict</a></li><li><a className="ds-link" href="./?path=/docs/blocks-item-picker--docs" target="_top">Item Picker</a></li></ul></div>
 </div>
 </div>
-<p className="ds-layer__arrow">↑ 컴포넌트를 조합해 블록을 구성합니다</p>
 <div className="ds-layer">
-<p className="ds-layer__label">컴포넌트<span>Components</span></p>
-<div className="ds-cats">
-<div className="ds-cat"><h3>Form<span>입력</span></h3><p>값을 입력 · 선택하거나 동작을 실행하는 요소입니다.</p><ul><li><a href="./?path=/docs/form-고르는-법--docs" target="_top">고르는 법</a></li><li><a href="./?path=/docs/form-button--docs" target="_top">Button</a></li><li><a href="./?path=/docs/form-input--docs" target="_top">Input</a></li><li><a href="./?path=/docs/form-selection-controls--docs" target="_top">Selection Controls</a></li><li><a href="./?path=/docs/form-date-picker--docs" target="_top">Date Picker</a></li><li><a href="./?path=/docs/form-multi-select--docs" target="_top">Multi Select</a></li></ul></div>
-<div className="ds-cat"><h3>Navigation<span>이동</span></h3><p>화면 간 이동을 지원하는 요소와, 모든 화면에 공통으로 적용되는 레이아웃입니다.</p><ul><li><a href="./?path=/docs/navigation-app-shell--docs" target="_top">App Shell</a></li><li><a href="./?path=/docs/navigation-link--docs" target="_top">Link</a></li><li><a href="./?path=/docs/navigation-pagination--docs" target="_top">Pagination</a></li><li><a href="./?path=/docs/navigation-tabs--docs" target="_top">Tabs</a></li></ul></div>
-<div className="ds-cat"><h3>Overlay<span>오버레이</span></h3><p>현재 화면 위에 겹치거나 새 창으로 띄우는 요소입니다.</p><ul><li><a href="./?path=/docs/overlay-popup-window--docs" target="_top">Popup Window</a></li><li><a href="./?path=/docs/overlay-modal--docs" target="_top">Modal</a></li><li><a href="./?path=/docs/overlay-dropdown-menu--docs" target="_top">Dropdown Menu</a></li></ul></div>
-<div className="ds-cat"><h3>Data Display<span>데이터 표시</span></h3><p>목록 · 그룹 형태의 데이터와 데이터의 상태를 표시하는 요소입니다.</p><ul><li><a href="./?path=/docs/data-display-card--docs" target="_top">Card</a></li><li><a href="./?path=/docs/data-display-table--docs" target="_top">Table</a></li><li><a href="./?path=/docs/data-display-status-chip--docs" target="_top">Status Chip</a></li><li><a href="./?path=/docs/data-display-accordion--docs" target="_top">Accordion</a></li></ul></div>
-<div className="ds-cat"><h3>Feedback<span>피드백</span></h3><p>알림 · 툴팁 · 로딩 · 빈 상태 · 진행률로 현재 상태를 사용자에게 전달하는 요소입니다.</p><ul><li><a href="./?path=/docs/feedback-고르는-법--docs" target="_top">고르는 법</a></li><li><a href="./?path=/docs/feedback-alert--docs" target="_top">Alert</a></li><li><a href="./?path=/docs/feedback-toast--docs" target="_top">Toast</a></li><li><a href="./?path=/docs/feedback-tooltip--docs" target="_top">Tooltip</a></li><li><a href="./?path=/docs/feedback-loading--docs" target="_top">Loading</a></li><li><a href="./?path=/docs/feedback-skeleton--docs" target="_top">Skeleton</a></li><li><a href="./?path=/docs/feedback-empty--docs" target="_top">Empty</a></li><li><a href="./?path=/docs/feedback-progress--docs" target="_top">Progress</a></li></ul></div>
+<div className="ds-layer__name"><h3>컴포넌트</h3><p>Components</p></div>
+<div>
+<div className="ds-cat"><div><h4>Form<span>입력</span></h4><p>값을 입력 · 선택하거나 동작을 실행하는 요소입니다.</p></div><ul><li><a className="ds-link" href="./?path=/docs/form-고르는-법--docs" target="_top">고르는 법</a></li><li><a className="ds-link" href="./?path=/docs/form-button--docs" target="_top">Button</a></li><li><a className="ds-link" href="./?path=/docs/form-input--docs" target="_top">Input</a></li><li><a className="ds-link" href="./?path=/docs/form-selection-controls--docs" target="_top">Selection Controls</a></li><li><a className="ds-link" href="./?path=/docs/form-date-picker--docs" target="_top">Date Picker</a></li><li><a className="ds-link" href="./?path=/docs/form-multi-select--docs" target="_top">Multi Select</a></li></ul></div>
+<div className="ds-cat"><div><h4>Navigation<span>이동</span></h4><p>화면 간 이동을 지원하는 요소와, 모든 화면에 공통으로 적용되는 레이아웃입니다.</p></div><ul><li><a className="ds-link" href="./?path=/docs/navigation-app-shell--docs" target="_top">App Shell</a></li><li><a className="ds-link" href="./?path=/docs/navigation-link--docs" target="_top">Link</a></li><li><a className="ds-link" href="./?path=/docs/navigation-pagination--docs" target="_top">Pagination</a></li><li><a className="ds-link" href="./?path=/docs/navigation-tabs--docs" target="_top">Tabs</a></li></ul></div>
+<div className="ds-cat"><div><h4>Overlay<span>오버레이</span></h4><p>현재 화면 위에 겹치거나 새 창으로 띄우는 요소입니다.</p></div><ul><li><a className="ds-link" href="./?path=/docs/overlay-popup-window--docs" target="_top">Popup Window</a></li><li><a className="ds-link" href="./?path=/docs/overlay-modal--docs" target="_top">Modal</a></li><li><a className="ds-link" href="./?path=/docs/overlay-dropdown-menu--docs" target="_top">Dropdown Menu</a></li></ul></div>
+<div className="ds-cat"><div><h4>Data Display<span>데이터 표시</span></h4><p>목록 · 그룹 형태의 데이터와 데이터의 상태를 표시하는 요소입니다.</p></div><ul><li><a className="ds-link" href="./?path=/docs/data-display-card--docs" target="_top">Card</a></li><li><a className="ds-link" href="./?path=/docs/data-display-table--docs" target="_top">Table</a></li><li><a className="ds-link" href="./?path=/docs/data-display-status-chip--docs" target="_top">Status Chip</a></li><li><a className="ds-link" href="./?path=/docs/data-display-accordion--docs" target="_top">Accordion</a></li></ul></div>
+<div className="ds-cat"><div><h4>Feedback<span>피드백</span></h4><p>알림 · 툴팁 · 로딩 · 빈 상태 · 진행률로 현재 상태를 사용자에게 전달하는 요소입니다.</p></div><ul><li><a className="ds-link" href="./?path=/docs/feedback-고르는-법--docs" target="_top">고르는 법</a></li><li><a className="ds-link" href="./?path=/docs/feedback-alert--docs" target="_top">Alert</a></li><li><a className="ds-link" href="./?path=/docs/feedback-toast--docs" target="_top">Toast</a></li><li><a className="ds-link" href="./?path=/docs/feedback-tooltip--docs" target="_top">Tooltip</a></li><li><a className="ds-link" href="./?path=/docs/feedback-loading--docs" target="_top">Loading</a></li><li><a className="ds-link" href="./?path=/docs/feedback-skeleton--docs" target="_top">Skeleton</a></li><li><a className="ds-link" href="./?path=/docs/feedback-empty--docs" target="_top">Empty</a></li><li><a className="ds-link" href="./?path=/docs/feedback-progress--docs" target="_top">Progress</a></li></ul></div>
 </div>
 </div>
-<p className="ds-layer__arrow">↑ 컴포넌트는 기본 요소의 토큰을 사용합니다</p>
 <div className="ds-layer">
-<p className="ds-layer__label">기본 요소<span>Foundation</span></p>
-<div className="ds-cats ds-cats--wide">
-<div className="ds-cat"><h3>Foundation<span>기본 요소</span></h3><p>모든 컴포넌트가 공통으로 사용하는 색상 · 타이포그래피 · 간격 · 모서리 · 크기 · 그림자 · 움직임 · 인터랙션 · 상태 값을 토큰으로 정의했습니다.</p><ul><li><a href="./?path=/docs/foundation-color--docs" target="_top">Color</a></li><li><a href="./?path=/docs/foundation-typography--docs" target="_top">Typography</a></li><li><a href="./?path=/docs/foundation-spacing-·-radius-·-size--docs" target="_top">Spacing · Radius · Size</a></li><li><a href="./?path=/docs/foundation-shadow--docs" target="_top">Shadow</a></li><li><a href="./?path=/docs/foundation-motion--docs" target="_top">Motion</a></li><li><a href="./?path=/docs/foundation-interaction--docs" target="_top">Interaction</a></li><li><a href="./?path=/docs/공통-foundation-state--docs" target="_top">State</a></li></ul></div>
-</div>
+<div className="ds-layer__name"><h3>기본 요소</h3><p>Foundation</p></div>
+<div>
+<div className="ds-cat"><div><h4>Foundation<span>기본 요소</span></h4><p>모든 컴포넌트가 공통으로 사용하는 색상 · 타이포그래피 · 간격 · 모서리 · 크기 · 그림자 · 움직임 · 인터랙션 · 상태 값을 토큰으로 정의했습니다.</p></div><ul><li><a className="ds-link" href="./?path=/docs/foundation-color--docs" target="_top">Color</a></li><li><a className="ds-link" href="./?path=/docs/foundation-typography--docs" target="_top">Typography</a></li><li><a className="ds-link" href="./?path=/docs/foundation-spacing-·-radius-·-size--docs" target="_top">Spacing · Radius · Size</a></li><li><a className="ds-link" href="./?path=/docs/foundation-shadow--docs" target="_top">Shadow</a></li><li><a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Motion</a></li><li><a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Interaction</a></li><li><a className="ds-link" href="./?path=/docs/공통-foundation-state--docs" target="_top">State</a></li></ul></div>
 </div>
 </div>
 </Section>
 <Section title="브랜드가 바꿀 수 있는 범위" en="Brand scope" desc="모든 브랜드가 같은 토큰과 컴포넌트를 씁니다. 브랜드마다 다른 것은 아래 표의 자리 가운데 하나에 넣습니다.">
-<table className="ds-table">
+<table className="ds-table ds-table--people">
 <thead><tr><th>자리</th><th>바꾸는 것</th><th>넣는 방법</th></tr></thead>
 <tbody>
 <tr><td><b>브랜드 파일</b><span className="ds-muted">토큰</span></td><td>브랜드 색 · 모서리 · 컨트롤 높이 · 빈 상태 그림 모양(솔리드 · 라인) · 글자 크기 단계 · 본문 글꼴 · 회색 램프 · 표 머리 색과 높이 · 그림자 · 고른 면 색 · 강조 굵기</td><td><code>{'tokens/brands/{브랜드}.json'}</code> 한 파일에 열린 토큰만 덮습니다. 열린 목록과 조건은 <code>_template.json</code>에 있습니다. <a className="ds-link" href="https://app.notion.com/p/3eda8196682d811990e9c26b8ea34854" target="_blank" rel="noreferrer">DS-ADR-003 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3f8a8196682d8140b3e6fa865faa6fb8" target="_blank" rel="noreferrer">DS-ADR-020 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3ffa8196682d8198a2c3e1420a613043" target="_blank" rel="noreferrer">DS-ADR-037 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/40ea8196682d8196b9e3f45516d4434b" target="_blank" rel="noreferrer">DS-ADR-046 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/40fa8196682d819f9559eb70753554c8" target="_blank" rel="noreferrer">DS-ADR-047 ↗</a></td></tr>
@@ -105,14 +108,14 @@ import githubIcon from '../assets/links/github.svg';
 <tr><td><b>다루지 않는 것</b></td><td>간격 단계 · 행간 · 테두리 두께, 보통 · 중간 굵기, UI 아이콘 세트, 원형 · 알약 모서리. 기존 제품(Windchill)에 얹을 때는 제품이 그린 그림 조각(체크박스 · 정렬 화살표)과 화면 구성(탭 · 버튼 위치)</td><td>바꾸면 모든 화면의 배치가 함께 흔들리는 값이라 브랜드에 열지 않습니다. 제품의 화면 구성은 디자인 시스템이 아니라 제품의 공식 커스터마이징 설정에서 바꿉니다. <a className="ds-link" href="https://app.notion.com/p/40fa8196682d819f9559eb70753554c8" target="_blank" rel="noreferrer">DS-ADR-047 ↗</a></td></tr>
 </tbody>
 </table>
-<p className="ds-note">목록에 없는 값을 브랜드가 바꿔야 하면 브랜드 파일에 줄을 더하지 않고, 결정 기록(DS-ADR)으로 먼저 정한 뒤 <code>_template.json</code> 목록에 올립니다.</p>
+<p className="ds-sec__desc ds-after">목록에 없는 값을 브랜드가 바꿔야 하면 브랜드 파일에 줄을 더하지 않고, 결정 기록(DS-ADR)으로 먼저 정한 뒤 <code>_template.json</code> 목록에 올립니다.</p>
 </Section>
 <Section title="적용 환경" en="Scope">
-<dl className="ds-dl">
-<div><dt>사용자</dt><dd>문서 · 도면 · 결재를 하루 종일 다루는 PLM 업무 사용자입니다. 오래 보는 화면이라 유행보다 가독성과 정보 밀도를 우선합니다.</dd></div>
-<div><dt>기기 · 창 너비</dt><dd>최소 폭은 창 틀에만 있습니다. 업무 화면 틀은 1024px, 새 창은 600px이며, 창이 더 좁아지면 레이아웃은 고정되고 가로 스크롤이 생깁니다. 컴포넌트는 폭을 정하지 않고 놓인 칸에 맞춥니다.</dd></div>
-<div><dt>기술</dt><dd>PLM 웹 솔루션의 서버 렌더링(JSP) 화면에 맞춰, 프레임워크 없이 CSS 토큰과 클래스로 구현했습니다. 적용 방법은 <a className="ds-link" href="./?path=/docs/시작하기--docs" target="_top">시작하기</a>에 있습니다.</dd></div>
-</dl>
+<div className="ds-env">
+<div><EnvArt name="user" /><h3>사용자</h3><p>문서 · 도면 · 결재를 하루 종일 다루는 PLM 업무 사용자입니다. 오래 보는 화면이라 유행보다 가독성과 정보 밀도를 우선합니다.</p></div>
+<div><EnvArt name="device" /><h3>기기 · 창 너비</h3><p>최소 폭은 창 틀에만 있습니다. 업무 화면 틀은 1024px, 새 창은 600px이며, 창이 더 좁아지면 레이아웃은 고정되고 가로 스크롤이 생깁니다. 컴포넌트는 폭을 정하지 않고 놓인 칸에 맞춥니다.</p></div>
+<div><EnvArt name="tech" /><h3>기술</h3><p>PLM 웹 솔루션의 서버 렌더링(JSP) 화면에 맞춰, 프레임워크 없이 CSS 토큰과 클래스로 구현했습니다. 적용 방법은 <a className="ds-link" href="./?path=/docs/시작하기--docs" target="_top">시작하기</a>에 있습니다.</p></div>
+</div>
 </Section>
 <p className="ds-note">© 2026 이세영 (MeganOveLee). All rights reserved. 열람 목적으로 공개합니다. 사전 허락 없이 복제 · 수정 · 배포 · 상업적 이용을 할 수 없습니다. 글꼴 Pretendard(SIL Open Font License 1.1). GitHub · Figma · Notion 로고와 Word · Excel · PowerPoint · PDF · DWG 아이콘은 각 사의 상표입니다.</p>
 </div>

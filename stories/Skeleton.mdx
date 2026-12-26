@@ -1,5 +1,5 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './Skeleton.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,11 @@ import * as S from './Skeleton.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Feedback" title="Skeleton" lead="데이터를 불러오는 동안 실제 콘텐츠의 레이아웃을 미리 표시하는 자리 표시자입니다." />
 <Section title="고르는 기준" en="Which to use" desc="조각의 크기와 머무는 시간에 따라 고릅니다.">
-<Card title="A · 빛, B · 깜빡임, C · 정지" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 빛</th><th>B · 깜빡임</th><th>C · 정지</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>목록 · 폼을 불러오는 동안입니다.</td><td>조각이 작고 많아 빛 띠가 어지러워 보일 때입니다.</td><td>짧게 스치는 자리입니다.</td></tr>
-<tr><td><b>브랜드 기본</b></td><td>모든 브랜드</td><td>필요한 화면에서 고름</td><td>필요한 화면에서 고름</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 빛" label="브랜드 기본" value="모든 브랜드">목록 · 폼을 불러오는 동안입니다.</Pick>
+<Pick title="B · 깜빡임" label="브랜드 기본" value="필요한 화면에서 고름">조각이 작고 많아 빛 띠가 어지러워 보일 때입니다.</Pick>
+<Pick title="C · 정지" label="브랜드 기본" value="필요한 화면에서 고름">짧게 스치는 자리입니다.</Pick>
+</Picks>
 </Section>
 <Section title="A · 빛" en="Shimmer">
 <Card of={S.조각} title="기본" tag="추천" why="빛이 한 방향으로 지나가 「불러오는 중」이 보이고, 움직임 줄이기 설정에서는 멈춥니다." desc="제목 · 글자 줄 · 영역 조각을 조합합니다." basis="DS-ADR-041" />

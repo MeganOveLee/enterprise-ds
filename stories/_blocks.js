@@ -17,13 +17,45 @@ export const PageHead = ({ eyebrow, title, lead, children }) =>
     children);
 
 // 제목 옆 영어 라벨(en)은 그리지 않는다: 제목을 영어로 되풀이하는 부연 설명이라서. mdx의 en 속성은 남겨 둔다
-// 대제목(h2)은 섹션 상자의 머리 띠 안에 둔다: 제목이 상자 밖에 떠 있지 않게(문서 제목 규칙 대 · 중 · 소, preview-head.html)
 export const Section = ({ title, desc, children }) =>
   h('section', { className: 'ds-sec' },
     h('header', { className: 'ds-sec__head' },
       h('h2', null, title),
       desc ? h('p', { className: 'ds-sec__desc' }, desc) : null),
     h('div', { className: 'ds-sec__body' }, children));
+
+// 고르는 기준 · 제품별 적용 방법: 자기 것 하나만 골라 읽는 두 ~ 네 개를 가로로 나란히 둔다. 비교할 줄이 셋을 넘으면 표를 쓴다
+// Pick title = 이름, 글 = 언제 쓰나, label · value = 아래 붙는 한 줄(「브랜드 기본」 등), art = 이름 위 그림(45 × 45)
+export const Picks = ({ children }) => {
+  const n = React.Children.toArray(children).filter(React.isValidElement).length;
+  return h('div', { className: 'ds-pick' + (n === 3 ? '' : ' ds-pick--' + n) }, children);
+};
+export const Pick = ({ title, label, value, art, children }) =>
+  h('div', null,
+    art ? h('img', { className: 'ds-pick__art', src: art, alt: '', width: 45, height: 45 }) : null,
+    h('h4', null, title),
+    h('p', null, children),
+    label ? h('p', { className: 'ds-pick__fact' }, h('span', null, label), value) : null);
+
+// 탭: 고른 제품의 내용만 보인다. items = [{ id, title, icon(SVG 안쪽 모양), viewBox }], 자식은 items 와 같은 순서. ← → · Home · End 로 옮긴다
+export const Tabs = ({ label, items, children }) => {
+  const [on, setOn] = React.useState(0);
+  const refs = React.useRef([]);
+  const panels = React.Children.toArray(children).filter(React.isValidElement);
+  const onKey = (e) => {
+    const last = items.length - 1;
+    const next = { ArrowRight: on === last ? 0 : on + 1, ArrowLeft: on === 0 ? last : on - 1, Home: 0, End: last }[e.key];
+    if (next === undefined) return;
+    e.preventDefault(); setOn(next); refs.current[next].focus();
+  };
+  return h('div', { className: 'ds-tabs' },
+    h('div', { className: 'ds-tabs__list', role: 'tablist', 'aria-label': label, onKeyDown: onKey },
+      items.map((t, i) => h('button', { key: t.id, type: 'button', role: 'tab', id: 'tab-' + t.id, className: 'ds-tabs__tab',
+        'aria-selected': i === on, 'aria-controls': 'panel-' + t.id, tabIndex: i === on ? 0 : -1,
+        ref: (el) => { refs.current[i] = el; }, onClick: () => setOn(i) },
+      h('svg', { viewBox: t.viewBox, fill: 'currentColor', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: t.icon } }), t.title))),
+    items.map((t, i) => h('div', { key: t.id, className: 'ds-tabs__panel', role: 'tabpanel', id: 'panel-' + t.id, 'aria-labelledby': 'tab-' + t.id, hidden: i !== on }, panels[i])));
+};
 
 // 접는 예시: 한 줄 제목만 보이고 눌러야 펼쳐진다(처음엔 닫힘). 안에는 설명 + 카드(제목 없는 Card)를 둔다
 export const Fold = ({ title, desc, children }) =>
@@ -34,9 +66,7 @@ export const Fold = ({ title, desc, children }) =>
       children));
 
 // tag = 제목 옆 표시(「추천」), basis = 시안 근거 한 줄(디자인 필수 가이드 7장)
-// why = 「추천」 카드에서 추천하는 이유: Do 판정과 같은 초록 원 체크 + 굵은 「추천하는 이유」, 옅은 초록 바탕 칸(.ds-card__why)
-const WHY_ICON = h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true }, h('circle', { cx: 12, cy: 12, r: 11, fill: 'currentColor' }),
-  h('path', { d: 'M7.5 12.5l3 3 6-6.5', fill: 'none', stroke: 'var(--color-icon-inverse)', strokeWidth: 2.25, strokeLinecap: 'round', strokeLinejoin: 'round' }));
+// why = 「추천」 카드에서 추천하는 이유: 굵은 소제목과 글(.ds-card__why)
 // brands = 이 카드를 보일 브랜드(예: ['ootb']). 다른 브랜드를 고르면 카드를 그리지 않는다: 그 브랜드에서 뜻이 없는 시안
 const useBrand = () => {
   const [b, setB] = React.useState(() => readGlobals().brand);
@@ -92,7 +122,7 @@ const CodeCss = ({ of, cardRef }) => {   // 「코드 · CSS」 한 줄: 펼치�
   return h('details', { className: 'ds-card__code ds-card__code--css', onToggle }, h('summary', null, '코드 · CSS'),
     h('p', { className: 'ds-card__code-label' }, '코드'), h(Source, { of }),
     h('p', { className: 'ds-card__code-label' }, '이 예시가 쓰는 CSS'),
-    code ? h(Source, { code, language: 'css', dark: false }) : null);
+    code ? h(Source, { code, language: 'css' }) : null);
 };
 export const Card = ({ of, title, desc, tag, why, basis, brands, code = true, children }) => {
   const brand = useBrand();
@@ -102,7 +132,7 @@ export const Card = ({ of, title, desc, tag, why, basis, brands, code = true, ch
     title ? h('header', { className: 'ds-card__head' },
       h('h3', { className: 'ds-card__title' }, title, tag ? h('span', { className: 'ds-card__tag' }, tag) : null),
       desc ? h('p', { className: 'ds-card__desc' }, desc) : null,
-      why ? h('p', { className: 'ds-card__why' }, h('span', { className: 'ds-card__why-head' }, WHY_ICON, '추천하는 이유'), why) : null,
+      why ? h('p', { className: 'ds-card__why' }, h('span', { className: 'ds-card__why-head' }, '추천하는 이유'), why) : null,
       basis ? h('p', { className: 'ds-card__basis' }, h('b', null, '근거'), ' ', basis) : null) : null,
     of ? h('div', { className: 'ds-card__body' }, h(Story, { of })) : null,
     children ? h('div', { className: 'ds-card__extra' }, children) : null,

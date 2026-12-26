@@ -1,5 +1,5 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './ListItem.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,12 @@ import * as S from './ListItem.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Data Display · 모바일 앱" title="List Item" lead="모바일 앱에서 장소 · 내역 · 선택지를 한 줄씩 보여 주고, 줄 전체를 눌러 들어가거나 고르게 하는 목록 행입니다." />
 <Section title="고르는 기준" en="Which to use" desc="목록 길이와 줄마다 하는 일에 따라 고릅니다.">
-<Card title="A · 구분선 행, B · 묶음 카드, C · 행마다 카드 + 동작 버튼" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 구분선 행</th><th>B · 묶음 카드</th><th>C · 행마다 카드 + 동작 버튼</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>장소 목록에서 하나를 눌러 들어갈 때입니다.</td><td>몇 줄 안 되는 목록을 다른 내용과 나눠 보일 때입니다.</td><td>줄마다 하는 일(다시 부르기)이 있을 때입니다.</td></tr>
-<tr><td><b>브랜드</b></td><td colSpan={3}>Mobility = A · C(최근 이용)입니다.</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 구분선 행">장소 목록에서 하나를 눌러 들어갈 때입니다.</Pick>
+<Pick title="B · 묶음 카드">몇 줄 안 되는 목록을 다른 내용과 나눠 보일 때입니다.</Pick>
+<Pick title="C · 행마다 카드 + 동작 버튼">줄마다 하는 일(다시 부르기)이 있을 때입니다.</Pick>
+</Picks>
+<p className="ds-sec__desc ds-after">브랜드: Mobility = A · C(최근 이용)입니다.</p>
 </Section>
 <Section title="A · 구분선 행" en="Divided">
 <Card of={S.구분선_행} title="기본" tag="추천" why="행이 화면 폭을 다 써 누름 영역이 가장 넓습니다." desc="화면 폭을 다 쓰는 행이고, 장소 아이콘은 색 채운 모양과 글자입니다." />

@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './Input.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,12 @@ import * as S from './Input.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Form" title="Input" lead="텍스트 필드 · 셀렉트 · 텍스트 영역으로 구성된 기본 입력 컴포넌트입니다." />
 <Section title="고르는 기준" en="Which to use" desc="폼의 칸 수와 세로 자리에 따라 고릅니다.">
-<Card title="A · 윤곽 칸, B · 채운 칸, C · 올라가는 라벨" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 윤곽 칸</th><th>B · 채운 칸</th><th>C · 올라가는 라벨</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>업무 화면의 검색 조건 · 등록 폼입니다.</td><td>칸이 많아 상자 테두리가 겹쳐 보이는 폼입니다.</td><td>세로 자리가 좁아 라벨 줄을 둘 수 없을 때입니다.</td></tr>
-<tr><td><b>브랜드</b></td><td colSpan={3}>모든 브랜드 공통 A입니다. C는 라벨이 작아져 글씨를 크게 키운 화면에서는 쓰지 않습니다.</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 윤곽 칸">업무 화면의 검색 조건 · 등록 폼입니다.</Pick>
+<Pick title="B · 채운 칸">칸이 많아 상자 테두리가 겹쳐 보이는 폼입니다.</Pick>
+<Pick title="C · 올라가는 라벨">세로 자리가 좁아 라벨 줄을 둘 수 없을 때입니다.</Pick>
+</Picks>
+<p className="ds-sec__desc ds-after">브랜드: 모든 브랜드 공통 A입니다. C는 라벨이 작아져 글씨를 크게 키운 화면에서는 쓰지 않습니다.</p>
 </Section>
 <Section title="A · 윤곽 칸" en="Outlined">
 <Card of={S.시안_윤곽_칸} title="기본" tag="추천" why="값을 넣은 뒤에도 무슨 칸인지 읽힙니다." desc="칸 테두리가 바탕과 3:1이고, 라벨이 칸 위에 남습니다." basis="DS-ADR-013" />

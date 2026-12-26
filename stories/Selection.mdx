@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './Selection.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,12 @@ import * as S from './Selection.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Form" title="Selection Controls" lead="옵션을 선택하거나 설정을 켜고 끄는 체크박스 · 라디오 버튼 · 토글 스위치입니다." />
 <Section title="고르는 기준" en="Which to use" desc="옵션에 설명이 필요한지, 몇 개인지에 따라 고릅니다.">
-<Card title="A · 라디오 묶음, B · 카드형 선택, C · 나란한 칸" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 라디오 묶음</th><th>B · 카드형 선택</th><th>C · 나란한 칸</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>옵션 이름만으로 뜻이 통하는 업무 폼입니다.</td><td>옵션마다 설명이 필요하거나 누름 영역이 커야 할 때입니다.</td><td>이름이 짧은 옵션 둘에서 넷을 버튼처럼 나란히 둘 때입니다.</td></tr>
-<tr><td><b>브랜드</b></td><td colSpan={3}>Default · OOTB = A입니다.</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 라디오 묶음">옵션 이름만으로 뜻이 통하는 업무 폼입니다.</Pick>
+<Pick title="B · 카드형 선택">옵션마다 설명이 필요하거나 누름 영역이 커야 할 때입니다.</Pick>
+<Pick title="C · 나란한 칸">이름이 짧은 옵션 둘에서 넷을 버튼처럼 나란히 둘 때입니다.</Pick>
+</Picks>
+<p className="ds-sec__desc ds-after">브랜드: Default · OOTB = A입니다.</p>
 </Section>
 <Section title="A · 라디오 묶음" en="Radio group">
 <Card of={S.시안_라디오_묶음} title="기본" tag="추천" why="업무 폼의 다른 칸과 높이가 맞습니다." desc="한 줄에 옵션을 모아 폼 한 행 높이 안에 둡니다." />
