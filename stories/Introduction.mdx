@@ -24,7 +24,6 @@ import { EnvArt } from './_envart.js';
 <ul className="ds-keys" aria-label="결과: 핵심 키워드">
 <li><div><b>기존 시스템에 얹기</b><span className="ds-keys__en">Non-invasive</span></div><p>서버 코드와 화면 동작(<code>id</code> · <code>name</code> · 이벤트)은 바꾸지 않습니다. PLM 웹은 마크업에 클래스와 감싸는 태그만 더하고, Windchill은 CSS를 더합니다. LLM 어시스턴트는 화면의 색상 코드를 토큰으로 바꿉니다.</p><a className="ds-link" href="https://app.notion.com/p/3fea8196682d81a68e89e1b3cbfb8194" target="_blank" rel="noreferrer">DS-ADR-032 ↗</a></li>
 <li><div><b>멀티 브랜드</b><span className="ds-keys__en">Multi-brand</span></div><p>고객사 또는 제품마다 토큰 파일을 하나씩 둡니다. PLM 웹과 Windchill은 <code>{'css/brands/{브랜드}.css'}</code>, LLM 어시스턴트는 <code>Tokens.xaml</code>입니다.</p><a className="ds-link" href="https://app.notion.com/p/3f8a8196682d8140b3e6fa865faa6fb8" target="_blank" rel="noreferrer">DS-ADR-020 ↗</a></li>
-<li><div><b>제품별 적용</b><span className="ds-keys__en">By product</span></div><p>PLM 웹은 컴포넌트 CSS를 불러오고, Windchill은 토큰을 기존 클래스에 연결합니다. LLM 어시스턴트는 토큰 값을 앱 파일에 옮겨 씁니다.</p><a className="ds-link" href="./?path=/docs/시작하기--docs" target="_top">시작하기</a></li>
 <li><div><b>Figma = CSS 한 기준</b><span className="ds-keys__en">Single source</span></div><p>Figma 변수와 CSS 토큰은 같은 이름 · 같은 값을 쓰고, 다르게 둔 곳은 이유를 결정 기록에 남겼습니다.</p><a className="ds-link" href="https://app.notion.com/p/3ffa8196682d81faae5cdf9867c03238" target="_blank" rel="noreferrer">DS-ADR-038 ↗</a></li>
 <li><div><b>계산으로 지키는 접근성</b><span className="ds-keys__en">Accessibility by calculation</span></div><p>WCAG 2.1 AA 기준을 대비 계산과 자동 검사로 모든 브랜드 × 라이트 · 다크에서 확인합니다.</p><a className="ds-link" href="https://app.notion.com/p/3f1a8196682d813e88aac97cf15d7267" target="_blank" rel="noreferrer">DS-ADR-013 ↗</a></li>
 </ul>
@@ -35,8 +34,8 @@ import { EnvArt } from './_envart.js';
 <Section title="어려웠던 점" en="Challenges" desc="PLM 웹 화면을 리디자인하며 부딪힌 문제 세 가지와 푼 방법입니다.">
 <ol className="ds-hard">
 <li><span className="ds-hard__no">01</span><h3>화면 목록을 미리 알 수 없었습니다</h3><p className="ds-hard__q">버튼을 누를 때마다 팝업 창이 열리는 구조라 전체 화면 목록을 미리 파악하기 어려웠고, 일정도 가늠하기 힘들었습니다.</p><h4>푼 방법</h4><p>화면마다 스타일을 만들지 않고, 태그 기본값과 공통 클래스에 스타일을 정했습니다. 목록에 없던 팝업 창이 나와도 공통 CSS를 불러오고 클래스를 붙이면 디자인이 같아집니다.</p><span className="ds-hard__link"><a className="ds-link" href="https://app.notion.com/p/3fea8196682d81a68e89e1b3cbfb8194" target="_blank" rel="noreferrer">DS-ADR-032 ↗</a></span></li>
-<li><span className="ds-hard__no">02</span><h3>개편을 거치며 화면마다 예외가 쌓였습니다</h3><p className="ds-hard__q">두 번의 개편을 거치며 화면마다 생긴 예외(버튼 · 입력 칸 모양)를 하나로 묶기 어려웠습니다.</p><h4>푼 방법</h4><p>버튼은 중요도 × 모양 한 체계로, 입력 칸은 클래스 하나로 묶었습니다. 만든 것은 지우지 않고 묶되, 새 컴포넌트는 늘리지 않는다는 기준을 세웠습니다.</p><span className="ds-hard__link"><a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">DS-ADR-009 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3fca8196682d81fa89aaf20f87e86732" target="_blank" rel="noreferrer">028 ↗</a></span></li>
-<li><span className="ds-hard__no">03</span><h3>개발과 디자인을 동시에 진행했습니다</h3><p className="ds-hard__q">개발자와 디자이너가 같은 파일을 동시에 수정하면 먼저 저장한 작업이 유실될 수 있었습니다.</p><h4>푼 방법</h4><p>화면 층(마크업의 클래스 · CSS)은 디자인 브랜치에서 디자이너가, 로직은 개발자가 맡도록 경계를 나누고, 바뀐 범위를 기록으로 공유했습니다.</p></li>
+<li><span className="ds-hard__no">02</span><h3>개편을 거치며 화면마다 예외가 쌓였습니다</h3><p className="ds-hard__q">두 번의 개편을 거치며 화면마다 생긴 예외(버튼 · 입력 칸 모양)를 하나로 묶기 어려웠습니다.</p><h4>푼 방법</h4><p>버튼은 중요도 × 모양 한 체계로, 입력 칸은 클래스 하나로 묶었습니다. 비슷한 것은 하나로 묶고, 새 컴포넌트는 늘리지 않는다는 기준을 세웠습니다.</p><span className="ds-hard__link"><a className="ds-link" href="https://app.notion.com/p/3efa8196682d8190a8eaf1c60196737f" target="_blank" rel="noreferrer">DS-ADR-009 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3fca8196682d81fa89aaf20f87e86732" target="_blank" rel="noreferrer">028 ↗</a></span></li>
+<li><span className="ds-hard__no">03</span><h3>개발과 디자인을 동시에 진행했습니다</h3><p className="ds-hard__q">개발자와 디자이너가 같은 파일을 동시에 수정하면 먼저 저장한 작업이 유실될 수 있었습니다.</p><h4>푼 방법</h4><p>마크업의 클래스와 CSS는 디자인 브랜치에서 디자이너가, 로직은 개발자가 맡도록 경계를 나누고, 바뀐 범위를 기록으로 공유했습니다.</p></li>
 </ol>
 </Section>
 <Section title="기존 화면과 비교" en="Before and after" desc="PLM 웹의 문서 검색 화면 기준입니다.">
@@ -65,7 +64,7 @@ import { EnvArt } from './_envart.js';
 <thead><tr><th scope="col">PLM 화면 디자인 프로젝트</th><th scope="col">적용 방식</th><th scope="col">기간</th><th scope="col">다크 모드 적용</th></tr></thead>
 <tbody>
 <tr><th scope="row">첫 개편 (2025)</th><td>Figma 시안을 개발자에게 전달하고, 개발자가 화면(JSP)마다 스타일 적용</td><td>6개월</td><td>일부 화면</td></tr>
-<tr><th scope="row">두 번째 개편 (2026)</th><td><b>디자이너가 퍼블리싱하고 저장소에 커밋</b> (개발 로직 수정 없음)</td><td><b>8주</b></td><td><b>전 화면</b></td></tr>
+<tr><th scope="row">두 번째 개편 (2026)</th><td><b>디자이너가 퍼블리싱하고 저장소에 커밋</b> (개발 로직 수정 없음)</td><td><b>8주</b></td><td><b>주요 화면</b></td></tr>
 </tbody>
 </table>
 </Section>
@@ -101,9 +100,9 @@ import { EnvArt } from './_envart.js';
 </div>
 </div>
 </Section>
-<Section title="브랜드가 바꿀 수 있는 범위" en="Brand scope" desc="모든 브랜드가 같은 이름의 토큰을 씁니다. 브랜드마다 다른 것은 아래 표의 자리 가운데 하나에 넣습니다.">
+<Section title="브랜드가 바꿀 수 있는 범위" en="Brand scope" desc="모든 브랜드가 같은 이름의 토큰을 씁니다. 브랜드마다 바꾸는 것과 바꾸지 않는 것을 나눴습니다.">
 <table className="ds-table ds-table--people">
-<thead><tr><th>자리</th><th>바꾸는 것</th><th>관리하는 곳</th></tr></thead>
+<thead><tr><th>구분</th><th>내용</th><th>관리하는 곳</th></tr></thead>
 <tbody>
 <tr><td><b>토큰 파일</b><span className="ds-muted">값</span></td><td>브랜드 색 · 모서리 · 컨트롤 높이 · 빈 상태 그림 모양(솔리드 · 라인) · 글자 크기 단계 · 본문 글꼴 · 회색 램프 · 표 머리 색과 높이 · 그림자 · 고른 면 색 · 강조 굵기</td><td><b>PLM 웹</b> <code>css/brands/default.css</code><br /><b>Windchill OOTB</b> <code>css/brands/ootb.css</code><br /><b>LLM 어시스턴트</b> <code>css/brands/assistant.css</code>의 값을 앱의 <code>Tokens.xaml</code>에 옮겨 씁니다.<br /><a className="ds-link" href="https://app.notion.com/p/3eda8196682d811990e9c26b8ea34854" target="_blank" rel="noreferrer">DS-ADR-003 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3f8a8196682d8140b3e6fa865faa6fb8" target="_blank" rel="noreferrer">DS-ADR-020 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/3ffa8196682d8198a2c3e1420a613043" target="_blank" rel="noreferrer">DS-ADR-037 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/40ea8196682d8196b9e3f45516d4434b" target="_blank" rel="noreferrer">DS-ADR-046 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/40fa8196682d819f9559eb70753554c8" target="_blank" rel="noreferrer">DS-ADR-047 ↗</a></td></tr>
 <tr><td><b>컴포넌트 변형</b><span className="ds-muted">클래스</span></td><td>상태 칩 · 페이지네이션처럼 브랜드마다 다른 시안을 쓰는 컴포넌트</td><td><b>PLM 웹</b> <code>css/components.css</code>의 클래스로 고릅니다.<br /><b>Windchill OOTB</b> <code>windchill-map.css</code>에서 기존 클래스에 맞춥니다.<br /><b>LLM 어시스턴트</b> 앱의 XAML 스타일로 만듭니다.<br /><a className="ds-link" href="https://app.notion.com/p/410a8196682d813ea181d91627f9e55e" target="_blank" rel="noreferrer">DS-ADR-049 ↗</a></td></tr>
