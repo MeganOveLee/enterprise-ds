@@ -430,7 +430,7 @@
  * ============================================================ */
 .gnb {
     height: 56px;
-    background: var(--color-bg-gnb);   /* Default · Mobility = 투명: 놓인 면(내용 영역 bg-subtle)을 그대로, 아래 선으로만 나눔 (구 bg-base). OOTB = 레일과 같은 어두운 띠 (TD-214) */
+    background: var(--color-bg-gnb);   /* LNB 레일과 같은 bg-base: 회색은 내용 영역에만 남고 아래 선으로 나눔. OOTB = 레일과 같은 어두운 띠 (TD-214) */
     border-bottom: 1px solid var(--color-border-base);
     display: flex;
     align-items: center;

@@ -30,7 +30,7 @@
     "$value": "{color-bg-muted}"
   },
   "color-bg-gnb": {
-    "$value": "transparent",
+    "$value": "{color-bg-base}",
     "$extensions": {
       "eds": {
         "before": [

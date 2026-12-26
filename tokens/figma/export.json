@@ -2272,19 +2272,16 @@
           "web": null,
           "values": {
             "Default": {
-              "hex": "#FFFFFF",
-              "alpha": 0
+              "alias": "Semantic : Colors/color/bg/base"
             },
             "Mobility": {
-              "hex": "#FFFFFF",
-              "alpha": 0
+              "alias": "Semantic : Colors/color/bg/base"
             },
             "OOTB": {
               "alias": "Semantic : Colors/color/bg/inverse"
             },
             "LLM Assistant": {
-              "hex": "#FFFFFF",
-              "alpha": 0
+              "alias": "Semantic : Colors/color/bg/base"
             }
           }
         },
@@ -5320,8 +5317,7 @@
               "alias": "Brand/color/bg/gnb-light"
             },
             "Dark": {
-              "hex": "#FFFFFF",
-              "alpha": 0
+              "alias": "Semantic : Colors/color/bg/base"
             }
           }
         },
