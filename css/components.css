@@ -6868,6 +6868,18 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .grid-table--light { border-top: 3px solid var(--color-border-grid-accent); }
 .grid-table--light th { background: var(--color-bg-base); color: var(--color-text-grid-header-light); font-weight: var(--font-weight-bold); border-right-color: var(--color-border-subtle); border-bottom-color: var(--color-border-base); }
 .grid-table--light th:is(.is-sortable, :has(.grid-col-menu)):hover { background-color: var(--color-bg-brand-subtle); }
+
+/* ── 열 너비 조절 .grid-resize (js/table.js): <table class="grid-table" data-ds-resize> 의 머리 칸 오른쪽 끝을 끌어 열 너비를 바꿈 ──
+ *   손잡이는 스크립트가 머리 칸마다 넣는다(체크박스 칸 · 마지막 열 제외). 올리거나 키보드로 오면 칸 끝에 머리 글자색 선이 서서 잡을 자리를 알린다
+ *   잡을 자리를 미리 알리는 방법 둘: 머리 칸 사이 짧은 세로선(.grid-table--subtle) · 올린 머리 칸을 칠하기(.grid-table--header-fill, 머리에 선 없음) */
+.grid-table[data-ds-resize] th { position: relative; overflow: hidden; text-overflow: ellipsis; }
+.grid-resize { position: absolute; top: 0; right: 0; bottom: 0; width: var(--spacing-8); cursor: col-resize; touch-action: none; user-select: none; outline: 2px solid transparent; outline-offset: -2px; }
+.grid-resize::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: var(--border-width-md); background: transparent; }
+.grid-resize:is(:hover, :focus-visible, .is-resizing)::after { background: currentColor; }
+.grid-table--header-fill th { border-right-color: transparent; }
+.grid-table--header-fill th + th { background-image: none; }
+.grid-table--header-fill thead th:is(:hover, :has(.grid-resize:focus-visible), :has(.grid-resize.is-resizing)) { background-color: var(--color-bg-grid-header-hover); }
+.grid-table--header-fill.grid-table--subtle thead th:is(:hover, :has(.grid-resize:focus-visible), :has(.grid-resize.is-resizing)) { background-color: color-mix(in srgb, var(--color-text-base) 8%, var(--color-bg-subtle)); color: var(--color-text-base); }
 .grid-table--light th:is([aria-sort="ascending"], [aria-sort="descending"]) { box-shadow: none; }
 .grid-table--light th:is([aria-sort="ascending"], [aria-sort="descending"]) .grid-sort { color: var(--color-icon-brand); }
 

@@ -1,4 +1,4 @@
-/* 표: 왼쪽 열 고정 · 열 필터와 걸린 조건 칩 잇기 (DS-ADR-104 · 106)
+/* 표: 왼쪽 열 고정 · 열 필터와 걸린 조건 칩 잇기 (DS-ADR-104 · 106) · 열 너비 조절
  *
  * 1. 왼쪽 열 고정: <table class="grid-table" data-ds-freeze="3">
  *    - 왼쪽부터 센 개수만큼의 열에 .is-frozen 을 달고, 열 너비를 재서 붙을 자리(left)를 넣는다
@@ -9,6 +9,12 @@
  *    - 선택 상자는 첫 값(전체)이 아닐 때, 입력칸은 값이 있을 때 걸린 것으로 본다. 입력칸은 Enter 를 누르거나 칸을 벗어나면 걸린다
  *    - 칩의 × 는 그 조건만, [모두 해제]는 모든 조건을 비운다. 걸린 조건이 없으면 칩 줄을 숨긴다
  *    - 조건이 바뀔 때마다 표 틀에서 ds-filter-change 이벤트를 보낸다: detail = [{ name, value, source }]. 줄을 거르는 일은 화면 코드가 맡는다
+ *
+ * 3. 열 너비 조절: <table class="grid-table" data-ds-resize>
+ *    - 머리 첫 줄의 칸마다 오른쪽 끝에 손잡이(.grid-resize)를 넣는다. 글자 없는 칸(체크박스) · 합친 칸 · 마지막 열은 뺀다
+ *    - 손잡이를 끌면 그 열만 넓어지고 좁아진다. 표가 틀보다 넓어지면 틀(.table_list--scroll-x) 안에서 가로로 밀리고, 좁으면 마지막 열이 남은 자리를 채운다
+ *    - 키보드는 손잡이에서 ← → (16씩). 가장 좁은 너비는 56
+ *    - 너비가 바뀌면 표에서 ds-column-resize 이벤트를 보낸다: detail = { index, width }. 바뀐 너비를 기억하는 일은 화면 코드가 맡는다
  *
  * 접근성: 칩을 빼면 포커스는 다음 칩의 ×, 없으면 비운 칸으로 간다
  * 나중에 그린 표는 window.dsTableInit(영역) 으로 직접 붙인다. select.js 를 먼저 불러온다
@@ -38,6 +44,75 @@
         place();
         if (window.ResizeObserver) new ResizeObserver(place).observe(table);
         table._dsFreezePlace = place;
+    }
+
+    // ── 열 너비 조절 ──
+    var MIN_COL = 56, STEP = 16;
+    function resizable(table) {
+        var head = table.tHead && table.tHead.rows[0];
+        var cols = table.querySelectorAll('colgroup > col');
+        if (!head || table._dsResize || cols.length !== head.cells.length) return;
+        table._dsResize = true;
+        var last = cols.length - 1, widths = null;
+
+        // 처음 끌 때 지금 보이는 너비를 열마다 적어 둔다: 한 열만 바뀌고 나머지는 그대로 있게
+        function measure() {
+            if (!widths) widths = Array.prototype.map.call(head.cells, function (c) { return c.getBoundingClientRect().width; });
+        }
+        function apply() {
+            var sum = 0;
+            widths.forEach(function (w, i) { sum += w; cols[i].style.width = i === last ? 'auto' : w + 'px'; });
+            table.style.width = sum + 'px';
+            table.style.minWidth = '100%';
+        }
+        function set(i, width, handle) {
+            widths[i] = Math.max(MIN_COL, Math.round(width));
+            apply();
+            handle.setAttribute('aria-valuenow', widths[i]);
+        }
+        function tell(i) { table.dispatchEvent(new CustomEvent('ds-column-resize', { bubbles: true, detail: { index: i, width: widths[i] } })); }
+
+        Array.prototype.forEach.call(head.cells, function (th, i) {
+            var name = th.textContent.trim();
+            if (i === last || !name || th.colSpan > 1) return;
+            var handle = document.createElement('span');
+            handle.className = 'grid-resize';
+            handle.tabIndex = 0;
+            handle.setAttribute('role', 'separator');
+            handle.setAttribute('aria-orientation', 'vertical');
+            handle.setAttribute('aria-label', name + ' 열 너비');
+            handle.setAttribute('aria-valuemin', MIN_COL);
+            handle.setAttribute('aria-valuenow', Math.round(th.getBoundingClientRect().width));
+            handle.addEventListener('click', function (e) { e.stopPropagation(); });   // 정렬하는 머리에서 끌기가 정렬로 이어지지 않게
+            handle.addEventListener('keydown', function (e) {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                e.preventDefault();
+                e.stopPropagation();
+                measure();
+                set(i, widths[i] + (e.key === 'ArrowRight' ? STEP : -STEP), handle);
+                tell(i);
+            });
+            handle.addEventListener('pointerdown', function (e) {
+                if (e.button) return;
+                e.preventDefault();
+                measure();
+                var from = e.clientX, start = widths[i];
+                handle.setPointerCapture(e.pointerId);
+                handle.classList.add('is-resizing');
+                function move(ev) { set(i, start + ev.clientX - from, handle); }
+                function end() {
+                    handle.classList.remove('is-resizing');
+                    handle.removeEventListener('pointermove', move);
+                    handle.removeEventListener('pointerup', end);
+                    handle.removeEventListener('pointercancel', end);
+                    if (widths[i] !== start) tell(i);
+                }
+                handle.addEventListener('pointermove', move);
+                handle.addEventListener('pointerup', end);
+                handle.addEventListener('pointercancel', end);
+            });
+            th.appendChild(handle);
+        });
     }
 
     // ── 걸린 조건 칩 ──
@@ -116,6 +191,7 @@
         root = root || document;
         root.querySelectorAll('.grid-table[data-ds-freeze]').forEach(freeze);
         root.querySelectorAll('.table_list').forEach(filters);
+        root.querySelectorAll('.grid-table[data-ds-resize]').forEach(resizable);
     }
     window.dsTableInit = init;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });

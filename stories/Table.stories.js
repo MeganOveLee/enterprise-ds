@@ -344,3 +344,20 @@ const FILTERED = partTable({ filter: true, on: { 작업현황: '승인', '표면
 export const 열_필터와_걸린_조건 = { parameters: optSrc(FILTERED), render: () => partDemo(FILTERED) };
 export const 왼쪽_열_고정 = { parameters: optSrc(FROZEN), render: () => partDemo(FROZEN) };
 export const 머리_옅게_브랜드_선 = { parameters: optSrc(apprTable('grid-table--light')), render: () => '<div class="sb-field--table">' + apprTable('grid-table--light') + '</div>' };
+
+// ── 열 너비 조절(data-ds-resize, js/table.js): 1 머리 칸 사이 짧은 선 · 2 머리에 선 없이 올린 칸을 칠함(.grid-table--header-fill) ──
+const PJ = [
+  ['PJ-2611-0004', '전동 브레이크 하우징 양산', '김도윤', '진행 중', '2026-11-03', '2027-02-26'],
+  ['PJ-2611-0003', '커넥터 핀 배열 개선', '이서연', '준비 중', '2026-11-10', '2027-01-29'],
+  ['PJ-2610-0002', '방열판 핀 간격 최적화', '박지훈', '진행 중', '2026-10-19', '2026-12-31'],
+  ['PJ-2610-0001', '브래킷 체결 구조 변경', '최하은', '완료', '2026-10-05', '2026-11-20'],
+];
+const RHEAD = ['프로젝트 코드', '프로젝트명', 'PM', '상태', '시작일', '종료일'];
+const resizeTable = (cls, hoverAt = -1) => '<div class="table_list table_list--scroll-x"><div class="list"><table class="grid-table grid-table--subtle grid-table--lined' + (cls ? ' ' + cls : '') + '" data-ds-resize>' +
+  '<colgroup><col style="width:120px"><col style="width:200px"><col style="width:88px"><col style="width:88px"><col style="width:112px"><col style="width:112px"></colgroup>' +
+  '<thead><tr>' + RHEAD.map((h, i) => '<th' + (i === hoverAt ? ' class="ps-hover"' : '') + '>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+  PJ.map((r) => '<tr>' + r.map((v, i) => '<td>' + (i ? v : '<a href="#" class="grid-custom-rows-link">' + v + '</a>') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></div>';
+const resizeStory = (cls, hoverAt) => ({ parameters: optSrc(resizeTable(cls)), render: () => { if (hoverAt >= 0) enablePseudo(); return partDemo(resizeTable(cls, hoverAt)); } });
+export const 너비_조절_짧은_선 = resizeStory('');
+export const 너비_조절_머리_칠하기 = resizeStory('grid-table--header-fill');
+export const 너비_조절_머리_올린_모습 = resizeStory('grid-table--header-fill', 1);
