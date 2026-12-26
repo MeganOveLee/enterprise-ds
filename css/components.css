@@ -1329,7 +1329,7 @@
 body.popup { background: var(--color-bg-base); }
 /* 1. 타이틀 헤더: 흰 배경 + 아래 구분선. 위 .pop .top 블록이 단일 출처.
  * 여기 있던 '브랜드 CI 그라데이션' 시절 잔재(흰 반투명 뱃지 / 흰 X 아이콘 / 흰 글씨)는
- * 헤더가 흰색으로 바뀐 뒤로 '흰 바탕에 흰 요소'라 안 보이는 죽은 값이었고, .pop 과 .pop .top 의
+ * 헤더가 흰색으로 바뀐 뒤로 '흰 바탕에 흰 요소'라 화면에 보이지 않는 값이었고, .pop 과 .pop .top 의
  * background·border-bottom 은 위 블록과 중복이라 함께 제거 */
 .pop .top-title-area h3 { color: var(--color-text-base); }
 .pop .product { padding: var(--spacing-16); gap: var(--spacing-12); background: var(--color-bg-base); }   /* 전체 흰색 */
@@ -3487,9 +3487,9 @@ body.dark-mode .section-box { background: var(--color-bg-base); }
 .status-segments--delay .status-segments__bar:nth-child(3) { animation-delay: .1s; }
 .status-segments--delay .status-segments__bar:nth-child(4) { animation-delay: .15s; }
 .status-segments--delay .status-segments__bar:nth-child(5) { animation-delay: .2s; }
-/* @keyframes statusPulse: 두근 · 두근 · 쉼. 크기는 그대로 두고 밝기만: 박동마다 진해지며 왼쪽 → 오른쪽으로 반짝임이 번진다(막대마다 0.05초).
+/* @keyframes statusPulse: 두 번 깜빡이고 쉼. 크기는 그대로 두고 밝기만: 깜빡일 때마다 진해지며 왼쪽 → 오른쪽으로 반짝임이 번진다(막대마다 0.05초).
  * 구: 막대가 세로로 1.3배까지 커지며 진해짐(지나치게 눈에 띔) · 진함 ↔ 흐림을 1.6초에 부드럽게(잘 보이지 않음).
- * 박동 2번 / 1.2초 = 초당 1.7번이라 깜빡임 기준(초당 3번 미만, WCAG 2.3.1) 안. 상태는 옆 글자가 알려 주고 막대는 꾸밈 */
+ * 깜빡임 2번 / 1.2초 = 초당 1.7번이라 깜빡임 기준(초당 3번 미만, WCAG 2.3.1) 안. 상태는 옆 글자가 알려 주고 막대는 꾸밈 */
 @keyframes statusPulse {
     0%        { opacity: .45; }
     12%       { opacity: 1; }
@@ -3498,8 +3498,8 @@ body.dark-mode .section-box { background: var(--color-bg-base); }
     56%, 100% { opacity: .45; }
 }
 /* 지연 경고 빛: 지연 상태 표시와 같은 줄(.progress-row)의 지연 진행률 막대. 막대 5개와 같은 박자(--duration-pulse)로
- * 박동 두 번(2.4초)에 한 번: 옅은 흰 빛이 채움을 천천히 훑고(1.7초 지나감 + 쉼), 그동안 붉은 번짐이 한 번 차올랐다 가라앉는다
- * (구: 빛 0.6초 · 번짐 박동마다, 지나치게 빠름). 처리 중 Shimmer와 다른 점 = 붉은 번짐. 표 안 지연 막대처럼 상태 표시가 옆에 없는 막대는 정지:
+ * Pulse 두 바퀴(2.4초)에 한 번: 옅은 흰 빛이 채움을 천천히 훑고(1.7초 지나감 + 쉼), 그동안 붉은 번짐이 한 번 차올랐다 가라앉는다
+ * (구: 빛 0.6초 · 번짐 깜빡일 때마다, 지나치게 빠름). 처리 중 Shimmer와 다른 점 = 붉은 번짐. 표 안 지연 막대처럼 상태 표시가 옆에 없는 막대는 정지:
  * 경고가 화면 여러 곳에서 동시에 뛰지 않게 한 화면의 대표 막대 하나만 */
 .progress-row:has(.status-block--delay) .progress-bar--delay .pbar-fill {
     background-image:
@@ -3511,7 +3511,7 @@ body.dark-mode .section-box { background: var(--color-bg-base); }
     animation: ds-alert-glow calc(var(--duration-pulse) * 2) var(--ease-loop) infinite,
                ds-alert-sweep calc(var(--duration-pulse) * 2) var(--ease-loop) infinite;
 }
-/* 붉은 번짐 = 2.4초에 한 번 천천히 숨 쉬듯(빛이 지나가는 동안 차올랐다 가라앉음). 구: 박동마다 두 번: 지나치게 빠름 */
+/* 붉은 번짐 = 2.4초에 한 번 천천히(빛이 지나가는 동안 진해졌다 옅어짐). 구: 한 바퀴에 두 번: 지나치게 빠름 */
 @keyframes ds-alert-glow {
     0%        { box-shadow: 0 0 0 0 transparent; }
     35%       { box-shadow: 0 0 9px 1px color-mix(in srgb, var(--color-progress-delay-end) 50%, transparent); }
@@ -4131,7 +4131,7 @@ body.dark-mode .dropdown-content-top:has(.logoutBtn) .section-title > #theme-tog
     padding: 0;
     box-sizing: border-box;
     background-color: var(--color-bg-base);
-    border: 1px solid var(--color-border-focus);   /* 열린 동안 표시 상자(포커스 테두리)와 한 몸: 기존 시스템 덮어쓰기 「열린 드롭다운」 */
+    border: 1px solid var(--color-border-focus);   /* 열린 동안 표시 상자의 포커스 테두리와 이어짐: 기존 시스템 덮어쓰기 「열린 드롭다운」 */
     border-top: none;
     border-radius: 0 0 var(--radius-input) var(--radius-input);   /* 위 모서리는 표시 상자에 붙어 각지게. 구: --radius-popover 네 모서리 */
     box-shadow: var(--shadow-popover);   /* 값 그대로(기준 값) */
@@ -5136,7 +5136,7 @@ body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleto
 }
 .modal__title {
     margin: 0;
-    font-size: var(--heading-sm);   /* 16 SemiBold: 창 헤더 줄 제목(.pop .top h3)과 같은 단계라 한 집안으로 읽힘 (DS-ADR-092). 구: 20 */
+    font-size: var(--heading-sm);   /* 16 SemiBold: 창 헤더 줄 제목(.pop .top h3)과 같은 단계로 맞춤 (DS-ADR-092). 구: 20 */
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-tight);
     color: var(--color-text-base);
@@ -5160,7 +5160,7 @@ body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleto
 /* ═════════════════════════════════════════════════════════════════════════
  * 인터랙션: 뜻이 있는 한 번짜리 움직임 (DS-ADR-041)
  *   움직임 하나가 알려 주는 것은 하나: 기다림(처리 중 글자 · 단계 목록) / 바뀐 곳(숫자 · 방금 바뀐 행 · 상태 칩) /
- *   손맛(누름 · 탭 밑줄 · 완료 체크) / 길 안내(다음 차이 · 끌어 순서 바꾸기 · 되돌리기 시간) / 빈 상태 배지
+ *   조작 반응(누름 · 탭 밑줄 · 완료 체크) / 길 안내(다음 차이 · 끌어 순서 바꾸기 · 되돌리기 시간)
  *   시간 · 곡선 = 모션 토큰(tokens.css). 스크립트가 필요한 것은 js/motion.js(window.dsMotion), 탭 밑줄은 js/tabs.js
  *   동작 줄이기(prefers-reduced-motion) = 움직이지 않고 결과만: 이 절 끝에서 한 번에. 무엇을 언제 쓰는지는 스토리북 Foundation › Motion
  * ═════════════════════════════════════════════════════════════════════════ */
@@ -6389,7 +6389,7 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
  *     <section class="pick-panel">(조직도) · <section class="pick-panel">(담당자) · <div class="pick-move">(→ ←) · <section class="pick-panel">(결재선)
  *   </div><section class="pick-panel pick-process">(업무별 결재 프로세스, 접힘)</section></div>
  * 구역 = 상자 없이 머리(굵은 글자) + 테두리 내용 칸 하나(승인된 창 구역과 같음). 표는 옅은 머리(.grid-table--light)라 칸 위 끝은 표의 브랜드 선 한 줄
- * 결재 단계 = 나란한 탭(.step-tabs, 세영 12/10 B안) + 사람 수(.step-tabs__count, 알림 배지와 다른 회색)
+ * 결재 단계 = 나란한 탭(.step-tabs) + 사람 수(.step-tabs__count, 알림 배지와 다른 회색)
  * 끌기 = 받는 칸 전체 테두리(.is-drop-target) · 끌고 있는 줄 흐림(tr.is-drag-source) · 놓일 자리 빈 줄(tr.is-drop-slot) · 다른 탭 위(.step-tabs li.is-dragover) · 끄는 미리보기(.pick-ghost)
  * 빈 표 = 머리 아래 빈 자리 전체가 놓는 곳(.pick-dropzone, 평소 점선 없음, 끄는 동안 「여기에 놓으세요」) */
 .pop .contents.pick-window { gap: var(--spacing-12); padding: var(--spacing-16) var(--spacing-32) var(--spacing-24); }

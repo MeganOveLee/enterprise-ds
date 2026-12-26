@@ -848,7 +848,7 @@
   "duration-pulse": {
     "$value": "1.2s",
     "$type": "duration",
-    "$description": "Pulse 한 바퀴 = 두근 · 두근 · 쉼: 지연 상태 표시 막대(statusPulse, 밝기만)와 같은 줄 진행률 막대(ds-alert-glow · ds-alert-sweep, 두 박동에 한 번). 구 1.6s 부드러운 진함 ↔ 흐림"
+    "$description": "Pulse 한 바퀴 = 두 번 깜빡이고 쉼: 지연 상태 표시 막대(statusPulse, 밝기만)와 같은 줄 진행률 막대(ds-alert-glow · ds-alert-sweep, 두 바퀴에 한 번). 구 1.6s 부드러운 진함 ↔ 흐림"
   },
   "duration-fill": {
     "$value": "1.6s",
@@ -2014,7 +2014,7 @@
     "$extensions": {
       "eds": {
         "before": [
-          "/* Shadow: 역할 3단계 (제안 A안: 값은 기존 시스템 화면에서 쓰던 것을 모음). 모서리 역할(--radius-popover)과 같은 이름\n * core    = 카드 · 달력 화살표처럼 바닥에서 살짝 뜬 면\n * popover = 떠 있는 층: 드롭다운 · 달력 · 다중 선택 목록 · GNB 드롭다운 (구 rgba 직접 값 6곳)\n * modal   = 덮개 층: 인페이지 팝업 */"
+          "/* Shadow: 역할 3단계 (값은 기존 시스템 화면에서 쓰던 것을 모음). 모서리 역할(--radius-popover)과 같은 이름\n * core    = 카드 · 달력 화살표처럼 바닥에서 살짝 뜬 면\n * popover = 떠 있는 층: 드롭다운 · 달력 · 다중 선택 목록 · GNB 드롭다운 (구 rgba 직접 값 6곳)\n * modal   = 덮개 층: 인페이지 팝업 */"
         ]
       }
     }

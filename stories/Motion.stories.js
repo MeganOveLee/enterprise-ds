@@ -1,4 +1,4 @@
-// Foundation/Motion: 문서 화면은 Motion.mdx. 움직임 세 가지 견본: 빛(지금 처리 중) · 깜빡임(봐야 할 경고 = 지연, 두근 박동) · 정지(저장된 값) + 기다림 네 가지(처리 중 글자 · 단계 목록 · 답변 기다리는 점 · 편집 중 점) + 로고 로더. 한 번짜리 인터랙션은 Interaction.stories.js
+// Foundation/Motion: 문서 화면은 Motion.mdx. 움직임 세 가지 견본: 빛(지금 처리 중) · 깜빡임(봐야 할 경고 = 지연) · 정지(저장된 값) + 기다림 네 가지(처리 중 글자 · 단계 목록 · 답변 기다리는 점 · 편집 중 점) + 로고 로더. 한 번짜리 인터랙션은 Interaction.stories.js
 // : 빛은 지금 처리 중일 때만, 첫 자리 = 첨부 업로더 올리는 중 막대. 값은 tokens.css 모션 토큰
 // 견본은 실제 컴포넌트 마크업 그대로(업로더 · 상태 표시 · 진행률 막대): 화면에서 보는 움직임과 같음
 import { fileIcon } from './_fileicon.js';
@@ -46,7 +46,7 @@ export const 빛 = {
   render: () => box(uploader(UP)),
 };
 
-// 깜빡임(Pulse): 지연 상태 표시의 막대 5개가 두근 · 두근 · 쉼(statusPulse, 밝기만), 같은 줄 진행률 막대는 두 박동에 한 번 옅은 빛 + 붉은 번짐.
+// 깜빡임(Pulse): 지연 상태 표시의 막대 5개가 두 번 깜빡이고 쉼(statusPulse, 밝기만), 같은 줄 진행률 막대는 Pulse 두 바퀴에 한 번 옅은 빛 + 붉은 번짐.
 // 다른 상태는 정지. 상태는 옆 글자가 알려 주고 막대는 꾸밈(aria-hidden). 마크업 = PLM 웹 › 프로젝트 상세 진행 현황과 같음
 export const 깜빡임 = {
   parameters: html(summary('delay', 58, 64)),
@@ -123,8 +123,8 @@ export const 사용_지침 = {
     { title: '빛(Shimmer)은 지금 처리 중인 곳에만 씁니다',
       do: [wide(uploader(UP)), '올리는 중인 파일 막대에만 빛이 지나갑니다. 다 올린 파일 줄은 움직이지 않습니다.'],
       dont: [wide(uploader(UP_DONE_LIGHT)), '다 올린 파일 줄에도 빛이 지나가면 아직 올리는 중으로 읽힙니다.'] },
-    { title: '경고 박동은 화면의 대표 막대 한 곳에서만 뜁니다',
-      do: [delayDetail(CHIP), '맨 위 전체 진행률만 뜁니다. 태스크 줄의 지연은 상태 칩으로 알립니다.'],
-      dont: [delayDetail(status('delay')), '태스크 줄까지 함께 뛰면 어디를 먼저 봐야 할지 알 수 없습니다.'] },
+    { title: '경고 깜빡임은 화면의 대표 막대 한 곳에만 씁니다',
+      do: [delayDetail(CHIP), '맨 위 전체 진행률만 깜빡입니다. 태스크 줄의 지연은 상태 칩으로 알립니다.'],
+      dont: [delayDetail(status('delay')), '태스크 줄까지 함께 깜빡이면 어디를 먼저 봐야 할지 알 수 없습니다.'] },
   ]),
 };
