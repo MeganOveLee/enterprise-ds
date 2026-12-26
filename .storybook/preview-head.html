@@ -119,12 +119,13 @@
   /* ── 문서 틀: 상자 없이 가는 선과 글자 크기로 구분한다 ─────────────────
    * 제목 크기: 페이지 40 · 섹션 28 · 소제목 18 · 이름 칸 14. 파랑(#0550ae)은 링크와 코드에만 쓴다
    * 배치: 서너 개 가운데 하나만 골라 읽으면 가로(.ds-pick · .ds-scope), 순서대로 따라 하거나 줄마다 맞춰 보면 세로 표(.ds-table), 하나뿐이면 글
-   * 표는 가로선만, 머리글은 작은 회색 한 줄. 미리보기 상자(.ds-card__body)는 버튼 · 화면 예시에만 두고 표 예시에는 두르지 않는다 */
+   * 표는 가로선만, 머리글은 작은 회색 한 줄. 미리보기에는 표 · 버튼 · 화면 모두 상자를 두르지 않는다
+   * 선은 두 곳에만 둔다: 제목 위(새 섹션 · 새 예시의 시작)와 표 안(행 구분). 설명과 예시 사이에는 선 없이 여백만 (레퍼런스 = Vercel Geist) */
   .ds-head { padding: 8px 0 28px; border-bottom: 1px solid #d0d7de; }
   .ds-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #6e7781; }
   .ds-head h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; color: #111418; }
   .ds-lead { margin: 0; max-width: 880px; font-size: 16px; color: #57606a; text-wrap: pretty; }   /* 마지막 줄 한 단어 · 말 중간 끊김 줄임 */
-  .ds-sec { margin-top: 72px; padding-top: 36px; border-top: 1px solid #d0d7de; }
+  .ds-sec { margin-top: 96px; padding-top: 48px; border-top: 1px solid #afb8c1; }   /* 섹션 선 = 예시 선보다 진하고 여백이 넓음 */
   .ds-head + .ds-sec { margin-top: 28px; padding-top: 0; border-top: 0; }   /* 페이지 머리 아래 선과 겹치지 않게 */
   .ds-sec__head { padding: 0 0 36px; }
   .ds-sec__head h2 { margin: 0; font-size: 28px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; color: #111418; }
@@ -141,7 +142,8 @@
   .ds-page .ds-sec .ds-note { margin: 20px 0 0; padding: 0; border: 0; font-size: 14px; }   /* 섹션 안 덧붙임 글: 선 없이 표 바로 아래 */
   .ds-page .docblock-source { margin: 0; }
   /* 예시 카드: 제목 · 설명 → 미리보기 → 「코드 · CSS」 띠 */
-  .ds-card { margin: 0 0 44px; }
+  .ds-card { margin: 0 0 40px; }
+  .ds-sec__body > :not(.ds-subhead) + .ds-card:has(> .ds-card__head) { padding-top: 32px; border-top: 1px solid #d8dee4; }   /* 예시의 시작 = 제목 위 선. 섹션 첫 예시는 섹션 선이 있어 두지 않음 */
   .ds-card__head { padding: 0 0 14px; overflow-wrap: anywhere; }   /* 긴 토큰 이름이 휴대폰 폭을 넘지 않게 */
   .ds-card__title { margin: 0; font-size: 18px; line-height: 1.45; font-weight: 600; color: #111418; }
   .ds-card__desc { margin: 4px 0 0; font-size: 14px; line-height: 1.65; color: #57606a; }
@@ -150,27 +152,23 @@
   .ds-card__why-head { display: block; font-weight: 600; color: #111418; }
   .ds-card__basis { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #656d76; }
   .ds-card__basis > b { font-weight: 600; color: #424a53; }
-  .ds-card__body { border: 1px solid #e1e4e8; border-radius: 8px; background: #fff; overflow: hidden; }
+  .ds-card__body { overflow: clip; overflow-clip-margin: 16px; }   /* 상자 없음. 포커스 링 · 그림자는 보이고 넘친 화면 예시만 자름 */
   .ds-card__body > * { margin: 0 !important; }
-  .ds-card__body:has(.sb-dd), .ds-card__body:has(.sb-table) { border: 0; border-radius: 0; background: none; overflow: visible; }   /* Do · Don't는 주제마다 상자가 있고, 표는 가로선만 */
-  .ds-page .ds-card__body .sb-ds:has(.sb-dd) { padding: 0; background: none; min-height: 0; }
-  .ds-page .ds-card__body .sb-ds:has(.sb-table) { padding: 0; min-height: 0; }
-  body.dark-mode .ds-page .ds-card__body .sb-ds:has(.sb-table) { padding: 16px 20px; border-radius: 8px; }   /* 다크 미리보기: 어두운 바탕 끝에 글자가 붙지 않게 */
+  .ds-page .ds-card__body .sb-ds { padding: 8px 0 16px; min-height: 0; }
+  .ds-page .ds-card__body .sb-ds:has(.sb-table) { padding: 0; }
+  body.dark-mode .ds-page .ds-card__body .sb-ds { padding: 16px 20px; border-radius: 8px; }   /* 다크 미리보기: 어두운 바탕 끝에 글자가 붙지 않게 */
+  .ds-page .ds-card__body .sb-ds:has(.sb-dd) { padding: 0; background: none; }
   .ds-page .ds-card__body .sb-dd__title { color: #111418; }   /* 주제 제목은 문서 틀 위에 놓여 문서 글자색 */
   .ds-card__extra { padding: 24px 0 0; }
   .ds-card__extra > .ds-uses { margin: 8px 0 4px; }
   .ds-card__more { margin: 0; font-size: 14px; color: #57606a; }
-  .ds-card__code { border: 1px solid #e1e4e8; border-top: 0; border-radius: 0 0 8px 8px; background: #f6f8fa; }   /* 미리보기 바로 아래에 붙는 회색 띠 */
-  .ds-card:has(> .ds-card__code) > .ds-card__body { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-  .ds-card__code > summary { display: flex; align-items: center; gap: 8px; padding: 12px 24px; font-size: 13px; font-weight: 500; color: #424a53; cursor: pointer; list-style: none; user-select: none; }
+  .ds-card__code { margin-top: 8px; border-radius: 6px; background: #f6f8fa; }   /* 예시 끝의 회색 띠 */
+  .ds-card__code > summary { display: flex; align-items: center; gap: 8px; padding: 10px 16px; font-size: 13px; font-weight: 500; color: #424a53; cursor: pointer; list-style: none; user-select: none; }
   .ds-card__code > summary::-webkit-details-marker { display: none; }
   .ds-card__code > summary::before { content: ''; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
   .ds-card__code[open] > summary::before { transform: rotate(45deg); }
   .ds-card__code[open] { padding-bottom: 16px; }
-  .ds-card__code[open] > :not(summary) { margin-left: 24px !important; margin-right: 24px !important; }
-  .ds-card:has(> .ds-card__body .sb-table) > .ds-card__code { margin-top: 8px; border: 0; border-radius: 6px; }   /* 표 예시는 상자가 없어 띠만 */
-  .ds-card:has(> .ds-card__body .sb-table) > .ds-card__code > summary { padding: 10px 16px; }
-  .ds-card:has(> .ds-card__body .sb-table) > .ds-card__code[open] > :not(summary) { margin-left: 16px !important; margin-right: 16px !important; }
+  .ds-card__code[open] > :not(summary) { margin-left: 16px !important; margin-right: 16px !important; }
   .ds-card:has(> .ds-card__extra) { display: flex; flex-direction: column; }   /* Playground: 코드 띠를 미리보기에 붙이고 값 표는 그다음 */
   .ds-card > .ds-card__extra { order: 1; }
   .ds-card__code-label { margin: 8px 0 4px; font-size: 13px; font-weight: 600; color: #57606a; }
@@ -214,7 +212,7 @@
   .ds-props th:nth-child(2):nth-last-child(3) { width: 240px; }   /* 네 칸짜리: 설명 칸을 넓게 */
   .ds-props th:nth-child(3):nth-last-child(2) { width: 170px; }
   .ds-table--name tr > :first-child { width: 290px; }   /* 첫 칸이 문장 · 링크인 표 */
-  .ds-table + .ds-card { margin-top: 44px; }
+  .ds-table + .ds-card { margin-top: 40px; }
   /* 상태 · 조합 표(미리보기 안): 브랜드 · 모드를 따르므로 토큰 색 */
   .ds-page .sb-table { border: 0; background: none; }
   .ds-page .sb-table :is(th, td) { padding: 14px 16px 14px 0; border: 0; border-bottom: 1px solid var(--color-border-base); text-align: left; }
@@ -351,7 +349,7 @@
   }
   @media (max-width: 720px) {
     .ds-head h1 { font-size: 32px; }
-    .ds-sec { margin-top: 56px; padding-top: 28px; }
+    .ds-sec { margin-top: 64px; padding-top: 32px; }
     .ds-sec__head { padding-bottom: 24px; }
     .ds-sec__head h2 { font-size: 24px; }
     .ds-dl > div, .ds-layer { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
@@ -361,9 +359,9 @@
     /* 휴대폰: 표가 페이지 밖으로 밀지 않고 표 안에서만 가로로 밀림 */
     .ds-page .ds-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .ds-page .ds-table :is(thead, tbody) { display: table; table-layout: fixed; width: 100%; min-width: 640px; }
-    .ds-page .ds-card__body .sb-ds:has(.sb-table), .ds-card__extra { overflow-x: auto; }
+    .ds-page .ds-card__body .sb-ds:has(.sb-table, .dt), .ds-card__extra { overflow-x: auto; }
     .ds-card > * { min-width: 0; max-width: 100%; }
-    .ds-card__body { position: relative; }   /* 미리보기 안 숨김 글자(sr-only)가 페이지를 옆으로 늘리지 않게 */
+    .ds-card__body { position: relative; overflow-x: auto; overflow-y: hidden; }   /* 미리보기 안 숨김 글자(sr-only)가 페이지를 옆으로 늘리지 않게. 넓은 표 · 화면 예시는 안에서 가로로 밀림 */
   }
   /* ── 문서 안 부품 ── */
   .sb-tipmap { display: flex; justify-content: center; padding: 72px 24px; }   /* Tooltip 위치: 대상 하나의 둘레에 열두 곳 */

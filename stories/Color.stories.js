@@ -11,15 +11,15 @@ export default {
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Color.mdx
 };
 
-// ── 원천 램프 (Primitive) ──
+// ── 컬러 팔레트 (Primitive) ──
 export const Brand = {
   parameters: css([
-    '/* 브랜드 파일 css/brands/{브랜드}.css 에서 브랜드 램프를 정한다 */',
+    '/* 브랜드 파일 css/brands/{브랜드}.css 에서 브랜드 팔레트를 정한다 */',
     ':root.theme-ootb {',
     '  --brand-50: #EDF9FA;  /* … */  --brand-500: #007380;  /* … */  --brand-900: #00292D;',
     '  --accent-500: #D369A5;',
     '}',
-    '/* 화면 코드는 원천 램프 대신 시맨틱 토큰을 쓴다 */',
+    '/* 화면 코드는 컬러 팔레트 대신 시맨틱 토큰을 쓴다 */',
     '.badge { background: var(--color-bg-brand-subtle); color: var(--color-text-brand); }',
   ]),
   render: () => ramps([
