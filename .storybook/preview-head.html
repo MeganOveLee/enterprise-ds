@@ -84,23 +84,27 @@
   .sb-stage { display: flex; align-items: flex-end; gap: 8px; min-height: 150px; padding: 8px 24px; }   /* 툴팁 견본: 위에 툴팁 자리 */
   .sb-stage--center { justify-content: center; max-width: 400px; }   /* 넓은 툴팁: 가운데 */
   .dp-static > .datepicker--static { position: static; display: block; width: auto; box-shadow: none; }   /* 달력 견본: 실제 달력을 옮겨 그린 정지 그림 */
-  /* Do · Don't (stories/_dodont.js): 두 칸 한 줄. 순서 = 판정(원형 아이콘 + 글자) → 예시(흰 카드) → 설명. 판정 색은 아이콘 · 글자에만 쓴다(색만으로 구분하지 않음).
-   * 판정 · 설명은 문서 틀 위에 놓여 문서 글자색, 예시 카드만 브랜드 · 모드를 따른다. 레퍼런스 = GitHub Primer 사용법 문서 */
+  /* Do · Don't (stories/_dodont.js): 상자 · 바탕 없이 선으로만 나눔. 세로선 = Do 와 Don't, 가로선 = 예시와 설명. 판정 라벨은 가로선 위에 놓고 아이콘 + 글자를 같이 둔다(색만으로 구분하지 않음).
+   * 라벨 · 설명은 문서 틀 위에 놓여 문서 글자색, 예시만 브랜드 · 모드를 따른다 */
   .sb-delay { display: grid; gap: 12px; width: 100%; }
   .sb-delay__count { margin: 0; text-align: right; font-size: var(--body-sm); color: var(--color-text-muted); }
   .sb-delay__count b { color: var(--color-text-danger-bold); }
   .sb-delay__list { list-style: none; margin: 0; padding: 0; font-size: var(--body-sm); }
   .sb-delay__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 140px) 72px; align-items: center; gap: 12px; min-height: 60px; border-top: 1px solid var(--color-border-subtle); }
   .sb-dd { display: grid; gap: 56px; }
-  .sb-dd__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; column-gap: 32px; }   /* 주제 하나 = 제목 한 줄 + 두 칸 */
-  .sb-dd__title { grid-column: 1 / -1; margin: 0 0 20px; font-size: 18px; line-height: 1.45; font-weight: 600; color: #111418; }
-  .sb-dd__pane { display: grid; grid-row: 2 / span 3; grid-template-rows: subgrid; }   /* subgrid: 두 칸의 카드 높이와 설명 시작 줄을 맞춤 */
-  .sb-dd__verdict { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 14px; font-size: 15px; line-height: 24px; font-weight: 700; }
-  .sb-dd__verdict svg { flex: none; width: 24px; height: 24px; }
-  .sb-dd__pane--do .sb-dd__verdict { color: #116329; }
-  .sb-dd__pane--dont .sb-dd__verdict { color: #a40e26; }
-  .sb-dd__view { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 8px; min-width: 0; min-height: 120px; box-sizing: border-box; padding: 28px 24px; border-radius: 12px; background: var(--color-bg-base); box-shadow: 0 0 0 1px rgba(20, 23, 27, .05), 0 8px 28px rgba(20, 23, 27, .09); }
-  .sb-dd__text { margin: 0; padding: 16px 12px 0; font-size: 14px; line-height: 1.6; text-align: center; text-wrap: balance; color: #1f2328; }
+  .sb-dd__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto auto; }   /* 주제 하나 = 제목 한 줄 + 두 칸 */
+  .sb-dd__title { grid-column: 1 / -1; margin: 0 0 16px; font-size: 18px; line-height: 1.45; font-weight: 600; color: #111418; }
+  .sb-dd__pane { display: grid; grid-row: 2 / span 3; grid-template-rows: subgrid; min-width: 0; }   /* subgrid: 두 칸의 가로선과 설명 시작 줄을 맞춤 */
+  .sb-dd__pane--dont { border-left: 1px solid #d0d7de; }
+  .sb-dd__view { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 8px; min-width: 0; min-height: 140px; box-sizing: border-box; padding: 32px; }
+  body.dark-mode .sb-dd__view { margin: 0 16px 24px; border-radius: 8px; background: var(--color-bg-base); }   /* 다크: 예시 자리만 어둡게 */
+  .sb-dd__verdict { position: relative; display: flex; justify-content: center; margin: 0; }
+  .sb-dd__verdict::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: 1px solid #d0d7de; }
+  .sb-dd__verdict > span { position: relative; display: flex; align-items: center; gap: 4px; padding: 2px 14px 2px 10px; border-radius: 99px; color: #fff; font-size: 13px; line-height: 20px; font-weight: 700; }
+  .sb-dd__verdict svg { flex: none; width: 18px; height: 18px; }
+  .sb-dd__pane--do .sb-dd__verdict > span { background: #1a7f37; }   /* 흰 글자 5.08:1 */
+  .sb-dd__pane--dont .sb-dd__verdict > span { background: #c21430; }   /* 흰 글자 6.11:1 */
+  .sb-dd__text { margin: 0; padding: 16px 28px 8px; font-size: 14px; line-height: 1.6; text-align: center; text-wrap: balance; color: #1f2328; }
 
   /* ── 문서 페이지 (MDX) ─────────────────────────────────────────────
    * 페이지 머리(.ds-head) → 섹션(.ds-sec) → 예시 카드(.ds-card: 머리 · 미리보기 · 「코드 · CSS」). 블록은 stories/_blocks.js
@@ -354,12 +358,15 @@
     .ds-page .ds-table :is(thead, tbody) { display: table; table-layout: fixed; width: 100%; min-width: 640px; }
     .ds-page .ds-card__body .sb-ds:has(.sb-table, .dt), .ds-card__extra { overflow-x: auto; }
     .ds-card > * { min-width: 0; max-width: 100%; }
-    /* 휴대폰: Do 아래에 Don't 를 쌓는다. 넓은 화면 예시는 카드 안에서 가로로 밀림 */
-    .ds-card__body:has(.sb-dd) { overflow: visible; }   /* 카드 그림자가 잘리지 않게. 넘침은 .sb-dd__view 가 맡음 */
-    .sb-dd__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 28px; }
+    /* 휴대폰: 세로선 없이 Do 아래에 Don't 를 쌓는다. 넓은 화면 예시는 예시 자리 안에서 가로로 밀림 */
+    .ds-card__body:has(.sb-dd) { overflow: visible; }
+    .sb-dd__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 24px; }
     .sb-dd__title { margin-bottom: -8px; }
-    .sb-dd__pane { grid-row: auto; grid-template-rows: none; min-width: 0; }
-    .sb-dd__view { justify-content: safe center; padding: 24px 16px; overflow-x: auto; }
+    .sb-dd__pane { grid-row: auto; grid-template-rows: none; }
+    .sb-dd__pane--dont { border-left: 0; }
+    .sb-dd__view { justify-content: safe center; min-height: 120px; padding: 24px 0; overflow-x: auto; }
+    body.dark-mode .sb-dd__view { margin: 0 0 20px; padding: 24px 16px; }
+    .sb-dd__text { padding: 12px 8px 0; }
     .ds-card__body { position: relative; overflow-x: auto; overflow-y: hidden; }   /* 미리보기 안 숨김 글자(sr-only)가 페이지를 옆으로 늘리지 않게. 넓은 표 · 화면 예시는 안에서 가로로 밀림 */
   }
   /* ── 문서 안 부품 ── */
