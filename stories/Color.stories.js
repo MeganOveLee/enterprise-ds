@@ -11,26 +11,26 @@ export default {
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Color.mdx
 };
 
-// ── 원색 램프 (Primitive) ──
+// ── 원천 램프 (Primitive) ──
 export const Brand = {
   parameters: css([
-    '/* 브랜드 파일 css/brands/{브랜드}.css 가 바꾸는 색은 이 램프와 accent (형태는 Foundation › Spacing · Radius · Size) */',
+    '/* 브랜드 파일 css/brands/{브랜드}.css 에서 브랜드 램프를 정한다 */',
     ':root.theme-ootb {',
     '  --brand-50: #EDF9FA;  /* … */  --brand-500: #007380;  /* … */  --brand-900: #00292D;',
     '  --accent-500: #D369A5;',
     '}',
-    '/* 화면 코드는 원색 대신 의미 토큰을 쓴다 */',
+    '/* 화면 코드는 원천 램프 대신 시맨틱 토큰을 쓴다 */',
     '.badge { background: var(--color-bg-brand-subtle); color: var(--color-text-brand); }',
   ]),
   render: () => ramps([
     { name: '브랜드', note: '500 = 메인', prefix: 'brand', steps: STEPS },
-    { name: '포인트', note: 'Accent: 작은 강조 한 가지', prefix: 'accent', steps: [500] },
+    { name: '포인트', note: 'Accent: 현재 쓰는 컴포넌트 없음', prefix: 'accent', steps: [500] },
   ]),
 };
 
 export const Neutral = {
   parameters: css([
-    '/* 의미 토큰이 중립 단계를 가리킨다: 다크는 같은 이름에 다른 단계 */',
+    '/* 시맨틱 토큰이 중립 단계를 가리킨다: 다크는 같은 이름에 다른 단계 */',
     '--color-bg-subtle:  var(--neutral-200);   /* 다크: neutral-950 */',
     '--color-text-muted: var(--neutral-600);   /* 다크: neutral-400 */',
   ]),
@@ -39,7 +39,7 @@ export const Neutral = {
 
 export const Status = {
   parameters: css([
-    '/* 상태색도 의미 토큰을 거쳐 쓴다 */',
+    '/* 상태색도 시맨틱 토큰을 거쳐 쓴다 */',
     '--color-text-danger:        var(--red-600);',
     '--color-bg-success-subtle:  var(--green-50);',
   ]),
@@ -51,6 +51,7 @@ export const Status = {
   ]),
 };
 
+// 아래 Place · PlaceTokens · SelectedTokens 는 모바일 앱용이라 공개 문서(Color.mdx)에 싣지 않는다
 // 장소 분류 램프: 상태 색과 별개인 분류용 원천 색 (DS-ADR-050). 노랑 · 초록은 상태 램프를 같이 읽음
 export const Place = {
   parameters: css([
@@ -64,7 +65,7 @@ export const Place = {
   ]),
 };
 
-// ── 의미 토큰 (Semantic) ──
+// ── 시맨틱 토큰 (Semantic) ──
 export const Background = {
   parameters: css([
     '.card  { background: var(--color-bg-base); }',
@@ -80,7 +81,7 @@ export const Background = {
     ['color-bg-input', '입력 가능한 칸'],
     ['color-bg-readonly', '읽기 전용 칸'],
     ['color-bg-disabled', '쓸 수 없는 요소'],
-    ['color-bg-selected', '선택된 날짜 · 현재 페이지'],
+    ['color-bg-selected', '열린 날짜 입력 필드의 아이콘 · 파일을 끌어 놓을 자리'],
     ['color-bg-brand', '브랜드 채움 면'],
     ['color-bg-brand-subtle', '옅은 브랜드 면 (배지 등)'],
     ['color-bg-inverse', '반전 면 (툴팁 등)'],
