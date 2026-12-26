@@ -315,7 +315,7 @@ const LOOPS = [
   { name: '첨부 올리는 중', kind: '기다림', tells: '파일을 올리는 중입니다. 채운 부분 안에서 흰 띠가 지나갑니다.', use: '첨부 업로더', code: '.fileList progress', html: L.uploading, more: MOTION },
   { name: '스피너', kind: '기다림', tells: '처리 중입니다. 고리가 돕니다.', use: '버튼 · 셀 · 영역', code: '.spinner', html: L.spinner, more: ['Feedback › Loading', 'feedback-loading--docs'] },
   { name: '로고 로더', kind: '기다림', tells: '페이지 전체를 처음 불러오는 중입니다. 심볼 조각 다섯이 차례로 맞물립니다.', use: '로그인 직후 · 화면 전환', code: '.brand-loader', html: L.logoLoader, more: MOTION },
-  { name: '지연 경고', kind: '경고', tells: '일정이 늦어졌습니다. 막대 다섯이 두 번 뛰고 쉽니다.', use: '프로젝트 상세의 진행 현황', code: '.status-segments--delay', html: L.delay, more: MOTION },
+  { name: '지연 경고', kind: '경고', tells: '일정이 늦어졌습니다. 막대 다섯 개가 두 번 깜빡이고 쉽니다.', use: '프로젝트 상세의 진행 현황', code: '.status-segments--delay', html: L.delay, more: MOTION },
 ];
 export const 되풀이_격자 = {
   parameters: html('<!-- 이 문서 개요 전용 미리보기 -->'),
