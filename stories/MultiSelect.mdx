@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './MultiSelect.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,11 @@ import * as S from './MultiSelect.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Form" title="Multi Select" lead="옵션 목록에서 여러 값을 선택하는 다중 선택 드롭다운입니다. 하나만 선택할 때는 Input의 셀렉트를 씁니다." />
 <Section title="고르는 기준" en="Which to use" desc="고른 값을 어디에 보일지에 따라 고릅니다.">
-<Card title="A · 첫 값 외 N, B · 칸 아래 칩, C · 조건 버튼" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 첫 값 외 N</th><th>B · 칸 아래 칩</th><th>C · 조건 버튼</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>검색 조건처럼 칸 높이를 한 줄로 지켜야 할 때입니다.</td><td>결재선 · 권한처럼 고른 값을 보며 하나씩 뺄 때입니다.</td><td>검색 조건을 한 줄 바에 늘어놓을 때입니다.</td></tr>
-<tr><td><b>브랜드 기본</b></td><td>Default</td><td>OOTB</td><td>모든 브랜드의 검색 조건 한 줄 바</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 첫 값 외 N" label="브랜드 기본" value="Default">검색 조건처럼 칸 높이를 한 줄로 지켜야 할 때입니다.</Pick>
+<Pick title="B · 칸 아래 칩" label="브랜드 기본" value="OOTB">결재선 · 권한처럼 고른 값을 보며 하나씩 뺄 때입니다.</Pick>
+<Pick title="C · 조건 버튼" label="브랜드 기본" value="모든 브랜드의 검색 조건 한 줄 바">검색 조건을 한 줄 바에 늘어놓을 때입니다.</Pick>
+</Picks>
 </Section>
 <Section title="A · 첫 값 외 N" en="Summary">
 <Card of={S.기본} title="기본" tag="추천" why="여러 값을 골라도 칸 높이가 바뀌지 않아 검색 조건 줄이 흔들리지 않습니다." desc="둘 이상 고르면 「첫 값 외 N」, 고르지 않으면 「전체」로 보입니다." basis="DS-ADR-022" />

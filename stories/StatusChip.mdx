@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './StatusChip.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,11 @@ import * as S from './StatusChip.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Data Display" title="Status Chip" lead="작업현황 · 진행 상태를 짧은 글자와 색으로 표시하는 칩입니다." />
 <Section title="고르는 기준" en="Which to use" desc="상태를 얼마나 강하게 보일지에 따라 고릅니다.">
-<Card title="A · 옅은 바탕, B · 점 + 글자, C · 진한 채움" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 옅은 바탕</th><th>B · 점 + 글자</th><th>C · 진한 채움</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>표 칸 · 카드 목록입니다.</td><td>칩이 줄마다 반복되는 촘촘한 표입니다.</td><td>지연 · 반려처럼 놓치면 안 되는 상태 하나를 강조할 때입니다.</td></tr>
-<tr><td><b>브랜드 기본</b></td><td>모든 브랜드(OOTB는 테두리)</td><td>필요한 화면에서 고름</td><td>필요한 화면에서 고름</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 옅은 바탕" label="브랜드 기본" value="모든 브랜드(OOTB는 테두리)">표 칸 · 카드 목록입니다.</Pick>
+<Pick title="B · 점 + 글자" label="브랜드 기본" value="필요한 화면에서 고름">칩이 줄마다 반복되는 촘촘한 표입니다.</Pick>
+<Pick title="C · 진한 채움" label="브랜드 기본" value="필요한 화면에서 고름">지연 · 반려처럼 놓치면 안 되는 상태 하나를 강조할 때입니다.</Pick>
+</Picks>
 </Section>
 <Section title="A · 옅은 바탕" en="Subtle">
 <Card of={S.작업_현황} title="기본" tag="추천" why="옅은 바탕 · 진한 글자 · 점으로 상태 색이 바탕에 묻히지 않습니다." desc="문서 · 도면의 결재 단계입니다." basis="Atlassian Lozenge subtle" />

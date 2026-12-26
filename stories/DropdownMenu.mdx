@@ -1,5 +1,5 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './DropdownMenu.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,10 @@ import * as S from './DropdownMenu.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Overlay" title="Dropdown Menu" lead="버튼을 누르면 열리는 동작 목록입니다. 「작업 ▾」 · 표 열 메뉴처럼 항목을 누르면 동작합니다. 값을 하나 고르는 칸은 Select(Form › Input)입니다." />
 <Section title="고르는 기준" en="Which to use" desc="메뉴에 든 동작 수에 따라 고릅니다.">
-<Card title="A · 동작 목록, B · 찾기와 묶음" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 동작 목록</th><th>B · 찾기와 묶음</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>동작이 몇 개뿐인 메뉴입니다.</td><td>동작이 많아 묶음 둘 이상으로 나뉘는 메뉴입니다.</td></tr>
-<tr><td><b>브랜드 기본</b></td><td>Default · OOTB</td><td>묶음이 둘 이상인 메뉴</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 동작 목록" label="브랜드 기본" value="Default · OOTB">동작이 몇 개뿐인 메뉴입니다.</Pick>
+<Pick title="B · 찾기와 묶음" label="브랜드 기본" value="묶음이 둘 이상인 메뉴">동작이 많아 묶음 둘 이상으로 나뉘는 메뉴입니다.</Pick>
+</Picks>
 </Section>
 <Section title="A · 동작 목록" en="Action list">
 <Card of={S.예시} title="기본" tag="추천" why="아이콘 · 이름 · 구분선만 두어 짧은 메뉴가 가장 빨리 읽힙니다." desc="상세 화면 「작업」 버튼처럼 동작 여러 개를 버튼 하나에 모읍니다. 자주 쓰는 동작 하나는 버튼으로 꺼내 둡니다." />

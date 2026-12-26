@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './Pagination.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,11 @@ import * as S from './Pagination.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Navigation" title="Pagination" lead="긴 목록을 페이지로 나누어 이동하는 요소입니다. 목록 아래 가운데에 둡니다." />
 <Section title="고르는 기준" en="Which to use" desc="목록을 넘기는 방식에 따라 고릅니다.">
-<Card title="A · 번호, B · 더 보기, C · 쪽 수 줄" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 번호</th><th>B · 더 보기</th><th>C · 쪽 수 줄</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>검색 결과 표 아래입니다.</td><td>손가락으로 내려 보는 모바일 목록입니다.</td><td>줄이 많은 촘촘한 표입니다.</td></tr>
-<tr><td><b>브랜드 기본</b></td><td>Default</td><td>필요한 화면에서 고름</td><td>OOTB</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 번호" label="브랜드 기본" value="Default">검색 결과 표 아래입니다.</Pick>
+<Pick title="B · 더 보기" label="브랜드 기본" value="필요한 화면에서 고름">손가락으로 내려 보는 모바일 목록입니다.</Pick>
+<Pick title="C · 쪽 수 줄" label="브랜드 기본" value="OOTB">줄이 많은 촘촘한 표입니다.</Pick>
+</Picks>
 </Section>
 <Section title="A · 번호" en="Numbers">
 <Card of={S.기본} title="기본" tag="추천" why="지금 쪽이 몇 번째인지 보이고, 기존 PLM 검색 화면과 자리 · 모양이 같습니다." desc="쪽이 7개 이하면 번호를 줄이지 않습니다." />

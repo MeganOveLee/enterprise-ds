@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './Toast.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,11 @@ import * as S from './Toast.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Feedback" title="Toast" lead="사용자 동작의 결과를 화면 오른쪽 아래에 잠시 표시하고 사라지는 알림입니다." />
 <Section title="고르는 기준" en="Which to use" desc="화면에서 비어 있는 자리에 따라 고릅니다.">
-<Card title="A · 오른쪽 아래, B · 아래 가운데, C · 위 가운데" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 오른쪽 아래</th><th>B · 아래 가운데</th><th>C · 위 가운데</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>업무 화면입니다.</td><td>모바일 화면입니다.</td><td>화면 아래에 고정 버튼 줄이 있을 때입니다.</td></tr>
-<tr><td><b>브랜드 기본</b></td><td>Default · OOTB</td><td>필요한 화면에서 고름</td><td>필요한 화면에서 고름</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 오른쪽 아래" label="브랜드 기본" value="Default · OOTB">업무 화면입니다.</Pick>
+<Pick title="B · 아래 가운데" label="브랜드 기본" value="필요한 화면에서 고름">모바일 화면입니다.</Pick>
+<Pick title="C · 위 가운데" label="브랜드 기본" value="필요한 화면에서 고름">화면 아래에 고정 버튼 줄이 있을 때입니다.</Pick>
+</Picks>
 </Section>
 <Section title="A · 오른쪽 아래" en="Bottom end" desc="회색 영역은 화면입니다. 제품에서는 브라우저 창 오른쪽 아래에 뜹니다.">
 <Card of={S.저장_완료} title="기본" tag="추천" why="작업 중인 표 · 폼을 가리지 않는 자리입니다." desc="저장 · 등록 결과를 짧은 문구로 알립니다." />

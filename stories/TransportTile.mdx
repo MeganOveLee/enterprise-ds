@@ -1,5 +1,5 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
 import * as S from './TransportTile.stories.js';
 
 <Meta of={S} />
@@ -8,15 +8,12 @@ import * as S from './TransportTile.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Blocks · 모바일 앱" title="Transport Tile" lead="홈에서 이동 수단 · 서비스로 들어가는 큰 누름 칸입니다. 이름은 서비스 이름이 아니라 하는 일로 씁니다." />
 <Section title="고르는 기준" en="Which to use" desc="서비스 수와 견줄 것이 있는지에 따라 고릅니다.">
-<Card title="A · 큰 타일 하나, B · 격자, C · 줄 타일" code={false}>
-<table className="ds-table ds-props ds-props--wrap">
-<thead><tr><th>항목</th><th>A · 큰 타일 하나</th><th>B · 격자</th><th>C · 줄 타일</th></tr></thead>
-<tbody>
-<tr><td><b>언제 쓰나</b></td><td>쉬운 화면에서 주 행동 하나로 들어갈 때입니다.</td><td>서비스가 여럿이라 홈에서 나란히 보일 때입니다.</td><td>수단마다 걸리는 시간 · 요금을 견주어 고를 때입니다.</td></tr>
-<tr><td><b>브랜드</b></td><td colSpan={3}>Mobility는 쉬운 화면에 A, 일반 화면에 B를 씁니다. Default · OOTB 화면은 이 파일을 링크하지 않습니다.</td></tr>
-</tbody>
-</table>
-</Card>
+<Picks>
+<Pick title="A · 큰 타일 하나">쉬운 화면에서 주 행동 하나로 들어갈 때입니다.</Pick>
+<Pick title="B · 격자">서비스가 여럿이라 홈에서 나란히 보일 때입니다.</Pick>
+<Pick title="C · 줄 타일">수단마다 걸리는 시간 · 요금을 견주어 고를 때입니다.</Pick>
+</Picks>
+<p className="ds-sec__desc ds-after">브랜드: Mobility는 쉬운 화면에 A, 일반 화면에 B를 씁니다. Default · OOTB 화면은 이 파일을 링크하지 않습니다.</p>
 </Section>
 <Section title="A · 큰 타일 하나" en="Single">
 <Card of={S.큰_타일_하나} title="기본" tag="추천" why="고를 것 없이 주 행동 하나로 들어갑니다." desc="주 버튼과 같은 색이라 화면에 하나만 둡니다." basis="Uber 쉬운 모드" />
