@@ -47,11 +47,11 @@ const uploader = (id, open, files, { one = false, err = '' } = {}) =>
     '<button type="button" class="remove-btn" aria-label="' + n + ' 빼기">' + svg(I.close, 14) + '</button></li>').join('') + '</ul>' : '') +
   (err ? '<span class="field-error-msg" id="' + id + '-err">' + err + '</span>' : '') + '</div>';
 
-// ── 관련 객체: 섹션 헤더 오른쪽 [추가] · [삭제] + 표. 비어 있으면 헤더 행 + 표 안 빈 상태(.empty) ──
-const related = (what, head, rows) => (id, open) => '<div class="table_list" id="' + id + '"' + (open ? '' : ' hidden') + '><div class="list"><table class="grid-table" aria-label="관련 ' + what + '">' +
+// ── 관련 객체: 섹션 헤더 오른쪽 [추가] · [삭제] + 표(창 안이라 옅은 머리, 체크 열 뒤 두 줄 선). 비어 있으면 헤더 행 + 표 안 빈 상태(.empty) ──
+const related = (what, head, rows) => (id, open) => '<div class="table_list" id="' + id + '"' + (open ? '' : ' hidden') + '><div class="list"><table class="grid-table grid-table--light" aria-label="관련 ' + what + '">' +
   '<colgroup><col style="width:44px">' + head.map((h, i) => '<col' + (i === 1 ? '' : ' style="width:' + (i === 0 ? 150 : 90) + 'px"') + '>').join('') + '</colgroup>' +
-  '<thead><tr><th>' + ck('전체 선택') + '</th>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
-  rows.map((r) => '<tr><td>' + ck(r[0] + ' 선택') + '</td><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table>' +
+  '<thead><tr><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+  rows.map((r) => '<tr><td class="is-lead is-lead-end">' + ck(r[0] + ' 선택') + '</td><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table>' +
   (rows.length ? '' : '<div class="empty" role="status">' + emptyArt('empty') + '<p class="empty__title">추가한 관련 ' + what + iga(what) + ' 없습니다</p><p class="empty__desc">[추가]를 눌러 ' + what + '을 선택해 주십시오.</p></div>') +
   '</div></div>';
 const addDel = (what) => btn('추가', 'btn--secondary btn--outlined', { label: '관련 ' + what + ' 추가' }) + btn('삭제', 'btn--destructive btn--outlined', { label: '관련 ' + what + ' 삭제' });
@@ -94,8 +94,8 @@ const list = () => '<div class="main-content"><div class="searchLayout"><div cla
   '<div class="seach_arm"><div class="leftbt">' + svg(I.list) + '<h4>검색 결과 (' + DWG.length + ')</h4></div><div class="rightbt">' +
   btn('등록', 'btn--primary btn--filled ' + MARK) + '<button type="button" class="btn btn--excel">' + svg(I.excel, 14) + 'Excel</button>' + btn('필터 초기화', 'btn--secondary btn--transparent', { icon: I.reset }) + '</div></div>' +
   '<div class="table_list"><div class="list"><table class="grid-table"><colgroup><col style="width:52px"><col style="width:44px"><col style="width:140px"><col><col style="width:64px"><col style="width:96px"><col style="width:84px"><col style="width:104px"></colgroup>' +
-  '<thead><tr><th>No.</th><th>' + ck('전체 선택') + '</th><th>도면 번호</th><th>도면 명</th><th>버전</th><th>작업현황</th><th>등록자</th><th>등록일</th></tr></thead><tbody>' +
-  DWG.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + ck(r[0] + ' 선택') + '</td><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td>' +
+  '<thead><tr><th class="is-lead">No.</th><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th><th>도면 번호</th><th>도면 명</th><th>버전</th><th>작업현황</th><th>등록자</th><th>등록일</th></tr></thead><tbody>' +
+  DWG.map((r, i) => '<tr><td class="is-lead">' + (i + 1) + '</td><td class="is-lead is-lead-end">' + ck(r[0] + ' 선택') + '</td><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td>' +
     '<td><span class="status-chip status-chip--' + r[3] + '">' + r[4] + '</span></td><td>' + r[5] + '</td><td>' + r[6] + '</td></tr>').join('') +
   '</tbody></table></div></div></div></div></div>';
 
