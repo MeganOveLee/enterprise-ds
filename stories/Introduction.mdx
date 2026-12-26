@@ -8,7 +8,7 @@ import githubIcon from '../assets/links/github.svg';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Design System v1.0" title="Enterprise Design System" lead="PLM 웹 · Windchill · LLM 어시스턴트, 세 제품에 한 벌의 컴포넌트를 입히는 멀티 브랜드 디자인 시스템입니다.">
+<PageHead eyebrow="Design System v1.0" title="Enterprise Design System" lead="PLM 웹 · Windchill OOTB · LLM 어시스턴트, 세 제품에 한 벌의 컴포넌트를 입히는 멀티 브랜드 디자인 시스템입니다.">
 <ul className="ds-quick" aria-label="바로 가기">
 <li><a className="ds-quick__a" href="./?path=/docs/foundation-interaction--docs" target="_top"><svg className="ds-quick__ico" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#0064e0"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>인터랙션 보기</a></li>
 <li><a className="ds-quick__a" href="https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4" target="_blank" rel="noreferrer"><svg className="ds-quick__ico" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#59636e"/><path d="M6.5 5.5h7M6.5 9h7M6.5 12.5h4.5" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round"/></svg>결정 기록 ↗</a></li><li><a className="ds-quick__a" href="https://www.figma.com/design/99ff5JQYQPCdY3xRBWHHlO/?node-id=8111-5" target="_blank" rel="noreferrer"><img src={figmaIcon} alt="" width="18" height="18" />Figma ↗</a></li>
@@ -16,7 +16,7 @@ import githubIcon from '../assets/links/github.svg';
 </ul>
 </PageHead>
 <dl className="ds-brief ds-box" aria-label="목표 · 결과 · 내 기여">
-<div className="ds-brief__row"><dt>목표</dt><dd><p className="ds-brief__goal">고객사마다 다른 화면을 한 벌의 컴포넌트로 만들기 위해 디자인 시스템을 만들었습니다. 서버 로직은 바꾸지 않고, 브랜드 파일의 토큰 값을 수정하면 사용한 화면 전체가 함께 바뀝니다.</p></dd></div>
+<div className="ds-brief__row"><dt>목표</dt><dd><p className="ds-brief__goal">고객사마다 다른 화면을 한 벌의 컴포넌트로 만들기 위해 디자인 시스템을 만들었습니다. 서버 로직은 바꾸지 않고, 브랜드 파일의 토큰 값을 수정하면 적용된 화면 전체가 함께 바뀝니다.</p></dd></div>
 <div className="ds-brief__row">
 <dt>결과</dt>
 <dd>
@@ -55,7 +55,7 @@ import githubIcon from '../assets/links/github.svg';
 <thead><tr><th scope="col">PLM 화면 디자인 프로젝트</th><th scope="col">적용 방식</th><th scope="col" className="ds-compare__key">기간</th><th scope="col">다크 모드 적용</th></tr></thead>
 <tbody>
 <tr><th scope="row">첫 개편 (2025)</th><td>Figma 시안을 전달해 화면(JSP)마다 스타일 적용</td><td className="ds-compare__key">6개월</td><td>일부 화면</td></tr>
-<tr className="is-now"><th scope="row">두 번째 개편 (2026)</th><td><b>디자이너가 퍼블리싱하고 저장소에 커밋</b> (개발 로직 수정 없음)</td><td className="ds-compare__key"><b>7주</b></td><td><b>전 화면</b></td></tr>
+<tr className="is-now"><th scope="row">두 번째 개편 (2026)</th><td><b>디자이너가 퍼블리싱하고 저장소에 커밋</b> (개발 로직 수정 없음)</td><td className="ds-compare__key"><b>8주</b></td><td><b>전 화면</b></td></tr>
 </tbody>
 </table>
 </div>
@@ -73,7 +73,7 @@ import githubIcon from '../assets/links/github.svg';
 <div className="ds-layer">
 <p className="ds-layer__label">조합<span>Blocks</span></p>
 <div className="ds-cats ds-cats--wide">
-<div className="ds-cat"><h3>Blocks<span>조합</span></h3><p>여러 컴포넌트를 조합한 화면 단위 블록입니다. 화면에 배치해 사용합니다.</p><ul><li><a href="./?path=/docs/blocks-search-form--docs" target="_top">Search Form</a></li><li><a href="./?path=/docs/blocks-bom-compare--docs" target="_top">BOM Compare</a></li><li><a href="./?path=/docs/blocks-approval-line--docs" target="_top">Approval Line</a></li><li><a href="./?path=/docs/blocks-save-conflict--docs" target="_top">Save Conflict</a></li></ul></div>
+<div className="ds-cat"><h3>Blocks<span>조합</span></h3><p>여러 컴포넌트를 조합한 화면 단위 블록입니다. 화면에 배치해 사용합니다.</p><ul><li><a href="./?path=/docs/blocks-search-form--docs" target="_top">Search Form</a></li><li><a href="./?path=/docs/blocks-bom-compare--docs" target="_top">BOM Compare</a></li><li><a href="./?path=/docs/blocks-approval-line--docs" target="_top">Approval Line</a></li><li><a href="./?path=/docs/blocks-save-conflict--docs" target="_top">Save Conflict</a></li><li><a href="./?path=/docs/blocks-item-picker--docs" target="_top">Item Picker</a></li></ul></div>
 </div>
 </div>
 <p className="ds-layer__arrow">↑ 컴포넌트를 조합해 블록을 구성합니다</p>
@@ -82,7 +82,7 @@ import githubIcon from '../assets/links/github.svg';
 <div className="ds-cats">
 <div className="ds-cat"><h3>Form<span>입력</span></h3><p>값을 입력 · 선택하거나 동작을 실행하는 요소입니다.</p><ul><li><a href="./?path=/docs/form-고르는-법--docs" target="_top">고르는 법</a></li><li><a href="./?path=/docs/form-button--docs" target="_top">Button</a></li><li><a href="./?path=/docs/form-input--docs" target="_top">Input</a></li><li><a href="./?path=/docs/form-selection-controls--docs" target="_top">Selection Controls</a></li><li><a href="./?path=/docs/form-date-picker--docs" target="_top">Date Picker</a></li><li><a href="./?path=/docs/form-multi-select--docs" target="_top">Multi Select</a></li></ul></div>
 <div className="ds-cat"><h3>Navigation<span>이동</span></h3><p>화면 간 이동을 지원하는 요소와, 모든 화면에 공통으로 적용되는 레이아웃입니다.</p><ul><li><a href="./?path=/docs/navigation-app-shell--docs" target="_top">App Shell</a></li><li><a href="./?path=/docs/navigation-link--docs" target="_top">Link</a></li><li><a href="./?path=/docs/navigation-pagination--docs" target="_top">Pagination</a></li><li><a href="./?path=/docs/navigation-tabs--docs" target="_top">Tabs</a></li></ul></div>
-<div className="ds-cat"><h3>Overlay<span>오버레이</span></h3><p>현재 화면 위에 겹치거나 새 창으로 띄우는 요소입니다.</p><ul><li><a href="./?path=/docs/overlay-popup-window--docs" target="_top">Popup Window</a></li><li><a href="./?path=/docs/overlay-modal--docs" target="_top">Modal</a></li></ul></div>
+<div className="ds-cat"><h3>Overlay<span>오버레이</span></h3><p>현재 화면 위에 겹치거나 새 창으로 띄우는 요소입니다.</p><ul><li><a href="./?path=/docs/overlay-popup-window--docs" target="_top">Popup Window</a></li><li><a href="./?path=/docs/overlay-modal--docs" target="_top">Modal</a></li><li><a href="./?path=/docs/overlay-dropdown-menu--docs" target="_top">Dropdown Menu</a></li></ul></div>
 <div className="ds-cat"><h3>Data Display<span>데이터 표시</span></h3><p>목록 · 그룹 형태의 데이터와 데이터의 상태를 표시하는 요소입니다.</p><ul><li><a href="./?path=/docs/data-display-card--docs" target="_top">Card</a></li><li><a href="./?path=/docs/data-display-table--docs" target="_top">Table</a></li><li><a href="./?path=/docs/data-display-status-chip--docs" target="_top">Status Chip</a></li><li><a href="./?path=/docs/data-display-accordion--docs" target="_top">Accordion</a></li></ul></div>
 <div className="ds-cat"><h3>Feedback<span>피드백</span></h3><p>알림 · 툴팁 · 로딩 · 빈 상태 · 진행률로 현재 상태를 사용자에게 전달하는 요소입니다.</p><ul><li><a href="./?path=/docs/feedback-고르는-법--docs" target="_top">고르는 법</a></li><li><a href="./?path=/docs/feedback-alert--docs" target="_top">Alert</a></li><li><a href="./?path=/docs/feedback-toast--docs" target="_top">Toast</a></li><li><a href="./?path=/docs/feedback-tooltip--docs" target="_top">Tooltip</a></li><li><a href="./?path=/docs/feedback-loading--docs" target="_top">Loading</a></li><li><a href="./?path=/docs/feedback-skeleton--docs" target="_top">Skeleton</a></li><li><a href="./?path=/docs/feedback-empty--docs" target="_top">Empty</a></li><li><a href="./?path=/docs/feedback-progress--docs" target="_top">Progress</a></li></ul></div>
 </div>
