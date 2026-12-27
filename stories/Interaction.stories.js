@@ -193,7 +193,7 @@ export const 결재_단계 = {
   },
 };
 
-// Do · Don't: 근거: Toast 「되돌리기」 · Modal 시안 C(되돌릴 수 없는 동작만 확인 창) · 규칙 「뜻은 글자로 전달합니다」
+// Do · Don't: 근거: Toast 「되돌리기」 · Primer Delete(되돌릴 수 있으면 확인하지 않음) · 규칙 「뜻은 글자로 전달합니다」
 const UNDO_ICO = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5 3.5 8.5 7 12"/><path d="M3.5 8.5H12a4.5 4.5 0 0 1 0 9H9"/></svg>';
 const undoToast = '<div class="toast toast--undo" role="status" style="position:static;width:100%;box-shadow:none"><span class="toast__icon">' + UNDO_ICO + '</span><span class="toast__msg">첨부 1건이 삭제되었습니다.</span>' + btn('되돌리기', 'btn--secondary btn--transparent toast__action') + '</div>';
 const confirmBox = '<div class="modal__dialog" role="dialog" aria-label="삭제 확인" style="width:100%;margin:0;box-shadow:none"><div class="modal__header"><h3 class="modal__title">첨부를 삭제하시겠습니까?</h3></div><div class="modal__body"><p>BRK-20417_조립도.dwg</p></div><div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent') + btn('삭제', 'btn--destructive btn--outlined') + '</div></div>';
@@ -202,7 +202,7 @@ export const 사용_지침 = {
   render: () => doDont([
     { title: '되돌릴 수 있는 삭제는 확인 창 대신 되돌리기로 받습니다',
       do: [undoToast, '줄을 바로 지우고 [되돌리기] 토스트를 남깁니다. 실수로 눌러도 되돌릴 수 있어 묻는 단계가 필요 없습니다.'],
-      dont: [confirmBox, '되돌릴 수 있는 삭제마다 확인 창을 띄우면 매번 한 번 더 눌러야 합니다. 확인 창은 되돌릴 수 없는 동작에만 씁니다(Modal 시안 C).'] },
+      dont: [confirmBox, '되돌릴 수 있는 삭제까지 확인 창을 띄우면, 읽지 않고 누르게 됩니다.'] },
     { title: '바뀐 결과는 글자로도 알립니다',
       do: [row('<span class="status-chip status-chip--success">승인</span><span style="font-size:var(--body-sm);color:var(--color-text-muted)">칩이 한 번 튀고 글자가 바뀝니다</span>'), '움직임은 시선만 모읍니다. 바뀐 상태는 칩 글자가 알리고, 화면 읽기 프로그램에도 같은 글자가 읽힙니다.'],
       dont: [row('<span class="status-chip status-chip--success" aria-hidden="true">&nbsp;</span><span style="font-size:var(--body-sm);color:var(--color-text-muted)">색만 바뀝니다</span>'), '색과 움직임만으로 알리면 색을 구분하기 어렵거나 동작 줄이기를 켠 사용자는 바뀐 것을 알 수 없습니다.'] },

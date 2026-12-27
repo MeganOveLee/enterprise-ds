@@ -51,10 +51,10 @@ export const 사용_지침 = {
     { title: '같은 상태는 모든 화면에서 같은 색으로 표시합니다',
       do: [twoPlaces([chip('success', '승인'), chip('danger', '반려'), chip('warning', '검토 중')]), '같은 상태 이름은 어느 화면에서나 같은 상태 색(승인 = success)을 씁니다.'],
       dont: [twoPlaces([chip('info', '승인'), chip('warning', '반려'), chip('neutral', '검토 중')]), '화면마다 같은 상태를 다른 색으로 표시하지 않습니다.'] },
-    // 근거:  ② · Playground 「글자: 짧은 상태 이름」
-    { title: '상태 이름은 2~4자로 짧게 짓습니다',
-      do: [row([chip('warning', '검토 중'), chip('success', '승인')]), '상태 이름은 2~4자로 짓습니다(예: 「검토 중」 「승인」).'],
-      dont: [row([chip('warning', '검토 의견 반영 후 재상신 대기'), chip('success', '승인')]), '「검토 의견 반영 후 재상신 대기」처럼 문장형 글자를 칩에 넣지 않습니다.'] },
+    // 근거: Polaris Badge(한 단어, 복잡한 상태만 두 단어)
+    { title: '상태 이름은 한두 단어로 짓습니다',
+      do: [row([chip('warning', '검토 중'), chip('success', '승인')]), '「승인」 「검토 중」처럼 한 단어나 두 단어로 짓습니다.'],
+      dont: [row([chip('warning', '검토 의견 반영 후 재상신 대기'), chip('success', '승인')]), '「검토 의견 반영 후 재상신 대기」처럼 문장으로 풀어 쓰지 않습니다.'] },
   ]),
 };
 const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });

@@ -37,8 +37,8 @@ export const 줄임표 = { parameters: { docs: { source: { code: pager(24, 12) }
 // 놓는 자리: 검색 화면과 같은 구조(.searchLayout .table_list › .list + .ui-pagination). 간격은 CSS 그대로(목록과 8 · 아래 16)
 // 바깥 회색 틀 = 화면 영역(문서 미리보기 전용), 틀의 아래 선 = 화면 바닥
 const LIST_BOX = '<div class="list" style="min-height:96px;display:flex;align-items:center;justify-content:center;color:var(--color-text-muted);font-size:var(--body-sm)">목록(그리드)</div>';
-const screen = (nav, h = '') => '<div style="width:100%;' + h + 'display:flex;flex-direction:column;justify-content:flex-end;padding:16px 16px 0;box-sizing:border-box;background:var(--color-bg-subtle);border:1px solid var(--color-border-base);border-radius:var(--radius-panel)">' +
-  '<div class="searchLayout" style="flex:none"><div class="table_list">' + LIST_BOX + nav + '</div></div></div>';
+const screen = (nav, h = '', above = false) => '<div style="width:100%;' + h + 'display:flex;flex-direction:column;justify-content:flex-end;padding:16px 16px 0;box-sizing:border-box;background:var(--color-bg-subtle);border:1px solid var(--color-border-base);border-radius:var(--radius-panel)">' +
+  '<div class="searchLayout" style="flex:none"><div class="table_list">' + (above ? nav + LIST_BOX : LIST_BOX + nav) + '</div>' + (above ? '<div style="height:16px"></div>' : '') + '</div></div>';
 export const 목록_아래 = {
   parameters: { docs: { source: { code: '<div class="searchLayout">\n  <div class="table_list">\n    <div class="list">…</div>\n    ' + pager(7, 1) + '\n  </div>\n</div>' } } },
   render: () => '<div style="max-width:560px">' + screen(pager(7, 1)) + '</div>',
@@ -79,10 +79,10 @@ export const Playground = {
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
-    // 근거:  ① (Carbon Pagination) · 위 「놓는 자리」: 검색 화면 CSS(.searchLayout .table_list > .ui-pagination) 아래 16
-    { title: '목록 아래 가운데에 두고 아래 여백을 띄웁니다',
+    // 근거: Carbon Pagination(표 위에 두지 않음) · 위 「놓는 자리」: 검색 화면 CSS(.searchLayout .table_list > .ui-pagination) 아래 16
+    { title: '페이지 번호는 목록 아래에 둡니다',
       do: [screen(pager(5, 1, '페이지 이동: 지침 예시 1'), 'height:200px;'), '목록 바로 아래 가운데에 두고 화면 아래와 16을 띄웁니다.'],
-      dont: [screen(pager(5, 1, '페이지 이동: 지침 예시 2').replace('class="ui-pagination"', 'class="ui-pagination" style="margin-bottom:0"'), 'height:200px;'), '페이지 번호를 화면 바닥에 붙여 두지 않습니다.'] },
+      dont: [screen(pager(5, 1, '페이지 이동: 지침 예시 2').replace('class="ui-pagination"', 'class="ui-pagination" style="margin:0 0 8px"'), 'height:200px;', true), '페이지 번호를 목록 위에 두지 않습니다.'] },
   ]),
 };
 
