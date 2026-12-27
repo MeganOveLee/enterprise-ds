@@ -80,7 +80,7 @@ export const 본문_링크_상태 = {
 };
 
 // ── Do · Don't: 미리보기만, 코드는 위 예시 카드에 ──
-// name = 문서명 칸. 문서명에도 상세 창 링크를 건 잘못된 예에 idLink를 넘긴다
+// name = 문서명 칸. idLink를 넘기면 문서 번호 · 문서명이 같은 상세 창을 여는 잘못된 예가 된다
 const ddTable = (name = (t) => t) => '<div class="table_list" style="width:100%"><div class="list"><table class="grid-table"><colgroup><col style="width:132px"><col><col style="width:64px"></colgroup>' +
   '<thead><tr><th>문서 번호</th><th>문서 명</th><th>버전</th></tr></thead><tbody>' +
   '<tr><td>' + idLink('DOC-2610-0013') + '</td><td class="is-left">' + name('브레이크 캘리퍼 조립 사양서') + '</td><td>' + ver('B.2', 'DOC-2610-0013') + '</td></tr>' +
@@ -91,8 +91,8 @@ export const 사용_지침 = {
   render: () => doDont([
     // 근거: W3C WCAG 3 초안(같은 곳으로 가는 이웃 링크는 하나로) · Yale Usability(같은 곳으로 가는 링크를 나란히 두지 않음)
     { title: '같은 창을 여는 링크는 행마다 하나만 둡니다',
-      do: [ddTable(), '문서 번호는 상세 창을, 버전은 버전 이력을 엽니다. 링크마다 여는 창이 다릅니다.'],
-      dont: [ddTable((t) => idLink(t)), '문서 번호와 문서명에 같은 창을 여는 링크를 두 번 걸지 않습니다.'] },
+      do: [ddTable(), '문서 번호든 문서명이든, 같은 창이 열리면 한 곳에만 링크를 겁니다.'],
+      dont: [ddTable((t) => idLink(t)), '같은 창이 열리는 링크를 한 행에 여러 개 두지 않습니다.'] },
     // 근거: Link.mdx 구성 「본문 링크: 끝의 「↗」는 다른 창으로 열린다는 표시, 창이 열리지 않는 링크는 .no-arrow」
     { title: '↗는 다른 창으로 열 때만 붙입니다',
       do: [ddStack(tlink('PJT-2026-014 브레이크 캘리퍼 경량화 개발') + tlink('(양식) 사양서 양식.docx', 'no-arrow')), '창이 열리지 않는 링크(예: 내려받기)는 .no-arrow로 화살표를 뺍니다.'],

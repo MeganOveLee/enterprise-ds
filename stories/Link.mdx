@@ -29,8 +29,8 @@ import * as S from './Link.stories.js';
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
-<tr><td><b>식별자 링크</b></td><td><code>.grid-custom-rows-link</code></td><td>행의 상세 창을 여는 링크(문서 번호 · 품번)입니다. 브랜드 글자에 밑줄이고, Hovered는 한 단계 진한 글자 + 굵은 밑줄입니다.</td></tr>
-<tr><td><b>일반 링크</b></td><td><code>.grid-link</code></td><td>식별자와 다른 창을 여는 링크(버전 이력 등)입니다. 이름처럼 식별자와 같은 상세 창을 여는 글자에는 링크를 걸지 않습니다. 모양은 식별자 링크와 같습니다.</td></tr>
+<tr><td><b>식별자 링크</b></td><td><code>.grid-custom-rows-link</code></td><td>행의 상세 창을 여는 링크(예: 문서 번호 · 품번)입니다. 브랜드 글자에 밑줄이고, Hovered는 한 단계 진한 글자 + 굵은 밑줄입니다.</td></tr>
+<tr><td><b>일반 링크</b></td><td><code>.grid-link</code></td><td>식별자와 다른 창을 여는 링크(버전 이력 등)입니다. 같은 창이 열리는 링크는 한 행에 하나만 둡니다. 모양은 식별자 링크와 같습니다.</td></tr>
 <tr><td><b>키보드 포커스</b></td><td><code>:focus-visible</code></td><td>두 링크는 포커스 테두리(<code>--color-border-focus</code> 2px)를 표시합니다. 평소에도 밑줄이 있어 테두리가 없으면 키보드 위치가 보이지 않습니다.</td></tr>
 <tr><td><b>선택 행 위</b></td><td><code>tr.is-selected</code> · <code>tr[aria-selected="true"]</code></td><td>선택한 행의 브랜드 바탕 위에서는 링크 글자가 한 단계 진해집니다(대비 유지). 추가 클래스는 없습니다.</td></tr>
 <tr><td><b>본문 링크</b></td><td><code>.text-link</code> · <code>.no-arrow</code></td><td>표 밖 상세 정보 · 폼 안에서 다른 문서를 여는 글자입니다. 굵은 브랜드 글자이고 평소 밑줄이 없으며, 마우스 · 키보드가 오면 밑줄이 생깁니다. 끝의 「↗」는 다른 창으로 열린다는 표시이고, 창이 열리지 않는 링크(예: 양식 내려받기)는 <code>.no-arrow</code>로 화살표를 뺍니다. 화살표는 장식이라 스크린 리더는 읽지 않습니다.</td></tr>
