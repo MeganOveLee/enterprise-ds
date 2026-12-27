@@ -1,5 +1,5 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, PLM } from './_blocks.js';
 import * as S from './Skeleton.stories.js';
 
 <Meta of={S} />
@@ -9,23 +9,23 @@ import * as S from './Skeleton.stories.js';
 <PageHead eyebrow="Feedback" title="Skeleton" lead="데이터를 불러오는 동안 내용이 들어올 자리를 회색 조각으로 미리 보이는 표시입니다." />
 <Section title="예시">
 <Card of={S.조각} title="조각" desc="제목 · 글자 · 영역 조각을 조합합니다. 옅은 빛이 한 방향으로 지나갑니다." basis="DS-ADR-041" />
-<Card of={S.그리드_행} title="표" desc="표를 불러올 때 사용합니다. 열 너비를 실제 표에 맞춥니다." />
-<Card of={S.상세_폼} title="폼" desc="등록 창을 불러올 때 사용합니다." />
-<Card of={S.카드} title="카드" desc="대시보드 카드를 불러올 때 사용합니다." />
+<Card of={S.그리드_행} brands={PLM} title="표" desc="표를 불러올 때 사용합니다. 열 너비를 실제 표에 맞춥니다." />
+<Card of={S.상세_폼} brands={PLM} title="폼" desc="등록 창을 불러올 때 사용합니다." />
+<Card of={S.카드} brands={PLM} title="카드" desc="대시보드 카드를 불러올 때 사용합니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
 <tr><td><b>조각</b></td><td><code>.skeleton-line</code> · <code>.skeleton-title</code> · <code>.skeleton-block</code><span className="ds-muted">글자 줄 · 제목 · 영역</span></td><td>글자 · 제목 · 영역 조각을 조합해 실제 내용과 비슷한 모양을 만듭니다.</td></tr>
-<tr><td><b>배치</b></td><td><code>.skeleton-grid-row</code> · <code>.skeleton-form</code> › <code>.skeleton-field</code> · <code>.skeleton-card</code></td><td>표의 행, 폼, 카드 모양입니다. 실제 화면과 크기가 같아서 내용이 들어와도 자리가 움직이지 않습니다.</td></tr>
+<tr className="ds-not-llm"><td><b>배치</b></td><td><code>.skeleton-grid-row</code> · <code>.skeleton-form</code> › <code>.skeleton-field</code> · <code>.skeleton-card</code></td><td>표의 행, 폼, 카드 모양입니다. 실제 화면과 크기가 같아서 내용이 들어와도 자리가 움직이지 않습니다.</td></tr>
 <tr><td><b>접근성</b></td><td><code>aria-busy="true"</code> · <code>.sr-only</code> · <code>aria-hidden</code></td><td>감싸는 요소에 <code>aria-busy="true"</code>와 숨김 글자 「불러오는 중」을 둡니다. 조각은 <code>aria-hidden="true"</code>로 읽지 않게 합니다.</td></tr>
 <tr><td><b>움직임</b></td><td><code>--duration-shimmer</code> · <code>--ease-loop</code></td><td>빛이 왼쪽에서 오른쪽으로 지나간 뒤 잠깐 쉽니다. 규칙은 <a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Foundation › Motion</a>에 있습니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--radius-skeleton</code></td><td><p className="ds-vals__note">조각의 모서리입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>2px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>2px</dd></dl></td></tr>
 </tbody>
 </table>
 </Section>
-<Section title="Do · Don't">
+<Section title="Do · Don't" brands={PLM}>
 <Card of={S.사용_지침} code={false} />
 </Section>
 </div>

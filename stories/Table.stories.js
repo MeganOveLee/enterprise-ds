@@ -104,19 +104,15 @@ export const 편집 = {
 
 // ── 셀 안 아이콘 버튼: Figma Cell Type=Actions 짝. 행마다 같은 동작을 아이콘 버튼으로(.button_group 간격 8), 이름은 「식별자 + 동작」 ──
 const ico = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-const ACT = [['미리보기', '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],
-  ['내려받기', '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'],
-  ['버전 이력', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
+const ACT = [['내려받기', '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>']];
 const actions = (id) => '<div class="button_group">' + ACT.map(([t, d]) => '<button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="' + id + ' ' + t + '">' + ico(d) + '</button>').join('') + '</div>';
-const ACOLS = '<colgroup><col style="width:52px"><col style="width:132px"><col><col style="width:84px"><col style="width:144px"></colgroup>';   // 동작 열 = 버튼 3 + 간격 8 × 2 + 셀 여백 12 × 2 (OOTB 버튼 32도 들어가게)
-const AHEAD = '<thead><tr><th>No.</th><th>문서 번호</th><th>문서 명</th><th>버전</th><th>동작</th></tr></thead>';
+const ACOLS = '<colgroup><col style="width:52px"><col style="width:132px"><col><col style="width:84px"><col style="width:96px"></colgroup>';
+const AHEAD = '<thead><tr><th>No.</th><th>문서 번호</th><th>문서 명</th><th>버전</th><th>내려받기</th></tr></thead>';
 const arow = (r, i) => '<tr><td>' + (i + 1) + '</td><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td><td>' + actions(r[0]) + '</td></tr>';
 const ASRC = [
   '<td>',
   '  <div class="button_group">',
-  '    <button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="DOC-2610-0013 미리보기"><svg …/></button>',
   '    <button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="DOC-2610-0013 내려받기"><svg …/></button>',
-  '    <button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="DOC-2610-0013 버전 이력"><svg …/></button>',
   '  </div>',
   '</td>',
 ].join('\n');
@@ -133,7 +129,7 @@ export const 전체_상태 = {
     const box = (rows) => '<div class="table_list" style="min-width:640px">' + table(rows, false) + '</div>';   // 바깥 컨테이너 = 테두리
     return matrix(['모습'], [
       ['Default', [box(row(ROWS[0], 0))]],
-      ['Zebra (짝수 행)', [box(row(ROWS[0], 0) + row(ROWS[1], 1))]],
+      ['짝수 행', [box(row(ROWS[0], 0) + row(ROWS[1], 1))]],
       ['Hovered', [box(row(ROWS[0], 0, { ps: 'ps-hover' }))]],
       ['Selected <code>.is-selected</code>', [box(row(ROWS[1], 1, { sel: true }))]],
       ['Selected · Hovered', [box(row(ROWS[1], 1, { sel: true, ps: 'ps-hover' }))]],
@@ -161,55 +157,44 @@ const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { langu
 
 // ── 시안: A 얼룩 줄(추천, 위 「기본」) · B 줄 선 · C 넓게 ──
 const optTable = (cls) => '<div class="table_list"><div class="list">' + table(ROWS.map((r, i) => row(r, i)).join('')).replace('class="grid-table"', 'class="grid-table ' + cls + '"') + '</div></div>';
-// D 글 안 표(.grid-table--message): 대화 · 문서 본문 사이에 놓이는 읽는 표. 얼룩 없음 · 모두 왼쪽 · 긴 글 줄 바꿈. 두 번째 줄은 내용이 길어 줄이 바뀐 모습
-const MSG_ROWS = [
-  ['ECR-2611-0042', '하우징 재질 변경', '검토 의견 두 건이 남아 있습니다.', '이서연'],
-  ['ECR-2611-0038', '커넥터 핀 배열 변경', '시험 성적서의 체결 토크 값이 기준보다 낮아 재시험을 요청했습니다. 재시험 결과를 첨부한 뒤 다시 상신해야 승인 단계로 넘어갑니다.', '박지훈'],
-  ['ECR-2611-0031', '방열판 핀 간격 조정', '승인이 끝나 설계 변경 통지로 넘어갔습니다.', '정우진'],
-];
-const msgTable = '<div class="table_list"><div class="list"><table class="grid-table grid-table--message">' +
-  '<colgroup><col style="width:132px"><col style="width:168px"><col><col style="width:84px"></colgroup>' +
-  '<thead><tr><th>요청 번호</th><th>제목</th><th>진행 상황</th><th>담당자</th></tr></thead><tbody>' +
-  MSG_ROWS.map((r) => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('') + '</tbody></table></div></div>';
-export const LLM_답변_표 = { parameters: optSrc(msgTable), render: () => '<div class="sb-field--table">' + msgTable + '</div>' };
-
 // ── 머리와 정렬: 1 짙은 머리 · 가운데 정렬(기존 시스템 그리드와 같은 모양) · 2 옅은 머리 · 글 왼쪽 정렬(추천). 두 번째 행 선택 ──
 
 // 머리 칸: 정렬되는 머리(.is-sortable + aria-sort) · 정렬 화살표(.grid-sort) · 열 메뉴 버튼(.grid-col-menu). 마우스를 올리면 머리 바탕이 한 단계 진해짐
 const ARROW_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>';
 const CHEVRON_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-const sortTh = (t, sort) => '<th class="is-sortable" tabindex="0"' + (sort ? ' aria-sort="' + sort + '"' : '') + '>' + t + '<span class="grid-sort" aria-hidden="true">' + ARROW_DOWN + '</span></th>';
-const menuTh = (t) => '<th>' + t + '<button type="button" class="grid-col-menu" aria-label="' + t + ' 열 메뉴" aria-haspopup="menu">' + CHEVRON_DOWN + '</button></th>';
+const SORT_IDLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>';
+const MORE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';
+const gth = (t, sort, cls = '') => '<th class="' + cls + 'is-sortable" tabindex="0" title="' + t + '"' + (sort ? ' aria-sort="' + sort + '"' : '') + '><span class="grid-th"><span class="grid-th__label">' + t + '</span><span class="grid-th__icons">' +
+  '<span class="grid-sort" aria-hidden="true">' + (sort ? ARROW_DOWN : SORT_IDLE) + '</span><button type="button" class="grid-col-menu" aria-label="' + t + ' 열 메뉴" aria-haspopup="menu">' + MORE + '</button></span></span></th>';
 const SORT_COLS = '<colgroup><col style="width:150px"><col><col style="width:150px"><col style="width:110px"></colgroup>';
 const sortRows = (dir) => ROWS.slice(0, 4).sort((a, b) => (a[5] < b[5] ? -1 : 1) * (dir === 'ascending' ? 1 : -1))
   .map((r) => '<tr><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[5] + '</td><td>' + chip(r[3]) + '</td></tr>').join('');
 const sortTable = (dir) => '<div class="table_list"><div class="list"><table class="grid-table">' + SORT_COLS +
-  '<thead><tr>' + menuTh('문서 번호') + menuTh('문서 명') + sortTh('최종 수정 날짜', dir) + sortTh('작업현황', '') + '</tr></thead><tbody>' + sortRows(dir) + '</tbody></table></div></div>';
+  '<thead><tr>' + gth('문서 번호') + gth('문서 명') + gth('최종 수정 날짜', dir) + gth('작업현황') + '</tr></thead><tbody>' + sortRows(dir) + '</tbody></table></div></div>';
 export const 머리_정렬과_열_메뉴 = {
   parameters: optSrc(sortTable('descending')),
   render: () => {
     const el = document.createElement('div'); el.className = 'sb-field--table';
     let dir = 'descending';
     const draw = () => { el.innerHTML = sortTable(dir); };
-    const flip = (th) => { if (th && th.textContent.indexOf('최종 수정 날짜') === 0) { dir = dir === 'descending' ? 'ascending' : 'descending'; draw(); el.querySelector('th[aria-sort]').focus(); } };
-    el.addEventListener('click', (e) => flip(e.target.closest('th.is-sortable')));
-    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const th = e.target.closest('th.is-sortable'); if (th) { e.preventDefault(); flip(th); } } });
+    const flip = (th) => { if (th && th.title === '최종 수정 날짜') { dir = dir === 'descending' ? 'ascending' : 'descending'; draw(); el.querySelector('th[aria-sort]').focus(); } };
+    el.addEventListener('click', (e) => { if (!e.target.closest('.grid-col-menu')) flip(e.target.closest('th.is-sortable')); });
+    el.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.grid-col-menu')) { const th = e.target.closest('th.is-sortable'); if (th) { e.preventDefault(); flip(th); } } });
     draw();
     return el;
   },
 };
 // 강조 열: 꼭 봐야 하는 열 하나(최종 수정 날짜)의 머리 · 칸에 .is-highlight. 얼룩 줄 · 마우스 올린 줄에서도 칸은 강조 색 그대로(PLM 웹 · Windchill OOTB 모두 노랑, DS-ADR-096)
-const hlTh = (t) => '<th class="is-highlight is-sortable" tabindex="0" aria-sort="descending">' + t + '<span class="grid-sort" aria-hidden="true">' + ARROW_DOWN + '</span><button type="button" class="grid-col-menu" aria-label="' + t + ' 열 메뉴" aria-haspopup="menu">' + CHEVRON_DOWN + '</button></th>';
 const HL_COLS = '<colgroup><col style="width:150px"><col><col style="width:84px"><col style="width:170px"><col style="width:110px"></colgroup>';
 const hlTable = () => '<div class="table_list"><div class="list"><table class="grid-table">' + HL_COLS +
-  '<thead><tr>' + menuTh('문서 번호') + menuTh('문서 명') + menuTh('버전') + hlTh('최종 수정 날짜') + menuTh('작업현황') + '</tr></thead><tbody>' +
-  ROWS.map((r) => '<tr><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td><td class="is-highlight">' + r[5] + '</td><td>' + chip(r[3]) + '</td></tr>').join('') +
+  '<thead><tr>' + gth('문서 번호') + gth('문서 명') + gth('버전') + gth('최종 수정 날짜', 'descending', 'is-highlight ') + gth('작업현황') + '</tr></thead><tbody>' +
+  ROWS.map((r, i) => '<tr' + (i === 2 ? ' class="is-selected" aria-selected="true"' : '') + '><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td><td class="is-highlight">' + r[5] + '</td><td>' + chip(r[3]) + '</td></tr>').join('') +
   '</tbody></table></div></div>';
 export const 강조_열 = { parameters: optSrc(hlTable()), render: () => '<div class="sb-field--table">' + hlTable() + '</div>' };
 // 2 = 표 패널(.table-panel) 안에 옅은 머리 표 + 줄 상태 선(.status-row--*). 줄을 고르면 패널 머리가 선택 상태(.is-selected)로 바뀜
 const srow = (r, i, sel) => row(r, i, { sel }).replace(/<tr( class="([^"]*)")?/, (m, c, cls) => '<tr class="' + [cls, 'status-row--' + STATUS[r[3]][0]].filter(Boolean).join(' ') + '"');
 const subtle = (picked) => { const n = picked.length; return '<section class="table-panel">' +
-  '<header class="table-panel__head' + (n ? ' is-selected' : '') + '"><h3 class="table-panel__title" aria-live="polite">' + (n ? n + '개 선택됨' : '검색 결과 ' + ROWS.length) + '</h3>' +
+  '<header class="table-panel__head' + (n ? ' is-selected' : '') + '"><h3 class="table-panel__title" aria-live="polite">' + (n ? n + '개 선택됨' : '검색 결과 (' + ROWS.length + ')') + '</h3>' +
   '<button type="button" class="btn btn--secondary btn--transparent" data-clear' + (n ? '' : ' hidden') + '>선택 취소</button>' +
   '<div class="table-panel__actions"><button type="button" class="btn btn--primary btn--outlined" data-bulk' + (n ? '' : ' hidden') + '>선택 일괄 결재</button><button type="button" class="btn btn--excel">' + XLS + 'Excel</button></div></header>' +
   table(ROWS.map((r, i) => row(r, i, { sel: picked.includes(i) })).join('')).replace('class="grid-table"', 'class="grid-table"') + '</section>'; };
@@ -220,7 +205,7 @@ const wireSelection = (el) => {
     const n = boxes.filter((b) => b.checked).length;
     boxes.forEach((b) => { const tr = b.closest('tr'); tr.classList.toggle('is-selected', b.checked); tr.setAttribute('aria-selected', String(b.checked)); });
     all.checked = n === boxes.length; all.indeterminate = n > 0 && n < boxes.length;
-    head.classList.toggle('is-selected', n > 0); title.textContent = n ? n + '개 선택됨' : '검색 결과 ' + boxes.length;
+    head.classList.toggle('is-selected', n > 0); title.textContent = n ? n + '개 선택됨' : '검색 결과 (' + boxes.length + ')';
     head.querySelectorAll('[data-clear], [data-bulk]').forEach((b) => { b.hidden = !n; });
   };
   el.addEventListener('change', (e) => { if (e.target === all) boxes.forEach((b) => { b.checked = all.checked; }); sync(); });
@@ -245,9 +230,9 @@ const actionBar = (n) => '<div class="action-bar" role="toolbar" aria-label="선
   abBtn('sign', '선택 일괄 결재') + abBtn('user', '담당자 변경') + abBtn('del', '삭제') +
   '<span class="action-bar__divider"></span><button type="button" class="btn btn--secondary btn--transparent btn--icon btn--on-inverse" aria-label="선택 취소" data-clear>' + AB.x + '</button></div>';
 const barPanel = (picked) => '<section class="table-panel">' +
-  '<header class="table-panel__head"><h3 class="table-panel__title">검색 결과 ' + ROWS.length + '</h3><div class="table-panel__actions"><button type="button" class="btn btn--excel">' + XLS + 'Excel</button></div></header>' +
+  '<header class="table-panel__head"><h3 class="table-panel__title">검색 결과</h3><div class="table-panel__actions"><button type="button" class="btn btn--excel">' + XLS + 'Excel</button></div></header>' +
   table(ROWS.map((r, i) => row(r, i, { sel: picked.includes(i) })).join('')).replace('class="grid-table"', 'class="grid-table"') +
-  '<footer class="table-panel__footer">검색 결과 ' + ROWS.length + '건</footer>' + actionBar(picked.length) + '</section>';
+  '<footer class="table-panel__footer">전체 ' + ROWS.length + '건</footer>' + actionBar(picked.length) + '</section>';
 const wireBar = (el) => {
   const bar = el.querySelector('.action-bar'), num = bar.querySelector('b'), all = el.querySelector('thead input[type="checkbox"]');
   const boxes = [...el.querySelectorAll('tbody input[type="checkbox"]')];
@@ -273,28 +258,37 @@ export const 표_패널 = { parameters: optSrc(PANEL), render: () => PANEL };
 const PANEL_PICKED = '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">내 작업</h3></header>' +
   table(ROWS.map((r, i) => row(r, i, { sel: i === 1 || i === 2 })).join('')).replace('class="grid-table"', 'class="grid-table"') +
   '<footer class="table-panel__footer is-selected" aria-live="polite">2개 선택됨</footer></section>';
-export const 바닥_선택_개수 = { parameters: optSrc(PANEL_PICKED), render: () => '<div class="sb-field--table">' + PANEL_PICKED + '</div>' };
+const wireFooter = (el) => {
+  const foot = el.querySelector('.table-panel__footer'), all = el.querySelector('thead input[type="checkbox"]');
+  const boxes = [...el.querySelectorAll('tbody input[type="checkbox"]')];
+  const sync = () => {
+    const n = boxes.filter((b) => b.checked).length;
+    boxes.forEach((b) => { const tr = b.closest('tr'); tr.classList.toggle('is-selected', b.checked); tr.setAttribute('aria-selected', String(b.checked)); });
+    all.checked = n === boxes.length; all.indeterminate = n > 0 && n < boxes.length;
+    foot.classList.toggle('is-selected', n > 0); foot.textContent = n + '개 선택됨';
+  };
+  el.addEventListener('change', (e) => { if (e.target === all) boxes.forEach((b) => { b.checked = all.checked; }); sync(); });
+  sync();
+  return el;
+};
+export const 바닥_선택_개수 = { parameters: optSrc(PANEL_PICKED), render: () => { const el = document.createElement('div'); el.className = 'sb-field--table'; el.innerHTML = PANEL_PICKED; return wireFooter(el); } };
 
 // ── 머리 두 가지와 앞 열 (DS-ADR-091): 짙은 머리 = 목록 화면의 주 표 · 옅은 머리(.grid-table--light) = 팝업 · 상세 탭 · 폼 안 표 ──
 // 머리 칸 .grid-th: 글자 왼쪽 · 아이콘 오른쪽. 정렬 화살표는 늘 보이고(정렬 안 한 열은 흐리게), 열 메뉴는 머리에 올릴 때만
 // 앞 열 .is-lead(No. · 체크): 얼룩 없이 흰 바탕. 마지막 앞 열(.is-lead-end) 오른쪽에 브랜드 두 줄 선
-const SORT_IDLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>';
-const MORE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';
-const gth = (t, sort) => '<th class="is-sortable" tabindex="0" title="' + t + '"' + (sort ? ' aria-sort="' + sort + '"' : '') + '><span class="grid-th"><span class="grid-th__label">' + t + '</span><span class="grid-th__icons">' +
-  '<span class="grid-sort" aria-hidden="true">' + (sort ? ARROW_DOWN : SORT_IDLE) + '</span><button type="button" class="grid-col-menu" aria-label="' + t + ' 열 메뉴" aria-haspopup="menu">' + MORE + '</button></span></span></th>';
 const APPR = [
-  ['기안', '김도윤', '설계 1팀', 'dykim', '2026-11-27 09:12', ['success', '기안'], ''],
-  ['합의', '박지호', '품질보증팀', 'jhpark', '2026-11-27 14:40', ['success', '합의'], '도면 치수 확인했습니다.'],
-  ['합의', '최하린', '생산기술팀', 'hrchoi', '2026-11-28 10:05', ['warning', '이의'], '금형 번호 M-2231 수정 이력이 빠졌습니다.'],
-  ['승인', '이서연', '설계 1팀', 'sylee', '2026-11-28 16:22', ['danger', '반려'], '이의 내용을 반영한 뒤 다시 올려 주세요.'],
-  ['기안', '김도윤', '설계 1팀', 'dykim', '2026-12-01 11:30', ['success', '재기안'], '수정 이력을 추가했습니다.'],
-  ['승인', '이서연', '설계 1팀', 'sylee', '', ['', '대기'], ''],
+  ['기안', '김도윤', '설계 1팀', 'dykim', '2026-11-27 09:12', ['success', '기안']],
+  ['합의', '박지호', '품질보증팀', 'jhpark', '2026-11-27 14:40', ['success', '합의']],
+  ['합의', '최하린', '생산기술팀', 'hrchoi', '2026-11-28 10:05', ['warning', '이의']],
+  ['승인', '이서연', '설계 1팀', 'sylee', '2026-11-28 16:22', ['danger', '반려']],
+  ['기안', '김도윤', '설계 1팀', 'dykim', '2026-12-01 11:30', ['success', '재기안']],
+  ['승인', '이서연', '설계 1팀', 'sylee', '', ['', '대기']],
 ];
-const APPR_COLS = '<colgroup><col style="width:48px"><col style="width:44px"><col style="width:96px"><col style="width:104px"><col style="width:120px"><col style="width:104px"><col style="width:150px"><col style="width:96px"><col></colgroup>';
+const APPR_COLS = '<colgroup><col style="width:48px"><col style="width:44px"><col style="width:96px"><col style="width:104px"><col><col style="width:104px"><col style="width:150px"><col style="width:96px"></colgroup>';
 const apprTable = (cls) => '<div class="table_list"><div class="list"><table class="grid-table' + (cls ? ' ' + cls : '') + '">' + APPR_COLS +
-  '<thead><tr><th class="is-lead">No.</th><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th>' + gth('구분') + gth('이름') + gth('부서') + gth('아이디') + gth('결재일', 'descending') + gth('결재') + gth('결재 의견') + '</tr></thead><tbody>' +
+  '<thead><tr><th class="is-lead">No.</th><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th>' + gth('구분') + gth('이름') + gth('부서') + gth('아이디') + gth('결재일', 'ascending') + gth('결재') + '</tr></thead><tbody>' +
   APPR.map((r, i) => '<tr' + (i === 2 ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead">' + (i + 1) + '</td><td class="is-lead is-lead-end">' + ck(r[1] + ' ' + r[0] + ' 선택', i === 2) + '</td>' +
-    '<td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td><span class="status-chip' + (r[5][0] ? ' status-chip--' + r[5][0] : '') + '">' + r[5][1] + '</span></td><td class="is-left">' + r[6] + '</td></tr>').join('') +
+    '<td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td><span class="status-chip' + (r[5][0] ? ' status-chip--' + r[5][0] : '') + '">' + r[5][1] + '</span></td></tr>').join('') +
   '</tbody></table></div></div>';
 export const 머리_짙게_앞_열 = { parameters: optSrc(apprTable('')), render: () => '<div class="sb-field--table">' + apprTable('') + '</div>' };
 // ── 열 필터 · 걸린 조건 · 왼쪽 열 고정 (DS-ADR-104 · 106, js/table.js) ──
@@ -304,7 +298,7 @@ const PARTS = [
   ['KR-PT-00131', '하우징 커버', 'A.3', '검토', '송하늘', '2026-11-18', '알루미늄', '127 g', '도금'],
   ['KR-PT-00140', '가스켓 실', 'A.1', '승인', '임재원', '2026-11-10', '고무', '14 g', '없음'],
   ['KR-PT-00141', '마운팅 플레이트', 'C.1', '작업', '정우진', '2026-11-02', '강', '340 g', '도금'],
-  ['KR-PT-00150', '샤프트 부싱', 'A.2', '승인', '송하늘', '2026-10-28', '황동', '58 g', '없음'],
+  ['KR-PT-00150', '샤프트 부싱', 'A.2', '승인', '임재원', '2026-10-28', '황동', '58 g', '없음'],
   ['KR-PT-00151', '커넥터 핀', 'A.1', '작업', '임재원', '2026-10-21', '황동', '6 g', '도금'],
 ];
 const PCOLS = ['부품 번호', '부품 명', '버전', '작업현황', '등록자', '등록일', '재질', '중량', '표면 처리'];
@@ -321,7 +315,7 @@ const partTable = ({ freeze = 0, filter = false, on = {} } = {}) => '<div class=
   '<thead><tr><th>No.</th><th class="is-lead-end">' + ck('전체 선택') + '</th>' + PCOLS.map((c) => gth(c, c === '등록일' ? 'descending' : '')).join('') + '</tr>' +
   (filter ? '<tr class="grid-filter-row"><th></th><th class="is-lead-end"></th>' + PCOLS.map((c, i) => '<th>' + pfilter(c, i, on) + '</th>').join('') + '</tr>' : '') + '</thead><tbody>' +
   PARTS.map((r, i) => '<tr><td class="is-lead">' + (i + 1) + '</td><td class="is-lead is-lead-end">' + ck(r[0] + ' 선택') + '</td>' +
-    r.map((v, c) => '<td>' + (c === 0 ? '<a href="#" class="grid-custom-rows-link">' + v + '</a>' : c === 3 ? chip(v) : v) + '</td>').join('') + '</tr>').join('') +
+    r.map((v, c) => '<td' + (c === 1 ? ' class="is-left"' : '') + '>' + (c === 0 ? '<a href="#" class="grid-custom-rows-link">' + v + '</a>' : c === 3 ? chip(v) : v) + '</td>').join('') + '</tr>').join('') +
   '</tbody></table></div></div>';
 const partDemo = (code) => {
   const el = document.createElement('div');
@@ -335,7 +329,7 @@ const partDemo = (code) => {
   el.addEventListener('click', (e) => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
   return el;
 };
-const FILTERED = partTable({ filter: true, on: { 작업현황: '승인', '표면 처리': '없음' } }), FROZEN = partTable({ freeze: 3 });
+const FILTERED = partTable({ filter: true, on: { 작업현황: '승인', 등록자: '임재원' } }), FROZEN = partTable({ freeze: 3 });
 export const 열_필터와_걸린_조건 = { parameters: optSrc(FILTERED), render: () => partDemo(FILTERED) };
 export const 왼쪽_열_고정 = { parameters: optSrc(FROZEN), render: () => partDemo(FROZEN) };
 export const 머리_옅게_브랜드_선 = { parameters: optSrc(apprTable('grid-table--light')), render: () => '<div class="sb-field--table">' + apprTable('grid-table--light') + '</div>' };
@@ -347,13 +341,39 @@ const PJ = [
   ['PJ-2610-0002', '방열판 핀 간격 최적화', '박지훈', '진행 중', '2026-10-19', '2026-12-31'],
   ['PJ-2610-0001', '브래킷 체결 구조 변경', '최하은', '완료', '2026-10-05', '2026-11-20'],
 ];
-const RHEAD = ['프로젝트 코드', '프로젝트명', 'PM', '상태', '시작일', '종료일'];
+const RHEAD = ['프로젝트 코드', '프로젝트 명', 'PM', '상태', '시작일', '종료일'];
 const resizeTable = (cls, hoverAt = -1) => '<div class="table_list table_list--scroll-x"><div class="list"><table class="grid-table' + (cls ? ' ' + cls : '') + '" data-ds-resize>' +
   '<colgroup><col style="width:120px"><col style="width:200px"><col style="width:88px"><col style="width:88px"><col style="width:112px"><col style="width:112px"></colgroup>' +
   '<thead><tr>' + RHEAD.map((h, i) => '<th' + (i === hoverAt ? ' class="ps-hover"' : '') + '>' + h + '</th>').join('') + '</tr></thead><tbody>' +
-  PJ.map((r) => '<tr>' + r.map((v, i) => '<td>' + (i ? v : '<a href="#" class="grid-custom-rows-link">' + v + '</a>') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></div>';
+  PJ.map((r) => '<tr>' + r.map((v, i) => '<td' + (i === 1 ? ' class="is-left"' : '') + '>' + (i ? v : '<a href="#" class="grid-custom-rows-link">' + v + '</a>') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></div>';
 const resizeStory = (cls, hoverAt) => ({ parameters: optSrc(resizeTable(cls)), render: () => { if (hoverAt >= 0) enablePseudo(); return partDemo(resizeTable(cls, hoverAt)); } });
 export const 너비_조절_짧은_선 = resizeStory('');
 // 행 상태 선: 행 왼쪽 끝에 상태 색 선(.status-row--*)
 const STATUS_ROWS = '<div class="table_list"><div class="list">' + table(ROWS.map((r, i) => srow(r, i, false)).join('')) + '</div></div>';
 export const 행_상태_선 = { parameters: optSrc(STATUS_ROWS), render: () => '<div class="sb-field--table">' + STATUS_ROWS + '</div>' };
+
+// 색 강조: 반대되는 값은 글자색(승인 · 반려), 단계가 여럿이면 상태 칩. 한 열에는 한 방식만
+const YN = { 승인: 'ok', 반려: 'no' };
+const COLOR_ROWS = [['DOC-2610-0013', '브레이크 캘리퍼 조립 사양서', '승인', '승인'], ['DOC-2610-0012', '하우징 재질 변경 검토 보고서', '반려', '검토'], ['DOC-2610-0011', '커넥터 핀 배열 설계 기준', '승인', '작업']];
+const COLOR_TABLE = '<div class="table_list"><div class="list"><table class="grid-table"><colgroup><col style="width:150px"><col><col style="width:110px"><col style="width:110px"></colgroup>' +
+  '<thead><tr><th>문서 번호</th><th>문서 명</th><th>검토 결과</th><th>작업현황</th></tr></thead><tbody>' +
+  COLOR_ROWS.map((r) => '<tr><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td><b class="sb-yn sb-yn--' + YN[r[2]] + '">' + r[2] + '</b></td><td>' + chip(r[3]) + '</td></tr>').join('') + '</tbody></table></div></div>';
+export const 색_강조 = { parameters: { controls: { disable: true } }, render: () => '<div class="sb-field--table">' + COLOR_TABLE + '</div>' };
+
+// ── LLM 어시스턴트의 표(앱에 있는 것만): 표 상자 + 가로선만 있는 표. 번호 열만 링크 ──
+const llmPanel = (title, right, head, rows, cols) => '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">' + title + '</h3><div class="table-panel__actions">' + right + '</div></header>' +
+  '<div class="list"><table class="grid-table grid-table--message"><colgroup>' + cols.map((w) => '<col' + (w ? ' style="width:' + w + 'px"' : '') + '>').join('') + '</colgroup><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div></section>';
+const llmLink = (t) => '<a href="#" class="grid-custom-rows-link">' + t + '</a>';
+const llmRow = (cells, attrs = '') => '<tr' + attrs + '>' + cells.map((c) => '<td>' + c + '</td>').join('') + '</tr>';
+const LINK_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg>';
+const LLM_LIST = llmPanel('부품 목록 (3건)', '', ['번호', '이름', '버전', '수정일'],
+  [['KR-PT-00130', '브래킷 어셈블리', 'B.2', '2026-11-20'], ['KR-PT-00134', '브래킷 커버', 'A.3', '2026-11-18'], ['KR-PT-00138', '브래킷 고정 볼트', 'A.1', '2026-11-10']].map(([n, ...r]) => llmRow([llmLink(n), ...r])), [150, 0, 80, 120]);
+const LLM_REL = llmPanel('관련 문서', '<button type="button" class="btn btn--secondary btn--outlined btn--sm">' + LINK_ICON + '문서 연결</button>', ['번호', '이름', '버전', '<span class="sr-only">연결 해제</span>'],
+  ROWS.slice(0, 2).map((r) => llmRow([llmLink(r[0]), r[1], r[2], '<a href="#" class="grid-link" role="button" aria-label="' + r[0] + ' 연결 해제">연결 해제</a>'])), [150, 0, 80, 96]);
+const llmPick = (r, on, linked) => llmRow(['<label class="radio"><input type="radio" name="llm-pick" aria-label="' + r[0] + ' 선택"' + (on ? ' checked' : '') + (linked ? ' disabled' : '') + '><span class="radio__mark"></span></label>', r[0], r[1] + (linked ? ' · 연결됨' : '')], linked ? ' aria-disabled="true"' : on ? ' class="is-selected" aria-selected="true"' : '');
+const LLM_PICK = llmPanel('문서 연결', '', ['<span class="sr-only">선택</span>', '번호', '이름'], [llmPick(ROWS[0], false, true), llmPick(ROWS[1], true), llmPick(ROWS[2], false)], [44, 150, 0])
+  .replace('</section>', '<footer class="table-panel__footer sb-pick-foot"><span>1개 선택됨</span><button type="button" class="btn btn--secondary btn--transparent">취소</button><button type="button" class="btn btn--primary btn--filled">연결</button></footer></section>');
+const llmStory = (code) => ({ parameters: optSrc(code), render: () => '<div class="sb-field--table">' + code + '</div>' });
+export const LLM_목록 = llmStory(LLM_LIST);
+export const LLM_관련_표 = llmStory(LLM_REL);
+export const LLM_고르는_표 = llmStory(LLM_PICK);

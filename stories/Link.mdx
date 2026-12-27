@@ -1,42 +1,42 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card } from './_blocks.js';
+import { PageHead, Section, Card, PLM, LLM } from './_blocks.js';
 import * as S from './Link.stories.js';
 
 <Meta of={S} />
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Navigation" title="Link" lead="다른 화면이나 상세 팝업으로 이동하는 텍스트 링크입니다. 표 안 링크, 본문 링크, 브레드크럼이 있습니다." />
+<PageHead eyebrow="Navigation" title="Link" lead={<>다른 화면이나 상세 내용으로 이동하는 텍스트 링크입니다.<span className="ds-not-llm"> 표 안 링크, 본문 링크, 브레드크럼이 있습니다.</span></>} />
 <Section title="예시">
-<Card of={S.본문_링크} title="본문 링크" desc="상세 정보나 폼 옆처럼 링크가 몇 개뿐인 곳에 사용합니다. 평소에는 굵은 브랜드색 글자이고, 마우스를 올리면 밑줄이 생깁니다." basis="DS-ADR-027" />
+<Card of={S.본문_링크} brands={PLM} title="본문 링크" desc="상세 정보나 폼 옆처럼 링크가 몇 개뿐인 곳에 사용합니다. 평소에는 굵은 브랜드색 글자이고, 마우스를 올리면 밑줄이 생깁니다." basis="DS-ADR-027" />
 <Card of={S.시안_늘_밑줄} title="문장 안 링크" desc="안내나 도움말처럼 문장에 링크가 섞일 때 사용합니다. 색만으로 구분하지 않게 항상 밑줄을 긋습니다." basis="WCAG 1.4.1 · GOV.UK Links" />
 <Card of={S.그리드_링크} title="표 안 링크" desc="표 안 링크는 모두 브랜드색 글자와 밑줄로 표시합니다. 선택한 행에서는 글자가 한 단계 진해집니다." basis="Cloudscape Link · SAP Fiori Link" />
-<Card of={S.시안_화살표_링크} title="화살표 링크" desc="목록이나 카드 끝에서 전체 목록으로 옮겨 갈 때 사용합니다. 같은 창에서 이동하므로 ↗ 대신 →를 붙이고, 「문서 전체 보기」처럼 무엇의 전체인지 씁니다." basis="WCAG 2.4.4" />
-<Card of={S.위치_표시} title="브레드크럼" desc="GNB 안과 페이지 헤더 안의 브레드크럼입니다." />
+<Card of={S.시안_화살표_링크} brands={PLM} title="화살표 링크" desc="목록이나 카드 끝에서 전체 목록으로 옮겨 갈 때 사용합니다. 같은 창에서 이동하므로 ↗ 대신 →를 붙이고, 「문서 전체 보기」처럼 무엇의 전체인지 씁니다." basis="WCAG 2.4.4" />
+<Card of={S.위치_표시} brands={PLM} title="브레드크럼" desc="GNB 안과 페이지 헤더 안의 브레드크럼입니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
 <tr><td><b>식별자 링크</b></td><td><code>.grid-custom-rows-link</code></td><td>문서 번호나 품번처럼 행의 상세 팝업을 여는 링크입니다. 마우스를 올리면 글자가 진해지고 밑줄이 굵어집니다.</td></tr>
-<tr><td><b>일반 링크</b></td><td><code>.grid-link</code></td><td>버전 이력처럼 식별자와 다른 팝업 창을 여는 링크입니다. 같은 창이 열리면 한 곳에만 링크를 겁니다.</td></tr>
+<tr className="ds-not-llm"><td><b>일반 링크</b></td><td><code>.grid-link</code></td><td>버전 이력처럼 식별자와 다른 팝업 창을 여는 링크입니다. 같은 창이 열리면 한 곳에만 링크를 겁니다.</td></tr>
 <tr><td><b>키보드 포커스</b></td><td><code>:focus-visible</code></td><td>키보드로 옮겨 온 링크에 2px 테두리를 두릅니다.</td></tr>
 <tr><td><b>선택한 행의 링크</b></td><td><code>tr.is-selected</code> · <code>tr[aria-selected="true"]</code></td><td>선택한 행의 바탕 위에서도 읽히도록 링크 글자가 한 단계 진해집니다. 따로 붙일 클래스는 없습니다.</td></tr>
-<tr><td><b>본문 링크</b></td><td><code>.text-link</code> · <code>.no-arrow</code></td><td>표 밖에서 다른 문서를 여는 링크입니다. 끝의 ↗는 창이 새로 열린다는 표시입니다. 창이 열리지 않는 링크에는 <code>.no-arrow</code>를 붙여 화살표를 뺍니다.</td></tr>
+<tr className="ds-not-llm"><td><b>본문 링크</b></td><td><code>.text-link</code> · <code>.no-arrow</code></td><td>표 밖에서 다른 문서를 여는 링크입니다. 끝의 ↗는 창이 새로 열린다는 표시입니다. 창이 열리지 않는 링크에는 <code>.no-arrow</code>를 붙여 화살표를 뺍니다.</td></tr>
 <tr><td><b>문장 안 링크</b></td><td><code>.text-link.text-link--underline</code></td><td>문장에 섞인 링크입니다. 항상 밑줄을 긋습니다. 창이 열리지 않으면 <code>.no-arrow</code>를 함께 붙입니다.</td></tr>
-<tr><td><b>화살표 링크</b></td><td><code>.text-link.text-link--arrow</code></td><td>전체 목록으로 옮겨 가는 링크입니다. 끝에 →가 붙습니다.</td></tr>
-<tr><td><b>브레드크럼</b></td><td><code>.breadcrumb</code> › <code>span</code> · <code>.crumb-current</code><span className="ds-muted">aria-current="page"</span></td><td>현재 화면까지의 경로입니다. 마지막 항목은 현재 화면이라 링크가 아닌 글자로 둡니다.</td></tr>
+<tr className="ds-not-llm"><td><b>화살표 링크</b></td><td><code>.text-link.text-link--arrow</code></td><td>전체 목록으로 옮겨 가는 링크입니다. 끝에 →가 붙습니다.</td></tr>
+<tr className="ds-not-llm"><td><b>브레드크럼</b></td><td><code>.breadcrumb</code> › <code>span</code> · <code>.crumb-current</code><span className="ds-muted">aria-current="page"</span></td><td>현재 화면까지의 경로입니다. 마지막 항목은 현재 화면이라 링크가 아닌 글자로 둡니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--color-text-brand</code></td><td><p className="ds-vals__note">링크 색입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>파랑</dd><dt>Windchill OOTB</dt><dd>청록</dd><dt>LLM 어시스턴트</dt><dd>파랑</dd></dl></td></tr>
 </tbody>
 </table>
-<p className="ds-sec__desc ds-after">표 안에서 함께 보는 모습은 <a className="ds-link" href="./?path=/docs/data-display-table--docs" target="_top">Data Display › Table</a>, 브레드크럼이 든 GNB · 페이지 헤더는 <a className="ds-link" href="./?path=/docs/navigation-app-shell--docs" target="_top">Navigation › App Shell</a>에 있습니다.</p>
+<p className="ds-sec__desc ds-after">표 안에서 함께 보는 모습은 <a className="ds-link" href="./?path=/docs/data-display-table--docs" target="_top">Data Display › Table</a><span className="ds-not-llm">, 브레드크럼이 든 GNB · 페이지 헤더는 <a className="ds-link" href="./?path=/docs/navigation-app-shell--docs" target="_top">Navigation › App Shell</a></span>에 있습니다.</p>
 </Section>
-<Section title="Do · Don't">
+<Section title="Do · Don't" brands={PLM}>
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="전체 상태" en="States" desc="Hovered · Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
 <Card of={S.전체_상태} title="표 안 링크" desc="행 하나 안의 링크입니다. Focused의 테두리는 글자 바깥에 그려져서 글자 크기와 폭은 바뀌지 않습니다." />
-<Card of={S.본문_링크_상태} title="본문 링크" />
+<Card of={S.본문_링크_상태} brands={PLM} title="본문 링크" />
 </Section>
 </div>
 </Unstyled>

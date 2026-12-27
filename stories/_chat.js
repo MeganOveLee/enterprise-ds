@@ -41,9 +41,9 @@ export const tool = ({ state = 'done', open = false } = {}) => {
 
 // ── 답변 ──
 const PARTS = [['브래킷 어셈블리', 'KR-PT-00130', 'B.2', '2026-11-20'], ['브래킷 커버', 'KR-PT-00134', 'A.3', '2026-11-18'], ['브래킷 고정 볼트', 'KR-PT-00138', 'A.1', '2026-11-10']];
-const partsTable = '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">부품 목록</h3><span class="table-panel__actions">3건</span></header>' +
-  '<div class="list"><table class="grid-table grid-table--message"><thead><tr><th>이름</th><th>번호</th><th>버전</th><th>수정일</th></tr></thead><tbody>' +
-  PARTS.map((r) => '<tr>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></section>';
+const partsTable = '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">부품 목록 (3건)</h3></header>' +
+  '<div class="list"><table class="grid-table grid-table--message"><thead><tr><th>번호</th><th>이름</th><th>버전</th><th>수정일</th></tr></thead><tbody>' +
+  PARTS.map(([name, no, ver, date]) => '<tr><td><a href="#" class="grid-custom-rows-link">' + no + '</a></td>' + [name, ver, date].map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></section>';
 export const answerActions = ({ liked = false } = {}) => '<div class="chat-answer__actions">' + iconBtn(svg(I.copy), '복사') + iconBtn(svg(I.redo), '다시 만들기') +
   iconBtn(svg(liked ? I.up.replace('/>', ' fill="currentColor"/>') : I.up), '좋아요', ' aria-pressed="' + liked + '"') + iconBtn('<span class="chat-answer__down">' + svg(I.up) + '</span>', '싫어요', ' aria-pressed="false"') +
   '<span class="chat-answer__sep" aria-hidden="true"></span>' +
@@ -56,10 +56,10 @@ const bone = '<span class="skeleton-block" aria-hidden="true"></span>';
 export const listSkeleton = () => '<div class="chat-skeleton" role="status" aria-label="목록을 불러오는 중"><div class="chat-skeleton__head">' + bone.repeat(2) + '</div>' + ('<div class="chat-skeleton__row">' + bone.repeat(3) + '</div>').repeat(4) + '</div>';
 
 // ── 입력 필드 ──
-export const composer = ({ value = '', busy = false } = {}) => '<form class="chat-composer"><textarea class="chat-composer__field" rows="2" aria-label="메시지" placeholder="메시지 보내기">' + value + '</textarea>' +
+export const composer = ({ value = '', busy = false, files = '' } = {}) => '<form class="chat-composer">' + (files ? '<div class="chat-attachments">' + files + '</div>' : '') + '<textarea class="chat-composer__field" rows="2" aria-label="메시지" placeholder="메시지 보내기">' + value + '</textarea>' +
   '<div class="chat-composer__tools">' + iconBtn(svg(I.attach), '파일 첨부') +
   (busy ? '<button type="button" class="chat-send" aria-label="응답 중지"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2" fill="currentColor"/></svg></button>'
-    : '<button type="button" class="chat-send" aria-label="보내기"' + (value ? '' : ' disabled') + '>' + svg(I.send, 2) + '</button>') + '</div></form>';
+    : '<button type="button" class="chat-send" aria-label="보내기"' + (value || files ? '' : ' disabled') + '>' + svg(I.send, 2) + '</button>') + '</div></form>';
 
 // ── 연결 상태 ──
 const STATUS = { on: ['PLM 서버', '· 도구 12개'], busy: ['PLM 서버', '연결 중…'], failed: ['PLM 서버', '연결 실패'], off: ['서버 연결 안 됨', ''] };

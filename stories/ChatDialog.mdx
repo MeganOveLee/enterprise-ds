@@ -1,0 +1,38 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './ChatDialog.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="LLM 어시스턴트 · Blocks" title="Dialog" lead="대화 위에 떠서 답을 받거나 항목을 고르게 하는 창입니다. 열려 있는 동안 뒤 대화는 누를 수 없습니다." />
+<Section title="예시" en="Examples">
+<Card of={S.새_대화} title="새 대화 확인" desc="대화를 지우기 전에 묻습니다. 실행 버튼에는 [확인] 대신 하는 일을 적습니다." />
+<Card of={S.문서_삭제} title="문서 삭제 확인" desc="지울 문서의 번호와 이름을 적고, 실행 버튼만 빨강으로 둡니다." />
+<Card of={S.답변_중} title="답변을 만드는 중" desc="답변이 끝날 때까지 기다려야 하는 일이면 이유를 알리고 [확인]만 둡니다." />
+<Card of={S.실행_승인} title="도구 실행 승인 창" desc="도구를 실행하기 전에 하는 일과 보내는 값을 보여 주고 묻습니다." />
+<Card of={S.연결_창} title="문서 연결 창" desc="하나를 골라 연결합니다. 이미 연결된 문서는 흐리게 두고 고를 수 없게 합니다." />
+<Card of={S.연결_창_불러오는_중} title="연결 창 불러오는 중" desc="목록을 받는 동안 창 크기를 그대로 두고 가운데에 알립니다. [연결]은 누를 수 없습니다." />
+<Card of={S.연결_창_오류} title="연결 창 오류" desc="이유와 다시 시도 버튼을 둡니다. 자세한 오류는 링크로 엽니다." />
+<Card of={S.폴더_이동} title="폴더 이동 창" desc="옮길 폴더를 트리에서 하나 고릅니다." />
+<Card of={S.모두_보기} title="목록 모두 보기 창" desc="답변 속 표에서 [모두 보기]를 누르면 열립니다. 제목 옆에 검색 위치를 적습니다." />
+<Card of={S.도움말} title="MCP 도움말 창" desc="서버마다 탭을 하나씩 두고, 도구 이름 아래에 설명을 들여 씁니다." />
+<Card of={S.단축키} title="단축키 목록" desc="키 하나마다 상자를 두르고 + 로 잇습니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>창</b></td><td><code>.modal__dialog.chat-dialog</code></td><td>여닫기와 포커스는 <code>js/modal.js</code>가 맡습니다. 열 때는 <code>.modal</code>로 감싸고 <code>aria-modal="true"</code>를 붙입니다.</td></tr>
+<tr><td><b>너비</b></td><td><code>.chat-dialog--ask</code> · <code>--folder</code> · <code>--help</code> · <code>--link</code> · <code>--list</code></td><td><dl className="ds-vals"><dt>확인 · 승인</dt><dd>440px</dd><dt>폴더 이동</dt><dd>448px</dd><dt>단축키</dt><dd>480px</dd><dt>도움말</dt><dd>560px</dd><dt>연결</dt><dd>608px</dd><dt>모두 보기</dt><dd>720px</dd></dl></td></tr>
+<tr><td><b>헤더 · 푸터</b></td><td><code>.chat-dialog__head</code> · <code>.chat-dialog__foot</code></td><td>고르는 창은 위아래에 선을 긋습니다. 짧게 묻는 창은 선을 긋지 않습니다.</td></tr>
+<tr><td><b>고른 개수</b></td><td><code>.chat-dialog__foot</code> › <code>span</code></td><td>푸터 왼쪽에 적습니다. 하나도 고르지 않으면 실행 버튼을 누를 수 없습니다.</td></tr>
+<tr><td><b>보내는 값</b></td><td><code>.chat-request</code></td><td>하는 일을 굵게 적고, 그 아래에 값을 이름과 짝지어 둡니다.</td></tr>
+<tr><td><b>키</b></td><td><code>.chat-keys</code> › <code>kbd</code></td><td>글자가 하나여도 폭은 24px 이상입니다.</td></tr>
+<tr><td><b>파일</b></td><td><code>css/blocks/assistant.css</code></td><td>LLM 어시스턴트에서만 쓰는 파일입니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>

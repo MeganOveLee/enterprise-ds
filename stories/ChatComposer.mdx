@@ -6,11 +6,14 @@ import * as S from './ChatComposer.stories.js';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="LLM 어시스턴트" title="Composer" lead="질문을 써서 보내는 영역입니다. 입력 필드와 버튼을 한 상자에 둡니다." />
+<PageHead eyebrow="LLM 어시스턴트 · Input" title="Composer" lead="질문을 써서 보내는 영역입니다. 입력 필드와 버튼을 한 상자에 둡니다." />
 <Section title="예시" en="Examples">
 <Card of={S.비어_있음} title="비어 있음" desc="쓴 글이 없으면 보내기 버튼을 누를 수 없습니다." />
 <Card of={S.쓰는_중} title="글을 쓴 모습" desc="글을 쓰면 보내기 버튼이 켜집니다. 입력 필드를 누르면 테두리가 브랜드색으로 바뀝니다." />
 <Card of={S.답변_받는_중} title="답변 받는 중" desc="보내기 자리가 멈춤 버튼으로 바뀝니다." />
+<Card of={S.첨부} title="첨부 미리보기" desc="보내기 전 첨부를 글 위에 보여 줍니다. 글이 없어도 첨부가 있으면 보낼 수 있습니다." />
+<Card of={S.위아래_줄} title="상태 줄과 아래 안내" desc="입력 필드 위에 연결 상태와 글자 크기를 두고, 아래에 답변을 확인하라는 안내를 적습니다." />
+<Card of={S.글자_크기} title="글자 크기" desc="배율을 누르면 축소 · 확대 · 재설정이 열립니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props ds-props--wrap">
@@ -19,6 +22,9 @@ import * as S from './ChatComposer.stories.js';
 <tr><td><b>상자</b></td><td><code>form.chat-composer</code></td><td>모서리는 <code>--radius-card</code>, 테두리는 <code>--color-border-input</code>입니다.</td></tr>
 <tr><td><b>입력 필드</b></td><td><code>textarea.chat-composer__field</code></td><td>두 줄로 시작해 열 줄까지 늘어나고, 더 길면 필드 안에서 스크롤합니다.</td></tr>
 <tr><td><b>버튼 줄</b></td><td><code>.chat-composer__tools</code> › <code>.chat-send</code></td><td>왼쪽에 파일 첨부, 오른쪽에 32px 크기의 둥근 보내기 버튼을 둡니다.</td></tr>
+<tr><td><b>첨부</b></td><td><code>.chat-attachments</code> › <code>.chat-attachment</code> · <code>--image</code></td><td>파일은 이름과 크기를 적고, 그림은 112 × 80px로 보여 줍니다. ×를 누르면 첨부를 뺍니다.</td></tr>
+<tr><td><b>상태 줄</b></td><td><code>.chat-statusbar</code> › <code>.chat-status</code> · <code>.chat-zoom</code></td><td>연결 상태는 왼쪽, 글자 크기는 오른쪽에 둡니다.</td></tr>
+<tr><td><b>아래 안내</b></td><td><code>.chat-disclaimer</code></td><td>12px 흐린 글자로 가운데에 적습니다.</td></tr>
 <tr><td><b>파일</b></td><td><code>css/blocks/assistant.css</code></td><td>LLM 어시스턴트에서만 쓰는 파일입니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
 </tbody>
 </table>

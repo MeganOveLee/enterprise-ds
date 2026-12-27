@@ -1,0 +1,28 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './ChatGantt.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="LLM 어시스턴트 · Blocks" title="Gantt Chart" lead="프로젝트 일정을 따로 여는 창에 막대로 보여 줍니다. 왼쪽 표는 그대로 두고 오른쪽 기간만 옆으로 밉니다." />
+<Section title="예시" en="Examples">
+<Card of={S.표와_막대} title="간트차트 표와 막대" desc="막대를 채운 길이가 진척률입니다. 늦은 태스크는 표와 막대를 함께 빨강으로 표시하고, 늦은 날 수를 적습니다." />
+<Card of={S.머리} title="간트차트 머리" desc="프로젝트 이름 아래에 기간과 평균 진척률을 적습니다." />
+<Card of={S.도구_줄} title="간트차트 도구 줄" desc="눈금과 상태를 고르고, 선후행 연결선을 켜고 끕니다." />
+<Card of={S.범례} title="간트차트 범례" desc="창 맨 아래에서 막대 색의 뜻을 설명합니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>창</b></td><td><code>.gantt</code> › <code>__head</code> · <code>__tools</code> · <code>__main</code> · <code>__legend</code></td><td>위에서 아래로 헤더, 도구 줄, 표와 막대, 범례를 둡니다.</td></tr>
+<tr><td><b>표</b></td><td><code>.gantt__tasks</code></td><td>행 높이는 30px입니다. 상위 태스크에는 <code>.is-group</code>, 늦은 태스크에는 <code>.is-late</code>를 붙입니다. 창이 640px보다 좁으면 담당자 열을 숨깁니다.</td></tr>
+<tr><td><b>쓰는 부품</b></td><td><span className="ds-muted">LLM 어시스턴트 메뉴</span></td><td><a className="ds-link" href="./?path=/docs/assistant-gantt-bar--docs" target="_top">Gantt Bar</a> · <a className="ds-link" href="./?path=/docs/assistant-filter-button--docs" target="_top">Filter Button</a> · <a className="ds-link" href="./?path=/docs/assistant-scroll--docs" target="_top">Scroll</a></td></tr>
+<tr><td><b>파일</b></td><td><code>css/blocks/assistant.css</code></td><td>LLM 어시스턴트에서만 쓰는 파일입니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>

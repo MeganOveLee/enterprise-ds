@@ -43,8 +43,8 @@ const PRODUCTS = [
 const productOf = (brand) => PRODUCTS.find((p) => p.value === brand) || PRODUCTS[0];
 const rootOf = (title) => (title || '').split('/')[0];
 /** LLM 어시스턴트 앱에 있는 공통 부품만 보인다. 앱에 부품이 더해지면 여기에도 더한다. Foundation 은 모든 제품에 보인다 */
-const ASSISTANT_COMMON = ['Form/Button', 'Form/Input', 'Form/Selection Controls', 'Navigation/Link', 'Overlay/Dropdown Menu', 'Overlay/Modal',
-  'Data Display/Accordion', 'Data Display/Card', 'Data Display/Table', 'Feedback/Alert', 'Feedback/Loading', 'Feedback/Skeleton', 'Feedback/Tooltip'].map((t) => '공통/' + t);
+const ASSISTANT_COMMON = ['Form/Button', 'Form/Input', 'Form/Selection Controls', 'Navigation/Link',
+  'Data Display/Table', 'Feedback/Loading', 'Feedback/Skeleton', 'Feedback/Tooltip'].map((t) => '공통/' + t);
 const isShown = (title, brand) => {
   const root = rootOf(title);
   if (PRODUCTS.some((p) => p.root === root)) return root === productOf(brand).root;

@@ -52,9 +52,10 @@ const saveForm = (ctl) => '<div class="sb-row" style="gap:12px">' + ctl + '<butt
 const longOpts = (name, stack) => '<div style="width:100%;max-width:340px;text-align:left">' +
   '<div class="ff-field"><span class="search-label" id="' + name + '-lb">결재 방식</span><div class="radio-group" role="radiogroup" aria-labelledby="' + name + '-lb"' + (stack ? ' style="flex-direction:column;align-items:flex-start;row-gap:8px"' : '') + '>' +
   rd(name, '지정 순서대로 결재', ' checked') + rd(name, '모두에게 동시 요청') + rd(name, '합의 부서 확인 후') + '</div></div></div>';
+const isLlm = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'assistant';   // 앱에 없는 토글 스위치 · 부분 선택을 뺀다
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
-  render: () => doDont([
+  render: (_, ctx) => doDont([
     { title: '라벨은 긍정형으로 작성합니다',
       do: [ck('메일 알림 받기', ' checked'), '라벨은 선택했을 때 일어나는 일을 긍정형으로 씁니다.'],
       dont: [ck('메일 알림 받지 않기'), '부정형 라벨은 선택하면 꺼지는 것이라, 뜻을 한 번 더 뒤집어 읽어야 합니다.'] },
@@ -66,7 +67,7 @@ export const 사용_지침 = {
     { title: '저장 버튼이 있는 폼에는 체크박스를 씁니다',
       do: [saveForm(ck('결재 포함')), '저장을 눌러야 적용되는 값은 체크박스로 받습니다.'],
       dont: [saveForm(sw('결재 포함')), '토글 스위치는 누르는 즉시 적용되는 것으로 읽힙니다.'] },
-  ]),
+  ].slice(0, isLlm(ctx) ? 1 : undefined)),
 };
 
 // ── 전체 상태 ──
@@ -78,7 +79,7 @@ export const 전체_상태 = {
     sw('자동 저장', ' checked disabled'),
   ]),
   // 행 = 상태, 열 = 종류 (상태가 7개라 열로 두면 칸이 좁아 글자가 줄바꿈됨: Input · Date Picker와 같은 방향)
-  render: () => {
+  render: (_, ctx) => {
     enablePseudo();
     const na = '<span class="sb-h">없음</span>';
     // 라디오는 행마다 name 을 따로: 같은 name 이면 켠 라디오가 서로를 끔
@@ -98,7 +99,8 @@ export const 전체_상태 = {
       row('Checked · Disabled', 'd', ' disabled checked'),
     ];
     const el = document.createElement('div');
-    el.innerHTML = matrix(['.checkbox', '.radio', '.switch'], rows, { full: true });
+    el.innerHTML = isLlm(ctx) ? matrix(['.checkbox', '.radio'], rows.filter((r) => !r[0].startsWith('Indeterminate')).map(([n, c]) => [n, c.slice(0, 2)]), { full: true })
+      : matrix(['.checkbox', '.radio', '.switch'], rows, { full: true });
     el.querySelectorAll('[data-ind]').forEach((i) => { i.indeterminate = true; });
     return el;
   },

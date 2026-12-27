@@ -38,6 +38,7 @@ export default {
 };
 
 // ── 예시 ──
+const isLlm = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'assistant';   // 앱에 없는 종류 · 상태를 뺀다
 const KIND = [
   field({ kind: 'input', state: 'default', value: '', placeholder: '부품 번호 입력' }),
   field({ kind: 'select', state: 'default', value: '', placeholder: '구분' }),
@@ -45,7 +46,11 @@ const KIND = [
 ];
 export const Kind = {
   parameters: html(KIND),
-  render: () => matrix(['한 줄 입력', '선택', '여러 줄 입력'], [
+  render: (_, ctx) => isLlm(ctx) ? matrix(['한 줄 입력', '선택'], [
+    ['미리보기', [field({ kind: 'input', state: 'default', value: '', placeholder: '서버 주소 입력' }), KIND[1]]],
+    ['클래스', [code('.input'), code('.select')]],
+    ['쓰임', [note('설정의 서버 주소 · 아이디'), note('정해진 목록에서 하나 선택')]],
+  ], { full: true }) : matrix(['한 줄 입력', '선택', '여러 줄 입력'], [
     ['미리보기', KIND],
     ['클래스', [code('.input'), code('.select'), code('.textarea')]],
     ['쓰임', [note('글자 · 숫자를 직접 입력<br>부품 번호 · 이름 · 검색어'), note('정해진 목록에서 하나 선택<br>구분 · 상태'), note('여러 줄을 입력: 사유 · 비고<br>기본 높이 180, rows를 주면 rows 값의 줄 수만큼 높아집니다<br>높이는 세로로만 늘릴 수 있습니다')]],
@@ -217,16 +222,16 @@ export const 전체_상태 = {
     field({ kind: 'input', state: 'default', value: '', placeholder: '아이디', cls: 'input--lg' }) + '   <!-- 큰 필드 -->',
     field({ kind: 'select', state: 'default', value: '' }) + '   <!-- 빈 값 옵션 = placeholder -->',
   ]),
-  render: () => {
+  render: (_, ctx) => {
     enablePseudo();
     const st = [['Default', 'default', ''], ['Filled', 'default', 'v'], ['Hovered', 'default', 'v', 'ps-hover'], ['Focused', 'default', 'v', 'ps-focus'],
-      ['Error', 'error', 'v'], ['Disabled', 'disabled', 'v'], ['Readonly', 'readonly', 'v']];
+      ['Error', 'error', 'v'], ['Disabled', 'disabled', 'v'], ['Readonly', 'readonly', 'v']].filter((s) => !isLlm(ctx) || !['Error', 'Readonly'].includes(s[0]));
     // 셀렉트는 js/select.js 가 .ui-select 로 바꾸므로, Hovered · Focused 는 바뀐 트리거에 상태 클래스를 붙여 그림
     const trig = (cls) => '<div class="ui-select"><div class="ui-select__trigger ' + cls + '" role="combobox" tabindex="-1" aria-haspopup="listbox" aria-expanded="false" aria-label="상태 예시"><span class="ui-select__value">' + val.select + '</span><span class="ui-select__chevron">' + CHEV + '</span></div></div>';
     const val = { input: 'BRK-20417', lg: 'kim.minsu', select: '설계 변경', textarea: '홀 위치 2mm 이동' };
     const ph = { input: '부품 번호 입력', lg: '아이디', select: '', textarea: '변경 사유' };
     // 열 = 종류. 큰 필드(.input--lg) = Figma Text Field Size=Large
-    const kinds = ['input', 'lg', 'select', 'textarea'];
+    const kinds = isLlm(ctx) ? ['input', 'select'] : ['input', 'lg', 'select', 'textarea'];
     const head = { input: '.input', lg: '.input.input--lg', select: '.select', textarea: '.textarea' };
     const na = '<span class="sb-h">없음</span>';
     const rows = st.map(([name, state, v, cls]) =>
@@ -234,8 +239,8 @@ export const 전체_상태 = {
         : k === 'select' && cls ? trig(cls)
         : k === 'lg' ? field({ kind: 'input', state, value: v ? val.lg : '', placeholder: ph.lg, cls: 'input--lg' + (cls ? ' ' + cls : '') })
         : field({ kind: k, state, value: v ? val[k] : '', placeholder: ph[k] || name, cls })))]);
-    return matrix(kinds.map((k) => head[k]), rows, { full: true }) +
-      '<p class="sb-note" style="margin:8px 0 0">셀렉트에는 Readonly가 없습니다(네이티브 select에는 readonly가 적용되지 않습니다). 값만 표시할 때는 readonly 텍스트 필드를 씁니다.</p>';
+    return matrix(kinds.map((k) => head[k]), rows, { full: true }) + (isLlm(ctx) ? '' :
+      '<p class="sb-note" style="margin:8px 0 0">셀렉트에는 Readonly가 없습니다(네이티브 select에는 readonly가 적용되지 않습니다). 값만 표시할 때는 readonly 텍스트 필드를 씁니다.</p>');
   },
 };
 

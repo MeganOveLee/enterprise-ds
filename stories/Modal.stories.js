@@ -133,7 +133,7 @@ export const 직접_열어_보기 = {
 const mini = (o) => dialog({ id: next(), style: 'width:100%;margin:0;align-self:flex-start;box-shadow:none', ...o });   // 위 정렬(가운데 맞춤 margin:auto 를 풂): 두 칸 높이가 달라도 창 위치가 맞게
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
-  render: () => doDont([
+  render: (_, ctx) => doDont([
     // 근거: Polaris Modal · KRDS 모달 · Cloudscape Unsaved changes: 버튼 이름은 「확인 · 예」 대신 동작 이름
     { title: '버튼 이름은 누르면 일어나는 동작으로 짓습니다',
       do: [mini({}), '누르면 일어나는 일을 버튼 이름으로 짓습니다(예: [저장 안 함] · [저장]). 제목을 다시 읽지 않아도 고를 수 있습니다.'],
@@ -146,7 +146,7 @@ export const 사용_지침 = {
       dont: [mini({ title: '문서를 삭제하시겠습니까?', desc: '<label class="search-label" style="display:block;margin-bottom:4px">삭제 사유</label><textarea class="textarea" rows="2" aria-label="삭제 사유" style="width:100%"></textarea>',
         foot: btn('취소', 'btn--secondary btn--transparent') + btn('삭제', 'btn--destructive btn--filled') }),
         '삭제 사유처럼 기록으로 남길 내용은 확인 창에서 받지 않습니다.'] },
-  ]),
+  ].slice(ctx && ctx.globals && ctx.globals.brand === 'assistant' ? 1 : 0)),
 };
 
 // ── 전체 상태: 창 안의 버튼(닫기 · 푸터 버튼 3개). 모양 · 상태는 Button 과 같음 ──

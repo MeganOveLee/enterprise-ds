@@ -17,12 +17,18 @@ export const PageHead = ({ eyebrow, title, lead, children }) =>
     children);
 
 // 제목 옆 영어 라벨(en)은 그리지 않는다: 제목을 영어로 되풀이하는 부연 설명이라서. mdx의 en 속성은 남겨 둔다
-export const Section = ({ title, desc, children }) =>
-  h('section', { className: 'ds-sec' },
+// 제품별 문서: 앱에 없는 부품은 그 제품 문서에서 뺀다. Section · Card 는 brands, 표의 행은 .ds-not-llm · .ds-only-llm
+export const PLM = ['default', 'ootb'];
+export const LLM = ['assistant'];
+export const Section = ({ title, desc, brands, children }) => {
+  const brand = useBrand();
+  if (brands && !brands.includes(brand)) return null;
+  return h('section', { className: 'ds-sec' },
     h('header', { className: 'ds-sec__head' },
       h('h2', null, title),
       desc ? h('p', { className: 'ds-sec__desc' }, desc) : null),
     h('div', { className: 'ds-sec__body' }, children));
+};
 
 // 고르는 기준 · 제품별 적용 방법: 자기 것 하나만 골라 읽는 두 ~ 네 개를 가로로 나란히 둔다. 비교할 줄이 셋을 넘으면 표를 쓴다
 // Pick title = 이름, 글 = 언제 쓰나, label · value = 아래 붙는 한 줄(「브랜드 기본」 등), art = 이름 위 그림(45 × 45)

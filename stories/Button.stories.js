@@ -31,6 +31,7 @@ const iconExpand = ({ open = false, extra = '', disabled = false } = {}) =>
 const toggleBtn = ({ on = false, extra = '', disabled = false } = {}) =>
   iconBtn({ shape: 'transparent', label: '즐겨찾기', glyph: STAR, extra: 'btn--favorite' + (extra ? ' ' + extra : ''), attrs: ' aria-pressed="' + on + '"', disabled });   // 켜짐 = 노란 채움 별
 
+const isLlm = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'assistant';   // 앱에 없는 버튼(엑셀 · 큰 버튼 · 즐겨찾기 · 펼침)을 뺀다
 const note = (t) => '<span class="sb-note">' + t + '</span>';
 const code = (t) => '<code>' + t + '</code>';
 const html = (lines) => ({ controls: { disable: true }, docs: { source: { language: 'html', code: lines.join('\n') } } });
@@ -109,6 +110,8 @@ export const Style = {
   ], { full: true }),
 };
 
+const CHAIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg>';
+const llmLinkBtn = '<button type="button" class="btn btn--secondary btn--outlined btn--sm">' + CHAIN + '문서 연결</button>';
 const TYPE = [
   btn({ emphasis: 'secondary', shape: 'outlined', label: '즐겨찾기' }),
   btn({ emphasis: 'secondary', shape: 'outlined', label: '즐겨찾기', icon: true }),
@@ -117,7 +120,11 @@ const TYPE = [
 ];
 export const Type = {
   parameters: html(TYPE),
-  render: () => matrix(['글자', '아이콘 + 글자', '아이콘만', '펼침'], [
+  render: (_, ctx) => isLlm(ctx) ? matrix(['글자', '아이콘 + 글자', '아이콘만'], [
+    ['미리보기', [btn({ emphasis: 'secondary', shape: 'outlined', label: '간트차트 열기' }), llmLinkBtn, iconBtn({ shape: 'transparent', label: '닫기' })]],
+    ['클래스', [note('클래스 없음'), note('글자 앞 svg'), code('.btn--icon')]],
+    ['쓰임', [note('기본'), note('동작을 그림으로 알리는 버튼'), note('정사각형, 아이콘 16 × 16<br>이름은 aria-label')]],
+  ], { full: true }) : matrix(['글자', '아이콘 + 글자', '아이콘만', '펼침'], [
     ['미리보기', TYPE],
     ['클래스', [note('클래스 없음'), note('글자 앞 svg · ') + code('&lt;i class="icon-*"&gt;'), code('.btn--icon'), code('.btn--expand')]],
     ['쓰임', [note('기본'), note('svg 또는 아이콘 글꼴 14 × 14'), note('정사각형, 아이콘 16 × 16<br>이름은 aria-label'), note('영역을 접고 펴는 버튼<br>글자 오른쪽 화살표')]],
@@ -160,7 +167,28 @@ const ACTIONS = [
 ];
 export const 업무_동작 = {
   parameters: html(ACTIONS.map((a) => a[2])),
-  render: () => matrix(['버튼', '클래스', '쓰는 자리'], ACTIONS.map(([name, where, b, cls]) => [name, [b, code(cls), note(where)]]), { full: true }),
+  render: () => matrix(['버튼', '클래스', '쓰임'], ACTIONS.map(([name, where, b, cls]) => [name, [b, code(cls), note(where)]]), { full: true }),
+};
+
+// LLM 어시스턴트: 앱에 있는 동작만
+const LLM_ACTIONS = [
+  ['저장 · 보내기', '설정이나 창의 주 동작 하나', btn({ label: '저장' }), '.btn--primary.btn--filled'],
+  ['조회', '간트차트 열기, 3D 보기', btn({ emphasis: 'secondary', shape: 'outlined', label: '간트차트 열기' }), '.btn--secondary.btn--outlined'],
+  ['연결', '표 제목 줄의 문서 연결, 부품 연결', llmLinkBtn, '.btn--secondary.btn--outlined.btn--sm'],
+  ['수정 · 연결 해제', '위치 변경, 표 행 끝의 연결 해제', '<a href="#" role="button" class="text-link text-link--underline no-arrow">위치 변경</a>', '.text-link.text-link--underline.no-arrow'],
+  ['삭제', '문서 상세의 삭제입니다. 확인 창에서는 filled를 씁니다', btn({ emphasis: 'destructive', shape: 'outlined', label: '삭제' }), '.btn--destructive.btn--outlined'],
+  ['취소 · 거절', '창을 닫거나 그만두는 동작', btn({ emphasis: 'secondary', shape: 'transparent', label: '취소' }), '.btn--secondary.btn--transparent'],
+];
+export const LLM_동작 = {
+  parameters: html(LLM_ACTIONS.map((a) => a[2])),
+  render: () => matrix(['버튼', '클래스', '쓰임'], LLM_ACTIONS.map(([name, where, b, cls]) => [name, [b, code(cls), note(where)]]), { full: true }),
+};
+export const LLM_크기 = {
+  parameters: html([llmLinkBtn, btn({ emphasis: 'secondary', shape: 'outlined', label: '간트차트 열기' })]),
+  render: () => matrix(['작은 버튼 24px', '기본 28px'], [
+    ['미리보기', [llmLinkBtn, btn({ emphasis: 'secondary', shape: 'outlined', label: '간트차트 열기' })]],
+    ['클래스', [code('.btn--sm'), note('클래스 없음')]],
+  ], { full: true }),
 };
 
 // ── 전체 조합 ──
@@ -172,7 +200,7 @@ const grp = (h) => '<div class="button_group">' + h + '</div>';
 const box = (h) => '<div style="width:140px;padding:6px 0;outline:1px dashed var(--color-border-strong);outline-offset:4px">' + h + '</div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
-  render: () => doDont([
+  render: (_, ctx) => doDont([
     { title: '핵심 동작 하나만 강조합니다',
       do: [grp(btn({ label: '취소', emphasis: 'secondary', shape: 'transparent' }) + btn({ label: '임시 저장', emphasis: 'secondary', shape: 'outlined' }) + btn({ label: '등록' })),
         'primary는 영역의 핵심 동작(등록 · 저장 · 검색) 하나에만 씁니다. 나머지는 secondary입니다.'],
@@ -197,7 +225,7 @@ export const 사용_지침 = {
         '필드가 몇 개뿐인 폼(로그인)의 주 동작 하나에 큰 입력 필드(.input--lg)와 함께 씁니다. 휴대폰 화면에서는 아래 고정 줄(.btn-bar)의 주 동작에 씁니다.'],
       dont: [grp(btn({ label: '취소', emphasis: 'secondary', shape: 'transparent' }) + btn({ label: '임시 저장', emphasis: 'secondary', shape: 'outlined' }) + '<button type="button" class="btn btn--primary btn--filled btn--lg">등록</button>'),
         '나란히 놓인 버튼 가운데 하나만 크게 쓰지 않습니다.'] },
-  ]),
+  ].slice(isLlm(ctx) ? 1 : 0, isLlm(ctx) ? 2 : undefined)),
 };
 
 export const AllStates = {
@@ -206,7 +234,7 @@ export const AllStates = {
     btn({ disabled: true }),
     btn({ loading: true }),
   ]),
-  render: () => {
+  render: (_, ctx) => {
     enablePseudo();
     const label = { primary: '저장', secondary: '조회', destructive: '삭제' };
     const rows = [];
@@ -218,7 +246,7 @@ export const AllStates = {
     }
     // 엑셀 버튼: 올림 · 누름은 전용 초록 단계, 포커스 · 비활성 · 처리 중은 다른 버튼과 같은 규칙
     const xl = (cls = '', dis = false, load = false) => '<button type="button" class="btn btn--excel' + (load ? ' is-loading' : '') + (cls ? ' ' + cls : '') + '"' + (dis ? ' disabled' : '') + (load ? ' aria-busy="true"' : '') + '>' + (load ? SPIN + '처리 중' : SHEET + 'Excel') + '</button>';
-    rows.push(['excel', PS.map((p) => xl(p)).concat([xl('', true), xl('', false, true)])]);
+    if (!isLlm(ctx)) rows.push(['excel', PS.map((p) => xl(p)).concat([xl('', true), xl('', false, true)])]);
     return matrix(STATES.concat(['Loading']), rows, { full: true });
   },
 };
@@ -231,7 +259,7 @@ export const SizeStates = {
     btn({ label: '로그인', extra: 'btn--lg' }),
     btn({ loading: true, extra: 'btn--sm' }),
   ]),
-  render: () => {
+  render: (_, ctx) => {
     enablePseudo();
     const label = { primary: '저장', secondary: '조회', destructive: '삭제' };
     const rows = [];
@@ -244,7 +272,7 @@ export const SizeStates = {
     }
     const lg = { label: '로그인' };
     const y = (p) => 'btn--lg' + (p ? ' ' + p : '');
-    rows.push(['큰 버튼<br>primary · filled', PS.map((p) => btn({ ...lg, extra: y(p) })).concat([btn({ ...lg, extra: y(''), disabled: true }), btn({ ...lg, extra: y(''), loading: true })])]);
+    if (!isLlm(ctx)) rows.push(['큰 버튼<br>primary · filled', PS.map((p) => btn({ ...lg, extra: y(p) })).concat([btn({ ...lg, extra: y(''), disabled: true }), btn({ ...lg, extra: y(''), loading: true })])]);
     return matrix(STATES.concat(['Loading']), rows, { full: true });
   },
 };
@@ -256,7 +284,7 @@ export const IconStates = {
     toggleBtn({ on: true }),
     expandBtn({ open: true }),
   ]),
-  render: () => {
+  render: (_, ctx) => {
     enablePseudo();
     const na = '<span class="sb-h">없음</span>';
     // 아이콘만 있는 버튼 = Figma Icon Button(중요도 × 모양 × 6상태). 토글 · 접고 펴기에는 처리 중이 없음
@@ -264,6 +292,7 @@ export const IconStates = {
     const icon = [['primary', 'filled'], ['primary', 'outlined'], ['primary', 'transparent'], ['secondary', 'filled'], ['secondary', 'outlined'], ['secondary', 'transparent']]
       .map(([e, s]) => ['아이콘만<br>' + e + ' · ' + s, set((o) => iconBtn({ emphasis: e, shape: s, ...o }), true)]);
     const set5 = (make) => PS.map((p) => make({ extra: p })).concat([make({ disabled: true })]);
+    if (isLlm(ctx)) return matrix(STATES.concat(['Loading']), icon, { full: true });
     // 글자가 있는 접고 펴기 버튼(최소 폭 150)은 칸이 넓은 별도 표로: 처리 중 열이 없음
     return matrix(STATES.concat(['Loading']), icon.concat([
       ['켜고 끄기 · 꺼짐', set((o) => toggleBtn({ on: false, ...o }))],
