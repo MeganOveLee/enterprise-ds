@@ -552,6 +552,12 @@
   --chart-5: var(--brand-50);
   --chart-track: var(--brand-50);             /* 링 바닥(빈 구간) */
 
+  /* 상태로 나눈 차트: 완료(chart-1) · 진행 중 · 기한 지남. 셋은 밝기가 아니라 색상으로 구분한다 */
+  --chart-in-progress: var(--teal-500);       /* 상태로 나눈 차트: 진행 중. 완료 = chart-1. 색상이 chart-1과 겹치는 브랜드는 -dark 칸과 함께 덮는다 */
+  --chart-in-progress-dark: var(--teal-400);  /* 다크 칸 */
+  --chart-overdue: var(--orange-500);         /* 상태로 나눈 차트: 기한 지남 */
+  --gradient-ai: linear-gradient(90deg, #0064E0 0%, #1FB6D9 22%, #F5B800 56%, #7CC99A 80%, #12A594 100%); /* AI가 추천한 것을 알리는 테두리. 브랜드 · 다크와 상관없이 같은 값 */
+
   /* 장소 종류 색 (DS-ADR-050): 장소 칩 · 장소 아이콘 전용. 상태 색(danger · warning · success · info)을 빌려 쓰지 않는다
    *   종류 = home 집 · medical 병원 · 약국 · market 시장 · 마트 · welfare 복지관 · 경로당 · public 관공서 · 은행
    *   역할 = -subtle 옅은 바탕 · (없음) 채움 · border 테두리 · icon 아이콘 · text-on 채움 위 글자
@@ -931,4 +937,9 @@ body.dark-mode,
   /* 알림 배지 */
   --color-bg-notify: var(--red-400);          /* 다크 알림 배지: 밝은 빨강 + 진한 글자. 500 위 흰 글자는 4.11로 미달 */
   --color-text-on-notify: var(--neutral-950);
+
+  /* 상태로 나눈 차트 */
+  --chart-1: var(--brand-400);                /* 완료 막대: 500은 카드 바탕과 3:1에 못 미쳐 한 단계 밝게 */
+  --chart-in-progress: var(--chart-in-progress-dark);
+  --chart-overdue: var(--orange-400);
 }

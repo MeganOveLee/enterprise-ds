@@ -1725,6 +1725,29 @@
     "$value": "{brand-50}",
     "$description": "링 바닥(빈 구간)"
   },
+  "chart-in-progress": {
+    "$value": "{teal-500}",
+    "$description": "상태로 나눈 차트: 진행 중. 완료 = chart-1. 색상이 chart-1과 겹치는 브랜드는 -dark 칸과 함께 덮는다",
+    "$extensions": {
+      "eds": {
+        "before": [
+          "/* 상태로 나눈 차트: 완료(chart-1) · 진행 중 · 기한 지남. 셋은 밝기가 아니라 색상으로 구분한다 */"
+        ]
+      }
+    }
+  },
+  "chart-in-progress-dark": {
+    "$value": "{teal-400}",
+    "$description": "다크 칸"
+  },
+  "chart-overdue": {
+    "$value": "{orange-500}",
+    "$description": "상태로 나눈 차트: 기한 지남"
+  },
+  "gradient-ai": {
+    "$value": "linear-gradient(90deg, #0064E0 0%, #1FB6D9 22%, #F5B800 56%, #7CC99A 80%, #12A594 100%)",
+    "$description": "AI가 추천한 것을 알리는 테두리. 브랜드 · 다크와 상관없이 같은 값"
+  },
   "color-bg-place-home-subtle": {
     "$value": "{yellow-50}",
     "$extensions": {

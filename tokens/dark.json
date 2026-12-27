@@ -703,5 +703,22 @@
   },
   "color-text-on-notify": {
     "$value": "{neutral-950}"
+  },
+  "chart-1": {
+    "$value": "{brand-400}",
+    "$description": "완료 막대: 500은 카드 바탕과 3:1에 못 미쳐 한 단계 밝게",
+    "$extensions": {
+      "eds": {
+        "before": [
+          "/* 상태로 나눈 차트 */"
+        ]
+      }
+    }
+  },
+  "chart-in-progress": {
+    "$value": "{chart-in-progress-dark}"
+  },
+  "chart-overdue": {
+    "$value": "{orange-400}"
   }
 }

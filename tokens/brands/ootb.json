@@ -261,5 +261,13 @@
   "font-weight-label": {
     "$value": "{font-weight-semibold}",
     "$description": "라벨 굵기(DS-ADR-099)"
+  },
+  "chart-in-progress": {
+    "$value": "{blue-500}",
+    "$description": "진행 중 막대: 기본 청록은 완료(브랜드 청록)와 겹쳐 파랑으로 바꿈"
+  },
+  "chart-in-progress-dark": {
+    "$value": "{blue-400}",
+    "$description": "다크 칸"
   }
 }

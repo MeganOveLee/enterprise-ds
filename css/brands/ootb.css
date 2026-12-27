@@ -91,4 +91,6 @@
   --color-text-grid-highlight-header: var(--color-text-base);
   --color-bg-grid-highlight: var(--color-bg-warning-subtle);
   --font-weight-label: var(--font-weight-semibold); /* 라벨 굵기(DS-ADR-099) */
+  --chart-in-progress: var(--blue-500);       /* 진행 중 막대: 기본 청록은 완료(브랜드 청록)와 겹쳐 파랑으로 바꿈 */
+  --chart-in-progress-dark: var(--blue-400);  /* 다크 칸 */
 }

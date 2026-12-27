@@ -66,3 +66,6 @@
 .sc-col--code { width: 120px; }
 .sc-col--name { width: 160px; }
 .sc-col--who, .sc-col--state { width: 96px; }
+
+/* Blocks/Dashboard 예시 바탕: 카드가 놓이는 홈 내용 영역 */
+.dash-stage { height: 100%; padding: var(--spacing-24); background: var(--color-bg-subtle); }
