@@ -1,8 +1,12 @@
 /* globals.css 의 Pretendard 경로(../../portal/font)는 JSP 기준이라 여기서는 없다.
- * globals.css 뒤에 같은 이름으로 다시 선언해 CDN 가변 글꼴로 덮는다. (Storybook 전용) */
-@font-face {
-  font-family: 'Pretendard';
-  font-weight: 45 920;
-  font-display: swap;
-  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations');
-}
+ * 굵기를 범위(45 920)로 한 번만 등록하면 globals.css 의 굵기별 등록이 먼저 걸려 적용되지 않으므로,
+ * globals.css 뒤에 같은 이름 · 같은 굵기로 하나씩 다시 등록해 CDN 가변 글꼴로 덮는다. (Storybook 전용) */
+@font-face { font-family: 'Pretendard'; font-style: normal; font-weight: 100; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Pretendard'; font-style: normal; font-weight: 200; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Pretendard'; font-style: normal; font-weight: 300; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Pretendard'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Pretendard'; font-style: normal; font-weight: 500; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Pretendard'; font-style: normal; font-weight: 600; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Pretendard'; font-style: normal; font-weight: 700; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Pretendard'; font-style: normal; font-weight: 800; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Pretendard'; font-style: normal; font-weight: 900; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
