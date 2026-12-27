@@ -27,6 +27,11 @@ const STYLE = `
 .fd-row { display: grid; grid-template-columns: minmax(150px, max-content) 90px 1fr; gap: 16px; align-items: baseline;
           padding: 12px 0; border-bottom: 1px solid var(--color-border-subtle); }
 .fd-row:last-child { border-bottom: 0; }
+.fd-row--type { grid-template-columns: 170px 90px 1fr; }   /* 토큰 이름 길이가 줄마다 달라 첫 열을 고정해 줄을 맞춤 */
+@media (max-width: 600px) {   /* 휴대폰: 토큰 이름 · 값 한 줄, 예시는 아래 줄 */
+  .fd-row--type { grid-template-columns: 1fr auto; row-gap: 8px; }
+  .fd-row--type > div { grid-column: 1 / -1; min-width: 0; }
+}
 .fd-bar { height: 16px; background: var(--color-bg-brand); border-radius: var(--radius-sm); }
 .fd-boxes { display: flex; flex-wrap: wrap; gap: 24px; }
 .fd-box { width: 96px; height: 64px; background: var(--color-bg-brand-subtle); border: 1px solid var(--color-border-brand); }

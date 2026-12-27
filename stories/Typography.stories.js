@@ -4,7 +4,7 @@ import { mount } from './_foundation.js';
 const SAMPLE = '설계 변경 요청서 ECR-2026-0142';
 
 const rows = (items) => mount(items.map(([token, use, style]) => `
-  <div class="fd-row fd-item">
+  <div class="fd-row fd-row--type fd-item">
     <code>--${token}</code>
     <span class="fd-val" data-read="font-size"></span>
     <div>
@@ -35,10 +35,10 @@ export const 제목 = {
 export const 본문 = {
   parameters: css(['body { font-family: var(--font-family-base); font-size: var(--body-md); }', '.field-error-msg { font-size: var(--body-sm); }']),
   render: () => rows([
-    ['body-lg', '강조 본문 · 큰 안내', 'font-size:var(--body-lg)'],
+    ['body-lg', 'Alert 제목 · Toast 문구', 'font-size:var(--body-lg)'],
     ['body-md', '기본 본문 · 큰 입력 필드(로그인)', 'font-size:var(--body-md)'],
-    ['body-sm', '입력 필드 · 표 셀 · 라벨 · 보조 설명 · 오류 문구 · 배지', 'font-size:var(--body-sm)'],
-    ['body-xs', '레일 메뉴 이름 · 개수 배지 · 표 안 진행률 숫자', 'font-size:var(--body-xs)'],
+    ['body-sm', '입력 필드 · 표 셀 · 라벨 · 보조 설명 · 오류 문구 · 상태 칩', 'font-size:var(--body-sm)'],
+    ['body-xs', 'LNB 레일 메뉴 이름 · 카운트 배지 · BOM 비교 표의 「비교」 칸', 'font-size:var(--body-xs)'],
   ]),
 };
 
@@ -46,11 +46,11 @@ export const 굵기 = {
   parameters: css(['.pop .tab li { font-weight: var(--font-weight-medium); }', '.card-title { font-weight: var(--font-weight-semibold); }']),
   render: () => mount([
     ['regular', 400, '본문'],
-    ['medium', 500, '버튼 · 탭'],
-    ['semibold', 600, '라벨 · 강조 · 모든 제목'],
-    ['bold', 700, '위험 버튼 · 숫자 강조'],
+    ['medium', 500, '버튼 · 탭 · 라벨(Windchill OOTB는 600)'],
+    ['semibold', 600, '모든 제목 · 상태 칩 · 카운트 배지'],
+    ['bold', 700, '옅은 머리 표의 머리글 · 드롭다운 메뉴의 묶음 이름 · 강조 숫자'],
   ].map(([n, w, use]) => `
-    <div class="fd-row">
+    <div class="fd-row fd-row--type">
       <code>--font-weight-${n}</code><span class="fd-val">${w}</span>
       <div>
         <div style="font-size:var(--heading-sm);font-weight:var(--font-weight-${n})">${SAMPLE}</div>
