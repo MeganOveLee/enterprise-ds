@@ -33,12 +33,12 @@ const ROWS = [
     link('Empty', 'feedback-empty') + ' ' + code('.empty'), '표시할 데이터가 없을 때 이유와 다음 동작을 안내하는 영역입니다.', '데이터 없음 · 검색 결과 없음 · 불러오기 오류로 표 · 카드 · 페이지에 보여 줄 내용이 없을 때 사용합니다.'],
   ['스피너',
     '<div class="loading" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><p class="loading__text">문서 목록을 불러오는 중입니다</p></div>',
-    link('Loading', 'feedback-loading') + ' ' + code('.loading'), '처리 중임을 알리는 회전 표시입니다.', '1초 이상 걸리고 진행률을 모를 때 사용합니다. 진행률을 셀 수 있으면 진행 바, 첫 로드의 표 · 카드는 스켈레톤입니다.'],
+    link('Loading', 'feedback-loading') + ' ' + code('.loading'), '처리 중임을 알리는 회전 표시입니다.', '1초 이상 걸리고 진행률을 모를 때 사용합니다. 진행률을 셀 수 있으면 진행률 막대, 첫 로드의 표 · 카드는 스켈레톤입니다.'],
   ['스켈레톤',
     '<div aria-hidden="true" style="border:1px solid var(--color-border-subtle);border-radius:var(--radius-card)">' +
       [1, 2].map(() => '<div class="skeleton-grid-row" style="grid-template-columns:16px 2fr 1fr;gap:12px">' + block('16px', '16px') + block('100%', '16px') + block('100%', '16px') + '</div>').join('') + '</div>',
     link('Skeleton', 'feedback-skeleton') + ' ' + code('.skeleton-*'), '콘텐츠가 들어올 자리를 실제 크기 · 모양으로 미리 표시하는 자리 표시자입니다.', '첫 로드에서 표 · 카드의 배치를 미리 보여 줄 때 사용합니다. 버튼 · 입력 필드 · Toast 안 대기는 스피너입니다.'],
-  ['진행 바',
+  ['진행률 막대',
     '<div class="progress-bar progress-bar--progress" role="progressbar" aria-label="전체 진행률" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100"><div class="pbar-fill" style="width:58%"></div><span class="progress-bar__label">58%</span></div>',
     link('Progress', 'feedback-progress') + ' ' + code('.progress-bar'), '작업이 얼마나 진행됐는지 비율로 표시하는 막대입니다.', '진행률을 셀 수 있는 작업과 프로젝트 · 태스크의 진행률을 표시할 때 사용합니다. 진행률을 모르면 스피너입니다.'],
 ];

@@ -31,10 +31,10 @@ const gnb = ({ list = ['Home', '문서 관리', '문서 검색'], a = 2, b = 0 }
 //   심볼 + 텍스트 = 마크 + 제품 이름 글자 + 버전: 로고 그림이 마크뿐인 제품. 글자 마크(.logo-mark)를 쓰는 제품도 같은 자리
 //   심볼 = 마크만, 제품 이름은 마크의 이름(aria-label): GNB 왼쪽 자리가 좁을 때(DS 제안, 기존 시스템에 없음)
 // 워드마크 예시 그림 = 가상 제품 「Enterprise PLM」의 마크 + 글자를 한 장으로 그린 것(실제 회사 로고 아님)
-const wordmark = () => '<svg class="brand-logo" width="168" height="28" viewBox="0 0 168 28" role="img" aria-label="Enterprise PLM">' +
+const wordmark = () => '<svg class="ci-mark brand-logo" width="168" height="28" viewBox="0 0 168 28" role="img" aria-label="Enterprise PLM">' +
   '<g transform="scale(.8235)">' + lnbLogo('', '').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</g>' +
-  '<text x="36" y="19.5" font-size="15" font-weight="700" letter-spacing=".4" style="fill:var(--color-text-base);font-family:var(--font-family-accent)">Enterprise</text>' +
-  '<text x="121" y="19.5" font-size="15" font-weight="700" letter-spacing=".4" style="fill:var(--color-text-brand);font-family:var(--font-family-accent)">PLM</text></svg>';
+  '<text x="36" y="19.5" font-size="15" font-weight="700" letter-spacing=".4" style="fill:var(--color-text-gnb);font-family:var(--font-family-accent)">Enterprise</text>' +
+  '<text x="121" y="19.5" font-size="15" font-weight="700" letter-spacing=".4" style="fill:var(--color-text-gnb);font-family:var(--font-family-accent)">PLM</text></svg>';
 const LOGO = {
   wordmark: () => wordmark() + '<span class="logo-version">v1.0</span>',
   symbolText: () => lnbLogo('', 'brand-logo') + '<span class="logo-text">Enterprise PLM</span><span class="logo-version">v1.0</span>',
@@ -57,7 +57,7 @@ export const 상단_바_로고 = { parameters: { docs: { source: { code: gnbLogo
 export const 상단_바_워드마크 = { parameters: { docs: { source: { code: gnbLogo('wordmark') } } }, render: () => frame(gnbLogo('wordmark')) };
 export const 상단_바_심볼 = { parameters: { docs: { source: { code: gnbLogo('symbol') } } }, render: () => frame(gnbLogo('symbol')) };
 export const 개수_배지 = {
-  render: () => '<div style="display:flex;gap:24px;align-items:center">' + count('결재업무', 0) + count('결재업무', 3) + count('결재업무', 12) + count('결재업무', '99+') + '</div>',
+  render: () => frame('<header class="gnb"><div class="header-actions">' + count('결재업무', 0) + count('결재업무', 3) + count('결재업무', 12) + count('결재업무', '99+') + '</div></header>'),
 };
 export const 페이지_머리 = {
   render: () => frame('<div style="padding:16px 24px;display:flow-root;background:var(--color-bg-subtle)"><div class="page-head" style="margin:0"><div class="page-title-area"><h1>문서 검색</h1>' +
@@ -100,8 +100,6 @@ export const 아이콘_메뉴 = { parameters: { docs: { source: { code: rail() }
 const lnbPair = (railCls, subCls) => rail(railCls, 440) + panel('', subCls, 440);
 const lnbStory = (railCls, subCls) => ({ parameters: { docs: { source: { code: lnbPair(railCls, subCls) } } }, render: () => '<div style="display:flex">' + lnbPair(railCls, subCls) + '</div>' });
 export const 시안_떨어진_칸 = lnbStory('', '');
-export const 시안_이어진_칸 = lnbStory(' lnb--joined', '');
-export const 시안_어두운_틀 = lnbStory(' lnb--dark', ' lnb--dark');
 // 컬러 아이콘 레일 (DS-ADR-095): .main-menu.lnb--color-icon + 메뉴마다 컬러 그림을 --lnb-icon 에
 const railColor = (h = 440) =>
   '<aside class="main-menu lnb--color-icon" style="height:' + h + 'px"><a class="lnb-logo" href="#">' + lnbLogo('홈') + '</a><nav aria-label="주 메뉴"><ul>' +
@@ -186,7 +184,7 @@ export const 메뉴_상태 = {
     const one = (o) => '<aside class="main-menu" aria-label="LNB 레일 예시: ' + o.name + '" style="height:auto;width:60px;border:0"><nav aria-label="주 메뉴 예시: ' + o.name + '"><ul>' + railItem('doc', '문서 관리', o) + '</ul></nav></aside>';
     const flat = (o) => '<div class="ui-submenu" style="width:200px;padding:0;text-align:start"><ul><li class="ui-submenu-flat"><a href="#" class="' + (o.aX || '') + '"' + (o.current ? ' aria-current="page"' : '') + '>문서 검색</a></li></ul></div>';
     const list = (o) => '<div class="ui-submenu" style="width:200px;padding:0;text-align:start"><ul class="ui-submenu-list" style="margin-left:0"><li><a href="#" class="' + (o.aX || '') + '"' + (o.current ? ' aria-current="page"' : '') + '>변경 요청</a></li></ul></div>';
-    return matrix(['LNB 레일', '서브 메뉴', '3단계 목록'], [
+    return matrix(['LNB 레일', '서브 메뉴', '3단계 메뉴'], [
       ['Default', [one({ name: 'Default' }), flat({}), list({})]],
       ['Hovered', [one({ name: 'Hovered', liX: 'ps-hover', aX: 'ps-hover' }), flat({ aX: 'ps-hover' }), list({ aX: 'ps-hover' })]],
       ['Focused', [one({ name: 'Focused', aX: 'ps-focus-visible' }), flat({ aX: 'ps-focus-visible' }), list({ aX: 'ps-focus-visible' })]],
@@ -201,10 +199,10 @@ export const 전체_상태 = {
   render: () => {
     enablePseudo();
     const nh = (x) => '<button type="button" class="nav-history-btn' + x + '" aria-label="뒤로">' + svg(I.prev, 14) + '</button>';
-    const wrapGnb = (h) => '<div class="gnb" style="height:auto;padding:4px;border:0;background:transparent;display:inline-flex">' + h + '</div>';
+    const wrapGnb = (h) => '<div class="gnb" style="height:auto;padding:4px;border:0;display:inline-flex">' + h + '</div>';
     const close = (x) => '<div class="main-sub-header" style="height:auto;padding:0;border:0"><button type="button" class="sub-close' + x + '" aria-label="메뉴 닫기">' + svg(I.close, 16) + '</button></div>';
     const tab = (x, on) => '<div class="main-sub-tabs" style="border:0;width:72px"><button type="button" class="sub-tab' + (on ? ' is-active' : '') + x + '">폴더</button></div>';
-    const row = (x) => [wrapGnb('<div class="nav-history" style="margin:0">' + nh(x) + '</div>'), userBtn(x), close(x), tab(x, false)];
+    const row = (x) => [wrapGnb('<div class="nav-history" style="margin:0">' + nh(x) + '</div>'), wrapGnb(userBtn(x)), close(x), tab(x, false)];
     return matrix(['뒤로 · 앞으로', '사용자 메뉴', '패널 닫기', '패널 탭'], [
       ['Default', row('')],
       ['Hovered', row(' ps-hover')],

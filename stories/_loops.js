@@ -8,7 +8,7 @@ const DOTS = '<i></i><i></i><i></i>';
 
 export const answerDots = '<span class="loading loading--inline" role="status"><span class="dots-loader dots-loader--sm dots-loader--flip" aria-hidden="true">' + DOTS + '</span><span class="loading__text text-shimmer">생각하는 중 · 4초</span></span>';
 export const editDots = '<button type="button" class="edit-presence" aria-expanded="false"><span class="edit-presence__dots" aria-hidden="true">' + DOTS + '</span>김도윤 님이 편집하는 중 · 3분 전<span class="edit-presence__chev" aria-hidden="true">' + CHEV + '</span></button>';
-export const shimmerText = '<p class="loading__text text-shimmer">BOM 두 판을 비교하는 중입니다</p>';
+export const shimmerText = '<p class="loading__text text-shimmer">BOM 두 개를 비교하는 중입니다</p>';
 export const skeleton = '<div class="sb-ix__fill" aria-busy="true"><span class="sr-only">불러오는 중</span><span class="skeleton-title" aria-hidden="true"></span><span class="skeleton-line" aria-hidden="true"></span><span class="skeleton-line" aria-hidden="true"></span></div>';
 const step = (t, st) => '<li class="steps__item' + (st ? ' is-' + st : '') + '"' + (st === 'current' ? ' aria-current="step"' : '') + '><span class="steps__mark" aria-hidden="true">' + CHECK + '</span>' + t + (st === 'done' ? '<span class="sr-only"> 완료</span>' : '') + '</li>';
 export const stepList = '<ol class="steps" aria-label="BOM 비교 단계">' + step('도면 파일 확인', 'done') + step('부품 214개 대조', 'current') + step('차이 3건 정리', '') + '</ol>';

@@ -72,7 +72,7 @@ const pop = ({ errors = false } = {}) => {
     field(u, 'desc', '설명', (id2, a) => '<textarea class="textarea" id="' + id2 + '"' + a + ' rows="3" placeholder="도면의 목적 · 변경 내용 입력"></textarea>', { col2: true }) +
     '</div></div>';
   const alert = errors ? '<div class="alert alert--danger" role="alert"><span class="alert__icon">' + svg(I.danger) + '</span><div class="alert__body">' +
-    '<strong class="alert__title">필수 항목을 모두 입력해 주십시오.</strong></div></div>' : '';
+    '<strong class="alert__title">필수 항목을 모두 입력해 주십시오</strong></div></div>' : '';
   const closed = (key, title, right = '') => section(u, key, title, (id) => '<div class="pro_table" id="' + id + '" hidden></div>', { open: false, right });
   return '<div class="pop"><div class="top"><div class="top-title-area"><span class="doc-type-badge">' + svg(I.drawing) + '</span><h3>도면 등록</h3></div>' +
     '<div class="top-btn-area">' + btn('저장', 'btn--primary btn--filled') + '<button type="button" class="pop-close" aria-label="닫기">' + svg(I.close, 14) + '</button></div></div>' +
@@ -124,7 +124,7 @@ export const 필수_칸_비었을_때 = {
 // ── Do · Don't (① ②): 미리보기만 ──
 const mini = (inner) => '<div style="width:100%;overflow:hidden;border:1px solid var(--color-border-base);border-radius:var(--radius-card)"><div class="pop" style="height:auto;min-width:0"><div class="contents">' + inner + '</div></div></div>';
 const two = (a, b) => '<div class="pro_table"><div class="form-grid-2">' + a + b + '</div></div>';
-const ddAlert = '<div class="alert alert--danger" role="status"><span class="alert__icon">' + svg(I.danger) + '</span><div class="alert__body"><strong class="alert__title">필수 항목을 모두 입력해 주십시오.</strong></div></div>';
+const ddAlert = '<div class="alert alert--danger" role="status"><span class="alert__icon">' + svg(I.danger) + '</span><div class="alert__body"><strong class="alert__title">필수 항목을 모두 입력해 주십시오</strong></div></div>';
 let dd = 0;
 const ddField = (label, err, req = true) => { const id = 'dd-dr-' + (++dd); return '<div class="ff-field"><label class="search-label" for="' + id + '">' + label + (req ? REQ : '') + '</label><div class="td"><input class="input" id="' + id + '"' +
   (err ? ' aria-invalid="true" aria-describedby="' + id + '-e"' : '') + '>' + (err ? '<span class="field-error-msg" id="' + id + '-e">' + err + '</span>' : '') + '</div></div>'; };
@@ -148,6 +148,6 @@ const SM_FILE = ['브래킷 조립도 A.2.dwg', 'dwg', '2.4 MB'];
 const SM_SRC = '<div class="resumable"><ul class="fileList">' + fileRow(SM_FILE, true) + '</ul></div>';
 export const 작은_파일_줄 = {
   parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: SM_SRC } } },
-  render: () => '<div class="sb-field--wide"><div class="form-grid-2"><div class="ff-field"><label class="search-label" for="sm-file-name">도면 이름</label><div class="td"><input class="input" id="sm-file-name" value="브래킷 조립도"></div></div>' +
+  render: () => '<div class="sb-field--wide"><div class="form-grid-2"><div class="ff-field"><label class="search-label" for="sm-file-name">도면 명</label><div class="td"><input class="input" id="sm-file-name" value="브래킷 조립도"></div></div>' +
     '<div class="ff-field"><span class="search-label">도면 파일</span><div class="td">' + SM_SRC + '</div></div></div></div>',
 };

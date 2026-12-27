@@ -28,7 +28,7 @@ const ROWS = [
     link('Multi Select', 'form-multi-select') + ' ' + code('.checkSelect'), '옵션 목록에서 여러 값을 선택하고, 결과를 「첫 값 외 N」으로 표시하는 드롭다운입니다.', '여러 값을 선택하고 옵션이 5개 이상일 때 사용합니다. 4개까지는 체크박스 그룹을 씁니다.'],
   ['라디오 버튼',
     '<div class="radio-group" role="radiogroup" aria-label="처리 구분"><label class="radio"><input type="radio" name="cf-r" checked><span class="radio__mark"></span>정규</label><label class="radio"><input type="radio" name="cf-r"><span class="radio__mark"></span>긴급</label></div>',
-    link('Selection Controls', 'form-selection-controls') + ' ' + code('.radio'), '여러 옵션 중 하나만 선택하는 요소입니다. 새로 선택하면 이전 선택이 해제됩니다.', '옵션 2 ~ 4개를 가로 한 줄(.radio-group)로 둡니다. 5개부터는 셀렉트를 씁니다.'],
+    link('Selection Controls', 'form-selection-controls') + ' ' + code('.radio'), '여러 옵션 중 하나만 선택하는 요소입니다. 새로 선택하면 이전 선택이 해제됩니다.', '옵션 2 ~ 4개를 가로 한 줄(.radio-group)로 둡니다. 이름이 길면 세로로 쌓습니다. 5개부터는 셀렉트를 씁니다.'],
   ['체크박스',
     '<label class="checkbox"><input type="checkbox" checked>결재 포함</label>',
     link('Selection Controls', 'form-selection-controls') + ' ' + code('.checkbox'), '여러 옵션을 0개 이상 독립적으로 선택하는 요소입니다.', '옵션 4개까지 가로 한 줄(.checkbox-group)로 둡니다. 5개부터는 다중 선택 드롭다운을 씁니다. 확정 동작(저장 · 적용)이 따로 있을 때 사용합니다.'],

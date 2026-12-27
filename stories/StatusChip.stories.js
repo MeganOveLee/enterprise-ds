@@ -59,9 +59,7 @@ export const 사용_지침 = {
 };
 const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });
 
-// ── 시안: A 옅은 바탕(추천, 위 「작업 현황」) · B 점 + 글자 · C 진한 채움 ──
+// ── 테두리(Windchill OOTB) ──
 const OPT_TONES = [['success', '승인'], ['warning', '결재 대기'], ['danger', '반려'], ['info', '작업 중'], ['closed', '폐기']];
 const optChips = (cls) => '<div class="sb-row">' + OPT_TONES.map(([t, l]) => '<span class="status-chip status-chip--' + t + ' ' + cls + '">' + l + '</span>').join('') + '</div>';
-export const 시안_점_글자 = { parameters: optSrc(optChips('status-chip--dot')), render: () => optChips('status-chip--dot') };
-export const 시안_진한_채움 = { parameters: optSrc(optChips('status-chip--bold')), render: () => optChips('status-chip--bold') };
 export const 테두리 = { parameters: optSrc(optChips('status-chip--outlined')), render: () => optChips('status-chip--outlined') };

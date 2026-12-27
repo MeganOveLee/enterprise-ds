@@ -67,7 +67,7 @@ const CHECK12 = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2
 const row = (h) => '<div class="sb-row">' + h + '</div>';
 
 // 처리 중 글자: 몇 초 걸리는 처리의 안내 문구에 빛이 지나감(Shimmer 와 같은 뜻 · 같은 한 바퀴). 문구 앞에 스피너(3 ~ 10초 = 스피너 + 안내 문구, Loading 시간 규칙)
-const SHIMMER = '<div class="loading" role="status">\n  <div class="loading loading--inline">\n    <span class="spinner spinner--sm" aria-hidden="true"></span>\n    <p class="loading__text text-shimmer">BOM 두 판을 비교하는 중입니다</p>\n  </div>\n  <p class="loading__sub">BRK-20417 · 부품 214개</p>\n</div>';
+const SHIMMER = '<div class="loading" role="status">\n  <div class="loading loading--inline">\n    <span class="spinner spinner--sm" aria-hidden="true"></span>\n    <p class="loading__text text-shimmer">BOM 두 개를 비교하는 중입니다</p>\n  </div>\n  <p class="loading__sub">BRK-20417 · 부품 214개</p>\n</div>';
 export const 처리_중_글자 = {
   parameters: html(SHIMMER),
   render: () => el(SHIMMER),

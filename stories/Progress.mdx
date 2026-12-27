@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './Progress.stories.js';
 
 <Meta of={S} />
@@ -7,24 +7,12 @@ import * as S from './Progress.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Feedback" title="Progress" lead="프로젝트나 태스크가 얼마나 진행됐는지 비율로 표시합니다. 처리 중임만 알릴 때는 Loading을 씁니다." />
-<Section title="고르는 기준" en="Which to use" desc="진행률이 놓이는 자리에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 막대" label="쓰는 제품" value="PLM 웹 · Windchill OOTB">표 · 상세 화면에서 진행률을 계획과 함께 보일 때입니다.</Pick>
-<Pick title="B · 단계 목록" label="쓰는 곳" value="단계로 나뉘는 진행">진행이 정해진 단계로 나뉠 때입니다.</Pick>
-<Pick title="C · 원형 링" label="쓰는 제품" value="필요한 화면에서 고름">카드 · 모바일 화면의 작은 자리입니다.</Pick>
-</Picks>
-</Section>
-<Section title="A · 막대" en="Bar">
-<Card of={S.진행률_막대} title="기본" tag="추천" why="계획과 상태 표시를 막대와 한 줄에 둘 수 있습니다." desc="막대 오른쪽에 진행률을 숫자로 적습니다." />
-<Card of={S.상태_표시와_함께} title="상태 표시와 함께" en="With status" desc="프로젝트 상세 화면에서 진행률과 상태를 함께 보일 때 사용합니다." />
-<Card of={S.계획_표식} title="계획 표식" en="Plan marker" desc="계획보다 늦었는지 보일 때 사용합니다. 채운 부분이 실적이고, 막대 위 작은 삼각형이 계획입니다." />
-<Card of={S.범례} title="범례" en="Legend" desc="색마다 어떤 상태인지 알릴 때 사용합니다. 색을 구분하기 어려워도 알 수 있게 점 안에 기호를 넣습니다." />
-</Section>
-<Section title="B · 단계 목록" en="Phases">
-<Card of={S.단계별_목록} title="기본" desc="단계 이름과 진행률을 한 줄씩 보입니다." />
-</Section>
-<Section title="C · 원형 링" en="Ring">
-<Card of={S.시안_원형_링} title="기본" desc="가운데에 진행률을 숫자로 적습니다." basis="Material 3 Circular progress indicator" />
+<Section title="예시">
+<Card of={S.진행률_막대} title="진행률 막대" desc="막대 오른쪽에 진행률을 숫자로 적습니다." />
+<Card of={S.상태_표시와_함께} title="상태 표시와 함께" desc="프로젝트 상세 화면에서 진행률과 상태를 함께 보일 때 사용합니다." />
+<Card of={S.계획_표식} title="계획 표식" desc="계획보다 늦었는지 보일 때 사용합니다. 채운 부분이 실적이고, 막대 위 작은 삼각형이 계획입니다." />
+<Card of={S.범례} title="범례" desc="색마다 어떤 상태인지 알릴 때 사용합니다. 색을 구분하기 어려워도 알 수 있게 점 안에 기호를 넣습니다." />
+<Card of={S.단계별_목록} title="단계별 목록" desc="진행이 정해진 단계로 나뉠 때 사용합니다. 단계 이름과 진행률을 한 줄씩 보입니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">

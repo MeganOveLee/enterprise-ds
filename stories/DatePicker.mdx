@@ -1,35 +1,20 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './DatePicker.stories.js';
 
 <Meta of={S} />
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Form" title="Date Picker" lead="날짜나 기간을 필드에 입력하거나 달력에서 선택하는 필드입니다. 키보드로도 조작할 수 있습니다." />
-<Section title="고르는 기준" en="Which to use" desc="날짜를 달력에서 찾는지 이미 알고 있는지, 화면이 넓은지에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 필드 + 펼침 달력">업무 화면의 납기일 · 검색 기간입니다.</Pick>
-<Pick title="B · 아래 시트 달력">필드 아래에 달력을 펼칠 자리가 없는 모바일 화면입니다.</Pick>
-<Pick title="C · 연 · 월 · 일 세 필드">생년월일처럼 이미 아는 날짜입니다.</Pick>
-</Picks>
-<p className="ds-sec__desc ds-after">PLM 웹과 Windchill OOTB는 A를 씁니다. 생년월일처럼 이미 아는 날짜에는 C를 씁니다.</p>
-</Section>
-<Section title="A · 필드 + 펼침 달력" en="Popover">
-<Card of={S.시안_펼침_달력} title="기본" tag="추천" why="직접 입력하는 사람과 달력에서 고르는 사람이 같은 필드를 씁니다." desc="필드에 직접 입력하거나 달력에서 고릅니다." basis="DS-ADR-016" />
-<Card of={S.하나} title="단일 날짜" en="Single" desc="날짜 하나(납기일 · 희망일)를 입력합니다." />
-<Card of={S.기간} title="기간" en="Range" desc="기간(예: 검색 기간)의 시작일과 종료일을 입력합니다. 종료일은 시작일보다 앞 날짜를 선택할 수 없습니다." />
-<Card of={S.지우기} title="값 지우기" en="Clear" desc="조회 조건의 기간에 값이 있을 때 사용합니다. 오른쪽 끝의 ×로 값을 비웁니다." />
-<Card of={S.고를_수_있는_범위} title="선택 가능 범위" en="Min · Max" desc="고를 수 있는 날짜가 정해져 있을 때 사용합니다. 범위 밖의 날짜는 달력에서 흐리게 보이고 누를 수 없습니다. 예시의 범위는 2026-10-10부터 2026-10-25까지입니다." />
-<Card of={S.펼친_달력} title="펼친 달력" en="Calendar" desc="시작일 필드의 달력을 연 모습입니다. 고른 날, 기간 사이, 범위 밖, 앞뒤 달 날짜를 함께 볼 수 있습니다." />
-<Card of={S.월_연_판} title="월 · 연도 바로 고르기" en="Month · Year" desc="몇 달이나 몇 해 떨어진 날짜를 고를 때 사용합니다. 달력 위의 월이나 연도를 누르면 목록이 열립니다." basis="DS-ADR-101" />
-<Card of={S.영어_달력} title="영어 달력" en="English" desc="화면 글이 영어일 때 사용합니다. 감싸는 요소에 lang=&quot;ko&quot;가 없으면 영어 달력이 됩니다." />
-</Section>
-<Section title="B · 아래 시트 달력" en="Bottom sheet">
-<Card of={S.시안_아래_시트_달력} title="기본" desc="달력이 화면 아래에서 올라옵니다. 날짜를 고른 뒤 아래 버튼을 눌러 정합니다." />
-</Section>
-<Section title="C · 연 · 월 · 일 세 필드" en="Three fields">
-<Card of={S.시안_세_칸} title="기본" desc="필드마다 숫자 자판이 뜹니다. 필드 너비는 연도 네 자리, 월과 일 두 자리에 맞춥니다." basis="GOV.UK Date input" />
+<PageHead eyebrow="Form" title="Date Picker" lead="날짜나 기간을 직접 입력하거나 달력에서 선택하는 필드입니다. 키보드로도 조작할 수 있습니다." />
+<Section title="예시">
+<Card of={S.하나} title="단일 날짜" desc="납기일이나 희망일처럼 날짜 하나를 입력합니다. 필드에 직접 입력하거나 달력에서 고릅니다." />
+<Card of={S.기간} title="기간" desc="기간(예: 검색 기간)의 시작일과 종료일을 입력합니다. 종료일은 시작일보다 앞 날짜를 선택할 수 없습니다." />
+<Card of={S.지우기} title="값 지우기" desc="조회 조건의 기간에 값이 있을 때 사용합니다. 오른쪽 끝의 ×로 값을 비웁니다." />
+<Card of={S.고를_수_있는_범위} title="선택 가능 범위" desc="고를 수 있는 날짜가 정해져 있을 때 사용합니다. 범위 밖의 날짜는 흐린 글자에 취소선이 그어지고 누를 수 없습니다. 예시의 범위는 2026-10-10부터 2026-10-25까지입니다." />
+<Card of={S.펼친_달력} title="펼친 달력" desc="시작일 필드의 달력을 연 모습입니다. 고른 날, 기간 사이, 범위 밖, 앞뒤 달 날짜를 함께 볼 수 있습니다." />
+<Card of={S.월_연_판} title="월 · 연도 바로 고르기" desc="몇 달이나 몇 해 떨어진 날짜를 고를 때 사용합니다. 달력 위의 월이나 연도를 누르면 목록이 열립니다." basis="DS-ADR-101" />
+<Card of={S.영어_달력} title="영어 달력" desc="화면 글이 영어일 때 사용합니다. 감싸는 요소에 lang=&quot;ko&quot;가 없으면 영어 달력이 됩니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
@@ -37,11 +22,11 @@ import * as S from './DatePicker.stories.js';
 <tbody>
 <tr><td><b>구조</b></td><td><code>.ui-datepicker</code> › <code>.ui-datepicker__icon</code> + <code>.ui-datepicker__input</code></td><td>달력 아이콘 버튼과 날짜 입력 필드가 한 상자입니다. 날짜는 YYYY-MM-DD로 씁니다. 높이와 테두리는 <a className="ds-link" href="./?path=/docs/form-input--docs" target="_top">Input</a>의 텍스트 필드와 같습니다.</td></tr>
 <tr><td><b>기간</b></td><td><code>.ui-datepicker-range</code> › 필드 2개 + <code>.ui-datepicker-range__sep</code></td><td>시작일과 종료일 필드를 「~」로 잇습니다. 종료일은 시작일보다 앞선 날짜를 고를 수 없습니다.</td></tr>
-<tr><td><b>선택 가능 범위</b></td><td><code>min</code> · <code>max</code><span className="ds-muted">YYYY-MM-DD</span></td><td>범위 밖의 날짜에는 취소선이 그어지고 고를 수 없습니다. 월 목록과 연도 목록에서도 고를 수 없습니다.</td></tr>
+<tr><td><b>선택 가능 범위</b></td><td><code>min</code> · <code>max</code><span className="ds-muted">YYYY-MM-DD</span></td><td>범위 밖의 날짜는 흐린 글자에 취소선이 그어지고 고를 수 없습니다. 월 목록과 연도 목록에서도 고를 수 없습니다.</td></tr>
 <tr><td><b>오류</b></td><td><code>aria-invalid="true"</code><span className="ds-muted">날짜 필드(input)에</span></td><td>형식이 맞지 않거나 검증을 통과하지 못한 상태입니다. 테두리가 빨강이 되고 아이콘 자리는 옅은 빨강이 됩니다.</td></tr>
 <tr><td><b>비활성 · 읽기 전용</b></td><td><code>disabled</code> · <code>readonly</code></td><td>둘 다 달력이 열리지 않습니다. 비활성은 값이 흐리게, 읽기 전용은 진하게 보입니다.</td></tr>
 <tr><td><b>월 목록 · 연도 목록</b></td><td><code>.datepicker__cells</code> › <code>.datepicker__cell</code><span className="ds-muted">.is-today · .is-selected · .is-disabled · .is-outside</span></td><td>달력 위의 월이나 연도를 누르면 같은 자리에 열리는 목록입니다. 월 목록은 열두 달, 연도 목록은 10년씩 보입니다.</td></tr>
-<tr><td><b>날짜 칸 상태</b></td><td><code>.datepicker__day</code></td><td><dl className="ds-vals"><dt>.is-today</dt><dd>오늘</dd><dt>.is-selected</dt><dd>고른 날</dd><dt>.is-in-range</dt><dd>기간 사이</dd><dt>.is-range-end</dt><dd>기간의 다른 쪽 끝</dd><dt>.is-disabled</dt><dd>고를 수 없는 날</dd><dt>.is-outside</dt><dd>앞뒤 달 날짜</dd></dl><p className="ds-vals__note">스크립트가 붙입니다. 모습은 위 「펼친 달력」에서 볼 수 있습니다.</p></td></tr>
+<tr><td><b>날짜 상태</b></td><td><code>.datepicker__day</code></td><td><dl className="ds-vals"><dt>.is-today</dt><dd>오늘</dd><dt>.is-selected</dt><dd>고른 날</dd><dt>.is-in-range</dt><dd>기간 사이</dd><dt>.is-range-end</dt><dd>기간의 다른 쪽 끝</dd><dt>.is-disabled</dt><dd>고를 수 없는 날</dd><dt>.is-outside</dt><dd>앞뒤 달 날짜</dd></dl><p className="ds-vals__note">스크립트가 붙입니다. 모습은 위 「펼친 달력」에서 볼 수 있습니다.</p></td></tr>
 <tr><td><b>언어</b></td><td><code>lang="ko"</code><span className="ds-muted">입력 필드나 감싸는 요소에</span></td><td><p className="ds-vals__note">달력에 보이는 글의 언어를 정합니다.</p><dl className="ds-vals"><dt>lang="ko"</dt><dd>「2026년 10월」, 일 ~ 토</dd><dt>그 밖</dt><dd>「October 2026」, Sun ~ Sat</dd></dl></td></tr>
 <tr><td><b>스크립트</b></td><td><code>js/datepicker.js</code><span className="ds-muted">페이지에 한 번</span></td><td>불러오면 <code>.ui-datepicker__input</code>마다 달력이 연결됩니다. 화면을 나중에 그렸다면 <code>datepickerInit()</code>을 호출합니다.</td></tr>
 <tr><td><b>동작</b></td><td><span className="ds-muted">열기 · 선택 · 닫기</span></td><td>필드를 누르면 달력이 열리고, 날짜를 누르면 값이 들어가며 닫힙니다. [날짜 선택 해제]를 누르면 값을 비우고 닫힙니다.</td></tr>

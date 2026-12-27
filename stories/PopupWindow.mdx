@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './PopupWindow.stories.js';
 
 <Meta of={S} />
@@ -7,21 +7,15 @@ import * as S from './PopupWindow.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Overlay" title="Popup Window" lead="상세나 등록 화면을 브라우저 창으로 따로 띄우는 팝업 창입니다." />
-<Section title="고르는 기준" en="Which to use" desc="상세를 얼마나 오래 보는지에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 팝업 창" label="쓰는 제품" value="PLM 웹">상세 · 등록을 오래 보거나 여러 개를 나란히 띄울 때입니다.</Pick>
-<Pick title="B · 옆 패널" label="쓰는 제품" value="Windchill OOTB">목록을 보며 줄마다 상세를 빠르게 넘겨 볼 때입니다.</Pick>
-</Picks>
+<Section title="팝업 창" desc="PLM 웹에서 사용합니다. 값을 입력하는 편집 창과 내용을 읽는 보기 창이 있습니다. 편집 창은 버튼을 맨 아래에, 보기 창은 문서 이름 오른쪽에 둡니다.">
+<Card of={S.편집_창} title="편집 창" desc="등록하거나 수정할 때 사용합니다. 헤더와 아래 버튼은 고정되고 가운데 내용만 스크롤합니다." basis="SAP Fiori Action Placement · Atlassian Form" />
+<Card of={S.편집_중_표시} title="편집 중 표시" desc="다른 사람이 같은 문서를 편집하는 동안 제목 뒤에 보입니다. 누르면 누가 언제부터 편집하고 있는지 나옵니다." />
+<Card of={S.보기_창} title="보기 창" desc="문서 내용을 읽을 때 사용합니다. 문서 이름 아래에 상태와 버전, 수정자를 두고, 오른쪽에 [수정]과 [삭제]를 둡니다." basis="GitHub 풀 리퀘스트 헤더 · SAP Action Placement" />
+<Card of={S.상세_창} title="기존 화면의 상세 팝업" desc="기존 PLM 화면을 유지할 때 사용합니다. 새 화면은 위 보기 창으로 만듭니다." />
+<Card of={S.등록_창} title="기존 화면의 등록 창" desc="기존 PLM 화면을 유지할 때 사용합니다. 새 화면은 위 편집 창으로 만듭니다." />
 </Section>
-<Section title="A · 팝업 창" en="Window" desc="값을 입력하는 편집 창과 내용을 읽는 보기 창이 있습니다. 편집 창은 버튼을 맨 아래에, 보기 창은 문서 이름 오른쪽에 둡니다.">
-<Card of={S.편집_창} title="편집 창" tag="추천" why="폼이 길어도 [저장]이 항상 창 아래에 보입니다." desc="등록하거나 수정할 때 사용합니다. 헤더와 아래 버튼은 고정되고 가운데 내용만 스크롤합니다." basis="SAP Fiori Action Placement · Atlassian Form" />
-<Card of={S.편집_중_표시} title="편집 중 표시" en="Presence" desc="다른 사람이 같은 문서를 편집하는 동안 제목 뒤에 보입니다. 누르면 누가 언제부터 편집하고 있는지 나옵니다." />
-<Card of={S.보기_창} title="보기 창" en="View" desc="문서 내용을 읽을 때 사용합니다. 문서 이름 아래에 상태와 버전, 수정자를 두고, 오른쪽에 [수정]과 [삭제]를 둡니다." basis="GitHub 풀 리퀘스트 머리 · SAP Action Placement" />
-<Card of={S.상세_창} title="기존 화면의 상세 팝업" en="Legacy" desc="기존 PLM 화면을 유지할 때 사용합니다. 새 화면은 위 보기 창으로 만듭니다." />
-<Card of={S.등록_창} title="기존 화면의 등록 창" en="Legacy" desc="기존 PLM 화면을 유지할 때 사용합니다. 새 화면은 위 편집 창으로 만듭니다." />
-</Section>
-<Section title="B · 옆 패널" en="Side panel">
-<Card of={S.시안_옆_패널} title="기본" desc="목록 오른쪽에 상세를 엽니다. 뒤를 덮지 않아서 목록에서 다른 줄을 바로 누를 수 있습니다." basis="Carbon Side panel · Atlassian Drawer" />
+<Section title="옆 패널" desc="Windchill OOTB에서 사용합니다.">
+<Card of={S.시안_옆_패널} title="목록 옆 상세" desc="목록 오른쪽에 상세를 엽니다. 뒤를 덮지 않아서 목록에서 다른 행을 바로 누를 수 있습니다." basis="Carbon Side panel · Atlassian Drawer" />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">

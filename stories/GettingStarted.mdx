@@ -67,7 +67,7 @@ export const OOTB_MAP = [
   '}',
   '',
   '/* 2. 변수가 없는 곳만 클래스에 토큰을 넣습니다 */',
-  '.theme-ootb .{Windchill 표 머리 클래스} {',
+  '.theme-ootb .{Windchill 표 헤더 클래스} {',
   '  height: var(--size-grid-header);',
   '  background: var(--color-bg-grid-header);',
   '}',
@@ -115,7 +115,7 @@ export const XAML_AFTER = '<TextBlock Text="연결됨" Foreground="{StaticResour
 <h3 className="ds-subhead">불러오는 코드</h3>
 <CodeBox name="공통 레이아웃" code={LOAD} />
 <h3 className="ds-subhead">마크업에서 바뀌는 것</h3>
-<p className="ds-text"><code>id</code> · <code>name</code> · 이벤트 · 서버 주소는 바꾸지 않고 클래스만 더합니다. 문서 검색 화면의 「문서 번호」 칸을 예로 들면 다음과 같습니다.</p>
+<p className="ds-text"><code>id</code> · <code>name</code> · 이벤트 · 서버 주소는 바꾸지 않고 클래스만 더합니다. 문서 검색 화면의 「문서 번호」 필드를 예로 들면 다음과 같습니다.</p>
 <div className="ds-pair">
 <CodeBox name="기존" code={BEFORE} />
 <CodeBox name="적용 후" code={AFTER} added=" input" />
@@ -156,14 +156,14 @@ export const XAML_AFTER = '<TextBlock Text="연결됨" Foreground="{StaticResour
 <h3 className="ds-subhead">바뀌는 범위</h3>
 <div className="ds-scope">
 <div><h4>변수로 바뀌는 것</h4><ul><li>글꼴</li><li>링크 색</li><li>표의 선택한 줄 색</li></ul></div>
-<div><h4>클래스에 연결해야 바뀌는 것</h4><ul><li>버튼 · 입력 필드 모서리</li><li>입력 필드 높이</li><li>표 머리 · 줄 높이</li></ul></div>
-<div><h4>토큰으로 바뀌지 않는 것</h4><ul><li>탭 · 버튼 위치</li><li>속성 패널의 칸 구성</li><li>아이콘</li></ul></div>
+<div><h4>클래스에 연결해야 바뀌는 것</h4><ul><li>버튼 · 입력 필드 모서리</li><li>입력 필드 높이</li><li>표 헤더 · 행 높이</li></ul></div>
+<div><h4>토큰으로 바뀌지 않는 것</h4><ul><li>탭 · 버튼 위치</li><li>속성 패널의 항목 구성</li><li>아이콘</li></ul></div>
 </div>
 <h3 className="ds-subhead">문제가 생겼을 때</h3>
 <table className="ds-table ds-table--name">
 <thead><tr><th>증상</th><th>해결 방법</th></tr></thead>
 <tbody>
-<tr><td><b>표 머리 · 입력 필드 높이가 안 바뀔 때</b></td><td>Windchill CSS의 선택자가 우선합니다. <code>windchill-map.css</code>의 선택자를 더 구체적으로 씁니다.</td></tr>
+<tr><td><b>표 헤더 · 입력 필드 높이가 안 바뀔 때</b></td><td>Windchill CSS의 선택자가 우선합니다. <code>windchill-map.css</code>의 선택자를 더 구체적으로 씁니다.</td></tr>
 <tr><td><b>홈 화면에 클래스가 적용되지 않을 때</b></td><td>홈은 shadow DOM으로 만들어져 클래스가 닿지 않습니다. Windchill 변수에 토큰을 넣습니다.</td></tr>
 </tbody>
 </table>
@@ -213,9 +213,9 @@ export const XAML_AFTER = '<TextBlock Text="연결됨" Foreground="{StaticResour
 <tbody>
 <tr><td><img className="ds-res-icon" src={figmaIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://www.figma.com/design/99ff5JQYQPCdY3xRBWHHlO/?node-id=8111-5" target="_blank" rel="noreferrer">Figma UI Kit ↗</a></td><td>컴포넌트 원본입니다. 첫 페이지에 전체 요약이 있습니다.</td></tr>
 <tr><td><img className="ds-res-icon" src={figmaIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://www.figma.com/design/Mf4XTC6dNUOH0anjOMcRPi" target="_blank" rel="noreferrer">Figma Foundation ↗</a></td><td>토큰(변수)과 글자 스타일 원본입니다. 브랜드와 라이트 · 다크 모드는 변수 모드로 전환합니다.</td></tr>
-<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds" target="_blank" rel="noreferrer">저장소 ↗</a></td><td>소스 코드와 변경 이력</td></tr>
-<tr><td><img className="ds-res-icon ds-res-icon--light" src={notionIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4" target="_blank" rel="noreferrer">결정 기록 (ADR) ↗</a></td><td>디자인 시스템을 기획 · 설계하며 검토한 선택지와 결정 근거</td></tr>
-<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds/issues" target="_blank" rel="noreferrer">문의 · 제안 ↗</a></td><td>질문과 개선 제안은 GitHub 이슈로 등록합니다</td></tr>
+<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds" target="_blank" rel="noreferrer">저장소 ↗</a></td><td>소스 코드와 변경 이력이 있습니다.</td></tr>
+<tr><td><img className="ds-res-icon ds-res-icon--light" src={notionIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://app.notion.com/p/3eda8196682d8126967fcc86f796fcb4" target="_blank" rel="noreferrer">결정 기록 (ADR) ↗</a></td><td>디자인 시스템을 기획 · 설계하며 검토한 선택지와 결정 근거를 적었습니다.</td></tr>
+<tr><td><img className="ds-res-icon" src={githubIcon} alt="" width="20" height="20" /><a className="ds-link" href="https://github.com/MeganOveLee/enterprise-ds/issues" target="_blank" rel="noreferrer">문의 · 제안 ↗</a></td><td>질문과 개선 제안은 GitHub 이슈로 등록합니다.</td></tr>
 </tbody>
 </table>
 </Section>

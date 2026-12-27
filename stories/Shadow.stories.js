@@ -14,7 +14,7 @@ const item = (label) => `<button type="button" class="ui-menu__item" role="menui
 const SAMPLES = [
   ['core', '카드', '<div class="card"><b>결재 대기</b><div class="fd-use">확인이 필요한 결재 5건</div></div>'],
   ['popover', '팝오버', '<div class="ui-menu__list" role="menu" aria-label="문서 등록">' + ['새 문서', '첨부 파일 추가', '이전 문서 복사'].map(item).join('') + '</div>'],
-  ['modal', '모달', '<div class="modal__dialog"><div class="modal__header"><h2 class="modal__title">변경 내용 저장</h2></div><div class="modal__body"><p>저장하지 않은 내용이 있습니다.</p></div><div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent') + btn('저장', 'btn--primary btn--filled') + '</div></div>'],
+  ['modal', 'Modal', '<div class="modal__dialog"><div class="modal__header"><h2 class="modal__title">변경 내용 저장</h2></div><div class="modal__body"><p>저장하지 않은 내용이 있습니다.</p></div><div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent') + btn('저장', 'btn--primary btn--filled') + '</div></div>'],
 ];
 export const 그림자 = {
   parameters: css(['.card { box-shadow: var(--shadow-core); }', '.ui-menu__list { box-shadow: var(--shadow-popover); }', '.modal__dialog { box-shadow: var(--shadow-modal); }']),

@@ -1,5 +1,5 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './BomCompare.stories.js';
 
 <Meta of={S} />
@@ -7,18 +7,10 @@ import * as S from './BomCompare.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Blocks" title="BOM Compare" lead="두 BOM을 좌우에 놓고 차이를 비교하는 화면입니다. 부품 관리 메뉴의 BOM 조회 › BOM 비교에서 엽니다." />
-<Section title="고르는 기준" en="Which to use" desc="화면 폭과 보려는 것에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 나란한 두 표" label="쓰는 제품" value="PLM 웹 · Windchill OOTB">넓은 화면에서 두 BOM의 구조를 함께 볼 때입니다.</Pick>
-<Pick title="B · 한 표 비교" label="쓰는 곳" value="세 제품의 좁은 화면">화면이 좁거나 바뀐 곳만 빠르게 볼 때입니다.</Pick>
-</Picks>
-</Section>
-<Section title="A · 나란한 두 표" en="Side by side">
-<Card of={S.두_BOM_비교} title="기본" tag="추천" why="같은 품목이 양쪽에서 같은 높이에 있어 차이를 바로 비교할 수 있습니다." desc="양쪽에 품목과 버전을 고르고 [검색]을 누릅니다. 차이가 있는 행은 옅은 빨강 바탕입니다." />
-<Card of={S.차이만_보기} title="차이만 보기" en="Differences only" desc="조회 옵션에서 「같음」을 끄면 차이가 있는 행만 남습니다." />
-</Section>
-<Section title="B · 한 표 비교" en="Single table">
-<Card of={S.시안_한_표_비교} title="기본" desc="두 BOM을 표 하나에 합칩니다. 바뀐 수량은 「기준 → 비교」 순서로 적습니다." />
+<Section title="예시">
+<Card of={S.두_BOM_비교} title="나란한 두 표" desc="양쪽에서 품목과 버전을 고르고 [검색]을 누릅니다. 같은 품목은 같은 높이에 놓이고, 차이가 있는 행은 옅은 빨강 바탕입니다." />
+<Card of={S.차이만_보기} title="차이만 보기" desc="조회 옵션에서 「같음」을 끄면 차이가 있는 행만 남습니다." />
+<Card of={S.시안_한_표_비교} title="한 표 비교" desc="화면이 좁아 두 표를 나란히 둘 수 없을 때 사용합니다. 바뀐 수량은 「기준 → 비교」 순서로 적습니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props ds-props--wrap">
@@ -34,7 +26,7 @@ import * as S from './BomCompare.stories.js';
 <tr><td><b>이동 표시</b></td><td><code>[data-ds-next-diff]</code> · <code>dsMotion.nextDiff</code></td><td>[찾기]나 [다음 차이]로 옮겨 간 행의 테두리가 한 번 깜빡입니다. 몇 번째 차이인지 「차이 2 / 3」으로 적습니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a>에 있습니다.</td></tr>
 </tbody>
 </table>
-<p className="ds-sec__desc ds-after">그리드 라이브러리로 만든 표에도 같은 클래스를 행에 붙이면 같은 모양이 됩니다. Figma UI Kit 🧱 Blocks 페이지의 「BOM Compare」와 같은 구성입니다.</p>
+<p className="ds-sec__desc ds-after">그리드 라이브러리로 만든 표에도 같은 클래스를 행에 붙이면 같은 모양이 됩니다. Figma UI Kit의 Blocks 페이지의 「BOM Compare」와 같은 구성입니다.</p>
 </Section>
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />

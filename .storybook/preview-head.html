@@ -59,6 +59,7 @@
   .sb-ix__use { color: var(--color-text-muted); }
   .sb-ix__use b { color: var(--color-text-base); }
   .sb-ix__more { margin: 2px 0 0; font-size: 12px; line-height: 1.6; }
+  body.dark-mode .ds-page .sb-ix__more a.ds-link { color: var(--color-text-brand); }   /* 다크 카드 위 링크 */
   .sb-ix__fill { width: 100%; }
   .sb-ix__stage .resumable { width: 100%; }
   .sb-ix.is-paused .sb-ix__stage :is(*, *::before, *::after) { animation-play-state: paused !important; }
@@ -77,6 +78,7 @@
   .sb-note { font-size: 12px; line-height: 1.6; color: var(--color-text-muted); }
   .sb-menu-stage { min-height: 300px; text-align: left; } /* Dropdown Menu 시안 B: 열린 목록이 카드 안에 들어가는 높이 */
   .sb-field { max-width: 280px; }   /* 시안 견본 폭: 칸 하나 */
+  .sb-field--steps { max-width: 640px; }   /* 결재 단계 다섯: 처리 시각이 옆 단계와 붙지 않는 폭 */
   .sb-field--wide { max-width: 480px; }   /* 칸 둘 · 카드 묶음 */
   .sb-frame { position: relative; max-width: 760px; height: 440px; overflow: hidden; transform: translateZ(0); border: 1px solid var(--color-border-base); border-radius: var(--radius-card); }   /* 창 견본 틀: 고정 위치 층을 틀 안에 가둠 */
   .sb-frame--wide { max-width: 1040px; }   /* 옆 패널 견본: 뒤 목록이 보이게 */
@@ -371,6 +373,10 @@
     .ds-page .ds-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .ds-page .ds-table :is(thead, tbody) { display: table; table-layout: fixed; width: 100%; min-width: 640px; }
     .ds-page .ds-card__body .sb-ds:has(.sb-table, .dt), .ds-card__extra { overflow-x: auto; }
+    .ds-page .sb-table--full { min-width: 860px; }   /* 칸이 눌려 글자 · 버튼이 겹치지 않게 최소 폭을 두고 옆으로 민다 */
+    .ds-page .grid-table--message { min-width: 600px; }
+    .ds-page .ds-card__body :is(.toast, .toast-region) { max-width: 100%; }
+    .ds-page .sb-tipmap { justify-content: flex-start; width: max-content; padding: 72px 96px; }
     .ds-card > * { min-width: 0; max-width: 100%; }
     /* 휴대폰: 세로선 없이 Do 아래에 Don't 를 쌓는다. 넓은 화면 예시는 예시 자리 안에서 가로로 밀림 */
     .ds-card__body:has(.sb-dd) { overflow: visible; }

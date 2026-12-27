@@ -118,10 +118,6 @@ export const 전체_상태 = {
 
 // ── Do · Don't (② ③): 미리보기만, 코드는 위 예시 카드에 ──
 const ddWrap = (h) => '<div style="width:100%;align-self:flex-start">' + h + '</div>';   // 미리보기 위 정렬(공통 · 간격)
-const sub = (t) => '<div class="ff-divider">' + t + '</div>';   // 섹션 안 소제목 = .form-grid-2 .ff-divider
-const CHANGE_SUB = '<div class="form-grid-2">' + sub('도면 변경') + ro('도면 번호', 'DWG-20417') + ro('개정', 'B') + sub('부품 변경') + ro('품번', 'BRK-20417') + ro('재질', '마그네슘') + '</div>';
-const CHANGE_NEST = section('도면 변경', '<div class="form-grid-2">' + ro('도면 번호', 'DWG-20417') + ro('개정', 'B') + '</div>', { h: 'h4' }) +
-  section('부품 변경', '<div class="form-grid-2">' + ro('품번', 'BRK-20417') + ro('재질', '마그네슘') + '</div>', { h: 'h4' });
 let ddf = 0;
 const reqIn = (label, ph) => { const id = 'acc-dd' + (++ddf); return '<div class="ff-field"><label class="search-label" for="' + id + '">' + label + '<span class="required" aria-hidden="true"></span></label><div class="td"><input class="input" id="' + id + '" aria-required="true" placeholder="' + ph + '"></div></div>'; };
 const REQ = () => '<div class="form-grid-2">' + reqIn('문서 명', '문서 명 입력') + reqIn('문서 분류', '문서 분류 입력') + '</div>';
@@ -129,13 +125,19 @@ const NEED = '<span class="section-meta">필수</span>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
-    // 근거:  ② (Carbon · Atlassian Accordion: 중첩하지 않음). 나눌 내용이 많으면 상세 창 탭으로
-    { title: '접는 섹션은 한 단계로 두고, 안쪽은 소제목으로 나눕니다',
-      do: [ddWrap(section('변경 내용', CHANGE_SUB)), '섹션 안을 더 나눌 때는 접는 섹션 대신 소제목(.ff-divider)을 둡니다. 내용이 길면 상세 팝업의 탭으로 나눕니다.'],
-      dont: [ddWrap(section('변경 내용', CHANGE_NEST)), '접는 섹션 안에 접는 섹션을 다시 두지 않습니다.'] },
     // 근거:  ③ (필수 입력을 접힌 섹션에 숨기지 않음)
     { title: '필수 입력이 있는 섹션은 펼친 채 시작합니다',
       do: [ddWrap(section('기본 정보', REQ(), { h: 'h4', right: NEED }) + section('첨부 파일', '', { open: false, h: 'h4' })), '필수 입력이 있는 섹션은 펼친 상태로 시작하고, 선택 입력만 있는 섹션을 접어 둡니다.'],
       dont: [ddWrap(section('기본 정보', REQ(), { open: false, h: 'h4', right: NEED }) + section('첨부 파일', '', { open: false, h: 'h4' })), '필수 입력이 있는 섹션을 접힌 채로 시작하지 않습니다.'] },
   ]),
 };
+
+// 섹션 안의 섹션: 태스크 상세 정보. 바깥 = 섹션 상자(.seach_arm + .pro_table), 안쪽 = 상자 없는 구역(.pop-section)이라 상자가 겹치지 않음
+const TASKS = { 선행: [['설계 검토(DR) 자료 준비', '김도윤', '2026-10-16'], ['시험 조건 확정', '이서연', '2026-10-20']], 후행: [['시작품 발주', '박지훈', '2026-11-06']], 산출물: [['브라켓 강도 해석 보고서', '최하은', '2026-10-30']] };
+const taskTable = (label, rows) => '<table class="grid-table grid-table--light" aria-label="' + label + '"><colgroup><col><col style="width:120px"><col style="width:140px"></colgroup><thead><tr><th>이름</th><th>담당자</th><th>완료 예정일</th></tr></thead><tbody>' +
+  rows.map((r) => '<tr><td class="is-left">' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table>';
+const inner = (title, rows, open = true) => { const id = 'acc-in' + (++uid);
+  return '<section class="pop-section"><div class="pop-section__head">' + toggle(title, open, { controls: id }) + '<h4 class="pop-section__title">' + title + '</h4><span class="pop-section__meta">' + rows.length + '건</span></div>' +
+    '<div class="pop-section__body" id="' + id + '"' + (open ? '' : ' hidden') + '>' + taskTable(title, rows) + '</div></section>'; };
+const NESTED = () => section('태스크 상세 정보', inner('선행 태스크', TASKS.선행) + inner('후행 태스크', TASKS.후행) + inner('산출물', TASKS.산출물, false));
+export const 섹션_안의_섹션 = { parameters: html(NESTED()), render: () => { const el = wire(NESTED()); el.className = 'sb-field--table'; return el; } };

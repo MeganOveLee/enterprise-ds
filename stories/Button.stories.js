@@ -55,7 +55,7 @@ export default {
 // ── 예시 ──
 const BASIC = [
   btn({ emphasis: 'secondary', shape: 'transparent', label: '취소' }),
-  btn({ emphasis: 'secondary', shape: 'outlined', label: '임시저장' }),
+  btn({ emphasis: 'secondary', shape: 'outlined', label: '임시 저장' }),
   btn({ label: '저장' }),
 ];
 // 버튼 묶음 = .button_group (Figma 「Button stack」). 팝업 제목 줄 오른쪽은 .pop .top-btn-area 가 같은 일을 함
@@ -75,7 +75,7 @@ export const Size = {
   render: () => matrix(['작은 버튼', '기본', '큰 버튼'], [
     ['미리보기', SIZE],
     ['클래스', [code('.btn--sm'), note('클래스 없음'), code('.btn--lg')]],
-    ['쓰임', [note('좁은 자리: 카드 헤더 · 알림 닫기'), note('대부분의 버튼'), note('단독 폼의 주 동작 하나(로그인)<br>· 휴대폰 화면의 주 동작')]],
+    ['쓰임', [note('좁은 자리: 카드 헤더 · 알림 닫기'), note('대부분의 버튼'), note('단독 폼의 주 동작 하나(로그인)<br>휴대폰 화면의 주 동작')]],
   ], { full: true }),
 };
 

@@ -73,7 +73,7 @@ export const 예시 = {
   parameters: { docs: { source: { code: CODE.join('\n') } } },
   render: () => matrix(['눌러 보기', '열린 모습'], [
     ['미리보기', ['<div style="min-height:230px;text-align:left">' + menu('dm-live-' + (n++)) + '</div>', '<div style="min-height:230px;text-align:left">' + markCurrent(menu('dm-open-' + (n++), true), 1) + '</div>']],
-    ['쓰임', [note('누르거나 ↓ · Enter로 열면 첫 항목에 포커스가 갑니다<br>↑↓ · Home · End로 옮기고, Esc는 닫고 버튼으로 돌아갑니다'), note('항목을 누르면 바로 동작하고 목록이 닫힙니다<br>지우기처럼 되돌릴 수 없는 동작은 빨강 글자 · 맨 아래, 구분선으로 떼어 둡니다')]],
+    ['쓰임', [note('누르거나 ↓ · Enter로 열면 첫 항목에 포커스가 갑니다<br>↑↓ · Home · End로 옮기고, Esc는 닫고 버튼으로 돌아갑니다'), note('항목을 누르면 바로 동작하고 목록이 닫힙니다<br>삭제처럼 되돌릴 수 없는 동작은 빨강 글자로 쓰고, 구분선으로 떼어 아래쪽에 둡니다')]],
   ], { full: true }),
 };
 

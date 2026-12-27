@@ -21,7 +21,7 @@ import * as S from './Dashboard.stories.js';
 <tr><td><b>상태 색</b></td><td><code>data-series</code></td><td><code>done</code>은 완료, <code>in-progress</code>는 진행 중, <code>overdue</code>는 기한 지남입니다. 표의 헤더 셀과 범례에 같은 값을 넣습니다.</td></tr>
 <tr><td><b>범례</b></td><td><code>.chart-legend</code></td><td>카드 헤더 오른쪽에 두고, 막대 아래쪽에 쌓이는 상태부터 적습니다.</td></tr>
 <tr><td><b>AI 추천</b></td><td><code>.ai-bar</code></td><td>버튼은 두 개까지 둡니다. 버튼을 누르면 바로 실행하지 않고 <a className="ds-link" href="./?path=/docs/overlay-modal--docs" target="_top">Modal</a>로 보낼 내용을 한 번 확인받습니다.</td></tr>
-<tr><td><b>추천 이유</b></td><td><code>.tooltip--rich</code></td><td><a className="ds-link" href="./?path=/docs/feedback-tooltip--docs" target="_top">Tooltip</a>의 「제목 + 본문」을 사용합니다. 버튼의 <code>aria-describedby</code>로 이어 스크린 리더도 이유를 읽습니다.</td></tr>
+<tr><td><b>추천 이유</b></td><td><code>.tooltip--rich</code></td><td><a className="ds-link" href="./?path=/docs/feedback-tooltip--docs" target="_top">Tooltip</a>의 「제목과 본문」을 사용합니다. 버튼의 <code>aria-describedby</code>로 이어 스크린 리더도 이유를 읽습니다.</td></tr>
 <tr><td><b>접근성</b></td><td><code>.bar-chart__data</code></td><td>막대는 스크린 리더에서 숨기고 표를 읽게 합니다. 스크립트를 불러오지 못하면 표가 그대로 보입니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--chart-1</code> · <code>--chart-in-progress</code></td><td><p className="ds-vals__note">막대 차트의 색입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>완료 파랑, 진행 중 청록</dd><dt>Windchill OOTB</dt><dd>완료 청록, 진행 중 파랑</dd><dt>LLM 어시스턴트</dt><dd>완료 파랑, 진행 중 청록</dd></dl></td></tr>
 </tbody>

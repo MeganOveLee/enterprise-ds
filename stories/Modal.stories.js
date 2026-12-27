@@ -6,7 +6,6 @@ import { matrix } from './_matrix.js';
 import { enablePseudo } from './_pseudo.js';
 import { doDont } from './_dodont.js';
 
-import { phone, body } from './_mobile.js';
 const svg = (d, s = 16) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const I = {
   doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
@@ -180,16 +179,6 @@ export const Playground = {
   },
 };
 
-// ── 시안: A 가운데 창(추천, 위 「저장하지 않고 나가기」) · B 아래 시트 · C 위험 동작 확인 ──
-const SHEET_FOOT = btn('저장', 'btn--primary btn--filled btn--lg', ' data-modal-close="save"') + btn('저장 안 함', 'btn--destructive btn--outlined btn--lg', ' data-modal-close="discard"') + btn('취소', 'btn--secondary btn--transparent btn--lg', ' data-modal-close="cancel"');
-const sheetModal = (id) => '<div class="modal modal--sheet"><div class="modal__dialog sheet" role="dialog" aria-labelledby="' + id + '-title" aria-describedby="' + id + '-desc">' +
-  '<div class="modal__header"><h2 class="modal__title" id="' + id + '-title">' + TEXT.title + '</h2></div>' +
-  '<div class="modal__body"><p id="' + id + '-desc">' + TEXT.desc + '</p></div>' +
-  '<div class="modal__footer">' + SHEET_FOOT + '</div></div></div>';
-export const 시안_아래_시트 = {
-  parameters: { docs: { source: { code: sheetModal('confirm-sheet').replace('class="modal modal--sheet"', 'class="modal modal--sheet" id="confirm-sheet" hidden').replace('role="dialog"', 'role="dialog" aria-modal="true"') } } },
-  render: () => phone(body('') + sheetModal(next()), 'sb-phone--tall'),
-};
 // 위험 · 오류 아이콘: 채운 모양 + 흰 표시(Figma 작은 창 시안과 같음). 색은 .modal__icon(--color-icon-danger)
 const MARK = ' style="stroke:var(--color-icon-on-color)" stroke-width="2.2"';
 const WARN_FILL = '<path d="M12 3.5l9.5 16.5h-19z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01"' + MARK + '/>';
@@ -200,15 +189,15 @@ const iconDialog = (id, { icon, title, desc, foot }) => '<div class="modal__dial
   '<div class="modal__header"><span class="modal__icon" aria-hidden="true">' + svg(icon, 20) + '</span><h2 class="modal__title" id="' + id + '-title">' + title + '</h2>' + CLOSE() + '</div>' +
   '<div class="modal__body"><p id="' + id + '-desc">' + desc + '</p></div>' +
   '<div class="modal__footer">' + foot + '</div></div>';
-const dangerDialog = (id) => iconDialog(id, { icon: WARN_FILL, title: '결재선 템플릿 삭제',
+const dangerDialog = (id) => iconDialog(id, { icon: WARN_FILL, title: '결재선 Template 삭제',
   desc: '「설계 변경 기본 결재선」을 삭제합니다. 삭제하면 되돌릴 수 없습니다.',
   foot: btn('취소', 'btn--secondary btn--transparent', ' data-modal-close="cancel" data-modal-initial') + btn('삭제', 'btn--destructive btn--filled', ' data-modal-close="delete"') });
 const errorDialog = (id) => iconDialog(id, { icon: ALERT, title: '저장하지 못했습니다',
-  desc: '다른 사람이 먼저 저장했습니다. 최신 내용을 불러온 뒤 다시 저장하세요.',
+  desc: '다른 사람이 먼저 저장했습니다. 최신 내용을 불러온 뒤 다시 저장해 주십시오.',
   foot: btn('닫기', 'btn--secondary btn--transparent', ' data-modal-close="cancel" data-modal-initial') + btn('최신 내용 불러오기', 'btn--primary btn--filled', ' data-modal-close="reload"') });
 const inputDialog = (id) => '<div class="modal__dialog" role="dialog" aria-labelledby="' + id + '-title">' +
-  '<div class="modal__header"><h2 class="modal__title" id="' + id + '-title">결재 라인 이름 입력</h2>' + CLOSE() + '</div>' +
-  '<div class="modal__body"><div class="ff-field"><label class="search-label" for="' + id + '-name">결재 라인 이름<span class="required" aria-hidden="true"></span></label>' +
+  '<div class="modal__header"><h2 class="modal__title" id="' + id + '-title">결재선 이름 입력</h2>' + CLOSE() + '</div>' +
+  '<div class="modal__body"><div class="ff-field"><label class="search-label" for="' + id + '-name">결재선 이름<span class="required" aria-hidden="true"></span></label>' +
   '<div class="td"><input class="input" id="' + id + '-name" aria-required="true" value="설계 변경 기본 결재선"></div></div></div>' +
   '<div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent', ' data-modal-close="cancel"') + btn('저장', 'btn--primary btn--filled', ' data-modal-close="save"') + '</div></div>';
 export const 시안_위험_동작_확인 = {

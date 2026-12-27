@@ -52,9 +52,9 @@ const users = ({ query = '' } = {}) => {
   const shown = query ? [] : USERS.filter(([n]) => !inLine.has(n));
   const rows = shown.map(([n, d, on]) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead is-lead-end">' + ck(n + ' 선택', !!on) + '</td><td>' + n + '</td><td>' + d + '</td></tr>').join('');
   const search = '<label class="pick-search">' + svg(I.search, 12) + '<input aria-label="담당자 이름 찾기" placeholder="이름 찾기"' + (query ? ' value="' + query + '"' : '') + '></label>';
-  const msg = query ? '<p class="empty__title">검색 결과가 없습니다</p><p class="empty__desc">이름을 확인하거나 다른 부서를 골라 주십시오</p>' : '<p class="empty__title">이 부서에 담당자가 없습니다</p>';
+  const msg = query ? '<p class="empty__title">검색 결과가 없습니다</p><p class="empty__desc">이름을 확인하거나 다른 부서를 골라 주십시오.</p>' : '<p class="empty__title">이 부서에 담당자가 없습니다</p>';
   return panel('담당자', table('설계1팀 담당자', ['check', '', ''], '<th class="is-lead-end">' + (shown.some((u) => u[2]) ? ck('전체 선택').replace('<input', '<input data-ind') : ck('전체 선택')) + '</th>' + th('이름') + th('부서'), rows) +
-    (shown.length ? '' : '<div class="empty" role="status">' + emptyArt(query ? 'search' : 'empty') + msg + '</div>'), { extra: search });
+    (shown.length ? '' : '<div class="empty" role="status">' + emptyArt('empty') + msg + '</div>'), { extra: search });
 };
 
 // ── 결재 단계 탭: 사람 수는 회색 둥근 숫자(알림 배지와 다름) ──
@@ -91,7 +91,7 @@ const line = (active, { drag = false, checked = [], over = null, drow = null } =
   let body = '<table class="grid-table grid-table--light" aria-label="' + WHO[active] + '">' + cols(colList) + '<thead><tr>' + head + '</tr></thead><tbody' + (ordered ? ' data-ds-reorder' : '') + '>' + rows + '</tbody></table>';
   if (!people.length) {
     const msg = drag ? '<p class="empty__title">여기에 놓으세요</p>'
-      : '<p class="empty__title">지정한 ' + WHO[active] + '가 없습니다</p><p class="empty__desc">끌어다 놓거나 가운데 버튼을 눌러 주십시오</p>';
+      : '<p class="empty__title">지정한 ' + WHO[active] + '가 없습니다</p><p class="empty__desc">끌어다 놓거나 가운데 버튼을 눌러 주십시오.</p>';
     body += '<div class="pick-dropzone' + (drag ? ' is-dragover' : '') + '" role="status"><div class="empty">' + emptyArt('empty') + msg + '</div></div>';
   }
   return panel('결재선', body, { extra: stepTabs(active, over) + remove, cls: 'pick-line', bodyCls: drag ? 'is-drop-target' : '' });
@@ -104,7 +104,7 @@ const move = (active, hidden = false) => '<div class="pick-move' + (hidden ? ' i
 // ── 결재선 Template 탭: 저장한 결재선 목록([삭제] · [적용]) + 고른 Template 상세. 조직도 · 담당자 자리에 위아래로 ──
 const TPLS = [['설계 변경 기본', '2026-11-20'], ['품질 문제 보고', '2026-10-02', true], ['구매 요청', '2026-09-14']];
 const templates = () => '<div class="pick-tpl">' +
-  panel('결재 Template', table('결재 Template', ['', 'date'], th('이름') + th('등록일'),
+  panel('결재선 Template', table('결재선 Template', ['', 'date'], th('이름') + th('등록일'),
     TPLS.map(([n, d, on]) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td>' + n + '</td><td>' + d + '</td></tr>').join('')),
   { extra: '<div class="pick-panel__actions">' + btn('삭제', 'btn--destructive btn--outlined btn--sm', 'Template 삭제') + btn('적용', 'btn--secondary btn--outlined btn--sm', 'Template 적용') + '</div>' }) +
   panel('Template 상세보기', table('Template 상세보기', ['kind', '', '', 'id'], th('구분') + th('부서') + th('이름') + th('ID'),
@@ -124,8 +124,8 @@ const process = (open = false) => {
 
 // ── Template 저장 이름 창: DS 확인 창(.modal). 3.0의 두 번 묻기(「저장 하시겠습니까?」)는 없앰 ──
 const nameModal = () => '<div class="modal"><div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="al-name-title">' +
-  '<div class="modal__header"><h2 class="modal__title" id="al-name-title">결재 라인 이름 입력</h2>' + btn(svg(I.close, 16), 'btn--secondary btn--transparent btn--icon', '닫기') + '</div>' +
-  '<div class="modal__body"><div class="ff-field"><label class="search-label" for="al-name">결재 라인 이름<span class="required" aria-hidden="true"></span></label>' +
+  '<div class="modal__header"><h2 class="modal__title" id="al-name-title">결재선 이름 입력</h2>' + btn(svg(I.close, 16), 'btn--secondary btn--transparent btn--icon', '닫기') + '</div>' +
+  '<div class="modal__body"><div class="ff-field"><label class="search-label" for="al-name">결재선 이름<span class="required" aria-hidden="true"></span></label>' +
   '<div class="td"><input class="input" id="al-name" aria-required="true" value="생산 설비 변경 결재"></div></div></div>' +
   '<div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent') + btn('확인', 'btn--primary btn--filled') + '</div></div></div>';
 
@@ -208,12 +208,12 @@ export const 사용_지침 = {
   render: () => doDont([
     { title: '끌어다 놓기와 넣기 · 빼기 버튼을 함께 둡니다',
       do: [mini('<div class="sb-pick-demo">' + move('승인') + lineOnly(ONE.승인) + '</div>'),
-        '목록과 결재선 칸 사이에 넣기 → · 빼기 ← 버튼을 두어, 체크한 담당자를 버튼으로도 넣고 뺍니다. 키보드로도 결재선을 지정할 수 있습니다.'],
+        '담당자 목록과 결재선 사이에 넣기 → · 빼기 ← 버튼을 두어, 체크한 담당자를 버튼으로도 넣고 뺍니다. 키보드로도 결재선을 지정할 수 있습니다.'],
       dont: [mini(lineOnly(ONE.승인)),
         '끌어다 놓기만 되면 마우스를 쓰지 못하는 사용자는 결재선을 지정할 수 없습니다.'] },
     { title: '빈 단계에는 빈 상태 안내를 둡니다',
       do: [mini(lineOnly([], '수신')), '단계가 비면 표 아래 빈 자리에 그림과 안내를 두어 무엇을 하면 되는지 알립니다. 끌어온 사람을 이 자리에 놓습니다.'],
-      dont: [mini(lineOnly([], '수신').replace(/<div class="pick-dropzone[\s\S]*?<\/div><\/div>/, '')), '머리만 남기면 비어 있는 것인지 불러오는 중인지 알 수 없습니다.'] },
+      dont: [mini(lineOnly([], '수신').replace(/<div class="pick-dropzone[\s\S]*?<\/div><\/div>/, '')), '헤더만 남기면 비어 있는 것인지 불러오는 중인지 알 수 없습니다.'] },
     { title: '버튼 색은 업무 동작에 맞춰 정합니다',
       do: [mini(lineBtns('btn--destructive btn--outlined')), '지우는 동작([행 삭제])은 destructive로 구분하고, [행 추가] · [결재선 지정]은 secondary로 둡니다.'],
       dont: [mini(lineBtns('btn--secondary btn--outlined')), '셋이 같은 색이면 지우는 버튼을 다른 버튼과 구분하기 어렵습니다.'] },
@@ -247,14 +247,14 @@ const replayable = (markup, cls) => {
   }
   return d;
 };
-export const 시안_가로_단계 = { parameters: optSrc(FLOW), render: () => replayable(FLOW, 'sb-field--wide') };
+export const 시안_가로_단계 = { parameters: optSrc(FLOW), render: () => replayable(FLOW, 'sb-field--steps') };
 export const 시안_세로_타임라인 = { parameters: optSrc(TIMELINE), render: () => replayable(TIMELINE, 'sb-field') };
 
 // 반려 단계(.is-rejected): 표식 · 상태 글자가 위험색. 그 뒤 단계는 남은 단계 모양 그대로
 const REJECTED = [STEPS[0], ['done', '합의', '박지훈', '완료 · 10-12 14:32', ''], ['rejected', '승인', '정우진', '반려 · 10-13 10:05', '시험 조건이 빠져 있습니다. 보완한 뒤 다시 올려 주세요.'], STEPS[3], STEPS[4]];
 const FLOW_REJECTED = '<ol class="approval-flow" aria-label="결재 진행">' + REJECTED.map((s) => step(s, false)).join('') + '</ol>';
 const TIMELINE_REJECTED = '<ol class="approval-flow approval-flow--vertical" aria-label="결재 진행">' + REJECTED.map((s) => step(s, true)).join('') + '</ol>';
-export const 시안_가로_단계_반려 = { parameters: optSrc(FLOW_REJECTED), render: () => replayable(FLOW_REJECTED, 'sb-field--wide') };
+export const 시안_가로_단계_반려 = { parameters: optSrc(FLOW_REJECTED), render: () => replayable(FLOW_REJECTED, 'sb-field--steps') };
 export const 시안_세로_타임라인_반려 = { parameters: optSrc(TIMELINE_REJECTED), render: () => replayable(TIMELINE_REJECTED, 'sb-field') };
 
 // 단계 이름 한 줄(.approval-flow--label, DS-ADR-066): 등록 창처럼 역할 · 상태 없이 단계 이름만 둘 때

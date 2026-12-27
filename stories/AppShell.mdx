@@ -7,6 +7,20 @@ import * as S from './AppShell.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Navigation" title="App Shell" lead="모든 업무 화면이 공통으로 쓰는 레이아웃입니다. GNB · LNB(레일 · 서브 패널) · 페이지 헤더 · 푸터로 구성됩니다." />
+<Section title="예시" en="Examples">
+<Card of={S.상단_바} title="위치형 GNB" en="GNB" desc="LNB 레일이 있는 화면에서 사용합니다. 로고는 레일 위에 있고, GNB에는 뒤로 · 앞으로 버튼과 브레드크럼을 둡니다." />
+<Card of={S.상단_바_워드마크} title="워드마크 로고형 GNB" en="Wordmark" desc="LNB 레일이 없고, 로고 그림에 제품 이름이 들어 있을 때 사용합니다. 예시 로고는 가상 제품의 그림입니다." />
+<Card of={S.상단_바_로고} title="심볼 + 텍스트 로고형 GNB" en="Symbol + text" desc="LNB 레일이 없고, 로고 그림이 심볼뿐일 때 사용합니다. 심볼 옆에 제품 이름과 버전을 글자로 둡니다." />
+<Card of={S.상단_바_심볼} title="심볼 로고형 GNB" en="Symbol" desc="GNB 왼쪽 자리가 좁을 때 사용합니다. 제품 이름은 화면에 보이지 않고 스크린 리더만 읽습니다." />
+<Card of={S.개수_배지} title="카운트 배지" en="Count badge" desc="0, 한 자리, 두 자리, 99를 넘을 때의 모습입니다." />
+<Card of={S.사용자_메뉴} title="사용자 메뉴" en="User menu" desc="헤더, 설정 메뉴, 로그아웃으로 구성합니다." />
+<Card of={S.아이콘_메뉴} title="LNB 레일" en="Rail" desc="위에 로고와 메뉴, 아래에 관리자를 둡니다. 예시의 현재 화면은 문서 관리입니다." />
+<Card of={S.보조_메뉴_패널} title="LNB 서브 패널" en="Sub panel" desc="헤더, 탭, 검색, 폴더 트리로 구성합니다. 폴더 탭을 선택한 모습입니다." />
+<Card of={S.시안_떨어진_칸} title="LNB 레일과 서브 패널" desc="두 가지를 붙여 둔 모습입니다. 선택한 메뉴는 레일 안에서 옅은 브랜드 바탕으로 표시합니다." />
+<Card of={S.보조_메뉴} title="서브 메뉴" en="Sub menu" desc="2단계 메뉴와 펼친 3단계 메뉴, 접힌 3단계 메뉴입니다." />
+<Card of={S.페이지_머리} title="페이지 헤더" en="Page head" desc="제목 · 즐겨찾기 · 브레드크럼을 한 행에 둡니다." />
+<Card of={S.바닥} title="푸터" en="Footer" />
+</Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>Figma</th><th>설명</th></tr></thead>
@@ -16,12 +30,11 @@ import * as S from './AppShell.stories.js';
 <tr><td><b>뒤로 · 앞으로</b></td><td><code>.nav-history</code> › <code>.nav-history-btn</code></td><td>GNB/History button</td><td>브레드크럼 왼쪽에 두는 아이콘 버튼 두 개입니다. <code>aria-label</code>로 이름을 붙입니다.</td></tr>
 <tr><td><b>브레드크럼</b></td><td><code>.breadcrumb</code> › <code>.crumb-current</code><span className="ds-muted">aria-current="page"</span></td><td>GNB/Top bar › Breadcrumb</td><td>현재 화면까지의 경로입니다. 규칙은 <a className="ds-link" href="./?path=/docs/navigation-link--docs" target="_top">Link</a> 문서에 있습니다.</td></tr>
 <tr><td><b>사용자 메뉴 버튼</b></td><td><code>.menu-container</code> › <code>.menu-toggle</code><span className="ds-muted">aria-label · aria-haspopup</span></td><td>GNB/Top bar › user</td><td>GNB 오른쪽의 사용자 아이콘입니다. 누르면 사용자 메뉴가 열립니다.</td></tr>
-<tr><td><b>사용자 메뉴</b></td><td><code>.dropdown-content-top</code> › <code>.user-info</code> · <code>.section-title</code> · <code>.logoutBtn</code></td><td>없음</td><td>이름과 소속, 설정 여섯 줄, 로그아웃이 있는 패널입니다. 화면 모드 스위치에는 <code>role="switch"</code>와 <code>aria-checked</code>를 붙입니다.</td></tr>
+<tr><td><b>사용자 메뉴</b></td><td><code>.dropdown-content-top</code> › <code>.user-info</code> · <code>.section-title</code> · <code>.logoutBtn</code></td><td>없음</td><td>이름과 소속, 설정 메뉴, 로그아웃이 있는 패널입니다. 화면 모드 스위치에는 <code>role="switch"</code>와 <code>aria-checked</code>를 붙입니다.</td></tr>
 <tr><td><b>카운트 배지</b></td><td><code>.menu-toggle</code> › <code>.title</code> + <code>.count</code></td><td>GNB/Top bar › Count</td><td>결재업무와 활동업무에서 기다리는 건수입니다. 100건부터는 99+로 적습니다. 누르면 목록이 열립니다.</td></tr>
 <tr><td><b>로고형 GNB</b></td><td><code>.logo-container</code> › <code>.brand-logo</code> · <code>.logo-text</code> · <code>.logo-version</code></td><td>CI LOGO</td><td><dl className="ds-vals"><dt>워드마크</dt><dd>제품 이름이 들어 있는 로고 그림과 버전</dd><dt>심볼 + 텍스트</dt><dd>심볼 그림, 글자로 쓴 제품 이름, 버전</dd><dt>심볼</dt><dd>심볼 그림만. 제품 이름은 <code>aria-label</code>로 붙입니다.</dd></dl></td></tr>
 <tr><td><b>LNB 레일</b></td><td><code>.main-menu</code> › <code>nav</code> › <code>li</code> › <code>.menu_icon_box</code> + <code>span</code></td><td>LNB/Rail · LNB/Rail item</td><td>화면 왼쪽의 너비 60px 메뉴입니다. 아이콘 아래에 이름을 두고, 이름이 길면 두 줄까지 보입니다. 현재 화면의 메뉴에는 <code>aria-current="page"</code>를 붙입니다.</td></tr>
 <tr><td><b>LNB 서브 패널</b></td><td><code>.main-sub</code> › <code>.main-sub-header</code> · <code>.main-sub-tabs</code> · <code>.main-sub-content</code></td><td>LNB/Sub panel</td><td>LNB 레일 옆의 너비 215px 패널입니다. 제목과 닫기, 메뉴 · 폴더 탭, 내용이 있습니다. 닫으면 <code>.is-closed</code>를 붙입니다.</td></tr>
-<tr><td><b>LNB 시안</b></td><td><code>.lnb--joined</code> · <code>.lnb--dark</code> · <code>.lnb--color-icon</code></td><td>없음</td><td>선택한 메뉴를 표시하는 방식입니다. 아래 「LNB 시안」에서 비교할 수 있습니다.</td></tr>
 <tr><td><b>서브 메뉴</b></td><td><code>.ui-submenu</code> › <code>.ui-submenu-flat</code> · <code>.ui-submenu-group</code></td><td>LNB/Sub menu item</td><td>LNB 서브 패널의 메뉴 목록입니다. 2단계 메뉴와, 접고 펴는 3단계 메뉴가 있습니다. 현재 화면의 메뉴에는 왼쪽 끝에 짧은 막대가 붙습니다.</td></tr>
 <tr><td><b>폴더 트리</b></td><td><code>.tree</code> › <code>.tree__item</code><span className="ds-muted">role="tree" · "treeitem"</span></td><td>LNB/Sub panel › Folder tree</td><td>LNB 서브 패널과 상세 화면 왼쪽에 쓰는 폴더 목록입니다. 한 단계 내려갈 때마다 16px 들여 씁니다. 선택한 폴더는 옅은 브랜드 바탕에 반굵은 글자입니다.</td></tr>
 <tr><td><b>페이지 헤더</b></td><td><code>.page-head</code> › <code>.page-title-area</code> · <code>.favorite-icon</code></td><td>Page header</td><td>제목, 즐겨찾기, 브레드크럼을 한 줄에 둡니다. GNB에 브레드크럼이 없는 화면에서 씁니다.</td></tr>
@@ -29,32 +42,13 @@ import * as S from './AppShell.stories.js';
 </tbody>
 </table>
 </Section>
-<Section title="예시" en="Examples">
-<Card of={S.상단_바} title="위치형 GNB" en="GNB" desc="LNB 레일이 있는 화면에서 사용합니다. 로고는 레일 위에 있고, GNB에는 뒤로 · 앞으로 버튼과 브레드크럼을 둡니다." />
-<Card of={S.상단_바_워드마크} title="워드마크 로고형 GNB" en="Wordmark" desc="LNB 레일이 없고, 로고 그림에 제품 이름이 들어 있을 때 사용합니다. 예시 로고는 가상 제품의 그림입니다." />
-<Card of={S.상단_바_로고} title="심볼 + 텍스트 로고형 GNB" en="Symbol + text" desc="LNB 레일이 없고, 로고 그림이 심볼뿐일 때 사용합니다. 심볼 옆에 제품 이름과 버전을 글자로 둡니다." />
-<Card of={S.상단_바_심볼} title="심볼 로고형 GNB" en="Symbol" desc="GNB 왼쪽 자리가 좁을 때 사용합니다. 제품 이름은 화면에 보이지 않고 스크린 리더만 읽습니다." />
-<Card of={S.개수_배지} title="카운트 배지" en="Count badge" desc="0, 한 자리, 두 자리, 99를 넘을 때의 모습입니다." />
-<Card of={S.사용자_메뉴} title="사용자 메뉴" en="User menu" desc="헤더, 설정 여섯 줄, 로그아웃으로 구성합니다." />
-<Card of={S.아이콘_메뉴} title="LNB 레일" en="Rail" desc="위에 로고와 메뉴, 아래에 관리자를 둡니다. 예시의 현재 화면은 문서 관리입니다." />
-<Card of={S.보조_메뉴_패널} title="LNB 서브 패널" en="Sub panel" desc="헤더, 탭, 검색, 폴더 트리로 구성합니다. 폴더 탭을 선택한 모습입니다." />
-<Card of={S.보조_메뉴} title="서브 메뉴" en="Sub menu" desc="2단계 메뉴와 펼친 3단계 메뉴, 접힌 3단계 메뉴입니다." />
-<Card of={S.페이지_머리} title="페이지 헤더" en="Page head" desc="제목 · 즐겨찾기 · 브레드크럼을 한 행에 둡니다." />
-<Card of={S.바닥} title="푸터" en="Footer" />
-</Section>
-<Section title="LNB 시안" en="Variants" desc="선택한 메뉴를 레일과 서브 패널에 표시하는 방식입니다.">
-<Card of={S.시안_어두운_틀} title="어두운 틀" desc="레일과 서브 패널을 모두 어둡게 둡니다. .lnb--dark를 붙입니다. 비교용이고 지금 쓰는 제품은 없습니다." />
-<Card of={S.시안_이어진_칸} title="이어진 칸" brands={['ootb']} desc="선택한 메뉴의 바탕이 서브 패널과 이어집니다. .lnb--joined를 붙입니다. 레일이 어두운 Windchill OOTB에만 맞습니다." />
-<Card of={S.시안_떨어진_칸} title="떨어진 칸" desc="선택한 메뉴를 레일 안에서 옅은 브랜드 바탕으로 표시합니다. 클래스를 붙이지 않은 기본 모습이고, PLM 웹과 Windchill OOTB가 씁니다." />
-<Card of={S.시안_컬러_아이콘} title="컬러 아이콘 레일" desc="메뉴 아이콘을 컬러 그림으로 바꿉니다. .lnb--color-icon을 붙입니다. 선택한 메뉴는 막대와 바탕, 굵은 이름으로 표시합니다." />
-</Section>
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="전체 상태" en="States" desc="Hovered · Pressed · Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
 <Card of={S.전체_상태} title="GNB · 패널 버튼" />
 <Card of={S.메뉴_상태} title="메뉴 항목" desc="LNB 레일, 서브 메뉴, 3단계 메뉴의 상태입니다." />
-<Card of={S.사용자_메뉴_상태} title="사용자 메뉴" desc="메뉴 줄마다의 상태입니다." />
+<Card of={S.사용자_메뉴_상태} title="사용자 메뉴" desc="메뉴 항목마다의 상태입니다." />
 </Section>
 <Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>

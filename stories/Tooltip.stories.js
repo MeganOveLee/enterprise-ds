@@ -32,7 +32,7 @@ export const 아이콘_버튼_설명 = {
 };
 export const 도움말 = {
   // 셀 가운데에 둠: 왼쪽 끝에 두면 폭 240 Tooltip이 셀 밖으로 나가 왼쪽이 잘렸음
-  render: () => stage(tip({ icon: 'help', label: '개정 도움말', text: '결재가 끝난 문서는 수정할 수 없습니다. 내용을 바꾸려면 개정하십시오.', open: true }), 120, 'end', true),
+  render: () => stage(tip({ icon: 'help', label: '개정 도움말', text: '결재가 끝난 문서는 수정할 수 없습니다. 내용을 바꾸려면 개정해 주십시오.', open: true }), 120, 'end', true),
 };
 // 위치: 대상 하나의 둘레에 열두 곳. 위치 클래스(기본 = 위 · .tooltip--bottom · --left · --right) × 맞춤 클래스(기본 = 가운데 · --start · --end)
 const POS = [
@@ -43,7 +43,7 @@ const POS = [
 ];
 export const 위치 = {
   parameters: { controls: { disable: true } },
-  render: () => '<div class="sb-tipmap"><span class="has-tooltip sb-tipmap__target">대상 (컨트롤 · 칸 · 행)' +
+  render: () => '<div class="sb-tipmap"><span class="has-tooltip sb-tipmap__target">대상' +
     POS.map(([t, c]) => '<span class="tooltip' + (c ? ' ' + c : '') + ' is-open" role="tooltip">' + t + '</span>').join('') + '</span></div>',
 };
 
@@ -85,8 +85,6 @@ export const Playground = {
 };
 const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });
 
-// ── 시안: A 어두운 바탕(추천, 위 「아이콘 버튼 설명」) · B 밝은 바탕 · C 제목 + 본문 ──
-const OPT_LIGHT = tip({ icon: 'down', label: '첨부 받기', text: '첨부 받기', open: true, side: 'light' });
+// ── 제목과 본문 ──
 const OPT_RICH = tip({ icon: 'down', label: '첨부 받기', open: true, side: 'rich', text: '<strong class="tooltip__title">첨부 받기</strong><span class="tooltip__body">첨부 파일을 하나로 묶어 내려받습니다. 3개 이상이면 ZIP으로 받습니다.</span>' });
-export const 시안_밝은_바탕 = { parameters: optSrc(OPT_LIGHT), render: () => '<div class="sb-stage">' + OPT_LIGHT + '</div>' };
 export const 시안_제목_본문 = { parameters: optSrc(OPT_RICH), render: () => '<div class="sb-stage sb-stage--center">' + OPT_RICH + '</div>' };

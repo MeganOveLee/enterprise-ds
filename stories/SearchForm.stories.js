@@ -25,14 +25,15 @@ export default {
 };
 
 let uid = 0;
-// 문서 검색: 조건이 한 줄(6칸)을 넘는 화면. 첫 줄 = 자주 쓰는 조건, 나머지 = 상세 검색
+// 문서 검색: 조건이 두 줄(12칸)을 넘는 화면. 첫 줄 = 자주 쓰는 조건, 나머지 = 상세 검색
 const docFirst = (n = false, v = false) => field('문서 분류', input('문서 분류', '/제품 문서/설계 문서', true)) + field('문서 번호', input('문서 번호', v ? 'DOC-2610' : '', false, '문서 번호 입력'), 0, n ? 4 : 0) + field('문서 명', input('문서 명', v ? '캘리퍼' : '', false, '문서 명 입력')) +
   field('작업현황', select('작업현황', ['전체', '작업 중', '검토 중', '승인', '반려'], v ? '검토 중' : '')) + field('등록일', v ? range('등록일', '2026-09-01', '2026-09-30') : range('등록일'), 2, n ? 5 : 0);
 const docDetail = (id, v = false) => field('버전', '<div class="radio-group" role="radiogroup" aria-label="버전">' +
     '<label class="radio"><input type="radio" name="' + id + '-v" data-filter-default' + (v ? '' : ' checked') + '><span class="radio__mark"></span>최신 버전</label>' +
     '<label class="radio"><input type="radio" name="' + id + '-v"' + (v ? ' checked' : '') + '><span class="radio__mark"></span>모든 버전</label></div>', 2) +
   field('등록자', select('등록자', ['전체', '김도윤', '이서연'], v ? '김도윤' : '')) + field('수정자', select('수정자', ['전체', '김도윤', '이서연'])) +
-  field('수정일', v ? range('수정일', '2026-10-01', '') : range('수정일'), 2);
+  field('수정일', v ? range('수정일', '2026-10-01', '') : range('수정일'), 2) +
+  field('프로젝트', select('프로젝트', ['전체', 'PJT-2601 전동 캘리퍼'])) + field('담당 부서', select('담당 부서', ['전체', '설계1팀', '품질팀']));   // 모두 열네 칸: 두 줄(열두 칸)을 넘어 접는 예시 (DS-ADR-044)
 
 // all = 모두 보기(조건 전체를 한 격자에, 펼치기 버튼 없음) · 접고 펴기 = 첫 행 + 상세 조건(.search-detail). n = 번호 표시
 const searchForm = ({ all = false, open = false, n = false, v = false }) => {
@@ -95,7 +96,7 @@ const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { langu
 // 시안 B 결과 표: 결과 머리 = 결과 개수 + 아이콘 묶음(새로 고침 · 열 설정) | Excel, 표 = 옅은 머리(Table 머리와 정렬 2)
 const XLS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l4 6M11 9l-4 6M14.5 9H18M14.5 12H18M14.5 15H18"/></svg>';
 const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-const RANK_ROWS = [['DOC-2610-0012', '브레이크 캘리퍼 조립 사양서', '검토 중', '김도윤', '2026-09-24'], ['DOC-2610-0007', '캘리퍼 피스톤 씰 재질 검토', '검토 중', '김도윤', '2026-09-11'], ['DOC-2610-0003', '캘리퍼 브래킷 체결 토크 기준', '검토 중', '김도윤', '2026-09-02']];
+const RANK_ROWS = [['DOC-2610-0012', '브레이크 캘리퍼 조립 사양서', '검토 중', '김도윤', '2026-09-24'], ['DOC-2610-0007', '캘리퍼 피스톤 실 재질 검토', '검토 중', '김도윤', '2026-09-11'], ['DOC-2610-0003', '캘리퍼 브래킷 체결 토크 기준', '검토 중', '김도윤', '2026-09-02']];
 const rankTable = (cls) => '<table class="grid-table' + cls + '" aria-label="검색 결과"><thead><tr><th scope="col">문서 번호</th><th scope="col">문서 명</th><th scope="col">작업현황</th><th scope="col">등록자</th><th scope="col">등록일</th></tr></thead><tbody>' +
   RANK_ROWS.map(([n, t, st, w, d]) => '<tr><td><a href="#" class="grid-custom-rows-link">' + n + '</a></td><td class="is-left">' + t + '</td><td><span class="status-chip status-chip--warning">' + st + '</span></td><td>' + w + '</td><td>' + d + '</td></tr>').join('') + '</tbody></table>';
 

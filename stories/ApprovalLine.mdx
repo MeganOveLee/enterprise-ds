@@ -7,25 +7,25 @@ import * as S from './ApprovalLine.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Blocks" title="Approval Line" lead="결재 받을 사람을 합의 · 승인 · 수신 단계별로 정하고, 결재가 어디까지 왔는지 보여 주는 화면입니다." />
-<Section title="A · 결재선 표" en="Approver table">
-<Card of={S.결재선_지정} title="기본" tag="추천" why="조직도에서 사람을 골라 결재선으로 옮기는 기존 방식과 같습니다. 세 단계를 탭으로 묶어 표를 넓게 씁니다." desc="등록 창에서 [결재선 지정]을 누르면 열립니다. 담당자를 체크해 가운데 →를 누르거나, 결재선으로 끌어다 놓습니다. 탭 옆 숫자는 단계마다 지정한 사람 수입니다." />
+<Section title="결재선 지정" desc="등록할 때 결재 받을 사람을 정하는 창입니다.">
+<Card of={S.결재선_지정} title="담당자 지정" desc="등록 창에서 [결재선 지정]을 누르면 열립니다. 담당자를 체크해 가운데 →를 누르거나, 결재선으로 끌어다 놓습니다. 탭 옆 숫자는 단계마다 지정한 사람 수입니다." />
 <Card of={S.빈_단계} title="빈 단계" en="Empty step" desc="아직 지정한 사람이 없는 단계입니다. 담당자를 이 자리에 끌어다 놓을 수 있습니다." />
 <Card of={S.빈_단계에_끌어_놓기} title="빈 단계에 끌어 놓기" en="Drop on empty" desc="끄는 동안 테두리가 브랜드색으로 바뀌고 「여기에 놓으세요」가 보입니다." />
-<Card of={S.사이에_끼우기} title="사이에 끼우기" en="Insert" desc="끄는 동안 놓일 자리에 빈 줄이 생기고 아래 줄이 밀려 내려갑니다." />
-<Card of={S.끝에_붙이기} title="끝에 붙이기" en="Append" desc="마지막 줄 아래로 끌면 맨 끝에 빈 줄이 생깁니다." />
+<Card of={S.사이에_끼우기} title="사이에 끼우기" en="Insert" desc="끄는 동안 놓일 자리에 빈 행이 생기고 아래 행이 밀려 내려갑니다." />
+<Card of={S.끝에_붙이기} title="끝에 붙이기" en="Append" desc="마지막 행 아래로 끌면 맨 끝에 빈 행이 생깁니다." />
 <Card of={S.다른_단계로_옮기기} title="다른 단계로 옮기기" en="Move to step" desc="결재선의 사람을 다른 단계 탭 위에 놓으면 그 단계로 옮겨집니다." />
 <Card of={S.담당자_찾기_결과_없음} title="찾기 결과 없음" en="No result" desc="찾는 이름이 없을 때의 모습입니다. 이름을 확인하거나 다른 부서를 골라 보라고 알립니다." />
 <Card of={S.업무별_결재_프로세스_펼침} title="업무별 결재 프로세스" en="Process guide" desc="아래 표를 펼치면 업무마다 정해진 결재 순서를 볼 수 있습니다." />
 <Card of={S.저장한_결재선_불러오기} title="저장한 결재선 불러오기" en="From a template" desc="결재선 Template 탭에서 하나를 골라 [적용]을 누르면 결재선이 한 번에 채워집니다." />
 <Card of={S.Template_이름_입력} title="Template 저장" en="Save as template" desc="지금 결재선을 이름을 붙여 저장합니다." />
 </Section>
-<Section title="B · 가로 단계 흐름" en="Horizontal steps">
-<Card of={S.시안_가로_단계} title="기본" desc="상세 팝업 위쪽에서 결재가 어디까지 왔는지 한 줄로 보입니다." />
+<Section title="결재 진행: 한 줄" desc="상세 팝업 위쪽에서 결재가 어디까지 왔는지 보입니다.">
+<Card of={S.시안_가로_단계} title="진행 중" desc="끝난 단계와 지금 단계, 남은 단계를 순서대로 둡니다." />
 <Card of={S.시안_가로_단계_반려} title="반려" en="Rejected" desc="반려한 단계는 빨강으로 바뀌고, 그 뒤 단계는 대기로 남습니다." />
 <Card of={S.단계_이름_한_줄} title="단계 이름 한 줄" en="Step labels" desc="역할과 상태 없이 단계 이름만 보일 때 사용합니다." />
 </Section>
-<Section title="C · 세로 타임라인" en="Timeline">
-<Card of={S.시안_세로_타임라인} title="기본" desc="단계마다 의견과 시각까지 함께 볼 때 사용합니다. 휴대폰 화면에 맞습니다." />
+<Section title="결재 진행: 타임라인" desc="단계마다 의견과 시각까지 함께 볼 때 사용합니다.">
+<Card of={S.시안_세로_타임라인} title="진행 중" desc="위에서 아래로 단계를 잇습니다. 폭이 좁은 화면에도 맞습니다." />
 <Card of={S.시안_세로_타임라인_반려} title="반려" en="Rejected" desc="반려한 단계 아래에 의견이 보입니다." />
 </Section>
 <Section title="구성" en="Spec">
@@ -39,16 +39,16 @@ import * as S from './ApprovalLine.stories.js';
 <tr><td><b>넣기 · 빼기</b></td><td><code>.pick-move</code> › <code>.btn--icon</code></td><td>→는 체크한 담당자를 현재 단계에 넣고, ←는 결재선에서 체크한 사람을 뺍니다. 끌어다 놓기를 키보드로 대신하는 버튼입니다.</td></tr>
 <tr><td><b>결재 단계 탭</b></td><td><code>.step-tabs</code> › <code>li[role=tab]</code> · <code>.step-tabs__count</code></td><td>합의 · 승인 · 수신을 고릅니다. 결재선의 사람을 다른 탭 위로 끌면 그 단계로 옮길 수 있습니다.</td></tr>
 <tr><td><b>결재선 표</b></td><td><code>.pick-panel</code> › <code>.grid-table--light</code> · <code>.pick-dropzone</code></td><td>단계마다 지정한 사람의 표입니다. 사람을 체크하면 위에 선택한 인원이 나오고 [빼기]를 누를 수 있습니다. 비어 있으면 표 아래 전체가 끌어다 놓는 자리입니다.</td></tr>
-<tr><td><b>끄는 동안</b></td><td><code>.is-drop-target</code> · <code>tr.is-drag-source</code> · <code>tr.is-drop-slot</code> · <code>.pick-ghost</code></td><td><dl className="ds-vals"><dt>놓을 수 있는 자리</dt><dd>테두리가 브랜드색으로 바뀝니다.</dd><dt>끌고 있는 줄</dt><dd>제자리에서 흐려집니다.</dd><dt>놓일 자리</dt><dd>빈 줄이 생깁니다.</dd><dt>마우스 옆</dt><dd>이름을 적은 칩이 따라옵니다.</dd></dl></td></tr>
+<tr><td><b>끄는 동안</b></td><td><code>.is-drop-target</code> · <code>tr.is-drag-source</code> · <code>tr.is-drop-slot</code> · <code>.pick-ghost</code></td><td><dl className="ds-vals"><dt>놓을 수 있는 자리</dt><dd>테두리가 브랜드색으로 바뀝니다.</dd><dt>끌고 있는 행</dt><dd>제자리에서 흐려집니다.</dd><dt>놓일 자리</dt><dd>빈 행이 생깁니다.</dd><dt>마우스 옆</dt><dd>이름을 적은 칩이 따라옵니다.</dd></dl></td></tr>
 <tr><td><b>결재 진행 흐름</b></td><td><code>.approval-flow</code><br/><code>.approval-flow__step</code></td><td>단계마다 표식, 역할, 이름, 상태를 둡니다. 세로로 놓을 때는 <code>.approval-flow--vertical</code>을 붙입니다.</td></tr>
 <tr><td><b>단계 상태</b></td><td><code>.is-done</code> · <code>.is-current</code> + <code>aria-current="step"</code> · <code>.is-rejected</code></td><td><dl className="ds-vals"><dt>끝난 단계</dt><dd>채운 표식에 체크</dd><dt>현재 단계</dt><dd>브랜드색 고리</dd><dt>반려 단계</dt><dd>빨간 표식과 글자</dd></dl></td></tr>
 <tr><td><b>단계 이름 한 줄</b></td><td><code>.approval-flow.approval-flow--label</code></td><td>단계 이름만 둡니다. 단계마다 너비가 같아서 단계가 둘뿐이어도 왼쪽부터 같은 간격으로 놓입니다.</td></tr>
 <tr><td><b>결재선 Template</b></td><td><code>.pick-tpl</code> · <code>.btn--destructive</code></td><td>저장해 둔 결재선 목록과 고른 결재선의 내용을 위아래로 둡니다.</td></tr>
-<tr><td><b>순서</b></td><td><code>tbody[data-ds-reorder]</code> · <code>.reorder-handle</code></td><td>순서가 중요한 합의와 승인에서는 줄 앞 손잡이를 끌거나 Alt + ↑ ↓ 키로 순서를 바꿉니다.</td></tr>
+<tr><td><b>순서</b></td><td><code>tbody[data-ds-reorder]</code> · <code>.reorder-handle</code></td><td>순서가 중요한 합의와 승인에서는 행 앞 손잡이를 끌거나 Alt + ↑ ↓ 키로 순서를 바꿉니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--color-bg-brand</code></td><td><p className="ds-vals__note">현재 단계를 표시하는 색입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>파랑</dd><dt>Windchill OOTB</dt><dd>청록</dd><dt>LLM 어시스턴트</dt><dd>파랑</dd></dl></td></tr>
 </tbody>
 </table>
-<p className="ds-sec__desc ds-after">Figma UI Kit 🧱 Blocks 페이지의 「Approval Line」과 같은 구성입니다.</p>
+<p className="ds-sec__desc ds-after">Figma UI Kit의 Blocks 페이지의 「Approval Line」과 같은 구성입니다.</p>
 </Section>
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />

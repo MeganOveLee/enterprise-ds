@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './Pagination.stories.js';
 
 <Meta of={S} />
@@ -7,23 +7,13 @@ import * as S from './Pagination.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Navigation" title="Pagination" lead="긴 목록을 페이지로 나누어 이동하는 요소입니다. 목록 아래 가운데에 둡니다." />
-<Section title="고르는 기준" en="Which to use" desc="목록을 넘기는 방식에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 번호" label="쓰는 제품" value="PLM 웹">검색 결과 표 아래입니다.</Pick>
-<Pick title="B · 더 보기" label="쓰는 제품" value="필요한 화면에서 고름">손가락으로 내려 보는 모바일 목록입니다.</Pick>
-<Pick title="C · 페이지 수" label="쓰는 제품" value="Windchill OOTB">행이 많은 촘촘한 표입니다.</Pick>
-</Picks>
+<Section title="모양">
+<Card of={S.기본} title="번호" desc="PLM 웹에서 사용합니다. 페이지가 7개 이하면 번호를 모두 보입니다." />
+<Card of={S.줄임표} title="줄임표" desc="페이지가 7개를 넘으면 처음, 끝, 현재 페이지 앞뒤만 보이고 나머지는 줄임표로 줄입니다." />
+<Card of={S.시안_쪽_수_줄} title="페이지 수" desc="Windchill OOTB에서 사용합니다. 현재 페이지와 전체 페이지 수를 「3 / 12페이지」로 적습니다. 한 페이지에 보일 행 수도 바꿀 수 있습니다." basis="Carbon Pagination" />
 </Section>
-<Section title="A · 번호" en="Numbers">
-<Card of={S.기본} title="기본" tag="추천" why="현재 몇 페이지인지 보이고, 기존 PLM 검색 화면과 위치와 모양이 같습니다." desc="페이지가 7개 이하면 번호를 모두 보입니다." />
-<Card of={S.줄임표} title="줄임표" en="Ellipsis" desc="페이지가 7개를 넘으면 처음, 끝, 현재 페이지 앞뒤만 보이고 나머지는 줄임표로 줄입니다." />
-<Card of={S.목록_아래} title="놓는 자리" en="Placement" desc="목록 아래 가운데에 둡니다. 목록과는 8px, 화면 아래와는 16px 띄웁니다." />
-</Section>
-<Section title="B · 더 보기" en="Load more">
-<Card of={S.시안_더_보기} title="기본" desc="누르면 다음 항목이 아래에 이어집니다. 전체 가운데 몇 건을 보고 있는지 함께 적습니다." basis="Baymard 「Load more」" />
-</Section>
-<Section title="C · 페이지 수" en="Page count">
-<Card of={S.시안_쪽_수_줄} title="기본" desc="현재 페이지와 전체 페이지 수를 「3 / 12페이지」로 적습니다. 한 페이지에 보일 행 수도 바꿀 수 있습니다." basis="Carbon Pagination" />
+<Section title="놓는 자리">
+<Card of={S.목록_아래} title="목록 아래" desc="목록 아래 가운데에 둡니다. 목록과는 8px, 화면 아래와는 16px 띄웁니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
