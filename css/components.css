@@ -733,6 +733,103 @@
 }
 
 /* ============================================================
+ * 대시보드: 숫자 카드 · 쌓은 막대 차트 · 차트 범례 · AI 추천 줄 (Blocks/Dashboard)
+ * ============================================================ */
+/* 숫자 카드 .stat-card: 처리할 건수. 아이콘 32 · 제목 · 설명 · 숫자와 단위. 폭은 놓인 칸에 맞춤
+ *   <div class="stat-card"><span class="stat-card__icon">svg</span><div class="stat-card__text"><h3 class="stat-card__title">…</h3><p class="stat-card__desc">…</p></div><p class="stat-card__value">5<span class="stat-card__unit">건</span></p></div> */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12);
+    min-height: 72px;
+    padding: var(--spacing-12) var(--spacing-24);
+    background: var(--color-bg-base);
+    border: 1px solid var(--color-border-base);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-core);
+}
+.stat-card__icon { display: inline-flex; flex: none; }
+.stat-card__icon svg { width: 32px; height: 32px; }
+.stat-card__text { flex: 1; min-width: 0; word-break: keep-all; }
+.stat-card__title { margin: 0; font-size: var(--body-md); font-weight: var(--font-weight-semibold); line-height: var(--line-height-base); color: var(--color-text-base); }
+.stat-card__desc { margin: 0; font-size: var(--body-sm); line-height: var(--line-height-base); color: var(--color-text-muted); }
+.stat-card__value {
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    gap: var(--spacing-2);
+    margin: 0;
+    font-size: var(--heading-xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-base);
+    font-variant-numeric: tabular-nums;
+}
+.stat-card__unit { font-size: var(--body-md); font-weight: var(--font-weight-medium); color: var(--color-text-muted); }
+
+/* 쌓은 막대 차트 .bar-chart: 숫자는 안의 표(.bar-chart__data)에 적고 js/chart.js 가 읽어 막대를 그린다
+ *   그린 뒤에는 표를 화면에서만 숨긴다(.is-ready): 스크린 리더는 표를 읽고, 스크립트가 없으면 표가 그대로 보인다
+ *   높이 240 = 합계 자리 42 + 막대 168 + 가로축 이름 30. 막대 색은 상태(data-series)로 정한다 */
+.bar-chart { position: relative; display: flow-root; }
+.bar-chart__data { border-collapse: collapse; font-size: var(--body-sm); color: var(--color-text-base); }
+.bar-chart__data caption { text-align: start; }
+.bar-chart__data :is(th, td) { padding: var(--spacing-4) var(--spacing-8); text-align: start; }
+.bar-chart.is-ready .bar-chart__data { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bar-chart__plot { position: relative; display: flex; height: 168px; margin: 42px 0 30px 28px; }
+.bar-chart__line { position: absolute; left: 0; right: 0; height: 1px; background: var(--color-border-subtle); }
+.bar-chart__line--base { background: var(--color-border-base); }
+.bar-chart__tick {
+    position: absolute;
+    right: calc(100% + 10px);
+    transform: translateY(50%);
+    font-size: var(--body-sm);
+    line-height: var(--line-height-base);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+.bar-chart__column { position: relative; display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-end; }
+.bar-chart__total { flex: none; font-size: var(--body-md); font-weight: var(--font-weight-semibold); line-height: var(--line-height-base); color: var(--color-text-base); font-variant-numeric: tabular-nums; }
+.bar-chart__bar { flex: none; width: 34px; max-width: 70%; border-radius: var(--radius-sm); }
+.bar-chart__bar + .bar-chart__bar { border-top: 2px solid transparent; background-clip: padding-box; }   /* 막대 사이 2: 높이 안에서 빼 눈금과 어긋나지 않게 */
+.bar-chart__label { position: absolute; top: calc(100% + var(--spacing-8)); font-size: var(--body-sm); font-weight: var(--font-weight-medium); line-height: var(--line-height-base); color: var(--color-text-base); white-space: nowrap; }
+
+/* 차트 범례 .chart-legend: 카드 머리에 둔다. 순서는 막대 아래쪽 상태부터 */
+.chart-legend { display: flex; flex-wrap: wrap; gap: var(--spacing-4) var(--spacing-12); margin: 0; padding: 0; list-style: none; font-size: var(--body-sm); line-height: var(--line-height-base); color: var(--color-text-muted); }
+.chart-legend li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chart-legend li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: var(--radius-sm); }
+.chart-legend li[data-series="done"]::before, .bar-chart__bar[data-series="done"] { background-color: var(--chart-1); }
+.chart-legend li[data-series="in-progress"]::before, .bar-chart__bar[data-series="in-progress"] { background-color: var(--chart-in-progress); }
+.chart-legend li[data-series="overdue"]::before, .bar-chart__bar[data-series="overdue"] { background-color: var(--chart-overdue); }
+@media (forced-colors: active) { .bar-chart__bar, .chart-legend li::before { forced-color-adjust: none; } }
+
+/* AI 추천 줄 .ai-bar: AI가 추천한 다음 작업 버튼. 버튼은 둘까지, 추천 이유는 .tooltip--rich, 보내기 전 확인은 .modal
+ *   테두리와 번지는 빛 = --gradient-ai(브랜드를 바꿔도 같은 색). 모서리는 안쪽 버튼보다 한 단계 크게 */
+.ai-bar {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4) var(--spacing-12);
+    padding: 5px 5px 5px 9px;
+    border: 1.5px solid transparent;
+    border-radius: calc(var(--radius-btn) * 1.5);
+    background: linear-gradient(var(--color-bg-base), var(--color-bg-base)) padding-box, var(--gradient-ai) border-box;
+}
+.ai-bar::before { content: ""; position: absolute; z-index: -1; inset: -3.5px; border-radius: inherit; background: var(--gradient-ai); filter: blur(5px); opacity: .42; }
+.ai-bar::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: calc(var(--radius-btn) * 1.5 - 1.5px); background: var(--color-bg-base); }   /* 빛이 안쪽으로 비치지 않게 */
+.ai-bar__name { display: inline-flex; align-items: center; gap: 5px; font-size: var(--body-sm); font-weight: var(--font-weight-semibold); line-height: var(--line-height-base); color: var(--color-text-on-brand-subtle); white-space: nowrap; }
+.ai-bar__name svg { flex: none; width: 16px; height: 16px; }
+.ai-bar__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+/* 글자 버튼은 폭이 저마다 달라, 화살표를 툴팁이 아니라 버튼 묶음에 그려 늘 버튼 가운데를 가리키게 한다 */
+.ai-bar .tooltip::after { content: none; }
+.ai-bar .has-tooltip::after { content: ""; position: absolute; z-index: var(--z-index-tooltip); left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); border: 6px solid transparent; border-bottom-width: 0; border-top-color: var(--color-bg-inverse); opacity: 0; transition: opacity var(--duration-fast); pointer-events: none; }
+.ai-bar .has-tooltip:has(> .tooltip--bottom)::after { bottom: auto; top: calc(100% + 2px); border-width: 0 6px 6px; border-color: transparent transparent var(--color-bg-inverse); }
+.ai-bar .has-tooltip:is(:hover, :focus-within, :has(> .tooltip.is-open)):not(:has(> .tooltip.is-hidden))::after { opacity: 1; }
+@media (forced-colors: active) { .ai-bar { border-color: CanvasText; } .ai-bar::before { content: none; } }
+
+/* ============================================================
  * 검색 페이지 (기존 시스템 검색 레이아웃): LNB 통합 패턴
  *   기존 searchSubMenu/sidebar 는 LNB 안에 흡수됨.
  *   product 영역만 사용 (좌측 SUBMENU 마크업 없음)

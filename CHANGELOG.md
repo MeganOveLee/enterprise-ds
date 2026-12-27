@@ -4,6 +4,7 @@
 
 ## 2026-12 정기 반영
 
+- 2026-12-27 · Blocks에 Dashboard를 더했습니다. 숫자 카드(`.stat-card`), 쌓은 막대 차트(`.bar-chart` · `js/chart.js`), 범례(`.chart-legend`), AI 추천(`.ai-bar`)으로 구성합니다. 차트 상태 색 `--chart-in-progress` · `--chart-overdue`와 AI 테두리 `--gradient-ai` 토큰도 더했습니다. Windchill OOTB는 완료 색과 겹치지 않게 진행 중을 파랑으로 씁니다. 다크의 `--chart-1`은 카드 바탕과 대비가 3:1을 넘게 한 단계 밝혔습니다.
 - 2026-12-27 · 표 안 일반 링크(`.grid-link`)를 식별자 링크와 같은 브랜드 글자와 밑줄로 바꿨습니다. 전에는 마우스를 올리기 전까지 일반 글자와 구분되지 않았습니다.
 - 2026-12-27 · Selection Controls · Status Chip · Pagination · Card · Alert · Link · Button · Date Picker · Tooltip · Interaction의 Do · Don't를 다른 디자인 시스템의 지침과 대조해 고쳤습니다. 이름이 긴 라디오 · 체크박스 옵션은 세로로 쌓습니다. 표에서 같은 창이 열리는 링크는 한 행에 하나만 둡니다.
 - 2026-12-26 · Do · Don't의 모양을 바꿨습니다. 상자와 바탕색을 빼고 세로선으로 Do와 Don't를 나눕니다. 판정 라벨은 예시와 설명 사이 가로선 위에 둡니다.
