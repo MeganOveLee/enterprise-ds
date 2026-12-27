@@ -9,36 +9,36 @@ import * as S from './MultiSelect.stories.js';
 <PageHead eyebrow="Form" title="Multi Select" lead="옵션 목록에서 여러 값을 선택하는 다중 선택 드롭다운입니다. 하나만 선택할 때는 Input의 셀렉트를 씁니다." />
 <Section title="고르는 기준" en="Which to use" desc="고른 값을 어디에 보일지에 따라 고릅니다.">
 <Picks>
-<Pick title="A · 첫 값 외 N" label="브랜드 기본" value="Default">검색 조건처럼 칸 높이를 한 줄로 지켜야 할 때입니다.</Pick>
-<Pick title="B · 칸 아래 칩" label="브랜드 기본" value="OOTB">결재선 · 권한처럼 고른 값을 보며 하나씩 뺄 때입니다.</Pick>
-<Pick title="C · 조건 버튼" label="브랜드 기본" value="모든 브랜드의 검색 조건 한 줄 바">검색 조건을 한 줄 바에 늘어놓을 때입니다.</Pick>
+<Pick title="A · 첫 값 외 N" label="쓰는 제품" value="PLM 웹">검색 조건처럼 필드 높이를 한 줄로 지켜야 할 때입니다.</Pick>
+<Pick title="B · 필드 아래 칩" label="쓰는 제품" value="Windchill OOTB">결재선 · 권한처럼 고른 값을 보며 하나씩 뺄 때입니다.</Pick>
+<Pick title="C · 조건 버튼" label="쓰는 곳" value="세 제품의 검색 조건 한 줄 바">검색 조건을 한 줄 바에 늘어놓을 때입니다.</Pick>
 </Picks>
 </Section>
 <Section title="A · 첫 값 외 N" en="Summary">
-<Card of={S.기본} title="기본" tag="추천" why="여러 값을 골라도 칸 높이가 바뀌지 않아 검색 조건 줄이 흔들리지 않습니다." desc="둘 이상 고르면 「첫 값 외 N」, 고르지 않으면 「전체」로 보입니다." basis="DS-ADR-022" />
-<Card of={S.펼친_모습} title="펼친 모습" en="Open" desc="찾기 칸과 옵션 목록입니다. 고른 항목은 체크와 옅은 브랜드 바탕입니다." />
-<Card of={S.검색_없이} title="찾기 칸 없는 목록" en="Without search" desc="옵션이 목록 높이 안에 들면 찾기 칸 없이 씁니다. 옵션이 4개까지면 체크박스 묶음을 씁니다." />
+<Card of={S.기본} title="기본" tag="추천" why="여러 값을 골라도 필드 높이가 바뀌지 않아 검색 조건 줄이 흔들리지 않습니다." desc="둘 이상 고르면 「첫 값 외 N」, 고르지 않으면 「전체」로 보입니다." basis="DS-ADR-022" />
+<Card of={S.펼친_모습} title="펼친 모습" en="Open" desc="검색 필드와 옵션 목록입니다. 고른 항목은 체크와 옅은 브랜드 바탕입니다." />
+<Card of={S.검색_없이} title="검색 필드 없는 목록" en="Without search" desc="옵션이 목록 높이 안에 들면 검색 필드 없이 씁니다. 옵션이 4개까지면 체크박스 묶음을 씁니다." />
 </Section>
-<Section title="B · 칸 아래 칩" en="Chips below">
-<Card of={S.시안_칸_아래_칩} title="기본" desc="고른 값을 칸 아래 칩으로 두고 하나씩 뺍니다." basis="Carbon Multiselect · Ant Design Select" />
+<Section title="B · 필드 아래 칩" en="Chips below">
+<Card of={S.시안_칸_아래_칩} title="기본" desc="고른 값을 필드 아래 칩으로 두고 하나씩 뺍니다." basis="Carbon Multiselect · Ant Design Select" />
 </Section>
 <Section title="C · 조건 버튼" en="Filter button">
-<Card of={S.시안_조건_단추} title="기본" desc="라벨과 값이 한 버튼이고, 값을 고른 버튼은 옅은 브랜드 바탕입니다." basis="Jira 목록 필터 버튼" />
+<Card of={S.시안_조건_버튼} title="기본" desc="라벨과 값이 한 버튼에 있습니다. 값을 고르면 버튼이 옅은 브랜드 바탕으로 바뀝니다." basis="Jira 목록 필터 버튼" />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
-<tr><td><b>컨테이너</b></td><td><code>.checkSelect</code></td><td>트리거와 옵션 목록을 감쌉니다. 너비는 필드를 따라 100%입니다. 여닫기 · 표시 글자는 <code>js/multiselect.js</code>가 맡습니다.</td></tr>
-<tr><td><b>트리거</b></td><td><code>.selected-text</code> › <code>.selected-text__value</code> · <code>.selected-text__more</code></td><td>선택한 값을 표시하는 필드입니다. 하나면 선택한 값, 두 개 이상이면 「첫 값 외 N」, 없으면 「전체」(placeholder)를 표시합니다. 첫 값은 넘치면 말줄임, 「외 N」은 숨지 않는 개수 배지입니다. 높이 · 테두리 · 모서리 · 화살표(16, <code>--color-icon-muted</code>)는 <a className="ds-link" href="./?path=/docs/form-input--docs" target="_top">Input</a>의 셀렉트와 같은 토큰이고, 열린 동안은 Focused 모양 + 위를 향한 화살표입니다.</td></tr>
-<tr><td><b>옵션 목록</b></td><td><code>.options</code> · <code>.show</code><span className="ds-muted">Figma Option group</span></td><td>트리거 아래에 붙는 팝오버입니다. 포커스 테두리 색 1px로 트리거와 이어져 보입니다. 안쪽 여백 없이 옵션 행이 테두리에 붙습니다. 최대 높이 220이고, 넘으면 목록만 스크롤합니다.</td></tr>
-<tr><td><b>검색</b></td><td><code>data-searchBox="true"</code> → <code>.search-text</code><span className="ds-muted">선택 사항</span></td><td>옵션이 많을 때 목록 위에 두는 검색 필드입니다. 원래 select에 속성을 붙이면 스크립트가 만듭니다. 포커스는 아래 선만 브랜드색이고, 스크롤해도 위에 남습니다.</td></tr>
-<tr><td><b>옵션</b></td><td><code>.option</code> = label + 체크박스 + 글자<span className="ds-muted">Figma Option Type=Check · 높이 28</span></td><td>체크박스 16으로 여러 개를 선택하는 목록임을 표시합니다. 행 어디를 눌러도 선택 · 해제됩니다. 선택한 항목 = 옅은 브랜드 바탕(<code>--color-bg-brand-subtle</code>) + 반굵은 글자입니다. 가리키는 항목(<code>.is-active</code>) = 바탕(<code>--color-bg-grid-row-hover</code>) + 왼쪽 브랜드 선이고, 마우스를 올린 옵션과 키보드로 옮긴 옵션 하나에 붙습니다. 선택한 항목을 가리키면 바탕은 두고 왼쪽 선만 더합니다. 누르는 동안은 회색 바탕입니다.</td></tr>
-<tr><td><b>조건 버튼</b></td><td><code>data-display="filter"</code> → <code>.checkSelect--filter</code> › <code>.selected-text__label</code> · <code>.selected-text__value</code> · <code>.is-applied</code><span className="ds-muted">시안 C</span></td><td>라벨과 값을 한 버튼에 둡니다. 값을 고르면 <code>.is-applied</code>가 붙어 바탕 <code>--color-bg-brand-subtle</code> · 테두리 <code>--color-border-brand</code> · 글자 <code>--color-text-brand</code>가 됩니다. 목록은 버튼에 붙지 않고 4 띄워 떠 있는 카드입니다.</td></tr>
-<tr><td><b>비활성</b></td><td><code>disabled</code><span className="ds-muted">원래 select · option에</span></td><td>select에 붙이면 트리거가 비활성 모양(<code>aria-disabled="true"</code>)이 되고 열리지 않습니다. option에 붙이면 해당 행의 체크박스만 비활성입니다.</td></tr>
-<tr><td><b>원래 select</b></td><td><code>{'<select class="checkSelect" multiple>'}</code></td><td>스크립트가 원래 select를 트리거와 체크박스 목록으로 바꿉니다. 값 · 이름 · 폼 제출은 숨긴 원래 select가 맡고, 목록을 닫을 때 값이 바뀌었으면 change를 한 번 보냅니다.</td></tr>
-<tr><td><b>접근성</b></td><td><code>role="button"</code> · <code>aria-expanded</code> · <code>aria-label</code> · <code>title</code></td><td>트리거의 이름은 보이는 글자에 나머지 값을 괄호로 붙입니다(「작업현황: 작업 중 외 2 (검토 중, 승인)」). 선택한 값 전체는 <code>title</code>에도 넣어 마우스를 올리면 보입니다.</td></tr>
-<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--size-input</code> · <code>--radius-input</code> · <code>--radius-chip</code> · 글자 · 색 토큰</td><td>칸 높이 · 모서리 · 칩 모서리 · 글자 크기 · 색입니다. 시안은 Default = A 첫 값 외 N, OOTB = B 칸 아래 칩입니다. C 조건 버튼은 모든 브랜드가 검색 조건 한 줄 바에서 씁니다.</td></tr>
+<tr><td><b>컨테이너</b></td><td><code>.checkSelect</code></td><td>트리거와 옵션 목록을 감쌉니다. 여닫기는 <code>js/multiselect.js</code>가 맡습니다.</td></tr>
+<tr><td><b>트리거</b></td><td><code>.selected-text</code> › <code>.selected-text__value</code> · <code>.selected-text__more</code></td><td>고른 값을 보여 주고, 누르면 목록이 열립니다. 고른 개수에 따라 보이는 글이 다릅니다.<dl className="ds-vals"><dt>0개</dt><dd>「전체」</dd><dt>1개</dt><dd>고른 값</dd><dt>2개 이상</dt><dd>「첫 값 외 N」</dd></dl></td></tr>
+<tr><td><b>옵션 목록</b></td><td><code>.options</code> · <code>.show</code><span className="ds-muted">Figma Option group</span></td><td>트리거 바로 아래에 붙어 열립니다. 높이 220px을 넘으면 목록만 스크롤합니다.</td></tr>
+<tr><td><b>검색</b></td><td><code>data-searchBox="true"</code> → <code>.search-text</code><span className="ds-muted">선택 사항</span></td><td>옵션이 많을 때 목록 위에 두는 검색 필드입니다. 목록을 스크롤해도 위에 남습니다.</td></tr>
+<tr><td><b>옵션</b></td><td><code>.option</code> = label + 체크박스 + 글자<span className="ds-muted">Figma Option Type=Check · 높이 28</span></td><td>앞에 체크박스가 있습니다. 줄 어디를 눌러도 선택하거나 해제합니다.<dl className="ds-vals"><dt>선택한 옵션</dt><dd>옅은 브랜드 바탕, 반굵은 글자</dd><dt>가리키는 옵션</dt><dd>옅은 바탕, 왼쪽 브랜드 선</dd></dl></td></tr>
+<tr><td><b>조건 버튼</b></td><td><code>data-display="filter"</code> → <code>.checkSelect--filter</code> › <code>.selected-text__label</code> · <code>.selected-text__value</code> · <code>.is-applied</code><span className="ds-muted">시안 C</span></td><td>라벨과 값을 한 버튼에 둡니다. 값을 고르면 버튼이 옅은 브랜드 바탕으로 바뀝니다.</td></tr>
+<tr><td><b>비활성</b></td><td><code>disabled</code><span className="ds-muted">원래 select · option에</span></td><td><dl className="ds-vals"><dt>select</dt><dd>목록이 열리지 않습니다.</dd><dt>option</dt><dd>그 옵션만 고를 수 없습니다.</dd></dl></td></tr>
+<tr><td><b>원래 select</b></td><td><code>{'<select class="checkSelect" multiple>'}</code></td><td>스크립트가 이 select를 트리거와 체크박스 목록으로 바꿉니다. 폼 제출은 원래 select가 그대로 맡습니다.</td></tr>
+<tr><td><b>접근성</b></td><td><code>role="button"</code> · <code>aria-expanded</code> · <code>aria-label</code> · <code>title</code></td><td>스크린 리더에는 고른 값을 모두 읽어 줍니다. 마우스를 올려도 고른 값을 모두 볼 수 있습니다.</td></tr>
+<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-input</code><br/><code>--radius-chip</code></td><td><dl className="ds-vals"><dt>PLM 웹</dt><dd>모서리 4px, 칩은 rounded</dd><dt>Windchill OOTB</dt><dd>모서리와 칩 모두 0</dd><dt>LLM 어시스턴트</dt><dd>모서리 4px, 칩은 rounded</dd></dl></td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 「Option」(행) · 「Option group」(옵션 목록)과 짝입니다.</p>
@@ -47,7 +47,7 @@ import * as S from './MultiSelect.stories.js';
 <table className="ds-table ds-props">
 <thead><tr><th>키</th><th>동작</th></tr></thead>
 <tbody>
-<tr><td><code>Enter</code> · <code>Space</code> · <code>↓</code></td><td>트리거에서 옵션 목록을 열고 첫 칸(검색 필드 또는 첫 옵션)으로 이동합니다.</td></tr>
+<tr><td><code>Enter</code> · <code>Space</code> · <code>↓</code></td><td>트리거에서 옵션 목록을 열고 첫 필드(검색 필드 또는 첫 옵션)으로 이동합니다.</td></tr>
 <tr><td><code>↑</code> <code>↓</code></td><td>옵션 사이를 이동합니다. 검색 필드가 있으면 첫 옵션에서 <code>↑</code>를 눌러 검색 필드로 돌아갑니다.</td></tr>
 <tr><td><code>Tab</code> · <code>Shift</code> + <code>Tab</code></td><td>검색 필드와 옵션 사이를 이동합니다. 목록 밖으로 나가면 목록이 닫힙니다.</td></tr>
 <tr><td><code>Space</code></td><td>옵션을 선택 · 해제합니다. 목록은 열린 채로 있습니다.</td></tr>
@@ -59,7 +59,7 @@ import * as S from './MultiSelect.stories.js';
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
 </Section>
-<Section title="전체 상태" en="States" desc="Hovered · Focused는 상호작용 상태를 고정해 표시한 것입니다.">
+<Section title="전체 상태" en="States" desc="Hovered · Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
 <Card of={S.전체_상태} title="트리거 · 옵션 행" />
 </Section>
 <Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다. 미리보기에서 열고 골라 볼 수도 있습니다.">

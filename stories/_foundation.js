@@ -1,10 +1,10 @@
-// Foundation 페이지 공용 도우미: 견본은 CSS 변수로 그리고, 옆의 값은 화면에 그려진 결과에서 읽어 온다.
-// 그래서 툴바에서 브랜드 · 라이트/다크를 바꾸면 견본과 값이 같이 바뀐다.
+// Foundation 페이지 공용 도우미: 예시는 CSS 변수로 그리고, 옆의 값은 화면에 그려진 결과에서 읽어 온다.
+// 그래서 툴바에서 브랜드 · 라이트/다크를 바꾸면 예시와 값이 같이 바뀐다.
 
 const STYLE = `
 .fd { font-size: var(--body-md); }
 .fd-lead { margin: 0 0 16px; color: var(--color-text-muted); }
-/* 한 카드 안 묶음: 이름은 견본 바로 위 글자, 묶음끼리는 여백으로 나눈다. 상자를 두르지 않는다 */
+/* 한 카드 안 묶음: 이름은 예시 바로 위 글자, 묶음끼리는 여백으로 나눈다. 상자를 두르지 않는다 */
 .fd-group + .fd-group { margin-top: 28px; }
 .fd-group__head { margin: 0 0 10px; font-size: 13px; font-weight: var(--font-weight-semibold); }
 .fd-group__head span { margin-left: 8px; font-weight: var(--font-weight-regular); color: var(--color-text-muted); }

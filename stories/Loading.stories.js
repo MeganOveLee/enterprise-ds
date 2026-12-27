@@ -96,7 +96,7 @@ export const 스피너와_로고_로더 = {
     ${fig(`<div style="position:relative">${table()}<div class="loading loading--overlay" role="status" aria-live="polite">${spin()}<p class="loading__text">다시 불러오는 중</p></div></div>`,
       '스피너 <code>.spinner</code>', '영역(표 · 카드 · 창 본문)과 버튼 · 셀 안에 둡니다. 처리 중임만 알립니다.')}
     ${fig(`<div style="position:relative;height:124px;border:1px solid var(--color-border-base);border-radius:var(--radius-card);overflow:hidden"><div class="loading loading--overlay" role="status" aria-live="polite">${brandLoader()}<p class="loading__text">화면을 불러오는 중입니다</p></div></div>`,
-      '로고 로더 <code>.brand-loader</code>', '페이지 전체를 처음 불러올 때(로그인 직후 · 화면 전환)에만 사용합니다. 로고 로더가 없는 브랜드는 스피너 lg를 씁니다.')}
+      '로고 로더 <code>.brand-loader</code>', '페이지 전체를 처음 불러올 때(로그인 직후 · 화면 전환)에만 사용합니다. 로고 로더가 없는 제품은 스피너 lg를 씁니다.')}
   </div>`,
 };
 
@@ -108,7 +108,7 @@ export const 페이지_로딩 = {
     </div>`;
   },
   parameters: { docs: { description: { story:
-    '페이지 전체를 처음 불러올 때만 사용합니다. 브랜드에 로고 로더가 있으면 마크 조각이 하나로 맞물리거나(Default) 마크가 왼쪽부터 채워지고(OOTB), 없으면 스피너 `--lg`. ' +
+    '페이지 전체를 처음 불러올 때만 사용합니다. PLM 웹은 로고 조각이 모이고 Windchill OOTB는 로고가 왼쪽부터 채워집니다. 로고 로더가 없으면 스피너 `--lg`. ' +
     '영역 · 버튼 안은 언제나 스피너를 사용합니다. 모션 줄이기 설정이면 멈추지 않고 느리게 돕니다.' } } },
 };
 

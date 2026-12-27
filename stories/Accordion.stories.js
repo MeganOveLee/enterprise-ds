@@ -131,7 +131,7 @@ export const 사용_지침 = {
   render: () => doDont([
     // 근거:  ② (Carbon · Atlassian Accordion: 중첩하지 않음). 나눌 내용이 많으면 상세 창 탭으로
     { title: '접는 섹션은 한 단계로 두고, 안쪽은 소제목으로 나눕니다',
-      do: [ddWrap(section('변경 내용', CHANGE_SUB)), '섹션 안을 더 나눌 때는 접는 섹션 대신 소제목(.ff-divider)을 둡니다. 내용이 길면 상세 창 탭으로 나눕니다.'],
+      do: [ddWrap(section('변경 내용', CHANGE_SUB)), '섹션 안을 더 나눌 때는 접는 섹션 대신 소제목(.ff-divider)을 둡니다. 내용이 길면 상세 팝업의 탭으로 나눕니다.'],
       dont: [ddWrap(section('변경 내용', CHANGE_NEST)), '접는 섹션 안에 접는 섹션을 다시 두지 않습니다.'] },
     // 근거:  ③ (필수 입력을 접힌 섹션에 숨기지 않음)
     { title: '필수 입력이 있는 섹션은 펼친 채 시작합니다',

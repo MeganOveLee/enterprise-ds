@@ -6,36 +6,35 @@ import * as S from './Skeleton.stories.js';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Feedback" title="Skeleton" lead="데이터를 불러오는 동안 실제 콘텐츠의 레이아웃을 미리 표시하는 자리 표시자입니다." />
+<PageHead eyebrow="Feedback" title="Skeleton" lead="데이터를 불러오는 동안 내용이 들어올 자리를 회색 조각으로 미리 보이는 표시입니다." />
 <Section title="고르는 기준" en="Which to use" desc="조각의 크기와 머무는 시간에 따라 고릅니다.">
 <Picks>
-<Pick title="A · 빛" label="브랜드 기본" value="모든 브랜드">목록 · 폼을 불러오는 동안입니다.</Pick>
-<Pick title="B · 깜빡임" label="브랜드 기본" value="필요한 화면에서 고름">조각이 작고 많아 빛 띠가 어지러워 보일 때입니다.</Pick>
-<Pick title="C · 정지" label="브랜드 기본" value="필요한 화면에서 고름">짧게 스치는 자리입니다.</Pick>
+<Pick title="A · 빛" label="쓰는 제품" value="세 제품 모두">목록 · 폼을 불러오는 동안입니다.</Pick>
+<Pick title="B · 깜빡임" label="쓰는 제품" value="필요한 화면에서 고름">조각이 작고 많아 빛 띠가 어지러워 보일 때입니다.</Pick>
+<Pick title="C · 정지" label="쓰는 제품" value="필요한 화면에서 고름">금방 사라지는 자리입니다.</Pick>
 </Picks>
 </Section>
 <Section title="A · 빛" en="Shimmer">
-<Card of={S.조각} title="기본" tag="추천" why="빛이 한 방향으로 지나가 「불러오는 중」이 보이고, 움직임 줄이기 설정에서는 멈춥니다." desc="제목 · 글자 줄 · 영역 조각을 조합합니다." basis="DS-ADR-041" />
-<Card of={S.그리드_행} title="목록 줄" en="Grid row" desc="실제 그리드와 같은 열 비율로 그립니다." />
-<Card of={S.상세_폼} title="폼" en="Form" desc="등록 창의 자리 표시자입니다(라벨 위 · 입력 필드 2열)." />
-<Card of={S.카드} title="카드" en="Card" desc="대시보드 카드의 자리 표시자입니다(제목 · 숫자 · 차트 자리)." />
+<Card of={S.조각} title="기본" tag="추천" why="빛이 한 방향으로 지나가 불러오는 중임을 알 수 있습니다." desc="제목 · 글자 · 영역 조각을 조합합니다." basis="DS-ADR-041" />
+<Card of={S.그리드_행} title="목록 줄" en="Grid row" desc="표를 불러올 때 사용합니다. 열 너비를 실제 표에 맞춥니다." />
+<Card of={S.상세_폼} title="폼" en="Form" desc="등록 창을 불러올 때 사용합니다." />
+<Card of={S.카드} title="카드" en="Card" desc="대시보드 카드를 불러올 때 사용합니다." />
 </Section>
 <Section title="B · 깜빡임" en="Pulse">
-<Card of={S.시안_깜빡임} title="기본" desc="면 전체가 옅어졌다 돌아옵니다. 움직임 줄이기 설정에서는 멈춥니다." />
+<Card of={S.시안_깜빡임} title="기본" desc="조각 전체가 옅어졌다 돌아옵니다." />
 </Section>
 <Section title="C · 정지" en="Static">
-<Card of={S.시안_정지} title="기본" desc="움직임 없이 자리만 보이고, 불러오는 중은 aria-busy와 숨김 글자로 알립니다." />
+<Card of={S.시안_정지} title="기본" desc="움직이지 않습니다. 불러오는 중이라는 것은 스크린 리더에만 글자로 알립니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
-<tr><td><b>조각</b></td><td><code>.skeleton-line</code> · <code>.skeleton-title</code> · <code>.skeleton-block</code><span className="ds-muted">글자 줄 · 제목 · 영역</span></td><td>조각을 조합해 실제 콘텐츠의 모양을 만듭니다. 너비 · 높이만 바꿉니다. 바탕은 라이트 bg-subtle · 다크 bg-muted로, 흰 카드 위에서도 보입니다.</td></tr>
-<tr><td><b>배치</b></td><td><code>.skeleton-grid-row</code> · <code>.skeleton-form</code> › <code>.skeleton-field</code> · <code>.skeleton-card</code></td><td>목록 행 · 폼(라벨 위 · 입력 필드 2열) · 카드. 실제 그리드 · 폼과 같은 비율이라 내용이 들어와도 레이아웃이 바뀌지 않습니다.</td></tr>
-<tr><td><b>접근성</b></td><td><code>aria-busy="true"</code> · <code>.sr-only</code> · <code>aria-hidden</code></td><td>묶음에 <code>aria-busy="true"</code>와 숨김 글자 <code>{'<span class="sr-only">불러오는 중</span>'}</code>를 두고, 조각은 <code>aria-hidden="true"</code>로 스크린 리더가 읽지 않게 합니다.</td></tr>
-<tr><td><b>모션</b></td><td><code>--duration-shimmer</code> · <code>--ease-loop</code></td><td>Shimmer가 왼쪽에서 오른쪽으로 지나간 뒤 잠깐 쉽니다(<a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Foundation › Motion</a>). 모션 줄이기 설정이면 멈춥니다.</td></tr>
-<tr><td><b>모서리</b></td><td><code>--radius-skeleton</code></td><td>브랜드가 바꿀 수 있습니다. 입력 필드 자리는 입력 필드 모서리(<code>--radius-input</code>)를 따릅니다.</td></tr>
-<tr><td><b>브랜드가 바꾸는 것</b></td><td><code>--radius-skeleton</code> · 바탕 색 토큰</td><td>조각 모서리 · 바탕 색입니다. 움직임 규칙은 모든 브랜드가 같습니다. 시안은 모든 브랜드 공통 A 빛입니다.</td></tr>
+<tr><td><b>조각</b></td><td><code>.skeleton-line</code> · <code>.skeleton-title</code> · <code>.skeleton-block</code><span className="ds-muted">글자 줄 · 제목 · 영역</span></td><td>글자 · 제목 · 영역 조각을 조합해 실제 내용과 비슷한 모양을 만듭니다.</td></tr>
+<tr><td><b>배치</b></td><td><code>.skeleton-grid-row</code> · <code>.skeleton-form</code> › <code>.skeleton-field</code> · <code>.skeleton-card</code></td><td>표의 행, 폼, 카드 모양입니다. 실제 화면과 크기가 같아서 내용이 들어와도 자리가 움직이지 않습니다.</td></tr>
+<tr><td><b>접근성</b></td><td><code>aria-busy="true"</code> · <code>.sr-only</code> · <code>aria-hidden</code></td><td>감싸는 요소에 <code>aria-busy="true"</code>와 숨김 글자 「불러오는 중」을 둡니다. 조각은 <code>aria-hidden="true"</code>로 읽지 않게 합니다.</td></tr>
+<tr><td><b>움직임</b></td><td><code>--duration-shimmer</code> · <code>--ease-loop</code></td><td>빛이 왼쪽에서 오른쪽으로 지나간 뒤 잠깐 쉽니다. 규칙은 <a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Foundation › Motion</a>에 있습니다.</td></tr>
+<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-skeleton</code></td><td>조각의 모서리입니다.<dl className="ds-vals"><dt>PLM 웹</dt><dd>2px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>2px</dd></dl></td></tr>
 </tbody>
 </table>
 </Section>

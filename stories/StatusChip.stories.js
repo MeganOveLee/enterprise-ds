@@ -49,7 +49,7 @@ export const 사용_지침 = {
   render: () => doDont([
     // 근거:  ① · StatusChip.mdx 「상태 색」 (Carbon Tag · Atlassian Lozenge)
     { title: '같은 상태는 모든 화면에서 같은 색으로 표시합니다',
-      do: [twoPlaces([chip('success', '승인'), chip('danger', '반려'), chip('warning', '검토 중')]), '같은 상태 이름은 어느 화면에서나 같은 상태 색(승인 = success)을 씁니다.'],
+      do: [twoPlaces([chip('success', '승인'), chip('danger', '반려'), chip('warning', '검토 중')]), '같은 상태 이름은 어느 화면에서나 같은 색을 씁니다. 승인은 항상 초록입니다.'],
       dont: [twoPlaces([chip('info', '승인'), chip('warning', '반려'), chip('neutral', '검토 중')]), '화면마다 같은 상태를 다른 색으로 표시하지 않습니다.'] },
     // 근거: Polaris Badge(한 단어, 복잡한 상태만 두 단어)
     { title: '상태 이름은 한두 단어로 짓습니다',

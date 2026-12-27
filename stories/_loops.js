@@ -1,4 +1,4 @@
-// 되풀이하는 움직임 견본 마크업: Foundation/Interaction 개요와 Foundation/Motion 「기다림」이 함께 쓴다. 실제 컴포넌트 클래스 그대로(가상 데이터)
+// 되풀이하는 움직임 예시 마크업: Foundation/Interaction 개요와 Foundation/Motion 「기다림」이 함께 쓴다. 실제 컴포넌트 클래스 그대로(가상 데이터)
 import { fileIcon } from './_fileicon.js';
 import { MARK_PATHS } from './_lnbicons.js';
 

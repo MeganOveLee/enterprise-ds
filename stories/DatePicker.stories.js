@@ -172,7 +172,7 @@ export const Playground = {
 // ── 시안: A 칸 + 펼침 달력(추천) · B 아래 시트 달력 · C 연 · 월 · 일 세 칸 ──
 const OPT_A = [dp('희망 납기일', '2026-11-20')];
 export const 시안_펼침_달력 = { parameters: html2(OPT_A), render: () => '<div class="sb-field">' + OPT_A.join('') + '</div>' };
-// B: 칸을 누르면 화면 아래에서 달력 시트가 올라옴. 견본은 같은 달력(js/datepicker.js)을 시트 안에 옮겨 그린 정지 그림
+// B: 칸을 누르면 화면 아래에서 달력 시트가 올라옴. 예시는 같은 달력(js/datepicker.js)을 시트 안에 옮겨 그린 정지 그림
 const SHEET_SRC = ['<div class="modal modal--sheet" id="date-sheet" hidden>',
   '  <div class="modal__dialog sheet" role="dialog" aria-modal="true" aria-labelledby="date-sheet-title">',
   '    <div class="modal__header"><h2 class="modal__title" id="date-sheet-title">언제 가시나요?</h2><!-- 닫기 버튼 data-modal-close="cancel" --></div>',

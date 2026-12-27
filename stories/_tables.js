@@ -27,7 +27,7 @@ const STYLE = [
   '.dt-copy { height: 24px; padding: 0 10px; white-space: nowrap; border: 1px solid var(--color-border-base); border-radius: var(--radius-sm); background: var(--color-bg-base); color: var(--color-text-muted); font: inherit; font-size: 12px; cursor: pointer; }',
   '.dt-copy:hover { border-color: var(--color-border-strong); color: var(--color-text-base); }',
   '.dt-fam + .dt-fam { margin-top: 28px; }',
-  '.dt-fam__name { margin: 0 0 10px; font-size: 13px; font-weight: var(--font-weight-semibold); }',   /* 묶음 이름 = 견본 바로 위 글자. 상자를 두르지 않음 */
+  '.dt-fam__name { margin: 0 0 10px; font-size: 13px; font-weight: var(--font-weight-semibold); }',   /* 묶음 이름 = 예시 바로 위 글자. 상자를 두르지 않음 */
   '.dt-fam__name span { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--color-text-muted); }',
   '.dt-ramp { display: grid; grid-template-columns: repeat(var(--n, 10), minmax(0, 1fr)); gap: 8px; }',
   '@media (max-width: 720px) { .dt-ramp { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); } }',   /* 휴대폰: 여러 줄로 나눠 색상 값이 겹치지 않게 */

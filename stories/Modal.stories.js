@@ -1,7 +1,7 @@
 // Overlay/Modal: 문서 화면은 Modal.mdx. Figma 이름 = Modal(🗣️ Feedback Components 4060:886), DS 클래스 = .modal
 // 같은 페이지 위에 뜨는 확인 창. 열기 · 닫기 · 포커스 가두기 · Esc = js/modal.js(.storybook/preview-head.html 에서 일반 스크립트로 불러옴)
-// 견본은 크기를 정한 틀(frame) 안에 그림: 틀에 transform 을 두면 position: fixed 인 덮개가 화면 전체가 아니라 틀 안만 덮음
-// 늘 열려 있는 견본(정지 그림)은 문서 화면을 막지 않도록 aria-modal 을 빼고 그림. 실제 마크업(aria-modal · hidden)은 「코드 보기」
+// 예시는 크기를 정한 틀(frame) 안에 그림: 틀에 transform 을 두면 position: fixed 인 덮개가 화면 전체가 아니라 틀 안만 덮음
+// 늘 열려 있는 예시(정지 그림)은 문서 화면을 막지 않도록 aria-modal 을 빼고 그림. 실제 마크업(aria-modal · hidden)은 「코드 보기」
 import { matrix } from './_matrix.js';
 import { enablePseudo } from './_pseudo.js';
 import { doDont } from './_dodont.js';
@@ -74,7 +74,7 @@ const registerWindow = (u, { live = false } = {}) =>
 const frame = (inner, h = 400) =>
   '<div style="position:relative;max-width:760px;height:' + h + 'px;overflow:hidden;transform:translateZ(0);border:1px solid var(--color-border-base);border-radius:var(--radius-card)">' + inner + '</div>';
 
-let uid = 0;   // 한 문서 화면에 같은 견본이 여러 번 그려질 수 있어 id 를 겹치지 않게
+let uid = 0;   // 한 문서 화면에 같은 예시가 여러 번 그려질 수 있어 id 를 겹치지 않게
 const next = () => 'mdl' + (++uid);
 
 export default {
@@ -113,7 +113,7 @@ const wireDemo = () => {
     const out = document.getElementById(u + '-out');
     const dirty = box && Array.from(box.querySelectorAll('[data-saved]')).some((el) => el.value !== el.getAttribute('data-saved'));
     if (dirty && window.modalOpen) window.modalOpen(u + '-modal', b);
-    else if (out) out.textContent = '바뀐 내용이 없어 확인 창 없이 등록 창을 닫습니다(견본에서는 닫지 않습니다).';
+    else if (out) out.textContent = '바뀐 내용이 없어 확인 창 없이 등록 창을 닫습니다(예시에서는 닫지 않습니다).';
   });
   document.addEventListener('modal:close', (e) => {
     const out = document.getElementById(e.target.id.replace(/-modal$/, '') + '-out');

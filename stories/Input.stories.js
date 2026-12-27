@@ -178,7 +178,7 @@ export const 선택_목록 = {
       ['미리보기', ['<div class="form-grid-2" style="grid-template-columns:1fr;width:220px;text-align:left"><div class="ff-field"><label class="search-label" for="in-sel-live">작업현황</label><div class="td">' +
         '<select class="select" id="in-sel-live">' + SEL_OPTS.map((o) => '<option>' + o + '</option>').join('') + '</select></div></div></div>',
         '<div class="form-grid-2" style="grid-template-columns:1fr;width:220px;min-height:208px;text-align:left"><div class="ff-field"><span class="search-label" id="in-sel-open-lb">작업현황</span><div class="td">' + openList('in-sel-open', 2, 3) + '</div></div></div>']],
-      ['쓰임', [note('누르거나 ↓ · Enter로 열고, ↑↓로 옮겨 Enter로 고릅니다<br>Esc = 고르지 않고 닫기 · 글자 입력 = 입력한 글자로 시작하는 항목'), note('고른 항목 = 옅은 브랜드 바탕 + 브랜드 글자 + 오른쪽 ✓<br>키보드로 옮긴 항목 = 테두리(포커스는 상자에 둡니다)')]],
+      ['쓰임', [note('누르거나 ↓ · Enter로 열고, ↑↓로 옮겨 Enter로 고릅니다<br>Esc를 누르면 고르지 않고 닫힙니다<br>글자를 입력하면 그 글자로 시작하는 항목으로 갑니다'), note('고른 항목은 옅은 브랜드 바탕이고 오른쪽에 ✓가 붙습니다')]],
     ], { full: true });
     setTimeout(() => { const sel = el.querySelector('#in-sel-live'); if (sel && window.buildCustomSelect) window.buildCustomSelect(sel); }, 0);
     return el;
@@ -309,7 +309,7 @@ const LOCK_CELLS = [
   field({ kind: 'select', state: 'disabled', value: '순차 결재', placeholder: '결재 방식' }),
 ];
 const LOCK_CODE = LOCK_CELLS.map((c) => c.replace(' ps-focus', ''));
-const lockTable = (bg, dark) => matrix(['빈 칸', '값을 넣은 칸', '입력 중', '읽기 전용', '비활성 칸', '비활성 셀렉트'], [
+const lockTable = (bg, dark) => matrix(['빈 필드', '값을 넣은 필드', '입력 중', '읽기 전용', '비활성 필드', '비활성 셀렉트'], [
   ['미리보기', LOCK_CELLS],
   ['바탕', [code('--color-bg-input'), code('--color-bg-input'), code('--color-bg-input'), code('--color-bg-readonly'), code(bg) + (dark ? '<br>' + note('다크 ' + code(dark)) : ''), code(bg) + (dark ? '<br>' + note('다크 ' + code(dark)) : '')]],
 ], { full: true });

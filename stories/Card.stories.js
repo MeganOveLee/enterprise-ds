@@ -104,7 +104,7 @@ export const 사용_지침 = {
     { title: '행마다 링크는 한 곳만 둡니다',
       do: [ddBox(ddCard(row(ROWS[0]) + row(ROWS[1], ' ps-hover') + row(ROWS[2]))), '행 전체를 링크 하나(&lt;li&gt;&lt;a href&gt;)로 두어 어디를 눌러도 같은 상세로 이동합니다.'],
       dont: [ddBox(ddCard(ROWS.slice(0, 3).map(splitRow).join(''))), '한 행 안에 같은 곳으로 가는 링크(제목 · 「보기」)를 여러 개 두지 않습니다.'] },
-    // 근거: PatternFly Truncate(줄인 글자에는 전체 이름 툴팁) · Card.mdx 구성 「목록: 제목(.item-title, 길면 말줄임)」
+    // 근거: PatternFly Truncate(줄인 글자에는 전체 이름 Tooltip) · Card.mdx 구성 「목록: 제목(.item-title, 길면 말줄임)」
     { title: '긴 이름은 말줄임하고 전체 이름을 title 속성에 둡니다',
       do: [cutCard(true), '한 줄로 줄인 이름은 마우스를 올리면 전체 이름이 보입니다.'],
       dont: [cutCard(false), '이름을 줄이기만 하고 전체 이름을 볼 방법을 빼지 않습니다.'] },
