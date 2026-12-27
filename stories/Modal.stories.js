@@ -141,12 +141,12 @@ export const 사용_지침 = {
       dont: [mini({ foot: btn('아니요', 'btn--destructive btn--outlined') + btn('취소', 'btn--secondary btn--transparent') + btn('예', 'btn--primary btn--filled') }),
         '[예] · [아니요]는 제목이 질문이 아니면 무엇에 답하는지 알 수 없습니다.'] },
     // 근거: 구성 「본문」 · Popup Window(등록 · 상세 = 새 창) · js/modal.js(Esc = 취소)
-    { title: '확인 창에는 확인할 문장과 버튼만 둡니다',
+    { title: '확인 창에서는 묻고 답만 받습니다',
       do: [mini({ title: '문서를 삭제하시겠습니까?', desc: '삭제한 문서는 되돌릴 수 없습니다.', foot: btn('취소', 'btn--secondary btn--transparent') + btn('삭제', 'btn--destructive btn--outlined') }),
-        '본문은 한두 문장으로 씁니다. 입력이 필요한 등록 · 수정은 Popup Window로 엽니다.'],
+        '본문에는 「삭제한 문서는 되돌릴 수 없습니다」처럼 버튼을 누르면 일어날 일만 간단히 적습니다.'],
       dont: [mini({ title: '문서를 삭제하시겠습니까?', desc: '<label class="search-label" style="display:block;margin-bottom:4px">삭제 사유</label><textarea class="textarea" rows="2" aria-label="삭제 사유" style="width:100%"></textarea>',
         foot: btn('취소', 'btn--secondary btn--transparent') + btn('삭제', 'btn--destructive btn--outlined') }),
-        '삭제 사유처럼 기록으로 남길 내용은 확인 창에서 받지 않습니다. 확인 창은 답만 고르고 닫는 창입니다.'] },
+        '삭제 사유처럼 기록으로 남길 내용은 확인 창에서 받지 않습니다.'] },
   ]),
 };
 
@@ -169,7 +169,7 @@ export const 전체_상태 = {
 export const Playground = {
   argTypes: {
     title: { control: 'text', description: '제목: `.modal__title` (aria-labelledby). 짧은 상태 문장 또는 질문' },
-    description: { control: 'text', description: '본문: `.modal__body p` (aria-describedby). 한두 문장' },
+    description: { control: 'text', description: '본문: `.modal__body p` (aria-describedby). 버튼을 누르면 일어날 일을 간단히' },
     close: { control: 'boolean', description: '닫기 버튼(✕): `.btn--icon` · `data-modal-close="cancel"`. 누르면 [취소]와 같습니다' },
   },
   args: { title: TEXT.title, description: TEXT.desc, close: true },
