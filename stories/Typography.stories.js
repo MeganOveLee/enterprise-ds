@@ -6,7 +6,7 @@ const SAMPLE = '설계 변경 요청서 ECR-2026-0142';
 const rows = (items) => mount(items.map(([token, use, style]) => `
   <div class="fd-row fd-row--type fd-item">
     <code>--${token}</code>
-    <span class="fd-val" data-read="font-size"></span>
+    <span class="fd-val" data-read="font-rem"></span>
     <div>
       <div class="fd-sw" style="${style}">${SAMPLE}</div>
       <div class="fd-use" style="font-size:var(--body-sm);margin-top:4px">${use}</div>

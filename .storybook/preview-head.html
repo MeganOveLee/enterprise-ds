@@ -96,6 +96,13 @@
   .sb-dd__title { grid-column: 1 / -1; margin: 0 0 16px; font-size: 18px; line-height: 1.45; font-weight: 600; color: #111418; }
   .sb-dd__pane { display: grid; grid-row: 2 / span 3; grid-template-rows: subgrid; min-width: 0; }   /* subgrid: 두 칸의 가로선과 설명 시작 줄을 맞춤 */
   .sb-dd__pane--dont { border-left: 1px solid #d0d7de; }
+  /* Typography: 제품 이름은 보통 글자, 오른쪽 글꼴 이름은 그 글꼴로 표시 */
+  .ds-fonts { display: grid; grid-template-columns: max-content max-content; gap: 10px 16px; align-items: baseline; margin: 0; white-space: nowrap; }
+  .ds-fonts dt { font-weight: 400; color: #59636e; }
+  .ds-fonts dd { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600; }
+  .ds-fonts__plm { font-family: 'Pretendard', sans-serif; }
+  .ds-fonts__ootb { font-family: 'IBM Plex Sans KR', sans-serif; }
+  .ds-fonts__llm { font-family: 'Segoe UI', 'Malgun Gothic', '맑은 고딕', sans-serif; }
   .sb-dd__view { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 8px; min-width: 0; min-height: 140px; box-sizing: border-box; padding: 32px; }
   body.dark-mode .sb-dd__view { margin: 0 16px 24px; border-radius: 8px; background: var(--color-bg-base); }   /* 다크: 예시 자리만 어둡게 */
   .sb-dd__verdict { position: relative; display: flex; justify-content: center; margin: 0; }
