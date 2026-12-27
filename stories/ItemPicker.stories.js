@@ -39,7 +39,7 @@ const cond = (open) => {
   const fields = FIELDS.map(([l, c]) => '<div class="ff-field span-2"><label class="search-label">' + l + '</label>' + (c.startsWith('<div class="td') ? c : '<div class="td">' + c + '</div>') + '</div>').join('');
   return '<section class="pop-section"><div class="pop-section__head"><button type="button" class="section-toggle" aria-expanded="' + open + '" aria-controls="' + id + '" aria-label="검색 조건 ' + (open ? '접기' : '펼치기') + '">' + toggleIcon(open) + '</button>' +
     '<h4 class="pop-section__title">검색 조건<span class="heading-count heading-count--folded">1</span></h4>' +
-    '<div class="pop-section__actions">' + btn('검색조건 초기화', 'btn--secondary btn--transparent btn--sm', 'xcircle') + btn('검색', 'btn--primary btn--filled btn--sm', 'search') + '</div></div>' +
+    '<div class="pop-section__actions">' + btn('검색 조건 초기화', 'btn--secondary btn--transparent btn--sm', 'xcircle') + btn('검색', 'btn--primary btn--filled btn--sm', 'search') + '</div></div>' +
     '<div class="pop-section__body" id="' + id + '"' + (open ? '' : ' hidden') + '><div class="form-grid-2 form-grid--6">' + fields + '</div></div></section>';
 };
 
@@ -63,7 +63,7 @@ const result = (checked) => {
   }).join('');
   return '<section class="pop-section"><div class="pop-section__head"><span class="pop-section__icon">' + svg(I.list, 16) + '</span>' +
     '<h4 class="pop-section__title">검색 결과<span class="heading-count">' + ROWS.length + '/16</span></h4>' +
-    '<div class="pop-section__actions">' + sel('한 쪽 줄 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download') + '</div></div>' +
+    '<div class="pop-section__actions">' + sel('한 페이지 행 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download') + '</div></div>' +
     '<div class="pop-section__body"><div class="table_list table_list--scroll-x">' + APPLIED + '<div class="list"><table class="grid-table grid-table--light" aria-label="품목 검색 결과">' +
     '<colgroup><col class="pick-col--no"><col class="pick-col--check">' + '<col class="pick-col--data">'.repeat(7) + '</colgroup>' +
     '<thead>' + head + filter + '</thead><tbody>' + rows + '</tbody></table></div></div></div></section>';
@@ -95,12 +95,12 @@ export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
     { title: '창의 주 동작은 아래 줄 채운 버튼 하나로 둡니다',
-      do: [mini(headWith(sel('한 쪽 줄 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download')) + '<div class="pop-foot"><span class="pop-foot__count">2개 선택됨</span>' + btn('선택', 'btn--primary btn--filled') + '</div>'),
+      do: [mini(headWith(sel('한 페이지 행 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download')) + '<div class="pop-foot"><span class="pop-foot__count">2개 선택됨</span>' + btn('선택', 'btn--primary btn--filled') + '</div>'),
         '고른 개수와 [선택]을 창 아래 줄에 두면, 골라서 넘기는 일이 이 창에서 할 일이라는 것이 버튼 자리로 보입니다.'],
-      dont: [mini(headWith(btn('선택', 'btn--primary btn--filled btn--sm') + sel('한 쪽 줄 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download'))),
+      dont: [mini(headWith(btn('선택', 'btn--primary btn--filled btn--sm') + sel('한 페이지 행 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download'))),
         '[선택]이 결과 헤더에서 [검색] · [Excel]과 나란하면 채운 버튼이 여럿이라 무엇을 눌러야 끝나는지 흐려집니다. 몇 개를 골랐는지도 보이지 않습니다.'] },
     { title: '적용한 조건은 표 위에 칩으로 모읍니다',
       do: [mini('<div class="table_list">' + APPLIED + '</div>'), '열 필터와 접힌 패널에서 건 조건을 한 줄에 모으면, 패널을 접어도 무엇으로 걸렀는지 보이고 하나씩 빼거나 한 번에 지울 수 있습니다.'],
-      dont: [mini(headWith(btn('필터 초기화', 'btn--secondary btn--transparent btn--sm', 'xcircle'))), '지우는 버튼만 두면 적용한 조건을 보려고 패널을 다시 펼쳐야 합니다. [검색조건 초기화]와 [필터 초기화]가 무엇을 지우는지도 헷갈립니다.'] },
+      dont: [mini(headWith(btn('필터 초기화', 'btn--secondary btn--transparent btn--sm', 'xcircle'))), '지우는 버튼만 두면 적용한 조건을 보려고 패널을 다시 펼쳐야 합니다. [검색 조건 초기화]와 [필터 초기화]가 무엇을 지우는지도 헷갈립니다.'] },
   ]),
 };

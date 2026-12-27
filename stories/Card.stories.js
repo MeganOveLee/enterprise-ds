@@ -78,7 +78,7 @@ export const Playground = {
     count: { control: 'text', description: '개수: `.card-title-count` (비우면 표시하지 않습니다)' },
     rows: { control: { type: 'range', min: 0, max: 8, step: 1 }, description: '목록 행 수: `.card-list li` (0이면 빈 상태 `.empty--card`)' },
     withMore: { control: 'boolean', description: '헤더 오른쪽 이동 링크: `.card-more`' },
-    visited: { control: { type: 'number', min: -1, max: 7 }, description: '읽은 줄(0부터, -1 = 없음): `.item-title.is-visited`' },
+    visited: { control: { type: 'number', min: -1, max: 7 }, description: '읽은 행(0부터, -1 = 없음): `.item-title.is-visited`' },
   },
   args: { title: '결재 업무', count: '2', rows: 5, withMore: true, visited: -1 },
   parameters: { docs: { source: { transform: (_, { args }) => card(args) } } },
@@ -110,9 +110,3 @@ export const 사용_지침 = {
       dont: [cutCard(false), '이름을 줄이기만 하고 전체 이름을 볼 방법을 빼지 않습니다.'] },
   ]); },
 };
-const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });
-
-// ── 시안: A 테두리 카드(추천, 위 「목록 카드」) · B 채운 카드 · C 떠 있는 카드 ──
-const optCard = (cls) => '<div class="card ' + cls + '">' + head('결재 대기', 3) + list(3) + '</div>';
-export const 시안_채운_카드 = { parameters: optSrc(optCard('card--filled')), render: () => '<div class="sb-field--wide">' + optCard('card--filled') + '</div>' };
-export const 시안_떠_있는_카드 = { parameters: optSrc(optCard('card--elevated')), render: () => '<div class="sb-field--wide">' + optCard('card--elevated') + '</div>' };

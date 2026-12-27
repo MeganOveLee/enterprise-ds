@@ -4,7 +4,7 @@ import * as S from './Spacing.stories.js';
 import resolved from '../tokens/build/resolved.json';
 
 export const PRODUCTS = [['default', 'PLM 웹'], ['ootb', 'Windchill OOTB'], ['assistant', 'LLM 어시스턴트']];
-export const COMPARE_ROWS = [['size-input', '입력 필드 · 버튼 높이'], ['size-btn-sm', '작은 버튼 높이'], ['size-btn-lg', '큰 버튼 높이'], ['body-md', '본문 글자'], ['body-sm', '작은 글자'], ['radius-btn', '버튼 모서리'], ['radius-input', '입력 필드 모서리'], ['size-grid-row', '목록 표 줄 높이']];
+export const COMPARE_ROWS = [['size-input', '입력 필드 · 버튼 높이'], ['size-btn-sm', '작은 버튼 높이'], ['size-btn-lg', '큰 버튼 높이'], ['body-md', '본문 글자'], ['body-sm', '작은 글자'], ['radius-btn', '버튼 모서리'], ['radius-input', '입력 필드 모서리'], ['size-grid-row', '표 행 높이']];
 export const compareValue = (v) => v === undefined ? '없음' : /rem$/.test(v) ? parseFloat(v) * 16 + 'px' : parseInt(v, 10) > 999 ? 'rounded' : v;
 
 <Meta of={S} />

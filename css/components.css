@@ -4871,13 +4871,12 @@ body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleto
 .empty__desc  { margin: 0; max-width: 360px; font-size: var(--body-sm); line-height: var(--line-height-base); word-break: keep-all; }
 .empty__code  { margin: 0; font-size: var(--body-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-8); margin-top: var(--spacing-8); }
-/* 배치별 크기: 솔리드 영역 104 · 표 아래 56(라인 48과 같은 높이) · 카드 40(라인 32 자리) · 페이지 128 / 라인 48 · 카드 32 (DS-ADR-037) */
-.grid-table + .empty { --empty-solid-size: 56px; }
+/* 배치별 크기: 솔리드 영역 · 표 아래 104 · 카드 40(라인 32 자리) · 페이지 128 / 라인 48 · 카드 32 (DS-ADR-037) */
 .empty--card { --empty-solid-size: 40px; --empty-line-size: 32px; padding: var(--spacing-24) var(--spacing-16); }
 .empty--page { --empty-solid-size: 128px; min-height: 60vh; justify-content: center; }
 .empty--error .empty__icon { color: var(--color-icon-danger); }
 
-/* 솔리드 일러스트 .empty-illo: 키트 그림(UI Kit Feedback › Empty › Art/Empty kit). 유형 = empty · search · file · network · error
+/* 솔리드 일러스트 .empty-illo: 키트 그림(UI Kit Feedback › Empty › Art/Empty kit). 유형 = empty · file · network · error
  * UI Kit에서 변수에 묶인 칠(__f-*) · 선(__s-*)을 그림 자산 토큰(--art-empty-*)으로 칠함. 그림 안 그라데이션 · 그림자가 밝은 값으로 고정돼 있어
  *   면 · 선도 라이트 · 다크에서 같은 값(파일 형식 아이콘과 같은 규칙). 강조색(__f-bg-brand)만 브랜드를 따름
  * viewBox = 부품 틀 크기라 그림자가 틀 밖으로 나감 → overflow visible */

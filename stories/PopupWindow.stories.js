@@ -210,7 +210,7 @@ export const 사용_지침 = {
         '편집 창의 [닫기] · [저장]은 아래 고정 줄 오른쪽에 둡니다. 채운 버튼은 저장 하나이고, 스크롤해도 줄이 창 아래에 남습니다.'],
       dont: [mini('<div class="top"><div class="top-title-area"><span class="doc-icon" aria-hidden="true">' + docIcon('edit') + '</span><h3>ECR 등록</h3></div><div class="top-tools">' + SAVE2() + '</div></div>' + ddBody() + '<div class="pop-foot">' + SAVE2() + '</div>'),
         '헤더 줄과 아래에 같은 버튼을 한 벌씩 두면 어느 쪽을 눌러야 하는지 헷갈리고, 한쪽만 고쳐지는 일이 생깁니다.'] },
-    { title: '문서 전체에 하는 동작은 보기 창 문서 머리 오른쪽에 둡니다',
+    { title: '문서 전체에 하는 동작은 보기 창 문서 이름 오른쪽에 둡니다',
       do: [mini(viewPop2()), '수정 · 삭제 · BOM 편집은 이름 줄 오른쪽에 두고 채운 버튼은 수정 하나입니다. 보기 창에는 아래 버튼 줄을 두지 않습니다.'],
       dont: [mini(bar('품목 상세', '', 'view') + ddBody() + '<div class="pop-foot">' + btn('삭제', 'btn--secondary btn--outlined') + btn('수정', 'btn--primary btn--filled') + '</div>'),
         '동작을 창 아래에 두면 무엇을 고치는지(문서 이름)와 멀어지고, 편집 창과 구별이 안 됩니다.'] },
@@ -237,7 +237,7 @@ export const 전체_상태 = {
 // ── Playground ──
 export const Playground = {
   argTypes: {
-    kind: { control: 'inline-radio', options: ['편집', '보기'], description: '창 종류: 편집 = 아래 버튼 줄(닫기 · 저장), 보기 = 문서 머리 오른쪽에 동작 · 아래 버튼 줄 없음' },
+    kind: { control: 'inline-radio', options: ['편집', '보기'], description: '창 종류: 편집 = 아래 버튼 줄(닫기 · 저장), 보기 = 문서 이름 오른쪽에 동작 · 아래 버튼 줄 없음' },
     editing: { control: 'boolean', description: '편집 중 표시: `.edit-presence` (편집 창만, 다른 사람이 편집 중일 때)' },
     title: { control: 'text', description: '헤더 줄 제목: `.top-title-area h3`. 「ECR 등록」 · 「품목 상세」처럼 창 이름' },
     height: { control: { type: 'range', min: 280, max: 640, step: 20 }, description: '틀 높이: 내용이 넘치면 창 안에서 스크롤하고, 제목 줄은 위에 붙어 있습니다' },

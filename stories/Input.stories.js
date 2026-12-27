@@ -275,21 +275,13 @@ export const 옵션_상태 = {
 // ── Playground ──
 export const Playground = {};
 
-// ── 시안: A 윤곽 칸(추천) · B 채운 칸 · C 올라가는 라벨. 같은 두 칸(문서 번호 · 문서 분류)으로 비교 ──
+// ── 기본: 필드 둘(문서 번호 · 문서 분류) ──
 const optPair = (id, lab, ctl) => '  <div class="ff-field"><label class="search-label" for="' + id + '">' + lab + '</label><div class="td">' + ctl + '</div></div>';
 const KINDS2 = '<option>설계 문서</option><option>시험 문서</option><option>회의록</option>';
 const OPT_A = ['<div class="form-grid-2">',
   optPair('in-a-no', '문서 번호', '<input class="input" id="in-a-no" placeholder="문서 번호 입력" value="DOC-2610">'),
   optPair('in-a-kind', '문서 분류', '<select class="select" id="in-a-kind">' + KINDS2 + '</select>'), '</div>'];
-const OPT_B = ['<div class="form-grid-2">',
-  optPair('in-b-no', '문서 번호', '<input class="input input--filled" id="in-b-no" placeholder="문서 번호 입력" value="DOC-2610">'),
-  optPair('in-b-name', '문서 명', '<input class="input input--filled" id="in-b-name" placeholder="문서 명 입력">'),
-  optPair('in-b-kind', '문서 분류', '<select class="select select--filled" id="in-b-kind"><option>전체</option>' + KINDS2.replace('<option>설계 문서', '<option selected>설계 문서') + '</select>'), '</div>'];   // 입력함(흰 바탕) · 비어 있음(옅은 회색) · 셀렉트
-const floatField = (id, lab, value = '') => '  <div class="input-float"><input class="input" id="' + id + '" placeholder=" " value="' + value + '"><label for="' + id + '">' + lab + '</label></div>';
-const OPT_C = ['<div class="form-grid-2">', floatField('in-c-no', '문서 번호', 'DOC-2610'), floatField('in-c-name', '문서 명'), '</div>'];
 export const 시안_윤곽_칸 = { parameters: html(OPT_A), render: () => '<div class="sb-field--wide">' + OPT_A.join('') + '</div>' };
-export const 시안_채운_칸 = { parameters: html(OPT_B), render: () => '<div class="sb-field--wide">' + OPT_B.join('') + '</div>' };
-export const 시안_올라가는_라벨 = { parameters: html(OPT_C), render: () => '<div class="sb-field--wide">' + OPT_C.join('') + '</div>' };
 // 걸린 조건(DS-ADR-085): 표를 거르는 셀렉트에 data-ds-filter. 첫 값(전체)이 아니면 select.js가 상자에 .is-applied
 const FILTER_OPTS = ['전체', '미결', '진행 중', '완료'];
 const filterSel = (pick) => '<select class="select" data-ds-filter aria-label="보기">' + FILTER_OPTS.map((o) => '<option' + (o === pick ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';

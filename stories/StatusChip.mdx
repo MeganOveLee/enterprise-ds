@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './StatusChip.stories.js';
 
 <Meta of={S} />
@@ -7,29 +7,19 @@ import * as S from './StatusChip.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Data Display" title="Status Chip" lead="문서나 프로젝트의 상태를 짧은 글자와 색으로 표시하는 칩입니다." />
-<Section title="고르는 기준" en="Which to use" desc="상태를 얼마나 강하게 보일지에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 옅은 바탕" label="쓰는 제품" value="세 제품 모두. Windchill OOTB는 테두리 추가">표 칸 · 카드 목록입니다.</Pick>
-<Pick title="B · 점 + 글자" label="쓰는 제품" value="필요한 화면에서 고름">칩이 줄마다 반복되는 촘촘한 표입니다.</Pick>
-<Pick title="C · 진한 채움" label="쓰는 제품" value="필요한 화면에서 고름">지연 · 반려처럼 놓치면 안 되는 상태 하나를 강조할 때입니다.</Pick>
-</Picks>
+<Section title="모양" desc="상태 이름 앞에 점을 둡니다. 제품에 따라 테두리가 있거나 없습니다.">
+<Card of={S.작업_현황} title="옅은 바탕" desc="PLM 웹과 LLM 어시스턴트에서 사용합니다. 예시는 문서와 도면의 결재 단계입니다." basis="Atlassian Lozenge subtle" />
+<Card of={S.테두리} title="옅은 바탕과 테두리" desc="Windchill OOTB에서 사용합니다. 행마다 바탕이 다른 표에서도 칩의 경계가 보입니다. .status-chip--outlined를 붙입니다." />
 </Section>
-<Section title="A · 옅은 바탕" en="Subtle">
-<Card of={S.작업_현황} title="기본" tag="추천" why="옅은 바탕에 진한 글자라 표 안에 여러 개 있어도 글자가 잘 읽힙니다." desc="문서 · 도면의 결재 단계입니다." basis="Atlassian Lozenge subtle" />
-<Card of={S.진행_상태} title="진행 상태" en="Progress" desc="프로젝트 · 태스크의 진행 상태입니다." />
-</Section>
-<Section title="B · 점 + 글자" en="Dot">
-<Card of={S.시안_점_글자} title="기본" desc="바탕 없이 점의 색과 글자로 상태를 알립니다." basis="Carbon Tag" />
-</Section>
-<Section title="C · 진한 채움" en="Bold">
-<Card of={S.시안_진한_채움} title="기본" desc="진한 바탕에 글자를 얹습니다. 한 화면에 몇 개만 둡니다." basis="Atlassian Lozenge bold" />
+<Section title="쓰임">
+<Card of={S.진행_상태} title="진행 상태" desc="프로젝트 · 태스크의 진행 상태입니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
-<tr><td><b>모양</b></td><td><code>.status-chip</code><span className="ds-muted">높이 20</span></td><td>상태 이름 앞에 작은 점이 있습니다. 높이는 20px입니다.</td></tr>
-<tr><td><b>상태</b></td><td><code>--neutral</code> · <code>--info</code> · <code>--warning</code> · <code>--success</code> · <code>--danger</code> · <code>--closed</code></td><td>대기 · 진행 · 확인 필요 · 완료 · 문제 · 종료의 여섯 가지입니다. 클래스를 붙이지 않으면 대기입니다. 같은 상태는 모든 화면에서 같은 색을 씁니다. 각 상태의 뜻은 아래 「상태 여섯 단계」에 있습니다.</td></tr>
+<tr><td><b>모양</b></td><td><code>.status-chip</code><span className="ds-muted">높이 20</span></td><td>상태 이름 앞에 점을 둡니다. 색을 구분하기 어려워도 상태는 글자로 알 수 있습니다. 높이는 20px입니다.</td></tr>
+<tr><td><b>상태</b></td><td><code>--neutral</code> · <code>--info</code> · <code>--warning</code> · <code>--success</code> · <code>--danger</code> · <code>--closed</code></td><td>대기 · 진행 · 확인 필요 · 완료 · 문제 · 종료의 여섯 가지입니다. 클래스를 붙이지 않으면 대기입니다. 같은 상태는 모든 화면에서 같은 색을 씁니다. 각 상태의 뜻은 아래 「전체 상태」에 있습니다.</td></tr>
 <tr><td><b>종료</b></td><td><code>--closed</code></td><td>취소나 폐기처럼 더 쓰지 않는 상태입니다. 대기와 구분되도록 바탕 없이 테두리만 둡니다.</td></tr>
 <tr><td><b>바뀜</b></td><td><code>.is-changed</code> · <code>dsMotion.pop</code></td><td>결재 · 승인 · 반려 직후 칩이 한 번 커졌다 돌아옵니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a>에 있습니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--radius-chip</code><br/><code>.status-chip--outlined</code></td><td><p className="ds-vals__note">모서리와 테두리입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>rounded</dd><dt>Windchill OOTB</dt><dd>0, 테두리 추가</dd><dt>LLM 어시스턴트</dt><dd>rounded</dd></dl></td></tr>
@@ -37,15 +27,11 @@ import * as S from './StatusChip.stories.js';
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 Status chip과 짝입니다.</p>
 </Section>
-<Section title="테두리" en="Outlined">
-<Card of={S.테두리} title="옅은 바탕 + 테두리" desc="행마다 바탕이 다른 표에서 칩이 잘 보이지 않을 때 사용합니다." />
-<p className="ds-sec__desc ds-after"><code>.status-chip--outlined</code>를 붙이면 칩 안쪽에 1px 테두리가 생깁니다. 색은 상태를 따르고, 칩 크기는 바뀌지 않습니다.</p>
-</Section>
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
 </Section>
-<Section title="상태 여섯 단계" en="Tones">
-<Card of={S.전체_상태} title="상태 여섯 단계" desc="상태마다 뜻과 클래스, 토큰을 모았습니다. 세 제품이 같은 뜻으로 씁니다." />
+<Section title="전체 상태" en="Tones">
+<Card of={S.전체_상태} title="상태별 뜻과 토큰" desc="상태마다 뜻과 클래스, 토큰을 모았습니다. 세 제품이 같은 뜻으로 씁니다." />
 </Section>
 <Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>

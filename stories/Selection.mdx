@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './Selection.stories.js';
 
 <Meta of={S} />
@@ -7,23 +7,6 @@ import * as S from './Selection.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Form" title="Selection Controls" lead="옵션을 선택하거나 설정을 켜고 끄는 체크박스 · 라디오 버튼 · 토글 스위치입니다." />
-<Section title="고르는 기준" en="Which to use" desc="옵션에 설명이 필요한지, 몇 개인지에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 라디오 묶음">옵션 이름만으로 뜻이 통하는 업무 폼입니다.</Pick>
-<Pick title="B · 카드형 선택">옵션마다 설명이 필요하거나 누름 영역이 커야 할 때입니다.</Pick>
-<Pick title="C · 나란한 칸">이름이 짧은 옵션 둘에서 넷을 버튼처럼 나란히 둘 때입니다.</Pick>
-</Picks>
-<p className="ds-sec__desc ds-after">PLM 웹과 Windchill OOTB는 A를 씁니다.</p>
-</Section>
-<Section title="A · 라디오 묶음" en="Radio group">
-<Card of={S.시안_라디오_묶음} title="기본" tag="추천" why="업무 폼의 다른 칸과 높이가 맞습니다." desc="한 줄에 옵션을 모아 폼 한 행 높이 안에 둡니다." />
-</Section>
-<Section title="B · 카드형 선택" en="Cards">
-<Card of={S.시안_카드형_선택} title="기본" desc="옵션 하나가 카드 한 장이고, 카드 어디를 눌러도 고를 수 있습니다." />
-</Section>
-<Section title="C · 나란한 칸" en="Segmented">
-<Card of={S.시안_나란한_칸} title="기본" desc="옵션을 버튼처럼 붙여 놓고 하나를 고릅니다." basis="Ant Design Radio 버튼 모양" />
-</Section>
 <Section title="컨트롤 종류" en="Controls">
 <Card of={S.Checkbox} title="체크박스" en="Checkbox" desc="여러 옵션을 함께 선택합니다(.checkbox-group)." />
 <Card of={S.부분_선택} title="부분 선택" en="Indeterminate" desc="하위 항목 중 일부만 선택하면 「전체 선택」을 부분 선택으로 표시합니다." />
@@ -43,7 +26,7 @@ import * as S from './Selection.stories.js';
 <tr><td><b>상태</b></td><td><code>checked</code> · <code>indeterminate</code> · <code>disabled</code></td><td><dl className="ds-vals"><dt>Checked</dt><dd>선택됨</dd><dt>Indeterminate</dt><dd>하위 항목 가운데 일부만 선택됨. 스크립트로 켭니다.</dd><dt>Disabled</dt><dd>지금 바꿀 수 없음</dd></dl></td></tr>
 <tr><td><b>오류(라디오)</b></td><td><code>role="radiogroup" aria-invalid="true"</code> · <code>.field-error-msg</code></td><td>필수인 라디오 묶음에서 고르지 않았거나 고른 값이 맞지 않을 때입니다. 안 고른 라디오는 고리가, 고른 라디오는 고리와 칠이 위험 색으로 바뀌고, 묶음 아래에 오류 문구를 함께 둡니다.</td></tr>
 <tr><td><b>접근성</b></td><td><span className="ds-muted">기본 input</span></td><td>기본 input을 쓰므로 키보드(Tab · Space · 화살표)와 스크린 리더가 별도 스크립트 없이 동작합니다.</td></tr>
-<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-card</code><br/><code>--radius-checkbox</code></td><td><p className="ds-vals__note">모서리입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>카드형 8px, 체크박스 2px</dd><dt>Windchill OOTB</dt><dd>모두 0</dd><dt>LLM 어시스턴트</dt><dd>카드형 8px, 체크박스 2px</dd></dl></td></tr>
+<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-checkbox</code></td><td><p className="ds-vals__note">체크박스의 모서리입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>2px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>2px</dd></dl></td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">모서리 토큰(<code>--radius-checkbox</code>)은 <a className="ds-link" href="./?path=/docs/foundation-spacing-·-radius-·-size--docs" target="_top">Foundation › Spacing · Radius · Size</a>에 있습니다.</p>

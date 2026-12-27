@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './Alert.stories.js';
 
 <Meta of={S} />
@@ -7,24 +7,15 @@ import * as S from './Alert.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Feedback" title="Alert" lead="현재 화면에 대한 안내 · 경고 · 오류를 화면 안에 표시하는 알림입니다." />
-<Section title="고르는 기준" en="Which to use" desc="알림이 놓이는 자리에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 옅은 바탕" label="쓰는 제품" value="PLM 웹">폼 · 화면 위 안내와 확인 결과입니다.</Pick>
-<Pick title="B · 왼쪽 띠" label="쓰는 제품" value="Windchill OOTB">상자가 이미 많은 폼 안입니다.</Pick>
-<Pick title="C · 맨 위 배너" label="쓰는 제품" value="세 제품 모두">점검 · 권한 만료처럼 화면 전체에 걸린 공지입니다.</Pick>
-</Picks>
+<Section title="모양" desc="제품과 놓이는 자리에 따라 다릅니다.">
+<Card of={S.안내} title="옅은 바탕" desc="PLM 웹에서 폼이나 화면 위 안내에 사용합니다. 색과 아이콘으로 알림의 종류를 구분합니다." />
+<Card of={S.시안_왼쪽_띠} title="왼쪽 띠" desc="Windchill OOTB에서 사용합니다. 흰 바탕에 왼쪽 굵은 띠와 아이콘으로 종류를 알립니다." basis="Carbon Notification(inline)" />
+<Card of={S.시안_맨_위_배너} title="맨 위 배너" desc="점검이나 권한 만료처럼 화면 전체에 걸린 공지입니다. 화면 맨 위에 전체 너비로 두고, 닫을 수 있습니다." basis="Atlassian Banner" />
 </Section>
-<Section title="A · 옅은 바탕" en="Tinted">
-<Card of={S.안내} title="기본" tag="추천" why="색뿐 아니라 아이콘으로도 알림의 종류를 구분할 수 있습니다." desc="화면을 쓰는 데 필요한 조건이나, 지금 할 수 없는 일을 알릴 때 사용합니다." />
-<Card of={S.입력_확인} title="입력 확인" en="Validation" desc="필수 항목을 비우고 저장했을 때 사용합니다. 폼 위의 Alert와 필드 아래 오류 문구를 함께 보입니다." />
-<Card of={S.결과} title="결과" en="Result" desc="일괄 처리 결과처럼 화면에 계속 남겨 둘 내용을 알릴 때 사용합니다." />
-<Card of={S.공지} title="공지" en="Announcement" desc="새 기능을 알릴 때 사용합니다. 읽고 닫을 수 있게 닫기 버튼을 둡니다." />
-</Section>
-<Section title="B · 왼쪽 띠" en="Stripe">
-<Card of={S.시안_왼쪽_띠} title="기본" desc="흰 바탕에 왼쪽 굵은 띠와 아이콘으로 종류를 알립니다." basis="Carbon Notification(inline)" />
-</Section>
-<Section title="C · 맨 위 배너" en="Banner">
-<Card of={S.시안_맨_위_배너} title="기본" desc="화면 맨 위에 전체 너비로 둡니다. 닫을 수 있습니다." basis="Atlassian Banner" />
+<Section title="쓰임">
+<Card of={S.입력_확인} title="입력 확인" desc="필수 항목을 비우고 저장했을 때 사용합니다. 폼 위의 Alert와 필드 아래 오류 문구를 함께 보입니다." />
+<Card of={S.결과} title="결과" desc="일괄 처리 결과처럼 화면에 계속 남겨 둘 내용을 알릴 때 사용합니다." />
+<Card of={S.공지} title="공지" desc="새 기능을 알릴 때 사용합니다. 읽고 닫을 수 있게 닫기 버튼을 둡니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">

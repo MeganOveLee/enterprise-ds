@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './Toast.stories.js';
 
 <Meta of={S} />
@@ -7,24 +7,11 @@ import * as S from './Toast.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Feedback" title="Toast" lead="저장이나 삭제 같은 동작의 결과를 잠시 보였다가 사라지는 알림입니다." />
-<Section title="고르는 기준" en="Which to use" desc="화면에서 비어 있는 자리에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 오른쪽 아래" label="쓰는 제품" value="PLM 웹 · Windchill OOTB">업무 화면입니다.</Pick>
-<Pick title="B · 아래 가운데" label="쓰는 제품" value="필요한 화면에서 고름">모바일 화면입니다.</Pick>
-<Pick title="C · 위 가운데" label="쓰는 제품" value="필요한 화면에서 고름">화면 아래에 고정 버튼 줄이 있을 때입니다.</Pick>
-</Picks>
-</Section>
-<Section title="A · 오른쪽 아래" en="Bottom end" desc="예시의 회색 영역은 화면을 나타냅니다.">
-<Card of={S.저장_완료} title="기본" tag="추천" why="작업하고 있는 표나 폼을 가리지 않습니다." desc="저장이나 등록이 끝났을 때 사용합니다." />
-<Card of={S.동작이_있는_알림} title="동작 버튼" en="With action" desc="결과를 바로 열거나 실패한 작업을 다시 시도할 수 있을 때 사용합니다." />
-<Card of={S.제목_줄} title="제목 줄" en="With title" desc="여러 건의 결과를 한마디로 먼저 알릴 때 사용합니다." />
-<Card of={S.쌓임} title="쌓임" en="Stack" desc="여러 개가 뜨면 새 Toast가 아래에 놓입니다." />
-</Section>
-<Section title="B · 아래 가운데" en="Bottom center">
-<Card of={S.시안_아래_가운데} title="기본" desc="휴대폰을 한 손으로 쥐어도 [되돌리기]를 누르기 쉽습니다." basis="Material 3 Snackbar" />
-</Section>
-<Section title="C · 위 가운데" en="Top center">
-<Card of={S.시안_위_가운데} title="기본" desc="아래에 고정된 버튼을 가리지 않습니다. 새 Toast가 맨 위에 옵니다." />
+<Section title="예시" desc="화면 오른쪽 아래에 띄워 작업하고 있는 표나 폼을 가리지 않습니다. 예시의 회색 영역은 화면을 나타냅니다.">
+<Card of={S.저장_완료} title="저장 완료" desc="저장이나 등록이 끝났을 때 사용합니다." />
+<Card of={S.동작이_있는_알림} title="동작 버튼" desc="결과를 바로 열거나 실패한 작업을 다시 시도할 수 있을 때 사용합니다." />
+<Card of={S.제목_줄} title="제목" desc="여러 건의 결과를 한마디로 먼저 알릴 때 사용합니다." />
+<Card of={S.쌓임} title="쌓임" desc="여러 개가 뜨면 새 Toast가 아래에 놓입니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">

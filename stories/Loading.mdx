@@ -7,13 +7,24 @@ import * as S from './Loading.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Feedback" title="Loading" lead="처리 중임을 알리는 표시입니다. 진행률을 셀 수 있으면 Progress, 내용이 들어올 자리를 미리 보이려면 Skeleton을 씁니다." />
+<Section title="예시" en="Examples">
+<Card of={S.스피너_크기} title="스피너 크기" en="Size" desc="스피너가 놓이는 자리의 크기에 맞춰 고릅니다." />
+<Card of={S.스피너_색} title="스피너 색" en="Color" desc="브랜드 색 바탕 위에서는 회색을 씁니다." />
+<Card of={S.점_로더} title="점 로더" en="Dots" desc="LLM 어시스턴트에서 답을 기다릴 때 글자 앞에 둡니다. 크기는 세 가지입니다." />
+<Card of={S.구성_3단계} title="시간별 구성" en="By duration" desc="기다리는 시간이 길수록 더 많이 알립니다." />
+<Card of={S.영역_오버레이} title="영역 오버레이" en="Overlay" desc="표나 창 안의 내용을 다시 불러올 때, 그 영역만 덮습니다." />
+<Card of={S.스피너와_로고_로더} title="스피너 · 로고 로더" en="Spinner · Logo loader" desc="영역 · 버튼 · 셀 안에는 스피너를, 페이지 전체를 처음 불러올 때는 로고 로더를 씁니다." />
+<Card of={S.페이지_로딩} title="페이지 로딩" en="Page" desc="도구 막대에서 제품을 바꾸면 로고 로더의 움직임과 색이 바뀝니다." />
+<Card of={S.버튼_안} title="버튼 안" en="Button" desc="버튼을 누른 뒤 결과를 기다릴 때 사용합니다. 버튼에 .is-loading을 붙입니다." />
+<Card of={S.인라인} title="인라인" en="Inline" desc="글자 옆에서 짧게 확인하는 동안 사용합니다." />
+</Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
 <tr><td><b>스피너 크기</b></td><td><code>.spinner</code></td><td><dl className="ds-vals"><dt>기본 24px</dt><dd>표나 카드 같은 영역</dd><dt>.spinner--sm 16px</dt><dd>버튼과 셀 안</dd><dt>.spinner--lg 40px</dt><dd>페이지나 창 전체</dd></dl></td></tr>
 <tr><td><b>스피너 색</b></td><td><code>.spinner--neutral</code></td><td>기본은 브랜드 색입니다. 브랜드 색 바탕 위처럼 잘 보이지 않는 곳에는 회색을 씁니다.</td></tr>
-<tr><td><b>점 로더</b></td><td><code>.dots-loader</code></td><td>답을 쓰거나 생각하는 동안 글자 앞에 둡니다. 움직임은 일곱 가지이고 한 제품에서는 하나만 씁니다. LLM 어시스턴트는 <code>--flip</code>입니다. 아래 「점 로더 고르기」에서 볼 수 있습니다.</td></tr>
+<tr><td><b>점 로더</b></td><td><code>.dots-loader--flip</code></td><td>답을 쓰거나 생각하는 동안 글자 앞에 둡니다. LLM 어시스턴트에서 쓰고, 점 세 개가 번갈아 돕니다.</td></tr>
 <tr><td><b>묶음</b></td><td><code>.loading</code><span className="ds-muted">__text · __sub · __actions</span></td><td>스피너 아래에 안내 문구와 취소 버튼을 둡니다. 스크린 리더가 읽도록 <code>role="status"</code>를 붙입니다.</td></tr>
 <tr><td><b>배치</b></td><td><code>.loading--overlay</code> · <code>.loading--inline</code></td><td><dl className="ds-vals"><dt>.loading--overlay</dt><dd>영역을 덮어 조작을 막습니다.</dd><dt>.loading--inline</dt><dd>글자와 한 줄에 둡니다.</dd></dl></td></tr>
 <tr><td><b>시간별 구성</b></td><td>없음</td><td><dl className="ds-vals"><dt>3초 미만</dt><dd>스피너만</dd><dt>3 ~ 10초</dt><dd>스피너와 안내 문구</dd><dt>10초 이상</dt><dd>진행 상황과 취소 버튼</dd></dl></td></tr>
@@ -23,28 +34,12 @@ import * as S from './Loading.stories.js';
 </tbody>
 </table>
 </Section>
-<Section title="예시" en="Examples">
-<Card of={S.스피너_크기} title="스피너 크기" en="Size" desc="스피너가 놓이는 자리의 크기에 맞춰 고릅니다." />
-<Card of={S.스피너_색} title="스피너 색" en="Color" desc="브랜드 색 바탕 위에서는 회색을 씁니다." />
-<Card of={S.점_로더} title="점 로더" en="Dots" desc="대화 화면에서 답을 기다릴 때 사용합니다. 위는 크게 본 모습, 아래는 글자 앞에 둔 모습입니다." />
-<Card of={S.구성_3단계} title="시간별 구성" en="By duration" desc="기다리는 시간이 길수록 더 많이 알립니다." />
-<Card of={S.영역_오버레이} title="영역 오버레이" en="Overlay" desc="표나 창 안의 내용을 다시 불러올 때, 그 영역만 덮습니다." />
-<Card of={S.스피너와_로고_로더} title="스피너 · 로고 로더" en="Spinner · Logo loader" desc="영역 · 버튼 · 셀 안에는 스피너를, 페이지 전체를 처음 불러올 때는 로고 로더를 씁니다." />
-<Card of={S.페이지_로딩} title="페이지 로딩" en="Page" desc="도구 막대에서 제품을 바꾸면 로고 로더의 움직임과 색이 바뀝니다." />
-<Card of={S.버튼_안} title="버튼 안" en="Button" desc="버튼을 누른 뒤 결과를 기다릴 때 사용합니다. 버튼에 .is-loading을 붙입니다." />
-<Card of={S.인라인} title="인라인" en="Inline" desc="글자 옆에서 짧게 확인하는 동안 사용합니다." />
-</Section>
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>
 <Controls of={S.Playground} />
-</Card>
-</Section>
-<Section title="점 로더 고르기" desc="아래 표에서 움직임을 바꿔 봅니다.">
-<Card of={S.점_로더_고르기}>
-<Controls of={S.점_로더_고르기} />
 </Card>
 </Section>
 </div>

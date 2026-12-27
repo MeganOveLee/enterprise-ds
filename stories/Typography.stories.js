@@ -38,7 +38,7 @@ export const 본문 = {
     ['body-lg', 'Alert 제목 · Toast 문구', 'font-size:var(--body-lg)'],
     ['body-md', '기본 본문 · 큰 입력 필드(로그인)', 'font-size:var(--body-md)'],
     ['body-sm', '입력 필드 · 표 셀 · 라벨 · 보조 설명 · 오류 문구 · 상태 칩', 'font-size:var(--body-sm)'],
-    ['body-xs', 'LNB 레일 메뉴 이름 · 카운트 배지 · BOM 비교 표의 「비교」 칸', 'font-size:var(--body-xs)'],
+    ['body-xs', 'LNB 레일 메뉴 이름 · 카운트 배지 · BOM 비교 표의 「비교」 셀', 'font-size:var(--body-xs)'],
   ]),
 };
 
@@ -48,7 +48,7 @@ export const 굵기 = {
     ['regular', 400, '본문'],
     ['medium', 500, '버튼 · 탭 · 라벨(Windchill OOTB는 600)'],
     ['semibold', 600, '모든 제목 · 상태 칩 · 카운트 배지'],
-    ['bold', 700, '옅은 머리 표의 머리글 · 드롭다운 메뉴의 묶음 이름 · 강조 숫자'],
+    ['bold', 700, '팝업 표의 헤더 · 드롭다운 메뉴의 묶음 이름 · 강조 숫자'],
   ].map(([n, w, use]) => `
     <div class="fd-row fd-row--type">
       <code>--font-weight-${n}</code><span class="fd-val">${w}</span>

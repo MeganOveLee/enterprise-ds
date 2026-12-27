@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, Picks, Pick } from './_blocks.js';
+import { PageHead, Section, Card } from './_blocks.js';
 import * as S from './Card.stories.js';
 
 <Meta of={S} />
@@ -7,23 +7,10 @@ import * as S from './Card.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Data Display" title="Card" lead="한 주제를 헤더(제목 · 개수)와 짧은 목록으로 묶어 표시하는 컨테이너입니다." />
-<Section title="고르는 기준" en="Which to use" desc="카드가 놓이는 바탕에 따라 고릅니다.">
-<Picks>
-<Pick title="A · 테두리 카드" label="쓰는 제품" value="PLM 웹 · Windchill OOTB">흰 바탕 위에 카드를 나란히 두는 대시보드입니다.</Pick>
-<Pick title="B · 채운 카드" label="쓰는 제품" value="필요한 화면에서 고름">카드가 여럿 붙어 테두리가 겹쳐 보일 때입니다.</Pick>
-<Pick title="C · 떠 있는 카드" label="쓰는 제품" value="필요한 화면에서 고름">지도 · 사진처럼 바탕이 복잡한 곳 위입니다.</Pick>
-</Picks>
-</Section>
-<Section title="A · 테두리 카드" en="Outlined">
-<Card of={S.목록_카드} title="기본" tag="추천" why="테두리와 옅은 그림자로 카드의 경계가 보입니다. 기존 PLM 메인 화면의 카드와 같습니다." desc="제목과 개수, 「전체 보기」 링크를 두고 최근 다섯 건을 보입니다." />
-<Card of={S.빈_카드} title="빈 카드" en="Empty" desc="보일 항목이 없을 때의 모습입니다." />
-<Card of={S.카드_그리드} title="카드 그리드 3열" en="Grid" desc="대시보드에서 카드를 한 줄에 세 개 놓습니다. 좁은 화면에서는 두 개로 줄어듭니다." />
-</Section>
-<Section title="B · 채운 카드" en="Filled">
-<Card of={S.시안_채운_카드} title="기본" desc="테두리 대신 옅은 바탕으로 묶습니다." basis="Material 3 Filled card" />
-</Section>
-<Section title="C · 떠 있는 카드" en="Elevated">
-<Card of={S.시안_떠_있는_카드} title="기본" desc="더 짙은 그림자로 바탕과 구분합니다." basis="Material 3 Elevated card" />
+<Section title="예시">
+<Card of={S.목록_카드} title="목록 카드" desc="제목과 개수, 「전체 보기」 링크를 두고 최근 다섯 건을 보입니다." />
+<Card of={S.빈_카드} title="빈 카드" desc="보일 항목이 없을 때의 모습입니다." />
+<Card of={S.카드_그리드} title="카드 그리드 3열" desc="대시보드에서 카드를 한 줄에 세 개 놓습니다. 좁은 화면에서는 두 개로 줄어듭니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
@@ -32,7 +19,7 @@ import * as S from './Card.stories.js';
 <tr><td><b>카드</b></td><td><code>.card</code></td><td>흰 바탕에 테두리와 옅은 그림자를 두고, 안쪽 여백은 24px입니다.</td></tr>
 <tr><td><b>헤더</b></td><td><code>.card-header</code> › <code>.card-title</code></td><td>왼쪽에 제목, 오른쪽에 목록 화면으로 가는 「전체 보기」 링크를 둡니다.</td></tr>
 <tr><td><b>개수</b></td><td><code>.card-title-count</code></td><td>제목 옆 카운트 배지입니다. 0도 표시합니다.</td></tr>
-<tr><td><b>목록</b></td><td><code>.card-list</code> › <code>li</code> › <code>a</code></td><td>줄 전체가 링크입니다. 상태나 파일 아이콘, 제목, 날짜 순서로 놓습니다. 제목이 길면 말줄임표로 줄입니다.</td></tr>
+<tr><td><b>목록</b></td><td><code>.card-list</code> › <code>li</code> › <code>a</code></td><td>행 전체가 링크입니다. 상태나 파일 아이콘, 제목, 날짜 순서로 놓습니다. 제목이 길면 말줄임표로 줄입니다.</td></tr>
 <tr><td><b>읽음</b></td><td><code>.item-title.is-visited</code></td><td>이미 연 항목의 제목은 회색입니다.</td></tr>
 <tr><td><b>비어 있음</b></td><td><code>.empty.empty--card</code></td><td>목록 대신 빈 상태를 작게 둡니다. 문구는 <a className="ds-link" href="./?path=/docs/feedback-empty--docs" target="_top">Empty</a> 문서를 따릅니다.</td></tr>
 <tr><td><b>여러 장</b></td><td><code>.card-grid</code> · <code>.card-grid--3</code></td><td><dl className="ds-vals"><dt>기본</dt><dd>카드 너비가 460px보다 좁아지지 않게 자동으로 배치합니다.</dd><dt>.card-grid--3</dt><dd>한 줄에 세 개, 화면이 1200px보다 좁으면 두 개입니다.</dd></dl></td></tr>

@@ -81,15 +81,13 @@ export const 사용_지침 = {
   render: () => doDont([
     // 근거: Carbon Pagination(표 위에 두지 않음) · 위 「놓는 자리」: 검색 화면 CSS(.searchLayout .table_list > .ui-pagination) 아래 16
     { title: '페이지 번호는 목록 아래에 둡니다',
-      do: [screen(pager(5, 1, '페이지 이동: 지침 예시 1'), 'height:200px;'), '목록 바로 아래 가운데에 두고 화면 아래와 16을 띄웁니다.'],
+      do: [screen(pager(5, 1, '페이지 이동: 지침 예시 1'), 'height:200px;'), '목록 바로 아래 가운데에 두고 화면 아래와 16px 띄웁니다.'],
       dont: [screen(pager(5, 1, '페이지 이동: 지침 예시 2').replace('class="ui-pagination"', 'class="ui-pagination" style="margin:0 0 8px"'), 'height:200px;', true), '페이지 번호를 목록 위에 두지 않습니다.'] },
   ]),
 };
 
-// ── 시안: A 번호(추천, 위 「번호 모두 보기」) · B 더 보기 · C 쪽 수 줄 ──
+// ── 페이지 수(Windchill OOTB) ──
 const SRC = (lines) => ({ controls: { disable: true }, docs: { source: { language: 'html', code: lines.join('\n') } } });
-const MORE = ['<div class="pagination-more">', '  <p class="pagination-more__status" aria-live="polite">124건 중 20건</p>', '  <button type="button" class="btn btn--secondary btn--outlined">더 보기</button>', '</div>'];
 const COMPACT = ['<nav class="ui-pagination ui-pagination--compact" aria-label="페이지 이동: 페이지 수">', '  ' + arrow('prev', false), '  <span class="ui-pagination__status">3 / 12페이지</span>', '  ' + arrow('next', false),
   '  <label class="ui-pagination__size">한 페이지에 <select class="select"><option>20행</option><option selected>50행</option><option>100행</option></select></label>', '</nav>'];
-export const 시안_더_보기 = { parameters: SRC(MORE), render: () => '<div class="sb-field">' + MORE.join('') + '</div>' };
 export const 시안_쪽_수_줄 = { parameters: SRC(COMPACT), render: () => COMPACT.join('') };

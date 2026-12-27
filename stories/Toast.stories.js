@@ -23,8 +23,8 @@ const toast = ({ status = 'info', title = '', msg = '', action = '', close = tru
   '</div>';
 // 화면 틀: 회색 화면 오른쪽 아래에 영역(제품의 fixed 대신 틀 안 absolute)
 const stage = (items, h = 260) =>
-  '<div style="position:relative;height:' + h + 'px;max-width:720px;background:var(--color-bg-subtle);border:1px solid var(--color-border-base);border-radius:var(--radius-card);overflow:hidden">' +
-  '<div class="toast-region" role="status" style="position:absolute;right:16px;bottom:16px">' + items.join('') + '</div></div>';
+  '<div style="display:flex;align-items:flex-end;justify-content:flex-end;box-sizing:border-box;min-height:' + h + 'px;padding:16px;max-width:720px;background:var(--color-bg-subtle);border:1px solid var(--color-border-base);border-radius:var(--radius-card);overflow:hidden">' +
+  '<div class="toast-region" role="status" style="position:static">' + items.join('') + '</div></div>';
 
 export default {
   title: '공통/Feedback/Toast',
@@ -105,9 +105,3 @@ export const Playground = {
   args: { status: 'success', title: '', msg: '저장되었습니다.', action: '', close: true },
   render: (a) => stage([toast(a)], 150),
 };
-const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });
-
-// ── 시안: A 오른쪽 아래(추천, 위 「저장 완료」) · B 아래 가운데 · C 위 가운데 ──
-const optToast = (cls) => '<div class="toast-region ' + cls + '" role="region" aria-label="알림">' + toast({ status: 'success', msg: '문서를 저장했습니다.' }) + '</div>';
-export const 시안_아래_가운데 = { parameters: optSrc(optToast('toast-region--bottom')), render: () => '<div class="sb-frame sb-frame--short">' + optToast('toast-region--bottom') + '</div>' };
-export const 시안_위_가운데 = { parameters: optSrc(optToast('toast-region--top')), render: () => '<div class="sb-frame sb-frame--short">' + optToast('toast-region--top') + '</div>' };

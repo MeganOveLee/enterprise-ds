@@ -2,12 +2,11 @@
 //   솔리드 = 키트 그림(.empty-illo, 그림은 _emptykit.js, 색은 .empty-illo__f-* · __s-* 가 그림 자산 토큰 --art-empty-* 로 칠함)
 //   라인   = 선 픽토그램(48 격자 · 선 2, currentColor = .empty__icon 색)
 // 크기는 배치가 정한다(components.css .empty · 표 아래 · .empty--card · .empty--page). 두 svg 모두 aria-hidden: 뜻은 제목 글자가 맡음
-// 유형: 'empty'(데이터 없음) · 'search'(검색 결과 없음) · 'file'(파일 없음) · 'network'(네트워크 오류) · 'error'(서버 오류)
+// 유형: 'empty'(데이터 없음 · 검색 결과 없음) · 'file'(파일 없음) · 'network'(네트워크 오류) · 'error'(서버 오류)
 import { EMPTY_KIT } from './_emptykit.js';
-// 라인 픽토그램: inbox · search · wifi-off · alert. file 은 라인 그림이 따로 없어 inbox 를 씀
+// 라인 픽토그램: inbox · wifi-off · alert. file 은 라인 그림이 따로 없어 inbox 를 씀
 const LINE = {
   empty: '<path d="M6 28 12 10h24l6 18v10H6z"/><path d="M6 28h11l3 5h8l3-5h11"/>',
-  search: '<circle cx="21" cy="21" r="12"/><path d="m30 30 10 10"/>',
   network: '<path d="M6 18a26 26 0 0 1 36 0M12 25a17 17 0 0 1 24 0M18 32a8 8 0 0 1 12 0"/><circle cx="24" cy="38" r="1.5" fill="currentColor"/><path d="m8 8 32 32"/>',
   error: '<path d="M24 6 44 40H4z"/><path d="M24 19v10"/><circle cx="24" cy="34" r="1.5" fill="currentColor"/>',
 };
