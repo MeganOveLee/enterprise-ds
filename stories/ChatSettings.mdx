@@ -1,0 +1,33 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './ChatSettings.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="LLM 어시스턴트 · Blocks" title="Settings Panel" lead="대화 오른쪽에 여는 설정입니다. LLM 서비스와 MCP 서버를 카드 하나씩으로 나눕니다." />
+<Section title="예시" en="Examples">
+<Card of={S.LLM_서비스} title="LLM 서비스" desc="서비스 · 주소 · 키 · 모델을 차례로 두고, 맨 아래에서 테스트하고 저장합니다." />
+<Card of={S.외부_서비스} title="외부 안내와 결과 글" desc="외부 서비스를 고르면 대화가 회사 밖으로 나간다고 알립니다. 테스트 결과는 버튼 아래에 적습니다." />
+<Card of={S.로컬_서버} title="로컬 경로로 연결하는 서버" desc="실행 파일과 스크립트의 경로를 적습니다. [찾아보기]로 고를 수도 있습니다." />
+<Card of={S.원격_서버} title="원격 주소로 연결하는 서버" desc="연결 방식을 원격으로 바꾸면 주소와 토큰을 받습니다." />
+<Card of={S.연결된_서버} title="연결된 서버와 도구 목록" desc="연결되면 연결 정보를 접고, 쓸 수 있는 도구를 이름과 설명으로 보여 줍니다." />
+<Card of={S.데이터} title="데이터" desc="설정과 대화를 저장한 폴더를 엽니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>카드</b></td><td><code>.chat-setting</code></td><td>너비는 352px까지이고, 항목 사이는 8px입니다.</td></tr>
+<tr><td><b>필드</b></td><td><code>.chat-setting__field</code> › <code>label</code> · <code>.input</code> · <code>.select</code></td><td>필드는 <a className="ds-link" href="./?path=/docs/form-input--docs" target="_top">Input</a>의 것입니다. 짧은 값 둘은 <code>.chat-setting__pair</code>로 나란히 둡니다.</td></tr>
+<tr><td><b>경고 글</b></td><td><code>.chat-setting__warning</code></td><td>글자색은 <code>--color-text-warning-bold</code>입니다.</td></tr>
+<tr><td><b>서버 줄</b></td><td><code>.chat-server</code> › <code>__name</code> · <code>__state</code> · <code>__permission</code></td><td>점과 글로 상태를 함께 알립니다. 점은 <a className="ds-link" href="./?path=/docs/assistant-connection-status--docs" target="_top">Connection Status</a>의 것입니다.</td></tr>
+<tr><td><b>접는 묶음</b></td><td><code>details.chat-fold</code></td><td>연결 정보와 도구 목록을 접고 폅니다.</td></tr>
+<tr><td><b>쓰는 부품</b></td><td><span className="ds-muted">LLM 어시스턴트 메뉴</span></td><td><a className="ds-link" href="./?path=/docs/assistant-tool-permission--docs" target="_top">Tool Permission</a> · <a className="ds-link" href="./?path=/docs/assistant-connection-status--docs" target="_top">Connection Status</a></td></tr>
+<tr><td><b>파일</b></td><td><code>css/blocks/assistant.css</code></td><td>LLM 어시스턴트에서만 쓰는 파일입니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>

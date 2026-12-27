@@ -1,5 +1,5 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, PLM, LLM } from './_blocks.js';
+import { PageHead, Section, Card, PLM } from './_blocks.js';
 import * as S from './Skeleton.stories.js';
 
 <Meta of={S} />
@@ -9,7 +9,6 @@ import * as S from './Skeleton.stories.js';
 <PageHead eyebrow="Feedback" title="Skeleton" lead="데이터를 불러오는 동안 내용이 들어올 자리를 회색 조각으로 미리 보이는 표시입니다." />
 <Section title="예시">
 <Card of={S.조각} title="조각" desc="제목 · 글자 · 영역 조각을 조합합니다. 옅은 빛이 한 방향으로 지나갑니다." basis="DS-ADR-041" />
-<Card of={S.LLM_목록_자리} brands={LLM} title="목록" desc="목록을 조회하는 동안 표가 들어올 자리를 보입니다." />
 <Card of={S.그리드_행} brands={PLM} title="표" desc="표를 불러올 때 사용합니다. 열 너비를 실제 표에 맞춥니다." />
 <Card of={S.상세_폼} brands={PLM} title="폼" desc="등록 창을 불러올 때 사용합니다." />
 <Card of={S.카드} brands={PLM} title="카드" desc="대시보드 카드를 불러올 때 사용합니다." />

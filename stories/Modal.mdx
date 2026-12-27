@@ -1,5 +1,5 @@
 import { Meta, Unstyled, Controls } from '@storybook/addon-docs/blocks';
-import { PageHead, Section, Card, PLM, LLM } from './_blocks.js';
+import { PageHead, Section, Card, PLM } from './_blocks.js';
 import * as S from './Modal.stories.js';
 
 <Meta of={S} />
@@ -10,7 +10,6 @@ import * as S from './Modal.stories.js';
 <Section title="예시" desc={<span className="ds-not-llm">되돌릴 수 있는 삭제는 Modal 없이 지우고 되돌리기 Toast를 남깁니다.</span>}>
 <Card of={S.저장하지_않고_나가기} brands={PLM} title="저장하지 않고 나가기" desc="내용을 바꾼 뒤 저장하지 않고 등록 창을 닫을 때 열립니다." basis="WAI-ARIA APG Dialog" />
 <Card of={S.직접_열어_보기} brands={PLM} title="직접 열어 보기" desc="등록 창 오른쪽 위의 ×를 누르면 열립니다. 문서 명과 설명을 비우고 닫으면 Modal 없이 닫힙니다." />
-<Card of={S.LLM_삭제_확인} brands={LLM} title="삭제 확인" desc="문서 삭제나 연결 해제처럼 되돌릴 수 없는 동작을 확인할 때 사용합니다. 무엇이 삭제되는지 이름으로 적고, 실행 버튼만 빨강으로 둡니다." />
 <Card of={S.시안_위험_동작_확인} brands={PLM} title="삭제 확인" desc="되돌릴 수 없는 동작을 확인할 때 사용합니다. 제목 앞에 빨간 경고 아이콘을 두고, 무엇이 삭제되는지 이름으로 적습니다. 실행 버튼만 빨강입니다." basis="Atlassian Modal dialog" />
 <Card of={S.작은_창_오류} brands={PLM} title="오류" desc="저장하지 못한 이유와 해결 방법을 알립니다. 해결하는 버튼은 맨 오른쪽에 둡니다." basis="SAP Fiori Message Box" />
 <Card of={S.작은_창_입력} brands={PLM} title="입력 받기" desc="이름 하나처럼 짧은 값만 받을 때 사용합니다. 받을 값이 여럿이면 팝업 창을 엽니다." />

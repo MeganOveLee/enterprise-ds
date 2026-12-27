@@ -212,10 +212,3 @@ export const 작은_창_오류 = {
   parameters: { docs: { source: { code: '<div class="modal" id="save-error" hidden>\n  ' + errorDialog('save-error').replace('role="alertdialog"', 'role="alertdialog" aria-modal="true"') + '\n</div>' } } },
   render: () => '<div class="sb-frame"><div class="modal">' + errorDialog(next()) + '</div></div>',
 };
-// LLM 어시스턴트: 앱에 있는 확인 창(문서 삭제 · 연결 해제)
-const llmDelete = (id) => dialog({ id, title: '문서 삭제', desc: '「브레이크 캘리퍼 조립 사양서」를 삭제합니다. 삭제하면 되돌릴 수 없습니다.',
-  foot: btn('취소', 'btn--secondary btn--transparent', ' data-modal-close="cancel" data-modal-initial') + btn('삭제', 'btn--destructive btn--filled', ' data-modal-close="delete"') });
-export const LLM_삭제_확인 = {
-  parameters: { docs: { source: { code: '<div class="modal" id="delete-doc" hidden>\n  ' + llmDelete('delete-doc').replace('role="dialog"', 'role="dialog" aria-modal="true"') + '\n</div>' } } },
-  render: () => '<div class="sb-frame"><div class="modal">' + llmDelete(next()) + '</div></div>',
-};

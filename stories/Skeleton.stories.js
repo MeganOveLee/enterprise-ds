@@ -4,7 +4,6 @@ const line = (w) => `<span class="skeleton-line" aria-hidden="true"${w ? ` style
 const block = (w, h) => `<span class="skeleton-block" aria-hidden="true" style="${w ? 'width:' + w + ';' : ''}${h ? 'height:' + h : ''}"></span>`;
 const busy = (inner, style = '') => `<div aria-busy="true" style="${style}"><span class="sr-only">불러오는 중</span>${inner}</div>`;
 
-import { listSkeleton, chat } from './_chat.js';
 
 export default {
   title: '공통/Feedback/Skeleton',
@@ -49,5 +48,3 @@ export const 사용_지침 = {
   ]),
 };
 
-// LLM 어시스턴트: 목록 조회 중 자리(.chat-skeleton)
-export const LLM_목록_자리 = { parameters: { docs: { source: { language: 'html', code: listSkeleton() } } }, render: () => chat(listSkeleton()) };

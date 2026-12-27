@@ -1,0 +1,23 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './ChatWelcome.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="LLM 어시스턴트 · Feedback" title="Welcome" lead="대화를 시작하기 전 첫 화면에 보이는 안내입니다. 대화 가운데에 둡니다." />
+<Section title="예시" en="Examples">
+<Card of={S.첫_안내} title="첫 안내" desc="심볼과 인사, 물어볼 수 있는 일을 한 줄로 보여 줍니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>첫 안내</b></td><td><code>.chat-welcome</code> › <code>.chat-mark</code> · <code>h2</code> · <code>p</code></td><td>심볼은 44px, 인사는 24px 반굵은 글자입니다.</td></tr>
+<tr><td><b>파일</b></td><td><code>css/blocks/assistant.css</code></td><td>LLM 어시스턴트에서만 쓰는 파일입니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>

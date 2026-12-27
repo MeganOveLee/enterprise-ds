@@ -236,6 +236,14 @@
   html.theme-assistant .ds-not-llm, html:not(.theme-assistant) .ds-only-llm { display: none; }   /* 제품에 없는 부품의 설명 */
   .table-panel__footer.sb-pick-foot { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: var(--body-sm); }
   .sb-pick-foot > span { margin-right: auto; }
+  /* LLM 어시스턴트 부품 견본 */
+  .sb-llm-parts { font-size: var(--body-sm); }
+  .sb-llm-parts > .chat-dialog { margin: 0; }
+  .sb-llm-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding-bottom: 8px; }
+  .sb-llm-split { display: flex; max-width: 488px; height: 160px; border: 1px solid var(--color-border-base); }
+  .sb-llm-split > .chat-scroll { flex: 1; padding: 0 12px; background: var(--color-bg-muted); }
+  .sb-llm-split p { margin: 8px 0; color: var(--color-text-muted); }
+  .sb-llm-bars { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 12px 24px; }
   .sb-yn { font-weight: var(--font-weight-semibold); }
   .sb-yn--ok { color: var(--color-text-success-bold); }
   .sb-yn--no { color: var(--color-text-danger-bold); }
