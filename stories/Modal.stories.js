@@ -146,7 +146,7 @@ export const 사용_지침 = {
         '본문은 한두 문장으로 씁니다. 입력이 필요한 등록 · 수정은 Popup Window로 엽니다.'],
       dont: [mini({ title: '문서를 삭제하시겠습니까?', desc: '<label class="search-label" style="display:block;margin-bottom:4px">삭제 사유</label><textarea class="textarea" rows="2" aria-label="삭제 사유" style="width:100%"></textarea>',
         foot: btn('취소', 'btn--secondary btn--transparent') + btn('삭제', 'btn--destructive btn--outlined') }),
-        '확인 창에 입력 필드를 두면 Esc · 닫기로 창이 닫힐 때 입력한 내용이 함께 사라집니다.'] },
+        '삭제 사유처럼 기록으로 남길 내용은 확인 창에서 받지 않습니다. 확인 창은 답만 고르고 닫는 창입니다.'] },
   ]),
 };
 
