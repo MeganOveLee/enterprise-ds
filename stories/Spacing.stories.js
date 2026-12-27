@@ -20,9 +20,10 @@ const ROW = (token, axis, sample, use) => `
     </div>`;
 // 테두리 안쪽에서 padding 만큼의 자리
 const inner = (el) => { const r = box(el); const c = getComputedStyle(el); const n = (k) => parseFloat(c[k]); return { r, n, l: r.left + n('borderLeftWidth'), t: r.top + n('borderTopWidth'), ri: r.right - n('borderRightWidth'), b: r.bottom - n('borderBottomWidth') }; };
-const sides = (el) => { const { r, n, l, ri } = inner(el); return [{ axis: 'x', x: l, y: r.top, w: n('paddingLeft'), h: r.height }, { axis: 'x', x: ri - n('paddingRight'), y: r.top, w: n('paddingRight'), h: r.height }]; };
-const ends = (el) => { const { r, n, t, b } = inner(el); return [{ axis: 'y', x: r.left, y: t, w: r.width, h: n('paddingTop') }, { axis: 'y', x: r.left, y: b - n('paddingBottom'), w: r.width, h: n('paddingBottom') }]; };
-const fill = (z, el) => { const r = box(el); return { ...z, y: r.top, h: r.height }; };
+// 칠하는 면은 테두리 안쪽에 두고, 치수선은 테두리 바깥에서 잰다(edge)
+const sides = (el) => { const { r, n, l, t, ri, b } = inner(el); const z = { axis: 'x', y: t, h: b - t, edge: r.top }; return [{ ...z, x: l, w: n('paddingLeft') }, { ...z, x: ri - n('paddingRight'), w: n('paddingRight') }]; };
+const ends = (el) => { const { r, n, l, t, ri, b } = inner(el); const z = { axis: 'y', x: l, w: ri - l, edge: r.right }; return [{ ...z, y: t, h: n('paddingTop') }, { ...z, y: b - n('paddingBottom'), h: n('paddingBottom') }]; };
+const fill = (z, el) => { const r = box(el); return { ...z, y: r.top + 1, h: r.height - 2, edge: r.top }; };
 
 export const 간격 = {
   parameters: css(['.card { padding: var(--spacing-24); }', '.form-grid-2 { gap: var(--spacing-16) var(--spacing-24); }']),
@@ -32,16 +33,16 @@ export const 간격 = {
     ['8', 'x', '버튼 사이 · 검색 조건의 라벨과 입력 필드 사이', '<div class="button_group">' + BTN('취소') + BTN('저장') + '</div>'],
     ['12', 'x', '버튼 좌우 여백', BTN('저장')],
     ['16', 'y', '등록 창의 위아래 항목 사이', '<div class="dm-stack" style="gap:var(--spacing-16)">' + FIELD('제목') + FIELD('사업구분') + '</div>'],
-    ['24', 'x', '카드 안 여백 · 카드 사이', '<div class="card"><div>결재 대기 5건</div></div>'],
+    ['24', 'xy', '카드 안 여백 · 카드 사이', '<div class="card"><div>결재 대기 5건</div></div>'],
     ['32', 'y', '홈 인사말 아래 · 팝업 창 탭의 좌우 여백', '<div class="dm-stack" style="gap:var(--spacing-32)"><b>김도윤 님, 반갑습니다</b><div class="dm-block"></div></div>'],
-    ['48', 'y', '빈 상태의 위아래 여백', '<div class="empty"><div>검색 결과가 없습니다</div></div>'],
+    ['48', 'y', '빈 상태의 위아래 여백', '<div class="empty"><div>결과가 없습니다</div></div>'],
   ].map(([n, axis, use, sample]) => ROW(`spacing-${n}`, axis, sample, use)).join('')), {
     'spacing-2': (d) => { const [a, b] = d.querySelectorAll('.dm-stack > span'); return [between(box(a), box(b), 'y')]; },
     'spacing-4': (d) => [between(box(d.querySelector('svg')), textBox(d.querySelector('.btn')), 'x')].map((z) => fill(z, d.querySelector('.btn'))),
     'spacing-8': (d) => { const [a, b] = d.querySelectorAll('.btn'); return [between(box(a), box(b), 'x')]; },
     'spacing-12': (d) => sides(d.querySelector('.btn')),
     'spacing-16': (d) => { const [a, b] = d.querySelectorAll('.dm-field'); return [between(box(a), box(b), 'y')]; },
-    'spacing-24': (d) => sides(d.querySelector('.card')),
+    'spacing-24': (d) => [...sides(d.querySelector('.card')), ...ends(d.querySelector('.card'))],
     'spacing-32': (d) => { const [a, b] = d.querySelector('.dm-stack').children; return [between(box(a), box(b), 'y')]; },
     'spacing-48': (d) => ends(d.querySelector('.empty')),
   }),
@@ -88,10 +89,10 @@ export const 모서리 = {
 export const 높이 = {
   parameters: css(['.input, .select { height: var(--size-input); }', '.btn { min-height: var(--size-btn); }', '.btn--sm { min-height: var(--size-btn-sm); }', '/* LLM 어시스턴트: 작은 버튼만 다릅니다 */', ':root.theme-assistant { --size-btn-sm: 24px; }']),
   render: () => drawDims(mount([
-    ['size-input', '입력 필드 · 셀렉트 · 날짜 선택', '<input class="input" type="text" value="냉각팬 브래킷" aria-label="제목" style="width:160px">'],
+    ['size-input', '입력 필드 · 셀렉트 · 날짜 선택', '<input class="input" type="text" value="냉각팬 브래킷" aria-label="제목">'],
     ['size-btn', '버튼 · 아이콘 버튼의 가로와 세로', BTN('저장')],
     ['size-btn-sm', '작은 버튼. 카드 헤더 · 알림 닫기 · 첨부 삭제', BTN('추가', ' btn--sm')],
-  ].map(([n, use, sample]) => ROW(n, 'y', sample, use)).join('')), {
+  ].map(([n, use, sample]) => ROW(n, 'y dm-wide', sample, use)).join('')), {
     'size-input': (d) => [height(d.querySelector('.input'))],
     'size-btn': (d) => [height(d.querySelector('.btn'))],
     'size-btn-sm': (d) => [height(d.querySelector('.btn'))],
