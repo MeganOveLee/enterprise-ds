@@ -104,19 +104,15 @@ export const 편집 = {
 
 // ── 셀 안 아이콘 버튼: Figma Cell Type=Actions 짝. 행마다 같은 동작을 아이콘 버튼으로(.button_group 간격 8), 이름은 「식별자 + 동작」 ──
 const ico = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-const ACT = [['미리보기', '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],
-  ['내려받기', '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'],
-  ['버전 이력', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
+const ACT = [['내려받기', '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>']];
 const actions = (id) => '<div class="button_group">' + ACT.map(([t, d]) => '<button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="' + id + ' ' + t + '">' + ico(d) + '</button>').join('') + '</div>';
-const ACOLS = '<colgroup><col style="width:52px"><col style="width:132px"><col><col style="width:84px"><col style="width:144px"></colgroup>';   // 동작 열 = 버튼 3 + 간격 8 × 2 + 셀 여백 12 × 2 (OOTB 버튼 32도 들어가게)
-const AHEAD = '<thead><tr><th>No.</th><th>문서 번호</th><th>문서 명</th><th>버전</th><th>동작</th></tr></thead>';
+const ACOLS = '<colgroup><col style="width:52px"><col style="width:132px"><col><col style="width:84px"><col style="width:96px"></colgroup>';
+const AHEAD = '<thead><tr><th>No.</th><th>문서 번호</th><th>문서 명</th><th>버전</th><th>내려받기</th></tr></thead>';
 const arow = (r, i) => '<tr><td>' + (i + 1) + '</td><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td><td>' + actions(r[0]) + '</td></tr>';
 const ASRC = [
   '<td>',
   '  <div class="button_group">',
-  '    <button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="DOC-2610-0013 미리보기"><svg …/></button>',
   '    <button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="DOC-2610-0013 내려받기"><svg …/></button>',
-  '    <button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="DOC-2610-0013 버전 이력"><svg …/></button>',
   '  </div>',
   '</td>',
 ].join('\n');
@@ -161,18 +157,6 @@ const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { langu
 
 // ── 시안: A 얼룩 줄(추천, 위 「기본」) · B 줄 선 · C 넓게 ──
 const optTable = (cls) => '<div class="table_list"><div class="list">' + table(ROWS.map((r, i) => row(r, i)).join('')).replace('class="grid-table"', 'class="grid-table ' + cls + '"') + '</div></div>';
-// D 글 안 표(.grid-table--message): 대화 · 문서 본문 사이에 놓이는 읽는 표. 얼룩 없음 · 모두 왼쪽 · 긴 글 줄 바꿈. 두 번째 줄은 내용이 길어 줄이 바뀐 모습
-const MSG_ROWS = [
-  ['ECR-2611-0042', '하우징 재질 변경', '검토 의견 두 건이 남아 있습니다.', '이서연'],
-  ['ECR-2611-0038', '커넥터 핀 배열 변경', '시험 성적서의 체결 토크 값이 기준보다 낮아 재시험을 요청했습니다. 재시험 결과를 첨부한 뒤 다시 상신해야 승인 단계로 넘어갑니다.', '박지훈'],
-  ['ECR-2611-0031', '방열판 핀 간격 조정', '승인이 끝나 설계 변경 통지로 넘어갔습니다.', '정우진'],
-];
-const msgTable = '<div class="table_list"><div class="list"><table class="grid-table grid-table--message">' +
-  '<colgroup><col style="width:132px"><col style="width:168px"><col><col style="width:84px"></colgroup>' +
-  '<thead><tr><th>요청 번호</th><th>제목</th><th>진행 상황</th><th>담당자</th></tr></thead><tbody>' +
-  MSG_ROWS.map((r) => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('') + '</tbody></table></div></div>';
-export const LLM_답변_표 = { parameters: optSrc(msgTable), render: () => '<div class="sb-field--table">' + msgTable + '</div>' };
-
 // ── 머리와 정렬: 1 짙은 머리 · 가운데 정렬(기존 시스템 그리드와 같은 모양) · 2 옅은 머리 · 글 왼쪽 정렬(추천). 두 번째 행 선택 ──
 
 // 머리 칸: 정렬되는 머리(.is-sortable + aria-sort) · 정렬 화살표(.grid-sort) · 열 메뉴 버튼(.grid-col-menu). 마우스를 올리면 머리 바탕이 한 단계 진해짐
@@ -375,3 +359,21 @@ const COLOR_TABLE = '<div class="table_list"><div class="list"><table class="gri
   '<thead><tr><th>문서 번호</th><th>문서 명</th><th>검토 결과</th><th>작업현황</th></tr></thead><tbody>' +
   COLOR_ROWS.map((r) => '<tr><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td><b class="sb-yn sb-yn--' + YN[r[2]] + '">' + r[2] + '</b></td><td>' + chip(r[3]) + '</td></tr>').join('') + '</tbody></table></div></div>';
 export const 색_강조 = { parameters: { controls: { disable: true } }, render: () => '<div class="sb-field--table">' + COLOR_TABLE + '</div>' };
+
+// ── LLM 어시스턴트의 표(앱에 있는 것만): 표 상자 + 가로선만 있는 표. 번호 열만 링크 ──
+const llmPanel = (title, right, head, rows, cols) => '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">' + title + '</h3><div class="table-panel__actions">' + right + '</div></header>' +
+  '<div class="list"><table class="grid-table grid-table--message"><colgroup>' + cols.map((w) => '<col' + (w ? ' style="width:' + w + 'px"' : '') + '>').join('') + '</colgroup><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div></section>';
+const llmLink = (t) => '<a href="#" class="grid-custom-rows-link">' + t + '</a>';
+const llmRow = (cells, attrs = '') => '<tr' + attrs + '>' + cells.map((c) => '<td>' + c + '</td>').join('') + '</tr>';
+const LINK_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg>';
+const LLM_LIST = llmPanel('부품 목록 (3건)', '', ['번호', '이름', '버전', '수정일'],
+  [['KR-PT-00130', '브래킷 어셈블리', 'B.2', '2026-11-20'], ['KR-PT-00134', '브래킷 커버', 'A.3', '2026-11-18'], ['KR-PT-00138', '브래킷 고정 볼트', 'A.1', '2026-11-10']].map(([n, ...r]) => llmRow([llmLink(n), ...r])), [150, 0, 80, 120]);
+const LLM_REL = llmPanel('관련 문서', '<button type="button" class="btn btn--secondary btn--outlined btn--sm">' + LINK_ICON + '문서 연결</button>', ['번호', '이름', '버전', '<span class="sr-only">연결 해제</span>'],
+  ROWS.slice(0, 2).map((r) => llmRow([llmLink(r[0]), r[1], r[2], '<a href="#" class="grid-link" role="button" aria-label="' + r[0] + ' 연결 해제">연결 해제</a>'])), [150, 0, 80, 96]);
+const llmPick = (r, on, linked) => llmRow(['<label class="radio"><input type="radio" name="llm-pick" aria-label="' + r[0] + ' 선택"' + (on ? ' checked' : '') + (linked ? ' disabled' : '') + '><span class="radio__mark"></span></label>', r[0], r[1] + (linked ? ' · 연결됨' : '')], linked ? ' aria-disabled="true"' : on ? ' class="is-selected" aria-selected="true"' : '');
+const LLM_PICK = llmPanel('문서 연결', '', ['<span class="sr-only">선택</span>', '번호', '이름'], [llmPick(ROWS[0], false, true), llmPick(ROWS[1], true), llmPick(ROWS[2], false)], [44, 150, 0])
+  .replace('</section>', '<footer class="table-panel__footer sb-pick-foot"><span>1개 선택됨</span><button type="button" class="btn btn--secondary btn--transparent">취소</button><button type="button" class="btn btn--primary btn--filled">연결</button></footer></section>');
+const llmStory = (code) => ({ parameters: optSrc(code), render: () => '<div class="sb-field--table">' + code + '</div>' });
+export const LLM_목록 = llmStory(LLM_LIST);
+export const LLM_관련_표 = llmStory(LLM_REL);
+export const LLM_고르는_표 = llmStory(LLM_PICK);

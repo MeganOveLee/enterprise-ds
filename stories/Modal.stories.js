@@ -133,7 +133,7 @@ export const 직접_열어_보기 = {
 const mini = (o) => dialog({ id: next(), style: 'width:100%;margin:0;align-self:flex-start;box-shadow:none', ...o });   // 위 정렬(가운데 맞춤 margin:auto 를 풂): 두 칸 높이가 달라도 창 위치가 맞게
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
-  render: () => doDont([
+  render: (_, ctx) => doDont([
     // 근거: Polaris Modal · KRDS 모달 · Cloudscape Unsaved changes: 버튼 이름은 「확인 · 예」 대신 동작 이름
     { title: '버튼 이름은 누르면 일어나는 동작으로 짓습니다',
       do: [mini({}), '누르면 일어나는 일을 버튼 이름으로 짓습니다(예: [저장 안 함] · [저장]). 제목을 다시 읽지 않아도 고를 수 있습니다.'],
@@ -146,7 +146,7 @@ export const 사용_지침 = {
       dont: [mini({ title: '문서를 삭제하시겠습니까?', desc: '<label class="search-label" style="display:block;margin-bottom:4px">삭제 사유</label><textarea class="textarea" rows="2" aria-label="삭제 사유" style="width:100%"></textarea>',
         foot: btn('취소', 'btn--secondary btn--transparent') + btn('삭제', 'btn--destructive btn--filled') }),
         '삭제 사유처럼 기록으로 남길 내용은 확인 창에서 받지 않습니다.'] },
-  ]),
+  ].slice(ctx && ctx.globals && ctx.globals.brand === 'assistant' ? 1 : 0)),
 };
 
 // ── 전체 상태: 창 안의 버튼(닫기 · 푸터 버튼 3개). 모양 · 상태는 Button 과 같음 ──
@@ -211,4 +211,11 @@ export const 작은_창_입력 = {
 export const 작은_창_오류 = {
   parameters: { docs: { source: { code: '<div class="modal" id="save-error" hidden>\n  ' + errorDialog('save-error').replace('role="alertdialog"', 'role="alertdialog" aria-modal="true"') + '\n</div>' } } },
   render: () => '<div class="sb-frame"><div class="modal">' + errorDialog(next()) + '</div></div>',
+};
+// LLM 어시스턴트: 앱에 있는 확인 창(문서 삭제 · 연결 해제)
+const llmDelete = (id) => dialog({ id, title: '문서 삭제', desc: '「브레이크 캘리퍼 조립 사양서」를 삭제합니다. 삭제하면 되돌릴 수 없습니다.',
+  foot: btn('취소', 'btn--secondary btn--transparent', ' data-modal-close="cancel" data-modal-initial') + btn('삭제', 'btn--destructive btn--filled', ' data-modal-close="delete"') });
+export const LLM_삭제_확인 = {
+  parameters: { docs: { source: { code: '<div class="modal" id="delete-doc" hidden>\n  ' + llmDelete('delete-doc').replace('role="dialog"', 'role="dialog" aria-modal="true"') + '\n</div>' } } },
+  render: () => '<div class="sb-frame"><div class="modal">' + llmDelete(next()) + '</div></div>',
 };

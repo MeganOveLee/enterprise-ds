@@ -233,6 +233,9 @@
   .ds-page .sb-table :is(th, td) { padding: 14px 16px 14px 0; border: 0; border-bottom: 1px solid var(--color-border-base); text-align: left; }
   .ds-page .sb-table .grid-table td { padding: 0 var(--spacing-12); text-align: center; }   /* 상태 표 안에 놓인 표는 제품 셀 여백 · 정렬을 따른다 */
   .ds-page .sb-table .grid-table td.is-left { text-align: left; }
+  html.theme-assistant .ds-not-llm, html:not(.theme-assistant) .ds-only-llm { display: none; }   /* 제품에 없는 부품의 설명 */
+  .table-panel__footer.sb-pick-foot { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: var(--body-sm); }
+  .sb-pick-foot > span { margin-right: auto; }
   .sb-yn { font-weight: var(--font-weight-semibold); }
   .sb-yn--ok { color: var(--color-text-success-bold); }
   .sb-yn--no { color: var(--color-text-danger-bold); }

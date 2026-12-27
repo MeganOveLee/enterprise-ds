@@ -23,15 +23,16 @@ export default {
 
 // ── 예시 ──
 const GRID = [idLink('DOC-2610-0012'), ver('B.2', 'DOC-2610-0012')];
+const isLlm = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'assistant';   // 앱 표는 번호에만 링크를 건다
 export const 그리드_링크 = {
   parameters: html(GRID),
-  render: () => { enablePseudo(); return matrix(['식별자 링크', '일반 링크'], [
+  render: (_, ctx) => { enablePseudo(); const one = isLlm(ctx) ? 1 : 2; return matrix(['식별자 링크', '일반 링크'].slice(0, one), [
     ['미리보기', GRID],
     ['선택한 행 위', ['<table class="grid-table" style="width:auto"><tbody><tr class="is-selected" aria-selected="true"><td>' + idLink('DOC-2610-0012') + '</td></tr></tbody></table>',
       '<table class="grid-table" style="width:auto"><tbody><tr class="is-selected" aria-selected="true"><td>' + ver('B.2', 'DOC-2610-0012') + '</td></tr></tbody></table>']],
     ['클래스', ['<code>.grid-custom-rows-link</code>', '<code>.grid-link</code>']],
     ['쓰임', [note('상세 팝업을 엽니다(문서 번호 · 품번)<br>브랜드 글자 · 밑줄'), note('식별자와 다른 창을 엽니다(버전 이력)<br>브랜드 글자 · 밑줄')]],
-  ], { full: true }); },
+  ].map(([n, c]) => [n, c.slice(0, one)]), { full: true }); },
 };
 
 export const 본문_링크 = {
@@ -57,14 +58,14 @@ export const 위치_표시 = {
 const PS = ['', 'ps-hover', 'ps-focus-visible'];
 export const 전체_상태 = {
   parameters: html(GRID),
-  render: () => {
+  render: (_, ctx) => {
     enablePseudo();
     // 표 칸과 같은 글자 크기(--body-sm)로 그림: 상태마다 글자 크기 · 폭은 같고, Focused는 바깥 2px 테두리만 더해짐
     const inCell = (h) => '<span style="font-size:var(--body-sm)">' + h + '</span>';
     return matrix(['Default', 'Hovered', 'Focused'], [
       ['식별자 열 <code>.grid-custom-rows-link</code>', PS.map((p) => inCell(idLink('DOC-2610-0012', p)))],
       ['일반 링크 <code>.grid-link</code>', PS.map((p) => inCell(ver('B.2', 'DOC-2610-0012', ('grid-link ' + p).trim())))],
-    ]);
+    ].slice(0, isLlm(ctx) ? 1 : 2));
   },
 };
 

@@ -41,9 +41,9 @@ export const tool = ({ state = 'done', open = false } = {}) => {
 
 // ── 답변 ──
 const PARTS = [['브래킷 어셈블리', 'KR-PT-00130', 'B.2', '2026-11-20'], ['브래킷 커버', 'KR-PT-00134', 'A.3', '2026-11-18'], ['브래킷 고정 볼트', 'KR-PT-00138', 'A.1', '2026-11-10']];
-const partsTable = '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">부품 목록</h3><span class="table-panel__actions">3건</span></header>' +
-  '<div class="list"><table class="grid-table grid-table--message"><thead><tr><th>이름</th><th>번호</th><th>버전</th><th>수정일</th></tr></thead><tbody>' +
-  PARTS.map((r) => '<tr>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></section>';
+const partsTable = '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">부품 목록 (3건)</h3></header>' +
+  '<div class="list"><table class="grid-table grid-table--message"><thead><tr><th>번호</th><th>이름</th><th>버전</th><th>수정일</th></tr></thead><tbody>' +
+  PARTS.map(([name, no, ver, date]) => '<tr><td><a href="#" class="grid-custom-rows-link">' + no + '</a></td>' + [name, ver, date].map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></section>';
 export const answerActions = ({ liked = false } = {}) => '<div class="chat-answer__actions">' + iconBtn(svg(I.copy), '복사') + iconBtn(svg(I.redo), '다시 만들기') +
   iconBtn(svg(liked ? I.up.replace('/>', ' fill="currentColor"/>') : I.up), '좋아요', ' aria-pressed="' + liked + '"') + iconBtn('<span class="chat-answer__down">' + svg(I.up) + '</span>', '싫어요', ' aria-pressed="false"') +
   '<span class="chat-answer__sep" aria-hidden="true"></span>' +
