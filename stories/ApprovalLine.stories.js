@@ -127,7 +127,7 @@ const nameModal = () => '<div class="modal"><div class="modal__dialog" role="dia
   '<div class="modal__header"><h2 class="modal__title" id="al-name-title">결재선 이름 입력</h2>' + btn(svg(I.close, 16), 'btn--secondary btn--transparent btn--icon', '닫기') + '</div>' +
   '<div class="modal__body"><div class="ff-field"><label class="search-label" for="al-name">결재선 이름<span class="required" aria-hidden="true"></span></label>' +
   '<div class="td"><input class="input" id="al-name" aria-required="true" value="생산 설비 변경 결재"></div></div></div>' +
-  '<div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent') + btn('확인', 'btn--primary btn--filled') + '</div></div></div>';
+  '<div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent') + btn('저장', 'btn--primary btn--filled') + '</div></div></div>';
 
 // 결재선 지정 창: 제목 줄(닫기) + 탭 줄(조직 · 결재선 Template | [결재선 적용] · [Template 저장]) + 고르는 칸 + 접는 안내 표
 // opt = { active(단계 탭), tab: 'org' | 'tpl', drag, checked, over, drow, query, expand, ghost(끄는 미리보기 글자), modal }

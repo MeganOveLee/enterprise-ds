@@ -4778,7 +4778,7 @@ input.onKeySearch2 { display: block; flex: 1 1 auto; min-width: 0; }
  *   .skeleton-title 제목. 굵고 짧게(40%)
  *   .skeleton-block 썸네일 · 차트 · 버튼 자리. width/height 는 쓰는 곳에서 지정
  * 모션 = Shimmer(--duration-shimmer, 지나감 + 쉼). 모션 줄이기 설정이면 멈춤
- * 조각 바탕 = 라이트 bg-subtle · 다크 bg-muted: 흰 카드(bg-base) 위에서도 보이는 한 단계 진한 면
+ * 조각 바탕 = 라이트 bg-subtle · 다크 bg-interactive-secondary-hover(neutral-700): 카드(bg-base) 위에서 라이트와 비슷한 명암비로 보이는 면
  * 접근성: 묶음에 aria-busy="true" + 숨김 글자(.sr-only) "불러오는 중", 조각은 aria-hidden
  */
 .skeleton-line,
@@ -4796,7 +4796,7 @@ input.onKeySearch2 { display: block; flex: 1 1 auto; min-width: 0; }
     background-repeat: no-repeat;
     animation: ds-shimmer var(--duration-shimmer) var(--ease-loop) infinite;
 }
-body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleton-bg: var(--color-bg-muted); }
+body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleton-bg: var(--color-bg-interactive-secondary-hover); }
 .skeleton-line  { height: 12px; width: 100%; }
 .skeleton-line + .skeleton-line { margin-top: var(--spacing-8); }
 .skeleton-line:last-child:not(:first-child) { width: 60%; }
