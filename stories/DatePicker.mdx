@@ -41,11 +41,11 @@ import * as S from './DatePicker.stories.js';
 <tr><td><b>오류</b></td><td><code>aria-invalid="true"</code><span className="ds-muted">날짜 필드(input)에</span></td><td>형식이 맞지 않거나 검증을 통과하지 못한 상태입니다. 테두리가 빨강이 되고 아이콘 자리는 옅은 빨강이 됩니다.</td></tr>
 <tr><td><b>비활성 · 읽기 전용</b></td><td><code>disabled</code> · <code>readonly</code></td><td>둘 다 달력이 열리지 않습니다. 비활성은 값이 흐리게, 읽기 전용은 진하게 보입니다.</td></tr>
 <tr><td><b>월 목록 · 연도 목록</b></td><td><code>.datepicker__cells</code> › <code>.datepicker__cell</code><span className="ds-muted">.is-today · .is-selected · .is-disabled · .is-outside</span></td><td>달력 위의 월이나 연도를 누르면 같은 자리에 열리는 목록입니다. 월 목록은 열두 달, 연도 목록은 10년씩 보입니다.</td></tr>
-<tr><td><b>날짜 칸 상태</b></td><td><code>.datepicker__day</code></td><td><dl className="ds-vals"><dt>.is-today</dt><dd>오늘</dd><dt>.is-selected</dt><dd>고른 날</dd><dt>.is-in-range</dt><dd>기간 사이</dd><dt>.is-range-end</dt><dd>기간의 다른 쪽 끝</dd><dt>.is-disabled</dt><dd>고를 수 없는 날</dd><dt>.is-outside</dt><dd>앞뒤 달 날짜</dd></dl>스크립트가 붙입니다. 모습은 위 「펼친 달력」에서 볼 수 있습니다.</td></tr>
-<tr><td><b>언어</b></td><td><code>lang="ko"</code><span className="ds-muted">입력 필드나 감싸는 요소에</span></td><td>달력에 보이는 글의 언어를 정합니다.<dl className="ds-vals"><dt>lang="ko"</dt><dd>「2026년 10월」, 일 ~ 토</dd><dt>그 밖</dt><dd>「October 2026」, Sun ~ Sat</dd></dl></td></tr>
+<tr><td><b>날짜 칸 상태</b></td><td><code>.datepicker__day</code></td><td><dl className="ds-vals"><dt>.is-today</dt><dd>오늘</dd><dt>.is-selected</dt><dd>고른 날</dd><dt>.is-in-range</dt><dd>기간 사이</dd><dt>.is-range-end</dt><dd>기간의 다른 쪽 끝</dd><dt>.is-disabled</dt><dd>고를 수 없는 날</dd><dt>.is-outside</dt><dd>앞뒤 달 날짜</dd></dl><p className="ds-vals__note">스크립트가 붙입니다. 모습은 위 「펼친 달력」에서 볼 수 있습니다.</p></td></tr>
+<tr><td><b>언어</b></td><td><code>lang="ko"</code><span className="ds-muted">입력 필드나 감싸는 요소에</span></td><td><p className="ds-vals__note">달력에 보이는 글의 언어를 정합니다.</p><dl className="ds-vals"><dt>lang="ko"</dt><dd>「2026년 10월」, 일 ~ 토</dd><dt>그 밖</dt><dd>「October 2026」, Sun ~ Sat</dd></dl></td></tr>
 <tr><td><b>스크립트</b></td><td><code>js/datepicker.js</code><span className="ds-muted">페이지에 한 번</span></td><td>불러오면 <code>.ui-datepicker__input</code>마다 달력이 연결됩니다. 화면을 나중에 그렸다면 <code>datepickerInit()</code>을 호출합니다.</td></tr>
 <tr><td><b>동작</b></td><td><span className="ds-muted">열기 · 선택 · 닫기</span></td><td>필드를 누르면 달력이 열리고, 날짜를 누르면 값이 들어가며 닫힙니다. [날짜 선택 해제]를 누르면 값을 비우고 닫힙니다.</td></tr>
-<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-input</code></td><td>모서리입니다. 고른 날의 색은 제품의 브랜드 색입니다.<dl className="ds-vals"><dt>PLM 웹</dt><dd>4px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>4px</dd></dl></td></tr>
+<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-input</code></td><td><p className="ds-vals__note">모서리입니다. 고른 날의 색은 제품의 브랜드 색입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>4px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>4px</dd></dl></td></tr>
 </tbody>
 </table>
 </Section>
@@ -54,7 +54,7 @@ import * as S from './DatePicker.stories.js';
 <thead><tr><th>키</th><th>동작</th></tr></thead>
 <tbody>
 <tr><td><code>Alt</code> + <code>↓</code> · 아이콘 버튼</td><td>필드에서 달력 안으로 포커스를 옮깁니다.</td></tr>
-<tr><td><code>←</code> <code>→</code> · <code>↑</code> <code>↓</code></td><td>하루 · 일주일씩 이동합니다. 월 목록과 연도 목록에서는 한 필드 · 한 줄씩 이동합니다.</td></tr>
+<tr><td><code>←</code> <code>→</code> · <code>↑</code> <code>↓</code></td><td>하루 · 일주일씩 이동합니다. 월 목록과 연도 목록에서는 한 칸 · 한 줄씩 이동합니다.</td></tr>
 <tr><td><code>Home</code> · <code>End</code></td><td>현재 주의 처음 · 끝으로 이동합니다.</td></tr>
 <tr><td><code>PageUp</code> · <code>PageDown</code></td><td>한 달씩 이동합니다. <code>Shift</code>와 함께 누르면 1년씩 이동합니다. 월 목록은 1년, 연도 목록은 10년씩 이동합니다.</td></tr>
 <tr><td><code>Enter</code> · <code>Space</code></td><td>날짜를 선택하고 달력을 닫습니다. 연도나 월을 선택하면 다음 목록으로 넘어갑니다.</td></tr>
@@ -67,7 +67,7 @@ import * as S from './DatePicker.stories.js';
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="전체 상태" en="States" desc="필드의 상태별 모습입니다. Hovered · Focused는 비교하기 쉽게 고정해 표시한 것입니다. 달력이 열린 상태도 Focused와 같습니다.">
-<Card of={S.전체_상태} title="날짜 필드" desc="행은 상태, 열은 단일 날짜 · 기간입니다" />
+<Card of={S.전체_상태} title="날짜 필드" desc="행은 상태, 열은 단일 날짜 · 기간입니다." />
 </Section>
 <Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다. 미리보기 필드를 눌러 달력을 열어 볼 수 있습니다.">
 <Card of={S.Playground}>

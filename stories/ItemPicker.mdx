@@ -6,7 +6,7 @@ import * as S from './ItemPicker.stories.js';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Blocks" title="Item Picker" lead="다른 화면에 넣을 품목을 고르는 팝업 창입니다. 고른 뒤 [선택]을 누르면 처음 화면으로 넘어갑니다." />
+<PageHead eyebrow="Blocks" title="Item Picker" lead="다른 화면에 넣을 품목을 고르는 팝업 창입니다. [선택]을 누르면 고른 품목이 원래 화면에 들어갑니다." />
 <Section title="품목 선택" en="Item picker">
 <Card of={S.품목_선택} title="기본" tag="추천" why="기존 창은 검색 조건 15개가 창 높이의 약 69%를 차지해 결과가 다섯 줄만 보였습니다. 검색 조건을 접어 결과가 먼저 보입니다." desc="표의 열에 있는 조건은 열 필터로 찾고, 열에 없는 조건은 [검색 조건]을 펼쳐 넣습니다. 적용한 조건은 표 위에 칩으로 모입니다." basis={<a className="ds-link" href="https://app.notion.com/p/43fa8196682d81bb860edd7bc9ee0376" target="_blank" rel="noreferrer">DS-ADR-104 ↗</a>} />
 <Card of={S.고른_뒤} title="고른 뒤" en="Selected" desc="품목을 체크하면 왼쪽 아래에 「N개 선택됨」이 보입니다." />
@@ -16,7 +16,7 @@ import * as S from './ItemPicker.stories.js';
 <table className="ds-table ds-props ds-props--wrap">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
-<tr><td><b>창</b></td><td><code>.pop</code> › <code>.pop-body</code> · <code>.pop-foot</code></td><td>헤더, 스크롤하는 본문, 아래 버튼으로 나눕니다. 채운 버튼은 아래의 [선택] 하나입니다.</td></tr>
+<tr><td><b>창</b></td><td><code>.pop</code> › <code>.pop-body</code> · <code>.pop-foot</code></td><td>헤더, 스크롤하는 본문, 아래 버튼으로 나눕니다. 창을 끝내는 버튼은 아래의 [선택]입니다.</td></tr>
 <tr><td><b>검색 조건</b></td><td><code>.pop-section</code> › <code>.section-toggle</code> · <code>.form-grid-2.form-grid--6</code></td><td>열에 없는 조건만 둡니다. 창을 열면 접혀 있고, 적용한 조건의 수를 제목 뒤 괄호에 적습니다.</td></tr>
 <tr><td><b>제목 뒤 개수</b></td><td><code>.heading-count</code></td><td>제목보다 옅은 글자로 적습니다. 「검색 결과 (14/16)」은 전체 16개 가운데 14개가 보인다는 뜻입니다.</td></tr>
 <tr><td><b>적용한 조건</b></td><td><code>.applied-filters</code> › <code>.applied-filters__chip</code> · <code>__src</code> · <code>__remove</code></td><td>표 위에 「항목: 값」을 칩으로 적습니다. ×로 하나씩 빼거나 [모두 해제]로 한 번에 지웁니다. 적용한 조건이 없으면 보이지 않습니다.</td></tr>

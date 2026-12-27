@@ -33,15 +33,15 @@ import * as S from './Modal.stories.js';
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
 <tr><td><b>덮개</b></td><td><code>.modal</code> · <code>hidden</code></td><td>뒤 화면을 어둡게 덮습니다. 덮개를 눌러도 닫히지 않습니다. 마크업은 body 바로 아래에 둡니다.</td></tr>
-<tr><td><b>창</b></td><td><code>.modal__dialog</code><span className="ds-muted">role="dialog" · aria-modal="true"</span></td><td><dl className="ds-vals"><dt>너비</dt><dd>480px</dd><dt>안쪽 여백</dt><dd>위 12px, 나머지 16px</dd><dt>구역 사이</dt><dd>16px</dd></dl>내용이 화면보다 길면 덮개 안에서 스크롤합니다.</td></tr>
-<tr><td><b>헤더</b></td><td><code>.modal__header</code> › <code>.modal__title</code> · 닫기<span className="ds-muted">제목 = h2</span></td><td>제목은 16px 반굵은 글자이고, 상황을 짧게 적거나 질문으로 씁니다. 위험과 오류 Modal에는 제목 앞에 빨간 아이콘을 둡니다.</td></tr>
+<tr><td><b>창</b></td><td><code>.modal__dialog</code><span className="ds-muted">role="dialog" · aria-modal="true"</span></td><td><dl className="ds-vals"><dt>너비</dt><dd>480px</dd><dt>안쪽 여백</dt><dd>위 12px, 나머지 16px</dd><dt>구역 사이</dt><dd>16px</dd></dl><p className="ds-vals__note">내용이 화면보다 길면 덮개 안에서 스크롤합니다.</p></td></tr>
+<tr><td><b>헤더</b></td><td><code>.modal__header</code> › <code>.modal__title</code> · 닫기<span className="ds-muted">제목: h2</span></td><td>제목은 16px 반굵은 글자이고, 상황을 짧게 적거나 질문으로 씁니다. 위험과 오류 Modal에는 제목 앞에 빨간 아이콘을 둡니다.</td></tr>
 <tr><td><b>닫기</b></td><td><code>.btn--icon</code> · <code>aria-label="닫기"</code><span className="ds-muted">data-modal-close="cancel"</span></td><td>누르면 [취소]와 같이 창만 닫습니다. 버튼은 <a className="ds-link" href="./?path=/docs/form-button--docs" target="_top">Button</a>의 아이콘 버튼입니다.</td></tr>
 <tr><td><b>본문</b></td><td><code>.modal__body</code> › <code>p</code></td><td>버튼을 누르면 무슨 일이 일어나는지 씁니다. 스크린 리더는 제목에 이어 본문을 읽습니다.</td></tr>
 <tr><td><b>푸터</b></td><td><code>.modal__footer</code></td><td>버튼을 오른쪽 끝에 8px 간격으로 둡니다. 취소와 닫기는 글자 버튼입니다.</td></tr>
-<tr><td><b>버튼</b></td><td><span className="ds-muted">[저장 안 함] · [취소] · [저장]</span></td><td>저장하지 않고 나갈 때의 버튼입니다.<dl className="ds-vals"><dt>저장 안 함</dt><dd>destructive outlined</dd><dt>취소</dt><dd>secondary transparent</dd><dt>저장</dt><dd>primary filled</dd></dl></td></tr>
+<tr><td><b>버튼</b></td><td><span className="ds-muted">[저장 안 함] · [취소] · [저장]</span></td><td><p className="ds-vals__note">저장하지 않고 나갈 때의 버튼입니다.</p><dl className="ds-vals"><dt>저장 안 함</dt><dd>destructive outlined</dd><dt>취소</dt><dd>secondary transparent</dd><dt>저장</dt><dd>primary filled</dd></dl></td></tr>
 <tr><td><b>스크립트</b></td><td><code>js/modal.js</code><span className="ds-muted">페이지에 한 번</span><span className="ds-muted">data-modal-open · data-modal-close · data-modal-initial</span></td><td>여는 버튼에 <code>data-modal-open="창 id"</code>를, 닫는 버튼에 <code>data-modal-close</code>를 붙입니다. 닫으면 어느 버튼을 눌렀는지 <code>modal:close</code> 이벤트로 알립니다.</td></tr>
 <tr><td><b>여는 때</b></td><td><span className="ds-muted">화면 스크립트</span></td><td>바뀐 내용이 있을 때만 엽니다. 브라우저 창을 닫거나 새로 고칠 때는 브라우저의 기본 경고가 나옵니다.</td></tr>
-<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-popover</code></td><td>창의 모서리입니다.<dl className="ds-vals"><dt>PLM 웹</dt><dd>4px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>4px</dd></dl></td></tr>
+<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-popover</code></td><td><p className="ds-vals__note">창의 모서리입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>4px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>4px</dd></dl></td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 Modal과 짝입니다. 등록이나 상세처럼 내용이 많으면 팝업 창 <a className="ds-link" href="./?path=/docs/overlay-popup-window--docs" target="_top">Popup Window</a>를 씁니다.</p>
@@ -71,7 +71,7 @@ import * as S from './Modal.stories.js';
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="전체 상태" en="States" desc="창 안에서 상태가 바뀌는 것은 버튼입니다. 모양 · 상태는 Button과 같습니다. Hovered · Pressed · Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
-<Card of={S.전체_상태} title="닫기 · 푸터 버튼" desc="행은 상태, 열은 버튼입니다" />
+<Card of={S.전체_상태} title="닫기 · 푸터 버튼" desc="행은 상태, 열은 버튼입니다." />
 </Section>
 <Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>

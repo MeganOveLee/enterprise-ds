@@ -20,12 +20,12 @@ import * as S from './AppShell.stories.js';
 <tr><td><b>카운트 배지</b></td><td><code>.menu-toggle</code> › <code>.title</code> + <code>.count</code></td><td>GNB/Top bar › Count</td><td>결재업무와 활동업무에서 기다리는 건수입니다. 100건부터는 99+로 적습니다. 누르면 목록이 열립니다.</td></tr>
 <tr><td><b>로고형 GNB</b></td><td><code>.logo-container</code> › <code>.brand-logo</code> · <code>.logo-text</code> · <code>.logo-version</code></td><td>CI LOGO</td><td><dl className="ds-vals"><dt>워드마크</dt><dd>제품 이름이 들어 있는 로고 그림과 버전</dd><dt>심볼 + 텍스트</dt><dd>심볼 그림, 글자로 쓴 제품 이름, 버전</dd><dt>심볼</dt><dd>심볼 그림만. 제품 이름은 <code>aria-label</code>로 붙입니다.</dd></dl></td></tr>
 <tr><td><b>LNB 레일</b></td><td><code>.main-menu</code> › <code>nav</code> › <code>li</code> › <code>.menu_icon_box</code> + <code>span</code></td><td>LNB/Rail · LNB/Rail item</td><td>화면 왼쪽의 너비 60px 메뉴입니다. 아이콘 아래에 이름을 두고, 이름이 길면 두 줄까지 보입니다. 현재 화면의 메뉴에는 <code>aria-current="page"</code>를 붙입니다.</td></tr>
-<tr><td><b>LNB 서브 패널</b></td><td><code>.main-sub</code> › <code>.main-sub-header</code> · <code>.main-sub-tabs</code> · <code>.main-sub-content</code></td><td>LNB/Sub panel</td><td>LNB 레일 옆 215px(<code>--size-sidebar</code>) 패널입니다. 헤더(제목 + 닫기) · 탭(메뉴 · 폴더) · 내용으로 구성합니다. 탭이 하나면 <code>.is-single</code>로 탭 줄을 숨기고, 닫으면 <code>.is-closed</code>를 붙입니다.</td></tr>
+<tr><td><b>LNB 서브 패널</b></td><td><code>.main-sub</code> › <code>.main-sub-header</code> · <code>.main-sub-tabs</code> · <code>.main-sub-content</code></td><td>LNB/Sub panel</td><td>LNB 레일 옆의 너비 215px 패널입니다. 제목과 닫기, 메뉴 · 폴더 탭, 내용이 있습니다. 닫으면 <code>.is-closed</code>를 붙입니다.</td></tr>
 <tr><td><b>LNB 시안</b></td><td><code>.lnb--joined</code> · <code>.lnb--dark</code> · <code>.lnb--color-icon</code></td><td>없음</td><td>선택한 메뉴를 표시하는 방식입니다. 아래 「LNB 시안」에서 비교할 수 있습니다.</td></tr>
 <tr><td><b>서브 메뉴</b></td><td><code>.ui-submenu</code> › <code>.ui-submenu-flat</code> · <code>.ui-submenu-group</code></td><td>LNB/Sub menu item</td><td>LNB 서브 패널의 메뉴 목록입니다. 2단계 메뉴와, 접고 펴는 3단계 메뉴가 있습니다. 현재 화면의 메뉴에는 왼쪽 끝에 짧은 막대가 붙습니다.</td></tr>
 <tr><td><b>폴더 트리</b></td><td><code>.tree</code> › <code>.tree__item</code><span className="ds-muted">role="tree" · "treeitem"</span></td><td>LNB/Sub panel › Folder tree</td><td>LNB 서브 패널과 상세 화면 왼쪽에 쓰는 폴더 목록입니다. 한 단계 내려갈 때마다 16px 들여 씁니다. 선택한 폴더는 옅은 브랜드 바탕에 반굵은 글자입니다.</td></tr>
-<tr><td><b>페이지 헤더</b></td><td><code>.page-head</code> › <code>.page-title-area</code> · <code>.favorite-icon</code></td><td>Page header</td><td>제목 + 즐겨찾기 + 브레드크럼을 한 행에 둡니다. GNB에 브레드크럼이 없는 화면에서 씁니다.</td></tr>
-<tr><td><b>푸터</b></td><td><code>.gnb-footer</code></td><td>없음</td><td>화면 맨 아래 한 행입니다.</td></tr>
+<tr><td><b>페이지 헤더</b></td><td><code>.page-head</code> › <code>.page-title-area</code> · <code>.favorite-icon</code></td><td>Page header</td><td>제목, 즐겨찾기, 브레드크럼을 한 줄에 둡니다. GNB에 브레드크럼이 없는 화면에서 씁니다.</td></tr>
+<tr><td><b>푸터</b></td><td><code>.gnb-footer</code></td><td>없음</td><td>화면 맨 아래 한 줄입니다.</td></tr>
 </tbody>
 </table>
 </Section>

@@ -39,7 +39,7 @@ import * as S from './Toast.stories.js';
 <tr><td><b>사라짐</b></td><td><span className="ds-muted">화면 스크립트</span></td><td><dl className="ds-vals"><dt>보통</dt><dd>4초 뒤 닫힙니다.</dd><dt>동작 버튼이 있거나 위험</dt><dd>사용자가 닫을 때까지 남습니다.</dd><dt>되돌리기</dt><dd>5초 뒤 닫힙니다.</dd></dl></td></tr>
 <tr><td><b>되돌리기</b></td><td><code>.toast--undo</code> › <code>.toast__timer</code><span className="ds-muted">dsMotion.undoToast</span></td><td>삭제한 뒤 [되돌리기]를 5초 동안 보이고, 아래 막대로 남은 시간을 알립니다. 마우스나 키보드 포커스가 Toast에 있으면 시간이 멈춥니다.</td></tr>
 <tr><td><b>접근성</b></td><td><code>role="status"</code> · 위험은 <code>role="alert"</code></td><td>스크린 리더가 새 Toast를 읽습니다. 저장 실패 같은 위험 알림에는 <code>role="alert"</code>를 붙여 바로 읽게 합니다.</td></tr>
-<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-card</code></td><td>모서리입니다.<dl className="ds-vals"><dt>PLM 웹</dt><dd>8px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>8px</dd></dl></td></tr>
+<tr><td><b>제품마다 다른 값</b></td><td><code>--radius-card</code></td><td><p className="ds-vals__note">모서리입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>8px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>8px</dd></dl></td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 Toast와 짝입니다. 확인이 필요한 결과는 <a className="ds-link" href="./?path=/docs/overlay-modal--docs" target="_top">Modal</a>, 화면에 남겨 둘 결과는 <a className="ds-link" href="./?path=/docs/feedback-alert--docs" target="_top">Alert</a>를 씁니다.</p>
@@ -48,7 +48,7 @@ import * as S from './Toast.stories.js';
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="전체 상태" en="States" desc="상태 네 가지를 구성별로 모았습니다.">
-<Card of={S.전체_상태} title="상태 × 구성" desc="행은 상태, 열은 구성입니다" />
+<Card of={S.전체_상태} title="상태 × 구성" desc="행은 상태, 열은 구성입니다." />
 </Section>
 <Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>

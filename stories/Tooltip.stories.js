@@ -32,7 +32,7 @@ export const 아이콘_버튼_설명 = {
 };
 export const 도움말 = {
   // 셀 가운데에 둠: 왼쪽 끝에 두면 폭 240 Tooltip이 셀 밖으로 나가 왼쪽이 잘렸음
-  render: () => stage(tip({ icon: 'help', label: '행 높이 도움말', text: '관련 객체 그리드는 행 높이 30을 씁니다. 편집 셀이 있는 그리드만 40입니다.', open: true }), 120, 'end', true),
+  render: () => stage(tip({ icon: 'help', label: '개정 도움말', text: '결재가 끝난 문서는 수정할 수 없습니다. 내용을 바꾸려면 개정하십시오.', open: true }), 120, 'end', true),
 };
 // 위치: 대상 하나의 둘레에 열두 곳. 위치 클래스(기본 = 위 · .tooltip--bottom · --left · --right) × 맞춤 클래스(기본 = 가운데 · --start · --end)
 const POS = [
@@ -51,8 +51,8 @@ export const 위치 = {
 const ddStage = (inner) => '<div style="flex:1;display:flex;align-items:end;justify-content:center;gap:8px;min-height:104px">' + inner + '</div>';   // 가운데: 긴 Tooltip도 판 안에
 const textTip = (t) => { const id = 'tt' + (++uid); return '<span class="has-tooltip"><button type="button" class="btn btn--secondary btn--outlined" aria-describedby="' + id + '">' + svg(I.print) + t + '</button><span class="tooltip is-open" role="tooltip" id="' + id + '">' + t + '</span></span>'; };
 // Tooltip 안 링크: Don't 그림용. 어두운 바탕 위라 글자색은 Tooltip 글자색 그대로, 밑줄로 링크임을 표시
-const linkTip = () => { const id = 'tt' + (++uid); return '<span class="has-tooltip"><button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="행 높이 도움말" aria-describedby="' + id + '">' + svg(I.help) + '</button>' +
-  '<span class="tooltip is-open" role="tooltip" id="' + id + '">편집 그리드의 행 높이는 40입니다. <a href="#" style="color:inherit;text-decoration:underline;white-space:nowrap">기준 보기</a></span></span>'; };
+const linkTip = () => { const id = 'tt' + (++uid); return '<span class="has-tooltip"><button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="개정 도움말" aria-describedby="' + id + '">' + svg(I.help) + '</button>' +
+  '<span class="tooltip is-open" role="tooltip" id="' + id + '">개정하면 버전이 한 단계 올라갑니다. <a href="#" style="color:inherit;text-decoration:underline;white-space:nowrap">절차 보기</a></span></span>'; };
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
@@ -64,7 +64,7 @@ export const 사용_지침 = {
         '보이는 글자를 Tooltip으로 되풀이하면 읽을 것만 늘어납니다.'] },
     // ② 글자만 ↔ 링크가 든 Tooltip. 근거: Atlassian Tooltip(링크 · 버튼을 넣지 않음)
     { title: 'Tooltip에는 글자만 넣습니다',
-      do: [ddStage(tip({ icon: 'help', label: '행 높이 도움말', text: '편집 그리드의 행 높이는 40입니다.', open: true })),
+      do: [ddStage(tip({ icon: 'help', label: '개정 도움말', text: '개정하면 버전이 한 단계 올라갑니다.', open: true })),
         '짧은 설명만 적습니다. 눌러야 하는 링크나 버튼은 화면에 둡니다.'],
       dont: [ddStage(linkTip()),
         'Tooltip 안에 링크나 버튼을 넣지 않습니다.'] },

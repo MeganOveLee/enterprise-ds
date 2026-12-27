@@ -98,9 +98,9 @@ export const 사용_지침 = {
       do: [mini(headWith(sel('한 쪽 줄 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download')) + '<div class="pop-foot"><span class="pop-foot__count">2개 선택됨</span>' + btn('선택', 'btn--primary btn--filled') + '</div>'),
         '고른 개수와 [선택]을 창 아래 줄에 두면, 골라서 넘기는 일이 이 창에서 할 일이라는 것이 버튼 자리로 보입니다.'],
       dont: [mini(headWith(btn('선택', 'btn--primary btn--filled btn--sm') + sel('한 쪽 줄 수', '20') + btn('Excel', 'btn--excel btn--sm', 'download'))),
-        '[선택]이 결과 머리에서 [검색] · [Excel]과 나란하면 채운 버튼이 여럿이라 무엇을 눌러야 끝나는지 흐려집니다. 몇 개를 골랐는지도 보이지 않습니다.'] },
-    { title: '걸린 조건은 표 안 칩 줄에 모읍니다',
+        '[선택]이 결과 헤더에서 [검색] · [Excel]과 나란하면 채운 버튼이 여럿이라 무엇을 눌러야 끝나는지 흐려집니다. 몇 개를 골랐는지도 보이지 않습니다.'] },
+    { title: '적용한 조건은 표 위에 칩으로 모읍니다',
       do: [mini('<div class="table_list">' + APPLIED + '</div>'), '열 필터와 접힌 패널에서 건 조건을 한 줄에 모으면, 패널을 접어도 무엇으로 걸렀는지 보이고 하나씩 빼거나 한 번에 지울 수 있습니다.'],
-      dont: [mini(headWith(btn('필터 초기화', 'btn--secondary btn--transparent btn--sm', 'xcircle'))), '지우는 버튼만 두면 걸린 조건을 보려고 패널을 다시 펼쳐야 합니다. [검색조건 초기화]와 [필터 초기화]가 무엇을 지우는지도 헷갈립니다.'] },
+      dont: [mini(headWith(btn('필터 초기화', 'btn--secondary btn--transparent btn--sm', 'xcircle'))), '지우는 버튼만 두면 적용한 조건을 보려고 패널을 다시 펼쳐야 합니다. [검색조건 초기화]와 [필터 초기화]가 무엇을 지우는지도 헷갈립니다.'] },
   ]),
 };
