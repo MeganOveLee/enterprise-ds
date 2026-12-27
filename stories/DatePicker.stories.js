@@ -103,7 +103,7 @@ export const 월_연_판 = {
 // ── 영어 달력: lang 이 없거나 ko 가 아닐 때 ──
 export const 영어_달력 = {
   parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: [
-    '<div lang="ko">   <!-- 한국어: 입력칸이나 감싸는 요소 어디든 -->',
+    '<div lang="ko">   <!-- 한국어: 입력 필드나 감싸는 요소 어디든 -->',
     '  <div class="ui-datepicker">…</div>',
     '</div>',
     '<div class="ui-datepicker">…</div>   <!-- 영어 -->',
@@ -128,7 +128,7 @@ export const 사용_지침 = {
   ]),
 };
 
-// ── 전체 상태 ── (Hovered · Focused = 문서용 정지 화면, _pseudo.js. 오류 · 비활성 · 읽기 전용 = 입력칸과 같은 규칙)
+// ── 전체 상태 ── (Hovered · Focused = 문서용 정지 화면, _pseudo.js. 오류 · 비활성 · 읽기 전용 = 입력 필드와 같은 규칙)
 export const 전체_상태 = {
   parameters: {
     controls: { disable: true },

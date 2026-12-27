@@ -141,7 +141,7 @@ export const 사용_지침 = {
   ]),
 };
 
-// 작은 파일 줄(.file-item--sm, DS-ADR-064): 폼 안 파일 칸처럼 파일이 하나일 때. 높이가 입력 칸과 같음
+// 작은 파일 줄(.file-item--sm, DS-ADR-064): 폼 안 파일 칸처럼 파일이 하나일 때. 높이가 입력 필드와 같음
 const fileRow = ([n, ext, size], sm) => '<li class="file-item' + (sm ? ' file-item--sm' : '') + '">' + fileIcon(ext) + '<a href="#" class="file-name">' + n + '</a><span class="file-size">' + size + '</span>' +
   '<button type="button" class="remove-btn" aria-label="' + n + ' 빼기">' + svg(I.close, 14) + '</button></li>';
 const SM_FILE = ['브래킷 조립도 A.2.dwg', 'dwg', '2.4 MB'];

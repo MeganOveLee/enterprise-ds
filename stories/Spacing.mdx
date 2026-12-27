@@ -4,7 +4,7 @@ import * as S from './Spacing.stories.js';
 import resolved from '../tokens/build/resolved.json';
 
 export const DENSITY_BRANDS = [['default', 'Default', 'PLM 웹'], ['ootb', 'OOTB', 'Windchill 화면']];
-export const DENSITY_ROWS = [['size-input', '입력 칸 · 버튼 높이'], ['size-touch', '누름 영역 최소 높이'], ['size-btn-lg', '큰 버튼 높이'], ['body-md', '본문 글자'], ['body-sm', '작은 글자'], ['radius-btn', '버튼 모서리'], ['radius-input', '입력 칸 모서리'], ['size-grid-row', '목록 표 줄 높이']];
+export const DENSITY_ROWS = [['size-input', '입력 필드 · 버튼 높이'], ['size-touch', '누름 영역 최소 높이'], ['size-btn-lg', '큰 버튼 높이'], ['body-md', '본문 글자'], ['body-sm', '작은 글자'], ['radius-btn', '버튼 모서리'], ['radius-input', '입력 필드 모서리'], ['size-grid-row', '목록 표 줄 높이']];
 export const densityValue = (v) => v === undefined ? '없음' : /rem$/.test(v) ? parseFloat(v) * 16 + 'px' : parseInt(v, 10) > 999 ? '완전히 둥글게' : v;
 
 <Meta of={S} />

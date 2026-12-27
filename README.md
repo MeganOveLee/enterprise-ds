@@ -22,7 +22,7 @@ PLM 웹 · Windchill OOTB · LLM 어시스턴트에 함께 쓰는 디자인 시�
 |---|---|
 | `tokens/` | **토큰 값의 원본** (DTCG JSON). `core.json` 컬러 팔레트 · 시맨틱 · `vendor.json` 벤더 이름 · `dark.json` 다크 · `brands/*.json` 브랜드. 값은 `tokens/`에서만 고칩니다 |
 | `css/tokens.css` | 공통 토큰 (컬러 팔레트 → 시맨틱 → 다크): `tokens/`에서 만드는 생성 파일 |
-| `css/blocks/assistant.css` | LLM 어시스턴트 전용 부품(보낸 말 · 도구 실행 줄 · 답변 · 입력칸 · 연결 상태). 대화 화면만 `components.css` 다음에 불러옵니다 |
+| `css/blocks/assistant.css` | LLM 어시스턴트 전용 부품(보낸 말 · 도구 실행 줄 · 답변 · 입력 필드 · 연결 상태). 대화 화면만 `components.css` 다음에 불러옵니다 |
 | `css/blocks/mobility.css` | 보관 중인 모바일 앱 전용 Blocks입니다. 스토리북에는 싣지 않습니다 |
 | `css/brands/` | 브랜드 값 파일: `tokens/brands/`에서 만드는 생성 파일. 브랜드가 여는 토큰(색 · 형태 · 그림 자산 · 글자 크기 · 글꼴 · 회색 · 표 · 그림자) 목록은 `tokens/brands/_template.json`(새 브랜드 양식)에 있고, 지금 값은 스토리북 Foundation › Color(색) · Spacing · Radius · Size(형태 · 그림 자산)에서 브랜드를 바꿔 볼 수 있습니다. `default.css` = 기본 브랜드(그림 자산 솔리드), `ootb.css` = 시연용 가상 브랜드(Windchill OOTB 화면 비공식 리디자인 = 색 + 직각 모서리, 그림 자산 솔리드). `mobility.css`는 보관 중인 브랜드라 스토리북에서 고를 수 없습니다 |
 | `css/fonts/` | 브랜드 글꼴 등록 CSS: 기본 글꼴(Pretendard)과 다른 글꼴을 쓰는 브랜드만, 그 브랜드 CSS 옆에 링크합니다(`ibm-plex-sans-kr.css` = OOTB, LLM 어시스턴트는 시스템 글꼴이라 없음, `nanum-square-neo.css` = 보관 중인 Mobility) |
@@ -35,6 +35,7 @@ PLM 웹 · Windchill OOTB · LLM 어시스턴트에 함께 쓰는 디자인 시�
 | `js/clear.js` | 조회 조건 입력 · 날짜 칸의 지우기(×) 버튼: `data-ds-clear`를 단 칸 또는 검색 조건 영역(`.mainTable`) 안의 칸에 붙습니다 |
 | `js/menu.js` | 드롭다운 메뉴: `.ui-menu` 버튼을 누르면 동작 목록이 열립니다. 화살표 · Esc · 바깥 누름으로 닫습니다 (APG Menu Button 패턴) |
 | `js/table.js` | 표: 왼쪽 열 고정(`data-ds-freeze`), 열 너비 조절(`data-ds-resize`), 열 필터 · 검색 조건에서 건 값을 표 머리 위 칩으로 모으고 하나씩 또는 한 번에 빼기(`data-ds-chip`) |
+| `js/chart.js` | 쌓은 막대 차트: 표(`.bar-chart__data`)에 적은 숫자를 읽어 막대 · 합계 · 눈금을 그립니다(`data-ds-chart`) |
 | `js/filter-panel.js` | 필터 패널: 자주 쓰는 조건 버튼, [필터 더 보기] 목록, 조건 줄을 쌓는 고급 검색 |
 | `js/modal.js` | 확인 창: `.modal` 열기 · 닫기 · 포커스 가두기 · Esc (APG Dialog (Modal) 패턴) |
 | `js/chips.js` | 고르기 · 가로 넘김: 칩 · 목록 행 · 나란한 칸의 하나 고르기(`role="radiogroup"`, 방향키) · 여럿 고르기(`aria-pressed`), 고른 값을 버튼 글자에(`data-choice-for`), 한 줄 칩 줄의 넘김 신호(흐림 · 있는 쪽 화살표) |

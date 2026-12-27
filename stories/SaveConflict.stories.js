@@ -43,7 +43,7 @@ const dialog = () => {
   const id = 'sc-conflict-' + (++uid);
   return '<div class="modal"><div class="modal__dialog" role="alertdialog" aria-modal="true" aria-labelledby="' + id + '-title" aria-describedby="' + id + '-desc">' +
     '<div class="modal__header"><h2 class="modal__title" id="' + id + '-title">다른 사람이 먼저 저장했습니다</h2></div>' +
-    '<div class="modal__body"><p id="' + id + '-desc">김도윤 님이 10:41에 이 문서를 저장했습니다. 내가 수정한 2행은 아직 저장되지 않았습니다. 최신 내용을 불러오거나, 최신 내용 위에 내 변경을 다시 넣을 수 있습니다.</p></div>' +
+    '<div class="modal__body"><p id="' + id + '-desc">김도윤 님이 10:41에 이 문서를 저장했습니다. 내가 수정한 행 2개는 아직 저장되지 않았습니다. 최신 내용을 불러오거나, 최신 내용 위에 내 변경을 다시 넣을 수 있습니다.</p></div>' +
     '<div class="modal__footer">' + btn('새로 불러오기', 'btn--secondary btn--outlined') + btn('내 변경 다시 넣기', 'btn--primary btn--filled') + '</div></div></div>';
 };
 
