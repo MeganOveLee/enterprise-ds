@@ -5,7 +5,7 @@ import resolved from '../tokens/build/resolved.json';
 
 export const PRODUCTS = [['default', 'PLM 웹'], ['ootb', 'Windchill OOTB'], ['assistant', 'LLM 어시스턴트']];
 export const COMPARE_ROWS = [['size-input', '입력 필드 · 버튼 높이'], ['size-btn-sm', '작은 버튼 높이'], ['size-btn-lg', '큰 버튼 높이'], ['body-md', '본문 글자'], ['body-sm', '작은 글자'], ['radius-btn', '버튼 모서리'], ['radius-input', '입력 필드 모서리'], ['size-grid-row', '목록 표 줄 높이']];
-export const compareValue = (v) => v === undefined ? '없음' : /rem$/.test(v) ? parseFloat(v) * 16 + 'px' : parseInt(v, 10) > 999 ? '완전히 둥글게' : v;
+export const compareValue = (v) => v === undefined ? '없음' : /rem$/.test(v) ? parseFloat(v) * 16 + 'px' : parseInt(v, 10) > 999 ? 'rounded' : v;
 
 <Meta of={S} />
 
@@ -17,15 +17,15 @@ export const compareValue = (v) => v === undefined ? '없음' : /rem$/.test(v) ?
 <thead><tr><th>구분</th><th>설명</th><th>사용처</th><th>기본값</th><th>제품마다 다른 값</th></tr></thead>
 <tbody>
 <tr><td><b>간격</b><span className="ds-muted">Spacing</span></td><td><code>--spacing-2</code> ~ <code>--spacing-48</code></td><td>요소 사이 · 버튼과 카드의 안쪽 여백</td><td>2 · 4 · 8 · 12 · 16 · 24 · 32 · 48px</td><td>없음</td></tr>
-<tr><td><b>모서리 단계</b><span className="ds-muted">Radius</span></td><td><code>--radius-none</code> · <code>-sm</code> · <code>-md</code> · <code>-lg</code> · <code>-rounded</code></td><td>역할 토큰이 가리키는 값</td><td>0 · 2 · 4 · 8px · 완전히 둥글게(rounded)</td><td>없음</td></tr>
-<tr><td><b>모서리 역할</b><span className="ds-muted">Radius role</span></td><td><code>--radius-btn</code> · <code>-input</code> · <code>-card</code> 등. 컴포넌트에는 역할 토큰만 씁니다</td><td>버튼 · 입력 필드 · 체크박스 · 칩 · 행 · 카드 · 영역 · 표 · 팝오버 · 스켈레톤</td><td>버튼 4 · 입력 필드 4 · 체크박스 2 · 칩 rounded · 행 2 · 카드 8 · 영역 4 · 표 0 · 팝오버 4 · 스켈레톤 2px</td><td><b>Windchill OOTB</b> 모두 0</td></tr>
-<tr><td><b>높이</b><span className="ds-muted">Size</span></td><td><code>--size-input</code> · <code>--size-btn</code> · <code>--size-btn-sm</code></td><td>입력 필드 · 버튼 · 작은 버튼</td><td>입력 필드 28 · 버튼 28 · 작은 버튼 26px</td><td><b>LLM 어시스턴트</b> 작은 버튼 24px</td></tr>
-<tr><td><b>그림 자산</b><span className="ds-muted">Art</span></td><td><code>--art-solid</code><br /><code>--art-line</code><span className="ds-muted">둘 중 하나만 block</span></td><td>빈 상태 일러스트 · 폴더 트리 아이콘 · 첨부 파일 형식 아이콘의 모양(<a className="ds-link" href="./?path=/docs/feedback-empty--docs" target="_top">Empty</a> 문서 「일러스트」)</td><td>솔리드<span className="ds-muted">solid block · line none</span></td><td>없음<span className="ds-muted">세 제품 모두 솔리드</span></td></tr>
+<tr><td><b>모서리 단계</b><span className="ds-muted">Radius</span></td><td><code>{'--radius-{단계}'}</code></td><td>역할 토큰이 가리키는 값</td><td>0 · 2 · 4 · 8px · rounded</td><td>없음</td></tr>
+<tr><td><b>모서리 역할</b><span className="ds-muted">Radius role</span></td><td><code>{'--radius-{역할}'}</code><span className="ds-muted">컴포넌트에는 역할 토큰만 씁니다</span></td><td>버튼 · 입력 필드 · 카드 · 표 등의 모서리</td><td>컴포넌트마다 다름<span className="ds-muted">아래 「모서리」의 역할 표에 있습니다</span></td><td><b>Windchill OOTB</b> 모두 0</td></tr>
+<tr><td><b>높이</b><span className="ds-muted">Size</span></td><td><code>--size-input</code><br /><code>--size-btn</code><br /><code>--size-btn-sm</code></td><td>입력 필드 · 버튼 · 작은 버튼</td><td><dl className="ds-vals"><dt>입력 필드</dt><dd>28px</dd><dt>버튼</dt><dd>28px</dd><dt>작은 버튼</dt><dd>26px</dd></dl></td><td><b>LLM 어시스턴트</b> 작은 버튼 24px</td></tr>
+<tr><td><b>그림 자산</b><span className="ds-muted">Art</span></td><td><code>--art-solid</code><br /><code>--art-line</code><span className="ds-muted">표시할 그림은 block, 숨길 그림은 none으로 둡니다</span></td><td>빈 상태 일러스트 · 폴더 트리 아이콘 · 첨부 파일 형식 아이콘의 모양(<a className="ds-link" href="./?path=/docs/feedback-empty--docs" target="_top">Empty</a> 문서 「일러스트」)</td><td>솔리드<span className="ds-muted">면을 채운 그림</span></td><td>없음<span className="ds-muted">세 제품 모두 솔리드</span></td></tr>
 </tbody>
 </table>
 </Section>
 <Section title="단계" en="Scale" desc="예시는 위 도구 막대에서 고른 제품의 값으로 표시합니다.">
-<Card of={S.간격} title="간격" en="Spacing" desc="막대 길이는 실제 간격과 같습니다." />
+<Card of={S.간격} title="간격" en="Spacing" desc="색칠한 곳이 간격이고, 숫자는 px입니다." />
 <Card of={S.모서리} title="모서리" en="Radius" desc="단계는 세 제품이 같고, 역할이 가리키는 단계는 제품마다 다를 수 있습니다." />
 <Card of={S.높이} title="높이" en="Size" desc="한 줄에 놓는 입력 필드와 버튼은 높이가 같습니다." />
 </Section>

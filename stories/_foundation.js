@@ -89,7 +89,7 @@ export function mount(html) {
         kind === 'font-rem'  ? remPx(cs.fontSize) :
         kind === 'width'     ? `${parseFloat(cs.width)}px` :
         kind === 'height'    ? `${parseFloat(cs.height)}px` :
-        kind === 'radius'    ? (parseFloat(cs.borderTopLeftRadius) > 999 ? '완전히 둥글게' : `${parseFloat(cs.borderTopLeftRadius)}px`) :
+        kind === 'radius'    ? (parseFloat(cs.borderTopLeftRadius) > 999 ? 'rounded' : `${parseFloat(cs.borderTopLeftRadius)}px`) :
         '';
     });
   });
