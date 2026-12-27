@@ -2872,7 +2872,7 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
     color: var(--color-text-muted);
 }
 .search-divider::after { content: ""; flex: 1; height: 1px; background: var(--color-border-base); }
-/* 그리드 링크: 행마다 식별자 열(문서 번호 등) 하나만 항상 밑줄 링크, 이름 · 제목 같은 나머지 링크는 평소 밑줄 없이
+/* 그리드 링크: 행마다 식별자 열(문서 번호 등) 하나만 항상 밑줄 링크, 버전 이력 같은 나머지 링크는 평소 밑줄 없이
  * 마우스 올림 · 키보드 포커스에서만 밑줄. 항상 밑줄이면 「마우스 올린 것」처럼 보여서.
  *   식별자 = .grid-custom-rows-link(기존 시스템 그리드 열 스타일 이름 그대로) · 나머지 = .grid-link */
 .grid-custom-rows-link { color: var(--color-text-brand); text-decoration: underline; text-underline-offset: 2px; }

@@ -7,7 +7,8 @@ import { enablePseudo } from './_pseudo.js';
 import { doDont } from './_dodont.js';
 
 const idLink = (t, extra = '') => '<a href="#" class="grid-custom-rows-link' + (extra ? ' ' + extra : '') + '">' + t + '</a>';
-const link = (t, extra = '') => '<a href="#" class="grid-link' + (extra ? ' ' + extra : '') + '">' + t + '</a>';
+// 버전 = 버전 이력 창을 여는 링크. 보이는 글자가 짧아 이름을 붙인다(Table 문서와 같은 방식)
+const ver = (v, no, cls = 'grid-link') => '<a href="#" class="' + cls + '" aria-label="' + v + ' 버전 이력 (' + no + ')">' + v + '</a>';
 const crumbs = (list) => '<div class="breadcrumb">' + list.map((c, i) => i < list.length - 1 ? '<span>' + c + '</span><span aria-hidden="true">&gt;</span>' : '<span class="crumb-current" aria-current="page">' + c + '</span>').join('') + '</div>';
 const tlink = (t, extra = '') => '<a href="#" class="text-link' + (extra ? ' ' + extra : '') + '">' + t + '</a>';
 const html = (lines) => ({ controls: { disable: true }, docs: { source: { language: 'html', code: lines.join('\n') } } });
@@ -21,15 +22,15 @@ export default {
 };
 
 // ── 예시 ──
-const GRID = [idLink('DOC-2610-0012'), link('하우징 재질 변경 검토 보고서')];
+const GRID = [idLink('DOC-2610-0012'), ver('B.2', 'DOC-2610-0012')];
 export const 그리드_링크 = {
   parameters: html(GRID),
   render: () => { enablePseudo(); return matrix(['식별자 링크', '일반 링크'], [
     ['미리보기', GRID],
     ['선택한 행 위', ['<table class="grid-table" style="width:auto"><tbody><tr class="is-selected" aria-selected="true"><td>' + idLink('DOC-2610-0012') + '</td></tr></tbody></table>',
-      '<table class="grid-table" style="width:auto"><tbody><tr class="is-selected" aria-selected="true"><td>' + link('하우징 재질 변경 검토 보고서', 'ps-hover') + '</td></tr></tbody></table>']],
+      '<table class="grid-table" style="width:auto"><tbody><tr class="is-selected" aria-selected="true"><td>' + ver('B.2', 'DOC-2610-0012', 'grid-link ps-hover') + '</td></tr></tbody></table>']],
     ['클래스', ['<code>.grid-custom-rows-link</code>', '<code>.grid-link</code>']],
-    ['쓰임', [note('행마다 하나(문서 번호 · 품번)<br>밑줄 고정 · 브랜드 글자'), note('식별자가 아닌 링크(이름 · 버전 이력)<br>마우스 · 키보드가 올 때만 밑줄')]],
+    ['쓰임', [note('행마다 하나(문서 번호 · 품번)<br>밑줄 고정 · 브랜드 글자'), note('식별자와 다른 창을 여는 링크(버전 이력)<br>마우스 · 키보드가 올 때만 밑줄')]],
   ], { full: true }); },
 };
 
@@ -62,7 +63,7 @@ export const 전체_상태 = {
     const inCell = (h) => '<span style="font-size:var(--body-sm)">' + h + '</span>';
     return matrix(['Default', 'Hovered', 'Focused'], [
       ['식별자 열 <code>.grid-custom-rows-link</code>', PS.map((p) => inCell(idLink('DOC-2610-0012', p)))],
-      ['일반 링크 <code>.grid-link</code>', PS.map((p) => inCell(link('하우징 재질 변경 검토 보고서', p)))],
+      ['일반 링크 <code>.grid-link</code>', PS.map((p) => inCell(ver('B.2', 'DOC-2610-0012', ('grid-link ' + p).trim())))],
     ]);
   },
 };
@@ -79,18 +80,18 @@ export const 본문_링크_상태 = {
 };
 
 // ── Do · Don't: 미리보기만, 코드는 위 예시 카드에 ──
-const ddTable = (first, second) => '<div class="table_list" style="width:100%"><div class="list"><table class="grid-table"><colgroup><col style="width:132px"><col></colgroup>' +
-  '<thead><tr><th>문서 번호</th><th>문서 명</th></tr></thead><tbody>' +
-  '<tr><td>' + first('DOC-2610-0013') + '</td><td class="is-left">' + second('브레이크 캘리퍼 조립 사양서') + '</td></tr>' +
-  '<tr><td>' + first('DOC-2610-0012') + '</td><td class="is-left">' + second('하우징 재질 변경 검토 보고서') + '</td></tr></tbody></table></div></div>';
+const ddTable = (verCls) => '<div class="table_list" style="width:100%"><div class="list"><table class="grid-table"><colgroup><col style="width:132px"><col><col style="width:64px"></colgroup>' +
+  '<thead><tr><th>문서 번호</th><th>문서 명</th><th>버전</th></tr></thead><tbody>' +
+  '<tr><td>' + idLink('DOC-2610-0013') + '</td><td class="is-left">브레이크 캘리퍼 조립 사양서</td><td>' + ver('B.2', 'DOC-2610-0013', verCls) + '</td></tr>' +
+  '<tr><td>' + idLink('DOC-2610-0012') + '</td><td class="is-left">하우징 재질 변경 검토 보고서</td><td>' + ver('A.1', 'DOC-2610-0012', verCls) + '</td></tr></tbody></table></div></div>';
 const ddStack = (h) => '<div style="display:grid;gap:8px">' + h + '</div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
-    // 근거: 펜실베이니아대 도서관 Link(링크가 모이면 밑줄이 읽기를 방해함) · Link.mdx 구성 「식별자 링크 · 일반 링크」 (그리드 링크 결정):  지금 두 개 그대로
+    // 근거: 펜실베이니아대 도서관 Link(링크가 모이면 밑줄이 읽기를 방해함) · Link.mdx 구성 「식별자 링크 · 일반 링크」
     { title: '밑줄을 켜 둔 링크는 행마다 하나만 둡니다',
-      do: [ddTable((t) => idLink(t), (t) => link(t)), '식별자 열 하나만 밑줄을 켜 두고, 나머지는 마우스 · 키보드가 올 때만 밑줄입니다.'],
-      dont: [ddTable((t) => idLink(t), (t) => idLink(t)), '링크가 모인 표에서 밑줄을 모두 켜면 글자를 읽기 어렵습니다.'] },
+      do: [ddTable('grid-link'), '문서 번호만 밑줄을 켜 둡니다. 버전 이력을 여는 링크는 마우스 · 키보드가 올 때만 밑줄입니다.'],
+      dont: [ddTable('grid-custom-rows-link'), '링크가 모인 표에서 밑줄을 모두 켜면 글자를 읽기 어렵습니다.'] },
     // 근거: Link.mdx 구성 「본문 링크: 끝의 「↗」는 다른 창으로 열린다는 표시, 창이 열리지 않는 링크는 .no-arrow」
     { title: '↗는 다른 창으로 열 때만 붙입니다',
       do: [ddStack(tlink('PJT-2026-014 브레이크 캘리퍼 경량화 개발') + tlink('(양식) 사양서 양식.docx', 'no-arrow')), '창이 열리지 않는 링크(예: 내려받기)는 .no-arrow로 화살표를 뺍니다.'],
