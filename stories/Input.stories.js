@@ -56,17 +56,6 @@ const LOCKED = [
   field({ kind: 'input', state: 'disabled', value: 'BRK-20417', placeholder: '부품 번호' }),
   field({ kind: 'input', state: 'readonly', value: 'BRK-20417', placeholder: '부품 번호' }),
 ];
-// 라벨: 칸 위에 붙는 글자 = .search-label (Figma 「Label」). 라벨 위 · 칸 아래 짝(.ff-field)을 폼 칸(.form-grid-2)에 놓음
-const LABEL = [
-  '<div class="form-grid-2">',
-  '  <div class="ff-field"><label class="search-label" for="in-docno">문서 번호</label><div class="td"><input class="input" id="in-docno"></div></div>',
-  '  <div class="ff-field"><label class="search-label" for="in-state">작업현황</label><div class="td"><select class="select" id="in-state"><option>전체</option><option>작업 중</option></select></div></div>',
-  '</div>',
-];
-export const Label = {
-  parameters: html(LABEL),
-  render: () => '<div style="max-width:480px">' + LABEL.join('') + '</div>',
-};
 // 고르는 칸만 라벨색: 칸이 많은 검색 조건에서 라벨은 평소 보조 글자색, 지금 고르는 칸의 라벨만 라벨색(.form-grid--focus-label)
 const LABEL_FOCUS = [
   '<div class="form-grid-2 form-grid--focus-label">',
@@ -210,10 +199,10 @@ export const 사용_지침 = {
       dont: [ff('변경 사유', '<input class="input" id="dd-why2" value="고객 요청으로 브래킷 홀 위치를 2mm 옮기고, 도면 주석을 함께 고칩니다.">', 'dd-why2'),
         '한 줄 필드에 긴 글을 넣으면 앞뒤가 가려져, 입력한 내용을 한눈에 확인할 수 없습니다.'] },
     { title: '오류는 빨간 테두리와 오류 문구로 함께 표시합니다',
-      do: [ff('문서 명', '<input class="input" id="dd-nm" aria-invalid="true" aria-describedby="dd-nm-err"><span class="field-error-msg" id="dd-nm-err">문서 명을 입력해 주십시오.</span>', 'dd-nm'),
+      do: [ff('문서 명', '<input class="input" id="dd-nm" aria-invalid="true" aria-describedby="dd-nm-err"><span class="field-error-msg" id="dd-nm-err">문서 명을 입력해 주십시오</span>', 'dd-nm'),
         '필드에 aria-invalid를 붙여 빨간 테두리로 표시하고, 아래에 오류 문구(.field-error-msg)를 aria-describedby로 연결해 함께 둡니다.'],
       dont: [pair(ff('문서 명', '<input class="input" id="dd-nm2" aria-invalid="true">', 'dd-nm2'),
-          ff('문서 분류', '<input class="input" id="dd-nm3" aria-describedby="dd-nm3-err"><span class="field-error-msg" id="dd-nm3-err">문서 분류를 선택해 주십시오.</span>', 'dd-nm3')),
+          ff('문서 분류', '<input class="input" id="dd-nm3" aria-describedby="dd-nm3-err"><span class="field-error-msg" id="dd-nm3-err">문서 분류를 선택해 주십시오</span>', 'dd-nm3')),
         '테두리만 있으면 무엇을 고칠지 알 수 없고, 문구만 있으면 어느 필드의 오류인지 찾기 어렵습니다.'] },
   ]),
 };

@@ -52,7 +52,7 @@ const users = ({ query = '' } = {}) => {
   const shown = query ? [] : USERS.filter(([n]) => !inLine.has(n));
   const rows = shown.map(([n, d, on]) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead is-lead-end">' + ck(n + ' 선택', !!on) + '</td><td>' + n + '</td><td>' + d + '</td></tr>').join('');
   const search = '<label class="pick-search">' + svg(I.search, 12) + '<input aria-label="담당자 이름 찾기" placeholder="이름 찾기"' + (query ? ' value="' + query + '"' : '') + '></label>';
-  const msg = query ? '<p class="empty__title">검색 결과가 없습니다</p><p class="empty__desc">이름을 확인하거나 다른 부서를 골라 주십시오</p>' : '<p class="empty__title">이 부서에 담당자가 없습니다</p>';
+  const msg = query ? '<p class="empty__title">검색 결과가 없습니다</p><p class="empty__desc">이름을 확인하거나 다른 부서를 골라 주십시오.</p>' : '<p class="empty__title">이 부서에 담당자가 없습니다</p>';
   return panel('담당자', table('설계1팀 담당자', ['check', '', ''], '<th class="is-lead-end">' + (shown.some((u) => u[2]) ? ck('전체 선택').replace('<input', '<input data-ind') : ck('전체 선택')) + '</th>' + th('이름') + th('부서'), rows) +
     (shown.length ? '' : '<div class="empty" role="status">' + emptyArt('empty') + msg + '</div>'), { extra: search });
 };
@@ -91,7 +91,7 @@ const line = (active, { drag = false, checked = [], over = null, drow = null } =
   let body = '<table class="grid-table grid-table--light" aria-label="' + WHO[active] + '">' + cols(colList) + '<thead><tr>' + head + '</tr></thead><tbody' + (ordered ? ' data-ds-reorder' : '') + '>' + rows + '</tbody></table>';
   if (!people.length) {
     const msg = drag ? '<p class="empty__title">여기에 놓으세요</p>'
-      : '<p class="empty__title">지정한 ' + WHO[active] + '가 없습니다</p><p class="empty__desc">끌어다 놓거나 가운데 버튼을 눌러 주십시오</p>';
+      : '<p class="empty__title">지정한 ' + WHO[active] + '가 없습니다</p><p class="empty__desc">끌어다 놓거나 가운데 버튼을 눌러 주십시오.</p>';
     body += '<div class="pick-dropzone' + (drag ? ' is-dragover' : '') + '" role="status"><div class="empty">' + emptyArt('empty') + msg + '</div></div>';
   }
   return panel('결재선', body, { extra: stepTabs(active, over) + remove, cls: 'pick-line', bodyCls: drag ? 'is-drop-target' : '' });
@@ -104,7 +104,7 @@ const move = (active, hidden = false) => '<div class="pick-move' + (hidden ? ' i
 // ── 결재선 Template 탭: 저장한 결재선 목록([삭제] · [적용]) + 고른 Template 상세. 조직도 · 담당자 자리에 위아래로 ──
 const TPLS = [['설계 변경 기본', '2026-11-20'], ['품질 문제 보고', '2026-10-02', true], ['구매 요청', '2026-09-14']];
 const templates = () => '<div class="pick-tpl">' +
-  panel('결재 Template', table('결재 Template', ['', 'date'], th('이름') + th('등록일'),
+  panel('결재선 Template', table('결재선 Template', ['', 'date'], th('이름') + th('등록일'),
     TPLS.map(([n, d, on]) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td>' + n + '</td><td>' + d + '</td></tr>').join('')),
   { extra: '<div class="pick-panel__actions">' + btn('삭제', 'btn--destructive btn--outlined btn--sm', 'Template 삭제') + btn('적용', 'btn--secondary btn--outlined btn--sm', 'Template 적용') + '</div>' }) +
   panel('Template 상세보기', table('Template 상세보기', ['kind', '', '', 'id'], th('구분') + th('부서') + th('이름') + th('ID'),
@@ -124,8 +124,8 @@ const process = (open = false) => {
 
 // ── Template 저장 이름 창: DS 확인 창(.modal). 3.0의 두 번 묻기(「저장 하시겠습니까?」)는 없앰 ──
 const nameModal = () => '<div class="modal"><div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="al-name-title">' +
-  '<div class="modal__header"><h2 class="modal__title" id="al-name-title">결재 라인 이름 입력</h2>' + btn(svg(I.close, 16), 'btn--secondary btn--transparent btn--icon', '닫기') + '</div>' +
-  '<div class="modal__body"><div class="ff-field"><label class="search-label" for="al-name">결재 라인 이름<span class="required" aria-hidden="true"></span></label>' +
+  '<div class="modal__header"><h2 class="modal__title" id="al-name-title">결재선 이름 입력</h2>' + btn(svg(I.close, 16), 'btn--secondary btn--transparent btn--icon', '닫기') + '</div>' +
+  '<div class="modal__body"><div class="ff-field"><label class="search-label" for="al-name">결재선 이름<span class="required" aria-hidden="true"></span></label>' +
   '<div class="td"><input class="input" id="al-name" aria-required="true" value="생산 설비 변경 결재"></div></div></div>' +
   '<div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent') + btn('확인', 'btn--primary btn--filled') + '</div></div></div>';
 

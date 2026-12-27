@@ -55,7 +55,7 @@ export default {
 // ── 예시 ──
 const BASIC = [
   btn({ emphasis: 'secondary', shape: 'transparent', label: '취소' }),
-  btn({ emphasis: 'secondary', shape: 'outlined', label: '임시저장' }),
+  btn({ emphasis: 'secondary', shape: 'outlined', label: '임시 저장' }),
   btn({ label: '저장' }),
 ];
 // 버튼 묶음 = .button_group (Figma 「Button stack」). 팝업 제목 줄 오른쪽은 .pop .top-btn-area 가 같은 일을 함

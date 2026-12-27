@@ -23,6 +23,8 @@ import * as S from './Link.stories.js';
 <tr><td><b>키보드 포커스</b></td><td><code>:focus-visible</code></td><td>키보드로 옮겨 온 링크에 2px 테두리를 두릅니다.</td></tr>
 <tr><td><b>선택한 행의 링크</b></td><td><code>tr.is-selected</code> · <code>tr[aria-selected="true"]</code></td><td>선택한 행의 바탕 위에서도 읽히도록 링크 글자가 한 단계 진해집니다. 따로 붙일 클래스는 없습니다.</td></tr>
 <tr><td><b>본문 링크</b></td><td><code>.text-link</code> · <code>.no-arrow</code></td><td>표 밖에서 다른 문서를 여는 링크입니다. 끝의 ↗는 창이 새로 열린다는 표시입니다. 창이 열리지 않는 링크에는 <code>.no-arrow</code>를 붙여 화살표를 뺍니다.</td></tr>
+<tr><td><b>문장 안 링크</b></td><td><code>.text-link.text-link--underline</code></td><td>문장에 섞인 링크입니다. 항상 밑줄을 긋습니다. 창이 열리지 않으면 <code>.no-arrow</code>를 함께 붙입니다.</td></tr>
+<tr><td><b>화살표 링크</b></td><td><code>.text-link.text-link--arrow</code></td><td>전체 목록으로 옮겨 가는 링크입니다. 끝에 →가 붙습니다.</td></tr>
 <tr><td><b>브레드크럼</b></td><td><code>.breadcrumb</code> › <code>span</code> · <code>.crumb-current</code><span className="ds-muted">aria-current="page"</span></td><td>현재 화면까지의 경로입니다. 마지막 항목은 현재 화면이라 링크가 아닌 글자로 둡니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--color-text-brand</code></td><td><p className="ds-vals__note">링크 색입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>파랑</dd><dt>Windchill OOTB</dt><dd>청록</dd><dt>LLM 어시스턴트</dt><dd>파랑</dd></dl></td></tr>
 </tbody>

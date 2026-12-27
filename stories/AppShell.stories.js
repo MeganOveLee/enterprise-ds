@@ -184,7 +184,7 @@ export const 메뉴_상태 = {
     const one = (o) => '<aside class="main-menu" aria-label="LNB 레일 예시: ' + o.name + '" style="height:auto;width:60px;border:0"><nav aria-label="주 메뉴 예시: ' + o.name + '"><ul>' + railItem('doc', '문서 관리', o) + '</ul></nav></aside>';
     const flat = (o) => '<div class="ui-submenu" style="width:200px;padding:0;text-align:start"><ul><li class="ui-submenu-flat"><a href="#" class="' + (o.aX || '') + '"' + (o.current ? ' aria-current="page"' : '') + '>문서 검색</a></li></ul></div>';
     const list = (o) => '<div class="ui-submenu" style="width:200px;padding:0;text-align:start"><ul class="ui-submenu-list" style="margin-left:0"><li><a href="#" class="' + (o.aX || '') + '"' + (o.current ? ' aria-current="page"' : '') + '>변경 요청</a></li></ul></div>';
-    return matrix(['LNB 레일', '서브 메뉴', '3단계 목록'], [
+    return matrix(['LNB 레일', '서브 메뉴', '3단계 메뉴'], [
       ['Default', [one({ name: 'Default' }), flat({}), list({})]],
       ['Hovered', [one({ name: 'Hovered', liX: 'ps-hover', aX: 'ps-hover' }), flat({ aX: 'ps-hover' }), list({ aX: 'ps-hover' })]],
       ['Focused', [one({ name: 'Focused', aX: 'ps-focus-visible' }), flat({ aX: 'ps-focus-visible' }), list({ aX: 'ps-focus-visible' })]],

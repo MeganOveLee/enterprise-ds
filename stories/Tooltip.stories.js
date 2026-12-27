@@ -32,7 +32,7 @@ export const 아이콘_버튼_설명 = {
 };
 export const 도움말 = {
   // 셀 가운데에 둠: 왼쪽 끝에 두면 폭 240 Tooltip이 셀 밖으로 나가 왼쪽이 잘렸음
-  render: () => stage(tip({ icon: 'help', label: '개정 도움말', text: '결재가 끝난 문서는 수정할 수 없습니다. 내용을 바꾸려면 개정하십시오.', open: true }), 120, 'end', true),
+  render: () => stage(tip({ icon: 'help', label: '개정 도움말', text: '결재가 끝난 문서는 수정할 수 없습니다. 내용을 바꾸려면 개정해 주십시오.', open: true }), 120, 'end', true),
 };
 // 위치: 대상 하나의 둘레에 열두 곳. 위치 클래스(기본 = 위 · .tooltip--bottom · --left · --right) × 맞춤 클래스(기본 = 가운데 · --start · --end)
 const POS = [

@@ -73,7 +73,7 @@ export const 스피너와_로고_로더 = {
     ${fig(`<div style="position:relative">${table()}<div class="loading loading--overlay" role="status" aria-live="polite">${spin()}<p class="loading__text">다시 불러오는 중</p></div></div>`,
       '스피너 <code>.spinner</code>', '영역(표 · 카드 · 창 본문)과 버튼 · 셀 안에 둡니다. 처리 중임만 알립니다.')}
     ${fig(`<div style="position:relative;height:124px;border:1px solid var(--color-border-base);border-radius:var(--radius-card);overflow:hidden"><div class="loading loading--overlay" role="status" aria-live="polite">${brandLoader()}<p class="loading__text">화면을 불러오는 중입니다</p></div></div>`,
-      '로고 로더 <code>.brand-loader</code>', '페이지 전체를 처음 불러올 때(로그인 직후 · 화면 전환)에만 사용합니다. 로고 로더가 없는 제품은 스피너 lg를 씁니다.')}
+      '로고 로더 <code>.brand-loader</code>', '페이지 전체를 처음 불러올 때(로그인 직후 · 화면 전환)에만 사용합니다. 로고 로더가 없는 제품은 큰 스피너를 씁니다.')}
   </div>`,
 };
 

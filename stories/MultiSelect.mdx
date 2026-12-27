@@ -7,14 +7,14 @@ import * as S from './MultiSelect.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Form" title="Multi Select" lead="옵션 목록에서 여러 값을 선택하는 다중 선택 드롭다운입니다. 하나만 선택할 때는 Input의 셀렉트를 씁니다." />
-<Section title="모양" desc="고른 값을 보이는 자리가 다릅니다.">
+<Section title="모양" desc="고른 값을 표시하는 자리에 따라 나뉩니다.">
 <Card of={S.기본} title="첫 값과 개수" desc="PLM 웹에서 사용합니다. 둘 이상 고르면 「첫 값 외 N」, 고르지 않으면 「전체」로 보입니다. 여러 값을 골라도 필드 높이가 바뀌지 않습니다." basis="DS-ADR-022" />
 <Card of={S.시안_칸_아래_칩} title="필드 아래 칩" desc="Windchill OOTB에서 사용합니다. 고른 값을 필드 아래 칩으로 두고 하나씩 뺍니다." basis="Carbon Multiselect · Ant Design Select" />
 <Card of={S.시안_조건_버튼} title="조건 버튼" desc="검색 조건을 한 줄에 늘어놓을 때 사용합니다. 라벨과 값이 한 버튼에 있고, 값을 고르면 버튼이 옅은 브랜드 바탕으로 바뀝니다." basis="Jira 목록 필터 버튼" />
 </Section>
 <Section title="목록">
 <Card of={S.펼친_모습} title="펼친 모습" desc="검색 필드와 옵션 목록입니다. 고른 항목은 체크와 옅은 브랜드 바탕입니다." />
-<Card of={S.검색_없이} title="검색 필드 없는 목록" desc="옵션이 목록 높이 안에 들면 검색 필드 없이 씁니다. 옵션이 4개까지면 체크박스 묶음을 씁니다." />
+<Card of={S.검색_없이} title="검색 필드 없는 목록" desc="옵션이 목록 높이 안에 들면 검색 필드 없이 씁니다. 옵션이 4개까지면 체크박스 그룹을 씁니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
@@ -28,7 +28,7 @@ import * as S from './MultiSelect.stories.js';
 <tr><td><b>조건 버튼</b></td><td><code>data-display="filter"</code> → <code>.checkSelect--filter</code> › <code>.selected-text__label</code> · <code>.selected-text__value</code> · <code>.is-applied</code></td><td>라벨과 값을 한 버튼에 둡니다. 값을 고르면 버튼이 옅은 브랜드 바탕으로 바뀝니다.</td></tr>
 <tr><td><b>비활성</b></td><td><code>disabled</code><span className="ds-muted">원래 select · option에</span></td><td><dl className="ds-vals"><dt>select</dt><dd>목록이 열리지 않습니다.</dd><dt>option</dt><dd>그 옵션만 고를 수 없습니다.</dd></dl></td></tr>
 <tr><td><b>원래 select</b></td><td><code>{'<select class="checkSelect" multiple>'}</code></td><td>스크립트가 이 select를 트리거와 체크박스 목록으로 바꿉니다. 폼 제출은 원래 select가 그대로 맡습니다.</td></tr>
-<tr><td><b>접근성</b></td><td><code>role="button"</code> · <code>aria-expanded</code> · <code>aria-label</code> · <code>title</code></td><td>스크린 리더에는 고른 값을 모두 읽어 줍니다. 마우스를 올려도 고른 값을 모두 볼 수 있습니다.</td></tr>
+<tr><td><b>접근성</b></td><td><code>role="button"</code> · <code>aria-expanded</code> · <code>aria-label</code> · <code>title</code></td><td>스크린 리더는 고른 값을 모두 읽습니다. 마우스를 올려도 고른 값을 모두 볼 수 있습니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--radius-input</code><br/><code>--radius-chip</code></td><td><dl className="ds-vals"><dt>PLM 웹</dt><dd>모서리 4px, 칩은 rounded</dd><dt>Windchill OOTB</dt><dd>모서리와 칩 모두 0</dd><dt>LLM 어시스턴트</dt><dd>모서리 4px, 칩은 rounded</dd></dl></td></tr>
 </tbody>
 </table>
@@ -38,7 +38,7 @@ import * as S from './MultiSelect.stories.js';
 <table className="ds-table ds-props">
 <thead><tr><th>키</th><th>동작</th></tr></thead>
 <tbody>
-<tr><td><code>Enter</code> · <code>Space</code> · <code>↓</code></td><td>트리거에서 옵션 목록을 열고 첫 필드(검색 필드 또는 첫 옵션)으로 이동합니다.</td></tr>
+<tr><td><code>Enter</code> · <code>Space</code> · <code>↓</code></td><td>트리거에서 옵션 목록을 열고 검색 필드로, 검색 필드가 없으면 첫 옵션으로 이동합니다.</td></tr>
 <tr><td><code>↑</code> <code>↓</code></td><td>옵션 사이를 이동합니다. 검색 필드가 있으면 첫 옵션에서 <code>↑</code>를 눌러 검색 필드로 돌아갑니다.</td></tr>
 <tr><td><code>Tab</code> · <code>Shift</code> + <code>Tab</code></td><td>검색 필드와 옵션 사이를 이동합니다. 목록 밖으로 나가면 목록이 닫힙니다.</td></tr>
 <tr><td><code>Space</code></td><td>옵션을 선택 · 해제합니다. 목록은 열린 채로 있습니다.</td></tr>

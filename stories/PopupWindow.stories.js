@@ -135,11 +135,11 @@ const editPop = ({ title = 'ECR 등록', editing = false } = {}, u = 'pw' + (++u
   sec(u + '-s3', 'AS-IS / TO-BE', '', { req: true, open: false }) +
   sec(u + '-s4', '관련 품목', '', { open: false, actions: ROW_BTNS }) +
   sec(u + '-s5', '활동', '', { req: true, open: false, actions: ROW_BTNS }) +
-  sec(u + '-s6', '첨부파일', attachBody()) +
+  sec(u + '-s6', '첨부 파일', attachBody()) +
   '</div>' +
   '<div class="pop-foot">' + btn('닫기', 'btn--secondary btn--outlined') + btn('저장', 'btn--primary btn--filled') + '</div>';
 // 보기 창(품목 상세): 헤더 줄 제목 = 창 이름. 문서 머리 = 이름 + 회색 번호 · 상태 칩과 요약 · 오른쪽 동작(채운 버튼은 수정 하나). 아래 버튼 줄 없음
-const VIEW_ROWS = [[['품목 번호', '210-10345'], ['품목명', '냉각팬 브래킷']], [['버전', 'B.2'], ['상태', '작업 중']], [['수정자', '김도윤'], ['수정일', '2026-12-03 16:43']]];
+const VIEW_ROWS = [[['품목 번호', '210-10345'], ['품목 명', '냉각팬 브래킷']], [['버전', 'B.2'], ['상태', '작업 중']], [['수정자', '김도윤'], ['수정일', '2026-12-03 16:43']]];
 const viewPop2 = ({ title = '품목 상세', name = '냉각팬 브래킷', no = '210-10345' } = {}, u = 'pw' + (++uid)) =>
   bar(title, '', 'view') +
   '<div class="doc-head"><div class="doc-head__main"><h2 class="doc-head__title">' + name + '<span class="doc-head__no">' + no + '</span></h2>' +
@@ -243,7 +243,8 @@ export const Playground = {
     height: { control: { type: 'range', min: 280, max: 640, step: 20 }, description: '틀 높이: 내용이 넘치면 창 안에서 스크롤하고, 제목 줄은 위에 붙어 있습니다' },
   },
   args: { kind: '편집', title: 'ECR 등록', editing: false, height: 520 },
-  parameters: { docs: { source: { transform: (_, { args }) => '<div class="pop">\n  ' + (args.kind === '보기' ? viewPop2(args) : editPop(args)) + '\n</div>' } } },
+  // id 를 고정함: 그릴 때마다 id 가 바뀌면 코드 칸이 끝없이 다시 그려져 화면이 멈춤
+  parameters: { docs: { source: { transform: (_, { args }) => '<div class="pop">\n  ' + (args.kind === '보기' ? viewPop2(args, 'pw-code') : editPop(args, 'pw-code')).replace(/ds-doc\d+-/g, 'ds-doc-') + '\n</div>' } } },
   render: (a) => win(a.kind === '보기' ? viewPop2(a) : editPop(a), a.height),
 };
 

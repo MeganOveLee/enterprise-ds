@@ -241,11 +241,11 @@ const IX = [
     make: (s, x) => { const b = s.querySelector('.btn'); const back = () => { b.className = 'btn btn--primary btn--filled'; b.removeAttribute('aria-busy'); b.textContent = '저장'; };
       const fin = () => { b.classList.remove('is-loading'); b.removeAttribute('aria-busy'); b.classList.add('is-done'); b.innerHTML = CHECK_SVG + '저장됨'; };
       return { play: () => { back(); b.classList.add('is-loading'); b.setAttribute('aria-busy', 'true'); b.innerHTML = '<span class="spinner" aria-hidden="true"></span>저장 중'; later(x, fin, 800); later(x, back, 2400); }, end: fin }; } },
-  { name: '다음 차이', kind: '길 안내', tells: '다음 차이가 있는 줄입니다. 내려간 줄이 한 번 테두리로 깜빡이고 포커스가 해당 행으로 갑니다.', use: 'BOM Compare · 개정 비교', code: '[data-ds-next-diff] · dsMotion.nextDiff(표)',
+  { name: '다음 차이', kind: '길 안내', tells: '다음 차이가 있는 행입니다. 옮겨 간 행이 한 번 테두리로 깜빡이고 포커스가 해당 행으로 갑니다.', use: 'BOM Compare · 개정 비교', code: '[data-ds-next-diff] · dsMotion.nextDiff(표)',
     html: miniTable([PARTS[3], PARTS[5], PARTS[8], PARTS[9]].map(([, t, a, b]) => { const one = a === '없음' || b === '없음'; const cls = a === b ? '' : one ? ' class="compare-row--unassigned"' : ' class="compare-row--similar"'; return '<tr' + cls + '><td class="is-left">' + t + '</td><td>' + a + ' → ' + b + '</td><td class="compare-cell">' + (a === b ? '' : one ? '한쪽에만' : '수량 다름') + '</td></tr>'; }).join('')) + '<span class="sb-ix__pos" data-pos>차이 1 / 2</span>',
     make: (s, x) => { const diffs = [...s.querySelectorAll('.compare-row--similar, .compare-row--unassigned')]; const pos = s.querySelector('[data-pos]'); let at = -1;
       return { play: () => { at = (at + 1) % diffs.length; const r = diffs[at]; diffs.forEach((d) => d.classList.remove('is-hit')); void r.offsetWidth; r.classList.add('is-hit'); pos.textContent = '차이 ' + (at + 1) + ' / ' + diffs.length; later(x, () => r.classList.remove('is-hit'), 1700); } }; } },
-  { name: '끌어 순서 바꾸기', kind: '길 안내', tells: '놓을 자리입니다. 선이 생기고 나머지 줄이 비켜 줍니다. 키보드는 손잡이에서 Alt + ↑ ↓입니다.', use: 'Approval Line 결재선 · 편집 표 행 순서', code: '[data-ds-reorder] · .reorder-handle',
+  { name: '끌어 순서 바꾸기', kind: '길 안내', tells: '놓을 자리입니다. 선이 생기고 나머지 행이 비켜 줍니다. 키보드는 손잡이에서 Alt + ↑ ↓입니다.', use: 'Approval Line 결재선 · 편집 표 행 순서', code: '[data-ds-reorder] · .reorder-handle',
     html: miniTable(APPROVERS.slice(0, 3).map(lineRow).join('')),
     make: (s) => { const body = s.querySelector('tbody'); let n = 0;
       const renum = () => [...body.children].forEach((tr, i) => { tr.children[1].textContent = i + 1; });
@@ -271,7 +271,7 @@ const ixGrid = (list, { loop = false } = {}) => {
   const reduced = !!(M() && M().reducedMotion());
   const note = loop
     ? (reduced ? '운영체제의 「동작 줄이기」가 켜져 있어 멈추거나 느리게 움직입니다.' : '제품 화면에서도 처리가 끝나거나 상태가 풀릴 때까지 되풀이합니다.')
-    : (reduced ? '운영체제의 「동작 줄이기」가 켜져 있어 움직이지 않고 결과 모양만 보입니다.' : '이 개요만 비교하기 쉽게 계속 되풀이합니다. 제품 화면에서는 한 번 움직이고 멈춥니다.');
+    : (reduced ? '운영체제의 「동작 줄이기」가 켜져 있어 움직이지 않고 결과 모양만 보입니다.' : '제품 화면에서는 한 번 움직이고 멈춥니다.');
   const d = document.createElement('div');
   d.className = 'sb-ix';
   d.innerHTML = '<div class="sb-ix__bar"><button type="button" class="btn btn--secondary btn--outlined sb-ix__toggle"' + (reduced && !loop ? ' hidden' : '') + '>움직임 멈춤</button>' +

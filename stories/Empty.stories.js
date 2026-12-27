@@ -61,7 +61,7 @@ export const 사용_지침 = {
 };
 
 // ── 전체 상태: 두 모양 · 배치별 크기. 감싸는 .ds-art 없이 그려 브랜드와 상관없이 둘 다 보임 ──
-const TYPES = [['empty', '데이터 없음', ''], ['file', '파일 없음', ''], ['network', '네트워크 오류', 'empty--error'], ['error', '서버 오류', 'empty--error']];
+const TYPES = [['empty', '데이터 없음', ''], ['network', '네트워크 오류', 'empty--error'], ['error', '서버 오류', 'empty--error']];
 const cell = (mod, art, style = '') => `<div class="empty${mod ? ' ' + mod : ''}" style="padding:0;min-height:0${style}"><span class="empty__icon">${art}</span></div>`;
 export const 두_모양 = {
   parameters: { controls: { disable: true }, docs: { source: { code: '<!-- 마크업은 늘 두 모양을 함께 둠: 브랜드 파일이 하나만 보이게 함 -->\n<span class="empty__icon ds-art">\n  <svg class="ds-art__solid empty-illo" …>…</svg>   <!-- 솔리드: 유형마다 다른 그림 -->\n  <svg class="ds-art__line" …>…</svg>              <!-- 라인: 선 픽토그램 -->\n</span>' } } },
