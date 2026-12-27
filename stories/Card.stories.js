@@ -93,8 +93,10 @@ const splitRow = ([lead, title, , tone]) =>
   '<li>' + chip(lead, tone) + '<span class="item-title"><a href="#" class="grid-custom-rows-link">' + title + '</a></span>' +
   '<span class="item-date"><a href="#" class="text-link no-arrow">보기</a></span></li>';
 const LONG = [['결재 대기', '브레이크 캘리퍼 조립 사양서 개정에 따른 하우징 재질 변경 검토 보고서', '10-13'], ROWS[1], ROWS[2]];
-const wrapRow = ([lead, title, date, tone]) =>
-  '<li><a href="#">' + chip(lead, tone) + '<span class="item-title" style="white-space:normal">' + title + '</span><span class="item-date">' + date + '</span></a></li>';
+// 말줄임한 행에 마우스를 올린 순간. title 속성은 브라우저가 그리므로 글 상자를 문서에서만 그려 보인다
+const ddTip = (t) => '<span aria-hidden="true" style="position:absolute;z-index:1;left:104px;top:106px;max-width:calc(100% - 112px);box-sizing:border-box;padding:4px 8px;background:var(--color-bg-base);border:1px solid var(--color-text-muted);color:var(--color-text-base);font-size:12px;line-height:18px;text-align:left">' + t + '</span>';
+const cutRows = (tip) => LONG.map((r, i) => (tip ? row(r, i ? '' : ' ps-hover') : row(r, i ? '' : ' ps-hover').replace(/ title="[^"]*"/, ''))).join('');
+const cutCard = (tip) => ddBox('<div style="position:relative">' + ddCard(cutRows(tip)) + (tip ? ddTip(LONG[0][1]) : '') + '</div>');
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => { enablePseudo(); return doDont([
@@ -102,10 +104,10 @@ export const 사용_지침 = {
     { title: '행마다 링크는 한 곳만 둡니다',
       do: [ddBox(ddCard(row(ROWS[0]) + row(ROWS[1], ' ps-hover') + row(ROWS[2]))), '행 전체를 링크 하나(&lt;li&gt;&lt;a href&gt;)로 두어 어디를 눌러도 같은 상세로 이동합니다.'],
       dont: [ddBox(ddCard(ROWS.slice(0, 3).map(splitRow).join(''))), '한 행 안에 같은 곳으로 가는 링크(제목 · 「보기」)를 여러 개 두지 않습니다.'] },
-    // 근거:  ② · Card.mdx 구성 「목록: 제목(.item-title, 길면 말줄임)」
+    // 근거: PatternFly Truncate(줄인 글자에는 전체 이름 툴팁) · Card.mdx 구성 「목록: 제목(.item-title, 길면 말줄임)」
     { title: '긴 이름은 말줄임하고 전체 이름을 title 속성에 둡니다',
-      do: [ddBox(ddCard(LONG.map((r) => row(r)).join(''))), '긴 이름은 한 줄로 줄이고(말줄임) 전체 이름은 title 속성으로 둡니다.'],
-      dont: [ddBox(ddCard(LONG.map(wrapRow).join(''))), '긴 이름을 줄바꿈해 행 높이가 제각각이 되게 두지 않습니다.'] },
+      do: [cutCard(true), '한 줄로 줄인 이름은 마우스를 올리면 전체 이름이 보입니다.'],
+      dont: [cutCard(false), '이름을 줄이기만 하고 전체 이름을 볼 방법을 빼지 않습니다.'] },
   ]); },
 };
 const optSrc = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });

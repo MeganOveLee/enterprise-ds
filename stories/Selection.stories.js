@@ -48,20 +48,20 @@ export const Switch = { args: { label: '자동 저장' }, render: (a) => sw(a.la
 
 // ── Do · Don't (① ② ③): 미리보기만 ──
 const saveForm = (ctl) => '<div class="sb-row" style="gap:12px">' + ctl + '<button type="button" class="btn btn--primary btn--filled">저장</button></div>';
-// 폼 한 행 = 라디오 묶음 필드 + 옆 텍스트 필드. stack = 라디오를 세로로 쌓은 잘못된 예
-const formRow = (name, stack) => '<div class="form-grid-2" style="width:460px;text-align:left">' +
+// 이름이 긴 옵션 셋. stack = 세로로 쌓은 예
+const longOpts = (name, stack) => '<div style="width:100%;max-width:340px;text-align:left">' +
   '<div class="ff-field"><span class="search-label" id="' + name + '-lb">결재 방식</span><div class="radio-group" role="radiogroup" aria-labelledby="' + name + '-lb"' + (stack ? ' style="flex-direction:column;align-items:flex-start;row-gap:8px"' : '') + '>' +
-  rd(name, '순차', ' checked') + rd(name, '병렬') + rd(name, '합의') + '</div></div>' +
-  '<div class="ff-field"><label class="search-label" for="' + name + '-t">문서 명</label><div class="td"><input class="input" id="' + name + '-t" placeholder="문서 명 입력"></div></div></div>';
+  rd(name, '지정 순서대로 결재', ' checked') + rd(name, '모두에게 동시 요청') + rd(name, '합의 부서 확인 후') + '</div></div></div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
     { title: '라벨은 긍정형으로 작성합니다',
       do: [ck('메일 알림 받기', ' checked'), '라벨은 선택했을 때 일어나는 일을 긍정형으로 씁니다.'],
       dont: [ck('메일 알림 받지 않기'), '부정형 라벨은 선택하면 꺼지는 것이라, 뜻을 한 번 더 뒤집어 읽어야 합니다.'] },
-    { title: '라디오 · 체크박스는 가로 한 줄로 둡니다',
-      do: [formRow('dd-sel-a', false), '옵션은 필드 안에 가로 한 줄로 둡니다. 옵션이 5개부터는 드롭다운(라디오 → 셀렉트, 체크박스 → 다중 선택)을 씁니다.'],
-      dont: [formRow('dd-sel-b', true), '세로로 쌓으면 폼 행 높이가 늘어나 옆 필드와 줄이 맞지 않습니다.'] },
+    // 근거: Carbon Checkbox(가능하면 세로) · Visa Radio(가로 배치를 피함)
+    { title: '가로 한 줄은 옵션이 짧고 몇 개뿐일 때만 씁니다',
+      do: [longOpts('dd-sel-a', true), '옵션 이름이 길면 세로로 쌓습니다. 옵션이 5개부터는 드롭다운(라디오 → 셀렉트, 체크박스 → 다중 선택)을 씁니다.'],
+      dont: [longOpts('dd-sel-b', false), '옵션 이름이 길면 가로로 늘어놓지 않습니다. 세로로 쌓아야 훑어보기 쉽습니다.'] },
     // 근거: 구성 「토글 스위치」: 누르는 즉시 적용되는 설정에만, 저장해야 적용되는 값은 체크박스
     { title: '저장 버튼이 있는 폼에는 체크박스를 씁니다',
       do: [saveForm(ck('결재 포함')), '저장을 눌러야 적용되는 값은 체크박스로 받습니다.'],

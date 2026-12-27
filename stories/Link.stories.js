@@ -87,10 +87,10 @@ const ddStack = (h) => '<div style="display:grid;gap:8px">' + h + '</div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
-    // 근거: Link.mdx 구성 「식별자 링크 · 일반 링크」 (그리드 링크 결정):  지금 두 개 그대로
+    // 근거: 펜실베이니아대 도서관 Link(링크가 모이면 밑줄이 읽기를 방해함) · Link.mdx 구성 「식별자 링크 · 일반 링크」 (그리드 링크 결정):  지금 두 개 그대로
     { title: '밑줄을 켜 둔 링크는 행마다 하나만 둡니다',
       do: [ddTable((t) => idLink(t), (t) => link(t)), '식별자 열 하나만 밑줄을 켜 두고, 나머지는 마우스 · 키보드가 올 때만 밑줄입니다.'],
-      dont: [ddTable((t) => idLink(t), (t) => idLink(t)), '모든 링크에 밑줄을 켜 두면 마우스를 올린 것처럼 보입니다.'] },
+      dont: [ddTable((t) => idLink(t), (t) => idLink(t)), '링크가 모인 표에서 밑줄을 모두 켜면 글자를 읽기 어렵습니다.'] },
     // 근거: Link.mdx 구성 「본문 링크: 끝의 「↗」는 다른 창으로 열린다는 표시, 창이 열리지 않는 링크는 .no-arrow」
     { title: '↗는 다른 창으로 열 때만 붙입니다',
       do: [ddStack(tlink('PJT-2026-014 브레이크 캘리퍼 경량화 개발') + tlink('(양식) 사양서 양식.docx', 'no-arrow')), '창이 열리지 않는 링크(예: 내려받기)는 .no-arrow로 화살표를 뺍니다.'],
