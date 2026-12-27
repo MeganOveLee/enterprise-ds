@@ -13,7 +13,7 @@ export const 간격 = {
   render: () => mount([
     [2, '아이콘과 글자 사이'],
     [4, '붙어 있는 요소 사이'],
-    [8, '버튼 사이 · 라벨과 입력칸'],
+    [8, '버튼 사이 · 라벨과 입력 필드'],
     [12, '폼 항목 사이'],
     [16, '카드 안 여백'],
     [24, '섹션 사이'],
@@ -43,7 +43,7 @@ export const 모서리 = {
     <div class="fd-row fd-head" style="padding-top:0;align-items:center"><span>토큰 · 기본 단계</span><span>지금 값</span><span>쓰는 곳</span></div>
     ${[
       ['btn', 'md', '모든 버튼: 표준 · 아이콘(닫기 · 페이지 번호 · 달력 화살표) · 작은 버튼'],
-      ['input', 'sm', '입력칸 · 셀렉트 · 여러 줄 입력 · 날짜 · 다중 선택'],
+      ['input', 'sm', '입력 필드 · 셀렉트 · 여러 줄 입력 · 날짜 · 다중 선택'],
       ['checkbox', 'sm', '체크박스 표식'],
       ['chip', 'rounded', '칩: Status chip · 버전 표시'],
       ['item', 'sm', '목록 · 메뉴 안의 행'],
@@ -66,8 +66,8 @@ export const 모서리 = {
 export const 높이 = {
   parameters: css(['.input, .select { height: var(--size-input); }', '.btn { height: var(--size-btn); }', '.btn--sm { height: var(--size-btn-sm); }', ':root.theme-ootb { --size-input: 32px; --size-btn: 32px; --size-btn-sm: 28px; }']),
   render: () => mount([
-    ['size-input', '입력칸 · 셀렉트 · 날짜 선택입니다. 브랜드가 바꿀 수 있습니다'],
-    ['size-btn', '버튼(입력칸과 같은 줄에 맞춥니다)과 아이콘 버튼의 가로세로입니다. 브랜드가 바꿀 수 있습니다'],
+    ['size-input', '입력 필드 · 셀렉트 · 날짜 선택입니다. 브랜드가 바꿀 수 있습니다'],
+    ['size-btn', '버튼(입력 필드와 같은 줄에 맞춥니다)과 아이콘 버튼의 가로세로입니다. 브랜드가 바꿀 수 있습니다'],
     ['size-btn-sm', '작은 버튼 (Figma Small Button): 섹션 접기 · 첨부 삭제'],
   ].map(([n, use]) => `
     <div class="fd-row fd-item">

@@ -27,6 +27,11 @@ const STYLE = `
 .fd-row { display: grid; grid-template-columns: minmax(150px, max-content) 90px 1fr; gap: 16px; align-items: baseline;
           padding: 12px 0; border-bottom: 1px solid var(--color-border-subtle); }
 .fd-row:last-child { border-bottom: 0; }
+.fd-row--type { grid-template-columns: 170px 120px 1fr; }   /* 토큰 이름 길이가 줄마다 달라 첫 열을 고정해 줄을 맞춤 */
+@media (max-width: 600px) {   /* 휴대폰: 토큰 이름 · 값 한 줄, 예시는 아래 줄 */
+  .fd-row--type { grid-template-columns: 1fr auto; row-gap: 8px; }
+  .fd-row--type > div { grid-column: 1 / -1; min-width: 0; }
+}
 .fd-bar { height: 16px; background: var(--color-bg-brand); border-radius: var(--radius-sm); }
 .fd-boxes { display: flex; flex-wrap: wrap; gap: 24px; }
 .fd-box { width: 96px; height: 64px; background: var(--color-bg-brand-subtle); border: 1px solid var(--color-border-brand); }
@@ -54,6 +59,12 @@ export function toHex(str) {
   return a !== undefined && a < 1 ? `${hex} · ${Math.round(a * 100)}%` : hex;
 }
 
+// 14px → 「0.875rem  14px」: 루트 글자 크기로 나눠 토큰 단위(rem)와 화면 크기(px)를 함께 보임
+const remPx = (size) => {
+  const px = parseFloat(size);
+  return `${+(px / parseFloat(getComputedStyle(document.documentElement).fontSize)).toFixed(4)}rem · ${px}px`;
+};
+
 // html 을 그리고, 다음 프레임에 [data-read] 칸을 실제 값으로 채운다.
 // data-read="bg|color|border|font-size|width|radius|shadow": 어떤 값을 읽을지, 같은 .fd-item 안의 .fd-sw 기준
 export function mount(html) {
@@ -73,6 +84,7 @@ export function mount(html) {
         kind === 'color'     ? toHex(cs.color) :
         kind === 'border'    ? toHex(cs.borderTopColor) :
         kind === 'font-size' ? `${parseFloat(cs.fontSize)}px` :
+        kind === 'font-rem'  ? remPx(cs.fontSize) :
         kind === 'width'     ? `${parseFloat(cs.width)}px` :
         kind === 'height'    ? `${parseFloat(cs.height)}px` :
         kind === 'radius'    ? (parseFloat(cs.borderTopLeftRadius) > 999 ? '완전 둥글게' : `${parseFloat(cs.borderTopLeftRadius)}px`) :
