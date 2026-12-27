@@ -114,17 +114,17 @@ export const 영어_달력 = {
 // ── Do · Don't (① ②): 미리보기만 ──
 const wide = (h) => '<div style="width:100%;max-width:360px">' + h + '</div>';
 const noHint = (h) => h.replace(' placeholder="YYYY-MM-DD"', '');
-// 기간 두 필드의 폭이 다른 잘못된 예: 시작일 필드만 좁게
-const unequal = '<div class="ui-datepicker-range">' + dp('시작일', '2026-10-06', '', '" style="flex:0 0 120px') + '<span class="ui-datepicker-range__sep">~</span>' + dp('종료일', '2026-10-20') + '</div>';
+// 칸이 좁아 날짜 끝이 잘린 잘못된 예. 근거: American Express Date Picker(날짜와 달력 아이콘이 다 들어갈 폭)
+const narrow = (h) => '<div style="width:190px">' + h + '</div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
     { title: '입력 형식은 placeholder로 안내합니다',
       do: ['<div style="width:200px">' + dp('납기일') + '</div>', '빈 날짜 필드에는 placeholder로 입력 형식(YYYY-MM-DD)을 안내합니다.'],
       dont: ['<div style="width:200px">' + noHint(dp('납기일')) + '</div>', '빈 칸으로 두면 어떤 형식으로 입력해야 하는지 알 수 없습니다.'] },
-    { title: '기간은 같은 폭의 두 필드를 「~」로 잇습니다',
-      do: [wide(range('2026-10-06', '2026-10-20')), '시작일 · 종료일은 .ui-datepicker-range로 묶어 같은 폭으로 두고, 사이에 「~」를 둡니다.'],
-      dont: [wide(unequal), '두 필드의 폭이 다르면 시작일과 종료일이 한 쌍으로 보이지 않습니다.'] },
+    { title: '기간 필드는 날짜가 다 보이는 폭으로 둡니다',
+      do: [wide(range('2026-10-06', '2026-10-20')), '시작일 · 종료일은 .ui-datepicker-range로 묶고, 두 필드에 날짜와 달력 아이콘이 다 보이게 합니다.'],
+      dont: [narrow(range('2026-10-06', '2026-10-20')), '날짜 끝자리가 잘릴 만큼 칸을 좁히지 않습니다.'] },
   ]),
 };
 
