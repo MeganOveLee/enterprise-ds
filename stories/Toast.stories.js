@@ -13,7 +13,7 @@ const I = {
   close: '<path d="m4.67 4.67 6.66 6.66m0-6.66-6.66 6.66"/>',
 };
 
-// 토스트 하나: status: info · success · warning · danger. 위험만 role="alert"(나머지는 영역의 status 가 읽음). title = 선택(제목 줄)
+// Toast 하나: status: info · success · warning · danger. 위험만 role="alert"(나머지는 영역의 status 가 읽음). title = 선택(제목 줄)
 const toast = ({ status = 'info', title = '', msg = '', action = '', close = true } = {}) =>
   '<div class="toast' + (status !== 'info' ? ' toast--' + status : '') + '"' + (status === 'danger' ? ' role="alert"' : '') + '>' +
   '<span class="toast__icon">' + svg(I[status]) + '</span>' +
@@ -67,13 +67,13 @@ export const 사용_지침 = {
       do: [col([field('dd-ts-nm', '문서 명을 입력해 주십시오')]),
         '입력 오류는 해당 필드에 빨간 테두리와 오류 문구를 함께 표시합니다.'],
       dont: [col([field('dd-ts-nm2'), toast({ status: 'danger', msg: '문서 명을 입력해 주십시오.' })]),
-        '토스트는 사라지고 어느 필드인지 가리키지 않아 고칠 곳을 찾기 어렵습니다.'] },
-    // ② 일괄 처리 = 건수를 적은 토스트 하나
-    { title: '일괄 처리 결과는 토스트 하나로 알립니다',
+        'Toast는 사라지고 어느 필드인지 가리키지 않아 고칠 곳을 찾기 어렵습니다.'] },
+    // ② 일괄 처리 = 건수를 적은 Toast 하나
+    { title: '일괄 처리 결과는 Toast 하나로 알립니다',
       do: [col([toast({ status: 'success', msg: '문서 3건이 결재 요청되었습니다.' })]),
-        '여러 건을 한 번에 처리한 결과는 건수를 적은 토스트 하나로 알립니다.'],
+        '여러 건을 한 번에 처리한 결과는 건수를 적은 Toast 하나로 알립니다.'],
       dont: [col(DOCS.map((n) => toast({ status: 'success', msg: n + ' 문서가 결재 요청되었습니다.' }))),
-        '건마다 토스트를 띄우면 쌓여서 화면을 가리고 결과를 세기 어렵습니다.'] },
+        '건마다 Toast를 띄우면 쌓여서 화면을 가리고 결과를 세기 어렵습니다.'] },
     // ③ 한두 줄: 사라지기 전에 읽을 수 있는 길이
     { title: '문장은 한두 줄로 적습니다',
       do: [col([toast({ status: 'success', msg: '저장되었습니다.' })]),

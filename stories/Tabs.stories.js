@@ -143,7 +143,7 @@ export const 사용_지침 = {
         dont: [ddPanel(panelTabs(['메뉴'])), '고를 것이 없는 탭 한 칸을 남겨 두지 않습니다.'] },
       // 근거: Tabs.mdx 머리 설명 「같은 영역의 내용을 나누어 표시」 · 화면 이동은 LNB 서브 패널의 서브 메뉴(.ui-submenu): 그림 =  B
       { title: '같은 창 안의 내용을 바꿀 때만 사용합니다',
-        do: [ddDetail(), '한 문서 안의 내용을 나눌 때 씁니다. 상세 창 제목 아래에 둡니다.'],
+        do: [ddDetail(), '한 문서 안의 내용을 나눌 때 씁니다. 상세 팝업의 제목 아래에 둡니다.'],
         dont: [ddScreen(), 'LNB 서브 메뉴에 있는 화면 이동 메뉴를 화면 안 탭으로 또 두지 않습니다.'] },
     ]);
     return tabsInit(el);
@@ -152,7 +152,7 @@ export const 사용_지침 = {
 
 // ── 시안: A 밑줄 탭(추천, 위 「팝업 탭」) · B 세그먼트 탭(모서리 = --radius-btn) ──
 const PILL = ['<div class="tab tab--pill">', '  <ul role="tablist" aria-label="이용 내역">',
-  ...['전체', '이번 달', '취소한 이용'].map((t, i) => '    <li role="tab" tabindex="' + (i ? -1 : 0) + '" aria-selected="' + !i + '"' + (i ? '' : ' class="is-active"') + '>' + t + '</li>'),
+  ...['전체', '이번 달', '지난달'].map((t, i) => '    <li role="tab" tabindex="' + (i ? -1 : 0) + '" aria-selected="' + !i + '"' + (i ? '' : ' class="is-active"') + '>' + t + '</li>'),
   '  </ul>', '</div>'];
 export const 시안_알약_탭 = { parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: PILL.join('\n') } } }, render: () => live(PILL.join(''), '480px') };
 

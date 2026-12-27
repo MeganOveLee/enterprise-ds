@@ -81,7 +81,7 @@ export const 시안_찾기와_묶음 = {
   parameters: { docs: { source: { code: SEARCH_CODE.join('\n') } } },
   render: () => matrix(['눌러 보기', '열린 모습'], [
     ['미리보기', ['<div class="sb-menu-stage">' + searchMenu('dm-sl-' + (n++)) + '</div>', '<div class="sb-menu-stage">' + markCurrent(searchMenu('dm-so-' + (n++), true), 0) + '</div>']],
-    ['쓰임', [note('열면 찾기 칸에 포커스가 갑니다<br>글자를 넣으면 맞는 항목만 남고, ↓로 첫 항목에 갑니다'), note('묶음 제목과 구분선으로 동작을 나눕니다<br>단축키가 있는 동작만 오른쪽에 단축키를 적습니다')]],
+    ['쓰임', [note('열면 찾기 필드에 포커스가 갑니다<br>글자를 넣으면 맞는 항목만 남고, ↓로 첫 항목에 갑니다'), note('묶음 제목과 구분선으로 동작을 나눕니다<br>단축키가 있는 동작만 오른쪽에 단축키를 적습니다')]],
   ], { full: true }),
 };
 

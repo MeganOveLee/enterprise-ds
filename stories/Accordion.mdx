@@ -6,33 +6,33 @@ import * as S from './Accordion.stories.js';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Data Display" title="Accordion" lead="섹션 헤더의 토글로 내용을 접고 펴는 영역입니다. 상세 화면과 등록 창이 같은 모양을 씁니다." />
+<PageHead eyebrow="Data Display" title="Accordion" lead="제목 옆 버튼으로 내용을 접고 펴는 영역입니다." />
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
-<tr><td><b>구조</b></td><td><code>.seach_arm</code> › <code>.leftbt</code> › <code>.section-toggle</code> + <code>h3</code> · <code>h4</code><span className="ds-muted">오른쪽 글자 · 버튼은 .rightbt</span></td><td>섹션 헤더 다음에 내용이 옵니다. 제목 단계는 문서 흐름에 맞춥니다: 화면 제목(h2) 아래는 h3, 팝업 제목(h3) 아래는 h4이고 모양은 같습니다. 폼 · 값이면 <code>.pro_table</code>, 표면 <code>.table_list</code>, 첨부면 <code>.resumable</code>입니다.</td></tr>
-<tr><td><b>헤더 오른쪽 글자</b></td><td><code>.rightbt</code> › <code>.section-meta</code><span className="ds-muted">숫자는 b</span></td><td>섹션의 안내 · 개수(「필수」 · 「전체 21 · 지연 2」 · 「14건」)를 헤더 오른쪽에 작은 흐린 글자로 둡니다. 숫자만 기본 글자로 굵게 합니다.</td></tr>
-<tr><td><b>섹션 상자</b></td><td><span className="ds-muted">--color-bg-panel-header · --color-bg-base · --color-border-base · --radius-panel</span></td><td>헤더와 내용이 한 상자입니다. 헤더는 회색 바탕(panel-header)에 아래 선을 두고, 내용은 흰 바탕입니다. 카드 · 표 패널 머리와 같은 규칙입니다. 내용은 사방 16을 띄웁니다. 접으면 헤더만 남은 상자가 됩니다. 헤더에 토글이 있으면 클래스를 더하지 않아도 섹션 상자 모양이 되며, 상세 화면 · 등록 창이 같습니다.</td></tr>
-<tr><td><b>섹션 안 나누기</b></td><td><code>.form-grid-2</code> › <code>.ff-divider</code></td><td>접는 섹션은 한 단계만 둡니다. 섹션 안을 더 나눌 때는 소제목(<code>.ff-divider</code>)을 두고, 내용이 길면 상세 창 탭(<a className="ds-link" href="./?path=/docs/navigation-tabs--docs" target="_top">Tabs</a>)으로 나눕니다.</td></tr>
-<tr><td><b>오류 문구</b></td><td><code>.field-error-msg</code><span className="ds-muted">--color-text-danger-bold</span></td><td>상자 안 오류 문구는 진한 위험 글자입니다. 상자 바탕 위에서도 대비 4.5:1 이상입니다. 문구 모양 · 자리는 <a className="ds-link" href="./?path=/docs/form-input--docs" target="_top">Input</a>의 「오류」를 따릅니다.</td></tr>
-<tr><td><b>토글</b></td><td><code>.section-toggle</code> · <code>aria-expanded</code><span className="ds-muted">true = 펼침 · false = 접힘</span></td><td>펼침은 흰 네모 안 빼기, 접힘은 채운 네모 안 더하기입니다. 네모와 제목 사이는 12입니다. 누르는 자리는 보이는 네모보다 넓습니다. 글자가 없어 <code>aria-label</code>로 「제목 + 접기 · 펼치기」 이름을 붙입니다.</td></tr>
-<tr><td><b>화살표 토글</b></td><td><code>.section-toggle.section-toggle--chevron</code><span className="ds-muted">.table-panel__head 맨 앞</span></td><td>표 패널을 접는 토글입니다. 네모 없이 아이콘 버튼 크기(<code>--size-btn</code>)에 화살표 하나이고, 제목이 바로 뒤에 붙습니다. 접으면 화살표가 오른쪽을 가리키고, 패널은 머리만 남아 도구 줄 · 표 · 바닥 줄이 숨습니다.</td></tr>
-<tr><td><b>브랜드 기본</b></td><td>Default <code>.section-toggle</code> · OOTB <code>.section-toggle--chevron</code></td><td>표 패널을 접는 토글은 Default가 네모 빼기 · 더하기, OOTB가 화살표입니다. Default는 검색 조건 · 결재 구역 머리의 네모와 모양을 맞추고, OOTB는 Windchill 패널의 화살표 접기를 따릅니다(DS-ADR-097).</td></tr>
-<tr><td><b>내용 숨김</b></td><td><code>aria-controls</code> · <code>hidden</code></td><td>토글의 <code>aria-controls</code>를 내용의 <code>id</code>와 잇고, 화면 스크립트가 <code>aria-expanded</code>를 바꾸면서 내용에 <code>hidden</code>을 붙였다 뗍니다. 위 예시는 눌러 볼 수 있습니다.</td></tr>
+<tr><td><b>구조</b></td><td><code>.seach_arm</code> › <code>.leftbt</code> › <code>.section-toggle</code> + <code>h3</code> · <code>h4</code><span className="ds-muted">오른쪽 글자 · 버튼은 .rightbt</span></td><td>헤더 다음에 내용을 둡니다. 화면에서는 제목을 h3, 팝업 창에서는 h4로 씁니다. 모양은 같습니다.</td></tr>
+<tr><td><b>헤더 오른쪽 글자</b></td><td><code>.rightbt</code> › <code>.section-meta</code><span className="ds-muted">숫자는 b</span></td><td>「전체 21 · 지연 2」처럼 개수나 안내를 작은 흐린 글자로 적습니다. 숫자만 굵게 합니다.</td></tr>
+<tr><td><b>섹션 상자</b></td><td><span className="ds-muted">--color-bg-panel-header · --color-bg-base · --color-border-base · --radius-panel</span></td><td>헤더와 내용이 한 상자입니다. 헤더는 회색 바탕, 내용은 흰 바탕입니다. 접으면 헤더만 남습니다.</td></tr>
+<tr><td><b>섹션 안 나누기</b></td><td><code>.form-grid-2</code> › <code>.ff-divider</code></td><td>접는 섹션 안에 접는 섹션을 또 넣지 않습니다. 더 나눌 때는 소제목을 두고, 내용이 길면 <a className="ds-link" href="./?path=/docs/navigation-tabs--docs" target="_top">Tabs</a>로 나눕니다.</td></tr>
+<tr><td><b>오류 문구</b></td><td><code>.field-error-msg</code><span className="ds-muted">--color-text-danger-bold</span></td><td>회색 바탕 위에서도 읽히도록 진한 빨강을 씁니다. 모양과 위치는 <a className="ds-link" href="./?path=/docs/form-input--docs" target="_top">Input</a>의 오류와 같습니다.</td></tr>
+<tr><td><b>토글</b></td><td><code>.section-toggle</code> · <code>aria-expanded</code><span className="ds-muted">true: 펼침 · false: 접힘</span></td><td><dl className="ds-vals"><dt>펼침</dt><dd>흰 네모 안에 빼기</dd><dt>접힘</dt><dd>채운 네모 안에 더하기</dd></dl><code>aria-label</code>로 「첨부 파일 접기」처럼 제목이 든 이름을 붙입니다.</td></tr>
+<tr><td><b>화살표 토글</b></td><td><code>.section-toggle.section-toggle--chevron</code><span className="ds-muted">.table-panel__head 맨 앞</span></td><td>표 패널을 접습니다. 펼치면 화살표가 아래를, 접으면 오른쪽을 가리킵니다. 접은 패널은 헤더만 남습니다.</td></tr>
+<tr><td><b>내용 숨김</b></td><td><code>aria-controls</code> · <code>hidden</code></td><td>버튼의 <code>aria-controls</code>에 내용의 <code>id</code>를 적습니다. 접을 때 스크립트가 내용에 <code>hidden</code>을 붙입니다.</td></tr>
+<tr><td><b>제품마다 다른 값</b></td><td><code>.section-toggle</code><br/><code>.section-toggle--chevron</code></td><td><p className="ds-vals__note">표 패널을 접는 토글의 모양입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>네모 안 빼기 · 더하기</dd><dt>Windchill OOTB</dt><dd>화살표</dd></dl></td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 Accordion · Section toggle과 짝입니다.</p>
 </Section>
 <Section title="예시" en="Examples" desc="토글을 누르면 내용이 접히고 펼쳐집니다.">
-<Card of={S.상자형} title="상세 화면" en="Detail" desc="섹션마다 한 상자입니다. 값을 표시하는 섹션은 펼치고, 첨부 파일은 접어 둡니다." />
-<Card of={S.이어지는_형} title="등록 창" en="In a window" desc="같은 섹션을 창 안에 둔 모습입니다. 입력할 섹션은 펼쳐 두고, 제목은 창 제목 아래 단계(h4)입니다." />
-<Card of={S.화살표_접기} title="표 패널 접기" en="Chevron" desc="표 패널 머리 맨 앞에 화살표 토글을 두고 제목을 바로 붙입니다. 펼치면 아래, 접으면 오른쪽을 가리키고, 접은 패널은 머리만 남습니다. 화면에 표 패널이 여럿 쌓이는 홈에 씁니다." basis="Centric 8 홈" />
+<Card of={S.상자형} title="상세 화면" en="Detail" desc="값을 보여 주는 섹션은 펼치고, 첨부 파일은 접어 둡니다." />
+<Card of={S.이어지는_형} title="등록 창" en="In a window" desc="등록 창에서 쓰는 모습입니다. 입력할 섹션은 펼쳐 둡니다." />
+<Card of={S.화살표_접기} title="표 패널 접기" en="Chevron" desc="표 패널이 여러 개 쌓이는 홈 화면에서 사용합니다." basis="Centric 8 홈" />
 </Section>
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
 </Section>
-<Section title="전체 상태" en="States" desc="토글의 모습입니다. Hovered · Focused는 상호작용 상태를 고정해 표시한 것입니다.">
+<Section title="전체 상태" en="States" desc="토글의 모습입니다. Hovered · Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
 <Card of={S.전체_상태} title="펼침 · 접힘" />
 </Section>
 </div>

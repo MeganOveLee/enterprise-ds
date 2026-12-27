@@ -6,34 +6,26 @@ import * as S from './Shadow.stories.js';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Foundation" title="Shadow" lead="표면에서 뜬 정도를 카드 · 팝오버 · 모달 역할로 나눈 그림자와, 무엇이 위에 오는지 정하는 겹침 층입니다." />
-<Section title="개요" en="Overview">
+<PageHead eyebrow="Foundation" title="Shadow" lead="화면 위에 뜬 정도를 나타내는 그림자와, 겹칠 때 위에 오는 순서입니다." />
+<Section title="그림자" en="Shadow" desc="면은 배경색과 테두리로 구분하고, 그림자는 뜬 정도만 나타냅니다. 세 제품이 같은 값을 쓰고, 다크 모드에서는 더 진합니다.">
 <table className="ds-table">
-<thead><tr><th>역할</th><th>토큰</th><th>사용처</th><th>값(라이트)</th></tr></thead>
+<thead><tr><th>역할</th><th>토큰</th><th>사용처</th><th>라이트 모드 값</th></tr></thead>
 <tbody>
-<tr><td><b>카드</b></td><td><code>--shadow-core</code></td><td>카드</td><td>0 1px 2px 12%</td></tr>
-<tr><td><b>팝오버</b></td><td><code>--shadow-popover</code></td><td>드롭다운 · 달력 · 다중 선택 목록 · 사용자 메뉴 · 토스트</td><td>0 4px 16px 12%</td></tr>
-<tr><td><b>모달</b></td><td><code>--shadow-modal</code></td><td>같은 페이지 위 창(<a className="ds-link" href="./?path=/docs/overlay-modal--docs" target="_top">Modal</a>)</td><td>0 12px 32px 12% + 0 2px 8px 8%</td></tr>
+<tr><td><b>카드</b></td><td><code>--shadow-core</code></td><td>카드 · 숫자 카드 · 선택한 단계 탭</td><td>아래로 1px · 번짐 2px · 검정 12%</td></tr>
+<tr><td><b>팝오버</b></td><td><code>--shadow-popover</code></td><td>드롭다운 · 달력 · 필터 · Toast · 작업 막대</td><td>아래로 4px · 번짐 16px · 검정 12%</td></tr>
+<tr><td><b>모달</b></td><td><code>--shadow-modal</code></td><td><a className="ds-link" href="./?path=/docs/overlay-modal--docs" target="_top">Modal</a> · 옆 패널 · 편집 중 안내</td><td>아래로 12px · 번짐 32px · 검정 12%<br />아래로 2px · 번짐 8px · 검정 8%</td></tr>
 </tbody>
 </table>
-<p className="ds-sec__desc ds-after">면 구분은 주로 배경색 차이와 테두리로 하고, 그림자는 바닥에서 뜬 정도만 나타냅니다. 브랜드는 그림자를 바꾸지 않고, 다크 모드는 같은 역할을 더 진한 값으로 씁니다.</p>
+<Card of={S.그림자} title="예시" en="Examples" desc="많이 뜬 요소일수록 그림자가 넓게 번집니다." />
 </Section>
-<Section title="겹침 층" en="Layers">
+<Section title="겹침 순서" en="Layers" desc="위에 있는 층이 아래층을 덮습니다. Modal 안에서 연 달력은 Modal 위에 표시됩니다.">
+<Card of={S.겹침_순서} code={false} />
 <table className="ds-table">
-<thead><tr><th>층</th><th>토큰</th><th>사용처</th></tr></thead>
+<thead><tr><th>층</th><th>토큰</th><th>사용처</th><th>값</th></tr></thead>
 <tbody>
-<tr><td><b>고정 머리</b></td><td><code>--z-index-sticky</code></td><td>스크롤해도 남는 창 제목 줄</td></tr>
-<tr><td><b>메뉴</b></td><td><code>--z-index-menu</code></td><td>GNB 드롭다운 · 체크 선택 목록</td></tr>
-<tr><td><b>덮개</b></td><td><code>--z-index-overlay</code></td><td>대화 상자 · 옆 패널</td></tr>
-<tr><td><b>팝오버</b></td><td><code>--z-index-popover</code></td><td>달력 · 선택 목록 · 메뉴</td></tr>
-<tr><td><b>알림</b></td><td><code>--z-index-toast</code></td><td>토스트 · 끌어 놓을 자리 표시</td></tr>
-<tr><td><b>툴팁</b></td><td><code>--z-index-tooltip</code></td><td>툴팁</td></tr>
+{S.LAYERS.map(([name, token, value, use]) => <tr key={token}><td><b>{name}</b></td><td><code>--z-index-{token}</code></td><td>{use}</td><td>{value}</td></tr>)}
 </tbody>
 </table>
-<p className="ds-sec__desc ds-after">표의 아래 줄이 위 줄을 덮습니다. 팝오버는 덮개보다 위라서 대화 상자 안에서 연 달력이 대화 상자에 가리지 않습니다. 컴포넌트 안에서 옆 요소 위로 올리는 순서는 컴포넌트에 숫자로 둡니다. 브랜드는 겹침 층을 바꾸지 않습니다.</p>
-</Section>
-<Section title="역할" en="Roles">
-<Card of={S.그림자} title="그림자" en="Shadow" desc="역할별 견본입니다. 바탕 = 페이지 바닥(bg-subtle)." />
 </Section>
 </div>
 </Unstyled>

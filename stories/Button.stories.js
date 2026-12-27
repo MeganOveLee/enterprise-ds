@@ -75,14 +75,14 @@ export const Size = {
   render: () => matrix(['작은 버튼', '기본', '큰 버튼'], [
     ['미리보기', SIZE],
     ['클래스', [code('.btn--sm'), note('클래스 없음'), code('.btn--lg')]],
-    ['쓰임', [note('좁은 자리: 카드 머리 · 알림 닫기'), note('대부분의 버튼'), note('단독 폼의 주 동작 하나(로그인)<br>· 모바일 화면의 주 행동(호출)')]],
+    ['쓰임', [note('좁은 자리: 카드 헤더 · 알림 닫기'), note('대부분의 버튼'), note('단독 폼의 주 동작 하나(로그인)<br>· 휴대폰 화면의 주 동작')]],
   ], { full: true }),
 };
 
 // 아래 고정 줄 (DS-ADR-049): 같은 줄, 글자 길이만 다름. 한 줄에 안 들어가면 세로로 쌓임(폭 기준이 아님)
 const BAR = [
-  '<div class="btn-bar"><button type="button" class="btn btn--secondary btn--outlined btn--lg">취소</button><button type="button" class="btn btn--primary btn--filled btn--lg">호출하기</button></div>',
-  '<div class="btn-bar"><button type="button" class="btn btn--secondary btn--outlined btn--lg">다른 시간에 다시 부르기</button><button type="button" class="btn btn--primary btn--filled btn--lg">지금 바로 1명으로 부르기</button></div>',
+  '<div class="btn-bar"><button type="button" class="btn btn--secondary btn--outlined btn--lg">취소</button><button type="button" class="btn btn--primary btn--filled btn--lg">결재 요청</button></div>',
+  '<div class="btn-bar"><button type="button" class="btn btn--secondary btn--outlined btn--lg">임시 저장하고 나가기</button><button type="button" class="btn btn--primary btn--filled btn--lg">결재선 지정하고 결재 요청</button></div>',
 ];
 export const 아래_고정_줄 = {
   parameters: html(BAR),
@@ -140,7 +140,7 @@ export const Utility = {
   render: () => matrix(['엑셀 다운로드'], [
     ['미리보기', UTILITY],
     ['클래스', [code('.btn--excel')]],
-    ['쓰임', [note('엑셀 내려받기 전용 버튼입니다. 브랜드와 상관없이 초록으로 고정합니다<br>아이콘은 다른 버튼과 같은 14입니다')]],
+    ['쓰임', [note('엑셀 내려받기 전용 버튼입니다. 세 제품에서 같은 초록을 씁니다<br>아이콘은 다른 버튼과 같은 14입니다')]],
   ], { full: true }),
 };
 
@@ -190,11 +190,11 @@ export const 사용_지침 = {
       dont: [box(btn({ label: '선택한 문서를 결재 요청합니다' })),
         '라벨을 문장으로 길게 쓰거나 두 줄로 나누지 않습니다.'] },
     { title: '초록 엑셀 버튼은 엑셀 내려받기에만 씁니다',
-      do: [UTILITY[0], '엑셀 파일을 내려받는 버튼 하나에만 씁니다. 주 버튼이 초록인 브랜드에서도 엑셀 버튼은 #1E7E34(라이트 모드)를 씁니다.'],
+      do: [UTILITY[0], '엑셀 파일을 내려받는 버튼 하나에만 씁니다. 제품이 바뀌어도 초록은 바뀌지 않습니다.'],
       dont: [UTILITY[0].replace('엑셀 다운로드', 'PDF 다운로드'), 'PDF 같은 다른 파일을 내려받는 버튼에는 쓰지 않습니다.'] },
-    { title: '큰 버튼은 단독 폼과 모바일 화면의 주 동작에만 씁니다',
+    { title: '큰 버튼은 단독 폼과 휴대폰 화면의 주 동작에만 씁니다',
       do: ['<div style="display:grid;gap:8px;width:240px"><input class="input input--lg" aria-label="아이디" placeholder="아이디"><button type="button" class="btn btn--primary btn--filled btn--lg">로그인</button></div>',
-        '칸이 몇 개뿐인 폼(로그인)의 주 동작 하나에 큰 칸(.input--lg)과 짝으로 씁니다. 모바일 화면에서는 아래 고정 줄(.btn-bar)의 주 행동에 씁니다.'],
+        '필드가 몇 개뿐인 폼(로그인)의 주 동작 하나에 큰 입력 필드(.input--lg)와 함께 씁니다. 휴대폰 화면에서는 아래 고정 줄(.btn-bar)의 주 동작에 씁니다.'],
       dont: [grp(btn({ label: '취소', emphasis: 'secondary', shape: 'transparent' }) + btn({ label: '임시 저장', emphasis: 'secondary', shape: 'outlined' }) + '<button type="button" class="btn btn--primary btn--filled btn--lg">등록</button>'),
         '나란히 놓인 버튼 가운데 하나만 크게 쓰지 않습니다.'] },
   ]),

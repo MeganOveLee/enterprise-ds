@@ -138,7 +138,7 @@ export const 전체_상태 = {
       ['Disabled', [cell(box({ picked: [], disabled: true })), '<div class="checkSelect" style="width:200px;text-align:left"><div class="options show" style="position:static;box-shadow:none"><div><label class="option"><input type="checkbox" disabled><span>폐기</span></label></div></div></div>']],
       ['Disabled · 고른 항목', ['없음', '<div class="checkSelect" style="width:200px;text-align:left"><div class="options show" style="position:static;box-shadow:none"><div><label class="option"><input type="checkbox" checked disabled><span>폐기</span></label></div></div></div>']],
       ['펼침', [cell('<div class="checkSelect"><div class="selected-text" role="button" tabindex="0" aria-haspopup="true" aria-expanded="true" aria-label="작업현황: 작업 중">작업 중</div><div class="options show" style="display:none"></div></div>'), '없음']],
-    ]) + '<p class="sb-note" style="margin:8px 0 0">트리거 비활성 = 원래 select에 disabled를 붙이면 스크립트가 aria-disabled="true"를 붙이고, 트리거가 열리지 않습니다. 옵션 행 비활성 = 체크박스 비활성 + 흐린 글자이고, 고른 채 막힌 항목은 옅은 브랜드 바탕 없이 표시합니다. 펼치면 트리거 화살표가 위를 향합니다.</p>';
+    ]) + '<p class="sb-note" style="margin:8px 0 0">비활성 트리거는 누를 수 없고 목록이 열리지 않습니다. 비활성 옵션은 흐리게 보이고 고를 수 없습니다. 펼치면 트리거 화살표가 위를 향합니다.</p>';
   },
 };
 
@@ -160,7 +160,7 @@ export const Playground = {
 const SRC_CHIPS = '<label class="search-label" for="state-chips">작업현황</label>\n<select class="checkSelect" id="state-chips" multiple data-display="chips">\n' +
   STATUS.map((t, i) => '  <option' + (i < 3 ? ' selected' : '') + '>' + t + '</option>').join('\n') + '\n</select>';
 export const 시안_칸_아래_칩 = {
-  parameters: { docs: { source: { code: '<!-- data-display="chips" = 칸 글자 「N개 선택」 + 칸 아래 칩(빼기 버튼) -->\n<script src="js/multiselect.js"></script>\n\n' + SRC_CHIPS } } },
+  parameters: { docs: { source: { code: '<!-- data-display="chips" = 필드 글자 「N개 선택」 + 필드 아래 칩(빼기 버튼) -->\n<script src="js/multiselect.js"></script>\n\n' + SRC_CHIPS } } },
   render: () => {
     const el = document.createElement('div');
     el.className = 'sb-field';
@@ -175,7 +175,7 @@ export const 시안_칸_아래_칩 = {
 const fsel = (name, items, picked = [], search = false) => '<select class="checkSelect" multiple data-display="filter" aria-label="' + name + '"' + (search ? ' data-searchBox="true"' : '') + '>\n' +
   items.map((t) => '  <option' + (picked.includes(t) ? ' selected' : '') + '>' + t + '</option>').join('\n') + '\n</select>';
 const SRC_FILTER = [fsel('작업현황', STATUS, ['작업 중', '검토 중']), fsel('문서 분류', KINDS), fsel('등록자', ['김도윤', '이서연', '박지호', '최민준', '정하은'], ['김도윤'], true)].join('\n');
-export const 시안_조건_단추 = {
+export const 시안_조건_버튼 = {
   parameters: { docs: { source: { code: '<!-- data-display="filter" = 라벨과 값이 한 버튼, 값을 고르면 .is-applied -->\n<script src="js/multiselect.js"></script>\n\n' + SRC_FILTER } } },
   render: () => {
     const el = document.createElement('div');

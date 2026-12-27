@@ -202,7 +202,7 @@ export const 머리_정렬과_열_메뉴 = {
     return el;
   },
 };
-// 강조 열: 꼭 봐야 하는 열 하나(최종 수정 날짜)의 머리 · 칸에 .is-highlight. 얼룩 줄 · 마우스 올린 줄에서도 칸은 강조 색 그대로(Default · OOTB 모두 노랑, DS-ADR-096)
+// 강조 열: 꼭 봐야 하는 열 하나(최종 수정 날짜)의 머리 · 칸에 .is-highlight. 얼룩 줄 · 마우스 올린 줄에서도 칸은 강조 색 그대로(PLM 웹 · Windchill OOTB 모두 노랑, DS-ADR-096)
 const hlTh = (t) => '<th class="is-highlight is-sortable" tabindex="0" aria-sort="descending">' + t + '<span class="grid-sort" aria-hidden="true">' + ARROW_DOWN + '</span><button type="button" class="grid-col-menu" aria-label="' + t + ' 열 메뉴" aria-haspopup="menu">' + CHEVRON_DOWN + '</button></th>';
 const HL_COLS = '<colgroup><col style="width:150px"><col><col style="width:84px"><col style="width:170px"><col style="width:110px"></colgroup>';
 const hlTable = () => '<div class="table_list"><div class="list"><table class="grid-table">' + HL_COLS +
@@ -245,7 +245,7 @@ const AB = {
   x: abIcon('<path d="M6 6l12 12M18 6L6 18"/>'),
 };
 const abBtn = (ic, t) => '<button type="button" class="btn btn--secondary btn--transparent btn--on-inverse">' + AB[ic] + t + '</button>';
-const actionBar = (n) => '<div class="action-bar" role="toolbar" aria-label="고른 줄 동작"' + (n ? '' : ' hidden') + '>' +
+const actionBar = (n) => '<div class="action-bar" role="toolbar" aria-label="선택한 행 동작"' + (n ? '' : ' hidden') + '>' +
   '<span class="action-bar__count" aria-live="polite"><b>' + n + '</b>개 선택됨</span><span class="action-bar__divider"></span>' +
   abBtn('sign', '선택 일괄 결재') + abBtn('user', '담당자 변경') + abBtn('del', '삭제') +
   '<span class="action-bar__divider"></span><button type="button" class="btn btn--secondary btn--transparent btn--icon btn--on-inverse" aria-label="선택 취소" data-clear>' + AB.x + '</button></div>';
@@ -320,7 +320,7 @@ const pfilter = (name, i, on) => {
   const opts = [...new Set(PARTS.map((r) => pval(r, i)))].sort();
   return '<select class="select" data-ds-filter data-ds-chip="' + name + '" aria-label="' + name + ' 필터"><option>전체</option>' + opts.map((o) => '<option' + (on[name] === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
 };
-const APPLIED_BAR = '<div class="applied-filters" role="group" aria-label="걸린 조건" hidden><ul class="applied-filters__list"></ul><button type="button" class="btn btn--secondary btn--transparent btn--sm">모두 해제</button></div>';
+const APPLIED_BAR = '<div class="applied-filters" role="group" aria-label="적용한 조건" hidden><ul class="applied-filters__list"></ul><button type="button" class="btn btn--secondary btn--transparent btn--sm">모두 해제</button></div>';
 const partTable = ({ freeze = 0, filter = false, on = {} } = {}) => '<div class="table_list table_list--scroll-x">' + (filter ? APPLIED_BAR : '') + '<div class="list"' + (freeze ? ' tabindex="0" role="region" aria-label="부품 목록, 가로로 밀어 보기"' : '') + '><table class="grid-table"' + (freeze ? ' data-ds-freeze="' + freeze + '"' : '') + ' aria-label="부품 목록">' +
   '<colgroup><col class="pick-col--no"><col class="pick-col--check">' + '<col class="pick-col--data">'.repeat(PCOLS.length) + '</colgroup>' +
   '<thead><tr><th>No.</th><th class="is-lead-end">' + ck('전체 선택') + '</th>' + PCOLS.map((c) => gth(c, c === '등록일' ? 'descending' : '')).join('') + '</tr>' +

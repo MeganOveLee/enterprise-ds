@@ -1,10 +1,10 @@
-// Foundation 페이지 공용 도우미: 견본은 CSS 변수로 그리고, 옆의 값은 화면에 그려진 결과에서 읽어 온다.
-// 그래서 툴바에서 브랜드 · 라이트/다크를 바꾸면 견본과 값이 같이 바뀐다.
+// Foundation 페이지 공용 도우미: 예시는 CSS 변수로 그리고, 옆의 값은 화면에 그려진 결과에서 읽어 온다.
+// 그래서 툴바에서 브랜드 · 라이트/다크를 바꾸면 예시와 값이 같이 바뀐다.
 
 const STYLE = `
 .fd { font-size: var(--body-md); }
 .fd-lead { margin: 0 0 16px; color: var(--color-text-muted); }
-/* 한 카드 안 묶음: 이름은 견본 바로 위 글자, 묶음끼리는 여백으로 나눈다. 상자를 두르지 않는다 */
+/* 한 카드 안 묶음: 이름은 예시 바로 위 글자, 묶음끼리는 여백으로 나눈다. 상자를 두르지 않는다 */
 .fd-group + .fd-group { margin-top: 28px; }
 .fd-group__head { margin: 0 0 10px; font-size: 13px; font-weight: var(--font-weight-semibold); }
 .fd-group__head span { margin-left: 8px; font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
@@ -32,9 +32,21 @@ const STYLE = `
 @media (max-width: 600px) {   /* 휴대폰: 토큰 이름 · 값 한 줄, 예시는 아래 줄 */
   .fd-row, .fd-row--type { grid-template-columns: 1fr auto; row-gap: 8px; }
   .fd-row > div { grid-column: 1 / -1; min-width: 0; }
+  .fd-shadows { padding-inline: 16px; }   /* 그림자가 화면 끝에서 잘리지 않게 */
+  .fd-layers .fd-layer__name, .fd-layers .fd-layer__value { font-size: 17px; }   /* 그림이 줄어든 만큼 키움 */
   .fd-row.fd-head { display: none; }   /* 세 칸 머리글은 두 줄 배치와 맞지 않음 */
 }
 .fd-bar { height: 16px; background: var(--color-bg-brand); border-radius: var(--radius-sm); }
+.fd-shadows { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+.fd-shadows__item { display: grid; gap: 4px; justify-items: start; }
+.fd-shadows__item code { font-size: var(--body-sm); }
+.fd-shadows__stage { display: grid; align-items: center; width: 100%; min-height: 150px; margin-bottom: 12px; }
+.fd-shadows__stage > * { position: static; width: 100%; margin: 0; }
+.fd-layers { display: block; width: 100%; max-width: 480px; height: auto; margin: 8px 0 24px; }
+.fd-layer__face { fill: var(--color-bg-base); stroke: var(--color-border-strong); stroke-linejoin: round; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .12)); }
+.fd-layer__name { fill: var(--color-text-base); font-size: 13px; font-weight: var(--font-weight-semibold); }
+.fd-layer__value { fill: var(--color-text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.fd-layer__line { stroke: var(--color-text-muted); } .fd-layer__dot { fill: var(--color-text-base); }
 .fd-boxes { display: flex; flex-wrap: wrap; gap: 24px; }
 .fd-box { width: 96px; height: 64px; background: var(--color-bg-brand-subtle); border: 1px solid var(--color-border-brand); }
 .fd-card { width: 200px; height: 96px; background: var(--color-bg-base); border-radius: var(--radius-lg); display: grid; place-items: center; }

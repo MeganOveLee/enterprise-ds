@@ -101,6 +101,8 @@
   .ds-vals { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
   .ds-vals dt { font-weight: 400; color: #59636e; white-space: nowrap; }
   .ds-vals dd { margin: 0; }
+  .ds-page td > .ds-vals__note { margin: 0; font: inherit; color: inherit; }
+  .ds-page td > .ds-vals__note + .ds-vals, .ds-page td > .ds-vals + .ds-vals__note { margin-top: 8px; }
   /* Typography: 제품 이름은 보통 글자, 오른쪽 글꼴 이름은 그 글꼴로 표시 */
   .ds-fonts { display: grid; grid-template-columns: max-content max-content; gap: 10px 16px; align-items: baseline; margin: 0; white-space: nowrap; }
   .ds-fonts dt { font-weight: 400; color: #59636e; }

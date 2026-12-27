@@ -30,7 +30,7 @@ export const 그리드_링크 = {
     ['선택한 행 위', ['<table class="grid-table" style="width:auto"><tbody><tr class="is-selected" aria-selected="true"><td>' + idLink('DOC-2610-0012') + '</td></tr></tbody></table>',
       '<table class="grid-table" style="width:auto"><tbody><tr class="is-selected" aria-selected="true"><td>' + ver('B.2', 'DOC-2610-0012') + '</td></tr></tbody></table>']],
     ['클래스', ['<code>.grid-custom-rows-link</code>', '<code>.grid-link</code>']],
-    ['쓰임', [note('상세 창을 엽니다(문서 번호 · 품번)<br>브랜드 글자 · 밑줄'), note('식별자와 다른 창을 엽니다(버전 이력)<br>브랜드 글자 · 밑줄')]],
+    ['쓰임', [note('상세 팝업을 엽니다(문서 번호 · 품번)<br>브랜드 글자 · 밑줄'), note('식별자와 다른 창을 엽니다(버전 이력)<br>브랜드 글자 · 밑줄')]],
   ], { full: true }); },
 };
 
@@ -39,7 +39,7 @@ export const 본문_링크 = {
   render: () => matrix(['다른 창으로 열기', '내려받기'], [
     ['미리보기', [tlink('PJT-2026-014 브레이크 캘리퍼 경량화 개발'), tlink('(양식) 사양서 양식.docx', 'no-arrow')]],
     ['클래스', ['<code>.text-link</code>', '<code>.text-link.no-arrow</code>']],
-    ['쓰임', [note('상세 정보 칸의 관련 문서 · 품목<br>끝 「↗」 = 다른 창으로 엽니다'), note('양식 · 첨부 내려받기<br>창이 열리지 않아 화살표를 붙이지 않습니다')]],
+    ['쓰임', [note('상세 정보의 관련 문서 · 품목<br>끝의 ↗는 창이 새로 열린다는 표시입니다'), note('양식 · 첨부 내려받기<br>창이 열리지 않아 화살표를 붙이지 않습니다')]],
   ], { full: true }),
 };
 

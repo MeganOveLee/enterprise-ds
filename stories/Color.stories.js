@@ -84,7 +84,7 @@ export const Background = {
     ['color-bg-selected', '열린 날짜 입력 필드의 아이콘 · 파일을 끌어 놓을 자리'],
     ['color-bg-brand', '브랜드 채움 면'],
     ['color-bg-brand-subtle', '옅은 브랜드 면 (배지 등)'],
-    ['color-bg-inverse', '반전 면 (툴팁 등)'],
+    ['color-bg-inverse', '반전 면 (Tooltip 등)'],
     ['color-bg-checked', '선택된 체크박스 · 라디오'],
     ['color-bg-inverse-soft', '한 단계 옅은 반전 면'],
     ['color-bg-danger', '위험 채움'],
@@ -179,9 +179,9 @@ export const Icon = {
     ['color-icon-warning', '경고'],
     ['color-icon-on-color', '채운 색 면 위 아이콘', 'is-inverse'],
     ['color-icon-inverse', '반전 면 위 아이콘', 'is-inverse'],
-    ['color-icon-on-inverse-danger', '반전 면(토스트) 위 위험', 'is-inverse'],
-    ['color-icon-on-inverse-success', '반전 면(토스트) 위 성공', 'is-inverse'],
-    ['color-icon-on-inverse-warning', '반전 면(토스트) 위 경고', 'is-inverse'],
+    ['color-icon-on-inverse-danger', '반전 면(Toast) 위 위험', 'is-inverse'],
+    ['color-icon-on-inverse-success', '반전 면(Toast) 위 성공', 'is-inverse'],
+    ['color-icon-on-inverse-warning', '반전 면(Toast) 위 경고', 'is-inverse'],
   ]),
 };
 

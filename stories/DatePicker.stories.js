@@ -121,10 +121,10 @@ export const 사용_지침 = {
   render: () => doDont([
     { title: '입력 형식은 placeholder로 안내합니다',
       do: ['<div style="width:200px">' + dp('납기일') + '</div>', '빈 날짜 필드에는 placeholder로 입력 형식(YYYY-MM-DD)을 안내합니다.'],
-      dont: ['<div style="width:200px">' + noHint(dp('납기일')) + '</div>', '빈 칸으로 두면 어떤 형식으로 입력해야 하는지 알 수 없습니다.'] },
+      dont: ['<div style="width:200px">' + noHint(dp('납기일')) + '</div>', '빈 필드로 두면 어떤 형식으로 입력해야 하는지 알 수 없습니다.'] },
     { title: '기간 필드는 날짜가 다 보이는 폭으로 둡니다',
       do: [wide(range('2026-10-06', '2026-10-20')), '시작일 · 종료일은 .ui-datepicker-range로 묶고, 두 필드에 날짜와 달력 아이콘이 다 보이게 합니다.'],
-      dont: [narrow(range('2026-10-06', '2026-10-20')), '날짜 끝자리가 잘릴 만큼 칸을 좁히지 않습니다.'] },
+      dont: [narrow(range('2026-10-06', '2026-10-20')), '날짜 끝자리가 잘릴 만큼 필드를 좁히지 않습니다.'] },
   ]),
 };
 
@@ -158,7 +158,7 @@ export const 전체_상태 = {
 // ── Playground ──
 export const Playground = {
   argTypes: {
-    label: { control: 'text', description: '칸 이름: `aria-label`' },
+    label: { control: 'text', description: '필드 이름: `aria-label`' },
     value: { control: 'text', description: '값: YYYY-MM-DD' },
     min: { control: 'text', description: '고를 수 있는 첫날: `min`' },
     max: { control: 'text', description: '고를 수 있는 마지막 날: `max`' },
@@ -172,22 +172,22 @@ export const Playground = {
 // ── 시안: A 칸 + 펼침 달력(추천) · B 아래 시트 달력 · C 연 · 월 · 일 세 칸 ──
 const OPT_A = [dp('희망 납기일', '2026-11-20')];
 export const 시안_펼침_달력 = { parameters: html2(OPT_A), render: () => '<div class="sb-field">' + OPT_A.join('') + '</div>' };
-// B: 칸을 누르면 화면 아래에서 달력 시트가 올라옴. 견본은 같은 달력(js/datepicker.js)을 시트 안에 옮겨 그린 정지 그림
+// B: 칸을 누르면 화면 아래에서 달력 시트가 올라옴. 예시는 같은 달력(js/datepicker.js)을 시트 안에 옮겨 그린 정지 그림
 const SHEET_SRC = ['<div class="modal modal--sheet" id="date-sheet" hidden>',
   '  <div class="modal__dialog sheet" role="dialog" aria-modal="true" aria-labelledby="date-sheet-title">',
-  '    <div class="modal__header"><h2 class="modal__title" id="date-sheet-title">언제 가시나요?</h2><!-- 닫기 버튼 data-modal-close="cancel" --></div>',
+  '    <div class="modal__header"><h2 class="modal__title" id="date-sheet-title">납기일 선택</h2><!-- 닫기 버튼 data-modal-close="cancel" --></div>',
   '    <div class="modal__body"><!-- js/datepicker.js 달력 --></div>',
-  '    <div class="modal__footer"><button type="button" class="btn btn--primary btn--filled btn--lg" data-modal-close="save">이 날로 정하기</button></div>',
+  '    <div class="modal__footer"><button type="button" class="btn btn--primary btn--filled btn--lg" data-modal-close="save">선택</button></div>',
   '  </div>', '</div>'];
 export const 시안_아래_시트_달력 = {
   parameters: html2(SHEET_SRC),
   render: () => {
     const el = document.createElement('div');
-    el.innerHTML = phone(body('<p class="sb-label">가는 날</p>' + dp('가는 날', '2026-11-12')) +
+    el.innerHTML = phone(body('<p class="sb-label">납기일</p>' + dp('납기일', '2026-11-12')) +
       '<div class="modal modal--sheet"><div class="modal__dialog sheet" role="dialog" aria-labelledby="date-sheet-b-title">' +
-      '<div class="modal__header"><h2 class="modal__title" id="date-sheet-b-title">언제 가시나요?</h2>' + iconBtn('close', '닫기') + '</div>' +
+      '<div class="modal__header"><h2 class="modal__title" id="date-sheet-b-title">납기일 선택</h2>' + iconBtn('close', '닫기') + '</div>' +
       '<div class="modal__body"><div class="dp-static" inert aria-hidden="true"></div></div>' +
-      '<div class="modal__footer"><button type="button" class="btn btn--primary btn--filled btn--lg">이 날로 정하기</button></div></div></div>', 'sb-phone--tall');
+      '<div class="modal__footer"><button type="button" class="btn btn--primary btn--filled btn--lg">선택</button></div></div></div>', 'sb-phone--tall');
     freeze(el, [''], (c) => { c.removeAttribute('style'); c.classList.add('datepicker--static'); });
     return el;
   },

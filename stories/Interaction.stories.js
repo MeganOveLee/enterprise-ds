@@ -1,6 +1,6 @@
 // Foundation/Interaction: 문서 화면은 Interaction.mdx. 누른 결과 · 바뀐 곳을 알려 주는 한 번짜리 움직임 (DS-ADR-041 · DS-ADR-053)
 // 개요 격자 둘: 개요_격자 = 한 번 움직이는 것(이 문서 안에서만 되풀이해 보임), 되풀이_격자 = 처리가 끝날 때까지 되풀이하는 것(설명은 Motion)
-// 견본마다 실제 컴포넌트 마크업 + 누르면 움직이는 짧은 스크립트(제품은 화면 스크립트가 dsMotion 을 부름)
+// 예시마다 실제 컴포넌트 마크업 + 누르면 움직이는 짧은 스크립트(제품은 화면 스크립트가 dsMotion 을 부름)
 // 동작 줄이기 설정이면 움직이지 않고 결과만 보임(js/motion.js · components.css 「인터랙션」). 시간 · 곡선 토큰은 Foundation › Motion
 import { doDont } from './_dodont.js';
 import * as L from './_loops.js';
@@ -156,7 +156,7 @@ export const 끌어_순서_바꾸기 = {
   },
 };
 
-// 9 되돌리기 시간 막대: 삭제 뒤 확인 창 대신 [되돌리기] 토스트를 5초. 마우스 · 포커스가 있으면 멈춤
+// 9 되돌리기 시간 막대: 삭제 뒤 확인 창 대신 [되돌리기] Toast를 5초. 마우스 · 포커스가 있으면 멈춤
 const FILES = ['부 첨부 · BRK-20417_시험성적서.pdf', '부 첨부 · BRK-20417_조립도.dwg'];
 const fileRow = (t) => '<li style="display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-card);font-size:var(--body-sm)">' + t + btn('삭제', 'btn--destructive btn--transparent btn--sm', ' style="margin-left:auto"') + '</li>';
 export const 되돌리기_시간 = {
@@ -201,17 +201,17 @@ export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: () => doDont([
     { title: '되돌릴 수 있는 삭제는 확인 창 대신 되돌리기로 받습니다',
-      do: [undoToast, '줄을 바로 지우고 [되돌리기] 토스트를 남깁니다. 실수로 눌러도 되돌릴 수 있어 묻는 단계가 필요 없습니다.'],
+      do: [undoToast, '줄을 바로 지우고 [되돌리기] Toast를 남깁니다. 실수로 눌러도 되돌릴 수 있어 묻는 단계가 필요 없습니다.'],
       dont: [confirmBox, '되돌릴 수 있는 삭제까지 확인 창을 띄우면, 읽지 않고 누르게 됩니다.'] },
     { title: '바뀐 결과는 글자로도 알립니다',
-      do: [row('<span class="status-chip status-chip--success">승인</span><span style="font-size:var(--body-sm);color:var(--color-text-muted)">칩이 한 번 튀고 글자가 바뀝니다</span>'), '움직임은 시선만 모읍니다. 바뀐 상태는 칩 글자가 알리고, 화면 읽기 프로그램에도 같은 글자가 읽힙니다.'],
+      do: [row('<span class="status-chip status-chip--success">승인</span><span style="font-size:var(--body-sm);color:var(--color-text-muted)">칩이 한 번 튀고 글자가 바뀝니다</span>'), '움직임은 시선만 모읍니다. 바뀐 상태는 칩 글자가 알리고, 스크린 리더에도 같은 글자가 읽힙니다.'],
       dont: [row('<span class="status-chip status-chip--success" aria-hidden="true">&nbsp;</span><span style="font-size:var(--body-sm);color:var(--color-text-muted)">색만 바뀝니다</span>'), '색과 움직임만으로 알리면 색을 구분하기 어렵거나 동작 줄이기를 켠 사용자는 바뀐 것을 알 수 없습니다.'] },
   ]),
 };
 
 // ── 개요 격자 ─────────────────────────────────────────────
 // 위 10가지를 한 화면에 비교하는 타일 격자. 타일마다 이름 · 알려 주는 것 · 사용처와 실제 컴포넌트가 계속 되풀이해 움직인다(타일마다 어긋나게 시작).
-// 미리보기일 뿐이라 화면 읽기 프로그램에는 숨기고(aria-hidden · inert) 뜻은 타일 글자가 전달한다. [움직임 멈춤]으로 멈출 수 있고,
+// 미리보기일 뿐이라 스크린 리더에는 숨기고(aria-hidden · inert) 뜻은 타일 글자가 전달한다. [움직임 멈춤]으로 멈출 수 있고,
 // 「동작 줄이기」 설정이면 처음부터 움직이지 않고 결과 모양만 보인다. 알림 자리(announce)를 부르지 않게 dsMotion.done · 되돌리기 시간 밖의 것은 클래스로 직접 그린다.
 const CHECK_SVG = '<svg class="ds-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg>';
 const miniTable = (rows) => '<div class="table_list"><div class="list"><table class="grid-table" aria-label="미리보기"><tbody>' + rows + '</tbody></table></div></div>';
@@ -257,7 +257,7 @@ const IX = [
         [...body.children].forEach((r) => { const d = before.get(r) - r.getBoundingClientRect().top; if (Math.abs(d) >= 1 && r.animate) r.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 240, easing: 'ease-out' }); });
         M().flash(hit); };
       return { play: () => move(true), end: () => move(false) }; } },
-  { name: '되돌리기 시간', kind: '길 안내', tells: '삭제를 되돌릴 수 있는 남은 시간입니다. 확인 창 대신 토스트의 막대가 줄어듭니다.', use: 'Toast: 첨부 · 관련 객체 · 결재선 행 삭제', code: '.toast--undo · dsMotion.undoToast()', period: 3800,
+  { name: '되돌리기 시간', kind: '길 안내', tells: '삭제를 되돌릴 수 있는 남은 시간입니다. 확인 창 대신 Toast의 막대가 줄어듭니다.', use: 'Toast: 첨부 · 관련 객체 · 결재선 행 삭제', code: '.toast--undo · dsMotion.undoToast()', period: 3800,
     html: '<div class="toast-region" data-region></div>',
     make: (s) => { const region = s.querySelector('[data-region]'); const show = (ms) => M().undoToast({ region, message: '첨부 1건이 삭제되었습니다.', ms }); return { play: () => show(2800), end: () => show(600000) }; } },
   { name: '결재 단계 넘어가기', kind: '길 안내', tells: '결재가 다음 단계로 넘어갔습니다. 체크, 선, 고리 순서로 방금 지나온 구간만 움직입니다.', use: 'Approval Line 결재 진행', code: '.approval-flow (클래스 추가 없음)', period: 3600,
@@ -304,7 +304,7 @@ export const 개요_격자 = {
   render: () => ixGrid(IX),
 };
 
-// 되풀이하는 움직임: 설명과 견본은 Foundation/Motion 과 컴포넌트 문서에 있고, 여기서는 한 화면에서 견줌
+// 되풀이하는 움직임: 설명과 예시는 Foundation/Motion 과 컴포넌트 문서에 있고, 여기서는 한 화면에서 견줌
 const MOTION = ['Foundation › Motion', 'foundation-motion--docs'];
 const LOOPS = [
   { name: '답변 기다리는 점', kind: '기다림', tells: '질문을 받았고 답을 만드는 중입니다. 점 셋이 자리를 바꾸며 돕니다.', use: 'LLM 어시스턴트 답변 · 도구 실행 줄', code: '.dots-loader--flip', html: L.answerDots, more: ['LLM 어시스턴트 › Answer', 'assistant-answer--docs'] },

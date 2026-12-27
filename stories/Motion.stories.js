@@ -1,6 +1,6 @@
-// Foundation/Motion: 문서 화면은 Motion.mdx. 움직임 세 가지 견본: 빛(지금 처리 중) · 깜빡임(봐야 할 경고 = 지연) · 정지(저장된 값) + 기다림 네 가지(처리 중 글자 · 단계 목록 · 답변 기다리는 점 · 편집 중 점) + 로고 로더. 한 번짜리 인터랙션은 Interaction.stories.js
+// Foundation/Motion: 문서 화면은 Motion.mdx. 움직임 세 가지 예시: 빛(지금 처리 중) · 깜빡임(봐야 할 경고 = 지연) · 정지(저장된 값) + 기다림 네 가지(처리 중 글자 · 단계 목록 · 답변 기다리는 점 · 편집 중 점) + 로고 로더. 한 번짜리 인터랙션은 Interaction.stories.js
 // : 빛은 지금 처리 중일 때만, 첫 자리 = 첨부 업로더 올리는 중 막대. 값은 tokens.css 모션 토큰
-// 견본은 실제 컴포넌트 마크업 그대로(업로더 · 상태 표시 · 진행률 막대): 화면에서 보는 움직임과 같음
+// 예시는 실제 컴포넌트 마크업 그대로(업로더 · 상태 표시 · 진행률 막대): 화면에서 보는 움직임과 같음
 import { fileIcon } from './_fileicon.js';
 import { MARK_PATHS } from './_lnbicons.js';
 import { doDont } from './_dodont.js';

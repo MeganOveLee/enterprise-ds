@@ -30,7 +30,7 @@ const gnb = ({ list = ['Home', '문서 관리', '문서 검색'], a = 2, b = 0 }
 //   워드마크 = 제품 이름이 든 로고 그림 한 장(.brand-logo) + 버전: 기존 시스템 상단 바(로고 그림 + 버전 + 뒤로 · 앞으로)와 같은 구성
 //   심볼 + 텍스트 = 마크 + 제품 이름 글자 + 버전: 로고 그림이 마크뿐인 제품. 글자 마크(.logo-mark)를 쓰는 제품도 같은 자리
 //   심볼 = 마크만, 제품 이름은 마크의 이름(aria-label): GNB 왼쪽 자리가 좁을 때(DS 제안, 기존 시스템에 없음)
-// 워드마크 견본 그림 = 가상 제품 「Enterprise PLM」의 마크 + 글자를 한 장으로 그린 것(실제 회사 로고 아님)
+// 워드마크 예시 그림 = 가상 제품 「Enterprise PLM」의 마크 + 글자를 한 장으로 그린 것(실제 회사 로고 아님)
 const wordmark = () => '<svg class="brand-logo" width="168" height="28" viewBox="0 0 168 28" role="img" aria-label="Enterprise PLM">' +
   '<g transform="scale(.8235)">' + lnbLogo('', '').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</g>' +
   '<text x="36" y="19.5" font-size="15" font-weight="700" letter-spacing=".4" style="fill:var(--color-text-base);font-family:var(--font-family-accent)">Enterprise</text>' +
@@ -211,7 +211,7 @@ export const 전체_상태 = {
       ['Pressed', [wrapGnb('<div class="nav-history" style="margin:0">' + nh(' ps-active') + '</div>'), '없음', '없음', '없음']],
       ['Focused', row(' ps-focus-visible')],
       ['Selected', ['없음', '없음', '없음', tab('', true)]],
-    ]) + '<p class="sb-note" style="margin:8px 0 0">Focused = 포커스 테두리(--color-border-focus) + 바깥 3px 링(--color-focus-ring), 입력 필드와 같은 표시입니다. 패널 탭의 상태는 Tabs 문서와 같습니다. 사용자 메뉴 · 업무 개수 버튼(.menu-toggle)은 Hovered 모양 없이 Focused만 있습니다.</p>';
+    ]) + '<p class="sb-note" style="margin:8px 0 0">Focused는 입력 필드와 같은 테두리와 바깥 링으로 표시합니다. 패널 탭의 상태는 Tabs 문서와 같습니다. 사용자 메뉴 · 업무 개수 버튼(.menu-toggle)은 Hovered 모양 없이 Focused만 있습니다.</p>';
   },
 };
 
