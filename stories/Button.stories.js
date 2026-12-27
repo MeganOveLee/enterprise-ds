@@ -189,7 +189,7 @@ export const 사용_지침 = {
       dont: [box(btn({ label: '선택한 문서를 결재 요청합니다' })),
         '문장형 라벨은 버튼이 자리 밖으로 넘칩니다. 줄을 바꾸거나 줄임표로 자르지도 않습니다.'] },
     { title: '초록 엑셀 버튼은 엑셀 내려받기에만 씁니다',
-      do: [UTILITY[0], '브랜드와 상관없이 고정된 초록입니다. 엑셀 파일을 내려받는 버튼 하나에만 씁니다.'],
+      do: [UTILITY[0], '엑셀 파일을 내려받는 버튼 하나에만 씁니다. 주 버튼이 초록인 브랜드에서도 엑셀 버튼은 #1E7E34(라이트 모드)를 씁니다.'],
       dont: ['<button type="button" class="btn btn--excel">저장</button>', '다른 동작에 쓰면 엑셀 버튼과 구분되지 않습니다.'] },
     { title: '큰 버튼은 단독 폼과 모바일 화면의 주 동작에만 씁니다',
       do: ['<div style="display:grid;gap:8px;width:240px"><input class="input input--lg" aria-label="아이디" placeholder="아이디"><button type="button" class="btn btn--primary btn--filled btn--lg">로그인</button></div>',
