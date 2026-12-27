@@ -97,6 +97,10 @@
   .sb-dd__title { grid-column: 1 / -1; margin: 0 0 16px; font-size: 18px; line-height: 1.45; font-weight: 600; color: #111418; }
   .sb-dd__pane { display: grid; grid-row: 2 / span 3; grid-template-rows: subgrid; min-width: 0; }   /* subgrid: 두 칸의 가로선과 설명 시작 줄을 맞춤 */
   .sb-dd__pane--dont { border-left: 1px solid #d0d7de; }
+  /* 기본값 칸: 이름과 값을 줄마다 나란히 */
+  .ds-vals { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+  .ds-vals dt { font-weight: 400; color: #59636e; white-space: nowrap; }
+  .ds-vals dd { margin: 0; }
   /* Typography: 제품 이름은 보통 글자, 오른쪽 글꼴 이름은 그 글꼴로 표시 */
   .ds-fonts { display: grid; grid-template-columns: max-content max-content; gap: 10px 16px; align-items: baseline; margin: 0; white-space: nowrap; }
   .ds-fonts dt { font-weight: 400; color: #59636e; }
