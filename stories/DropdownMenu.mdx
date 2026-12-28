@@ -7,10 +7,10 @@ import * as S from './DropdownMenu.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Overlay" title="Dropdown Menu" lead="버튼을 누르면 열리는 동작 목록입니다. 항목을 누르면 바로 실행됩니다. 값을 하나 고를 때는 Input의 셀렉트를 씁니다." />
-<Section title="예시">
-<Card of={S.예시} title="동작 목록" desc="여러 동작을 버튼 하나에 모을 때 사용합니다. 자주 쓰는 동작은 메뉴 밖에 버튼으로 둡니다." />
-<Card of={S.끝에_붙는_메뉴} title="끝에 붙는 메뉴" desc="버튼이 화면 오른쪽 끝에 있을 때 사용합니다. 목록의 오른쪽 끝을 버튼에 맞춰 화면 밖으로 나가지 않습니다." />
-<Card of={S.시안_찾기와_묶음} brands={PLM} title="찾기와 묶음" desc="동작이 많아 둘 이상의 묶음으로 나뉠 때 사용합니다. 맨 위에 찾기 필드를 두고, 오른쪽에는 단축키를 적습니다." basis="Jira 업무 상세 더하기 메뉴" />
+<Section title="예시" brands={['ootb', 'assistant', 'mobility']}>
+<Card of={S.예시} brands={['ootb', 'assistant', 'mobility']} title="작업 메뉴" desc="여러 동작을 버튼 하나에 모을 때 사용합니다. 자주 쓰는 동작은 메뉴 밖에 버튼으로 둡니다." />
+<Card of={S.끝에_붙는_메뉴} brands={['assistant', 'mobility']} title="끝에 붙는 메뉴" desc="버튼이 화면 오른쪽 끝에 있을 때 사용합니다. 목록의 오른쪽 끝을 버튼에 맞춰 화면 밖으로 나가지 않습니다." />
+<Card of={S.시안_찾기와_묶음} brands={[]} title="찾기와 묶음" desc="동작이 많아 둘 이상의 묶음으로 나뉠 때 사용합니다. 맨 위에 찾기 필드를 두고, 오른쪽에는 단축키를 적습니다." basis="Jira 업무 상세 더하기 메뉴" />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">

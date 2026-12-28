@@ -7,10 +7,10 @@ import * as S from './SaveConflict.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Blocks" title="Save Conflict" lead="여러 사람이 같은 문서를 편집할 때, 나중에 저장한 내용이 먼저 저장한 내용을 덮어쓰지 않게 하는 패턴입니다." />
-<Section title="예시" en="Save conflict">
-<Card of={S.편집_중} title="다른 사람이 편집 중" en="Locked" desc="다른 사람이 편집하고 있는 문서를 열었을 때의 모습입니다. 읽기 전용으로 열리고, [편집]은 누를 수 없습니다." />
-<Card of={S.저장_충돌} title="다른 사람이 먼저 저장함" en="Conflict" desc="편집하는 사이에 다른 사람이 먼저 저장했을 때 나옵니다. 내가 수정한 내용은 지워지지 않습니다." />
-<Card of={S.수정한_행} title="수정한 행 표시" en="Edited rows" desc="값을 수정한 행 왼쪽에 브랜드색 띠가 생기고, [저장]에 수정한 행의 수가 보입니다. 수정한 행만 저장됩니다." basis={<a className="ds-link" href="https://app.notion.com/p/42aa8196682d81e0b567f22cc938ac8e" target="_blank" rel="noreferrer">DS-ADR-089 ↗</a>} />
+<Section title="예시" en="Save conflict" brands={['default', 'assistant', 'mobility']}>
+<Card of={S.편집_중} brands={['default', 'assistant', 'mobility']} title="다른 사람이 편집 중" en="Locked" desc="다른 사람이 편집하고 있는 문서를 열었을 때의 모습입니다. 읽기 전용으로 열리고, [편집]은 누를 수 없습니다." />
+<Card of={S.저장_충돌} brands={['default', 'assistant', 'mobility']} title="다른 사람이 먼저 저장함" en="Conflict" desc="편집하는 사이에 다른 사람이 먼저 저장했을 때 나옵니다. 내가 수정한 내용은 지워지지 않습니다." />
+<Card of={S.수정한_행} brands={['default', 'assistant', 'mobility']} title="수정한 행 표시" en="Edited rows" desc="값을 수정한 행 왼쪽에 브랜드색 띠가 생기고, [저장]에 수정한 행의 수가 보입니다. 수정한 행만 저장됩니다." basis={<a className="ds-link" href="https://app.notion.com/p/42aa8196682d81e0b567f22cc938ac8e" target="_blank" rel="noreferrer">DS-ADR-089 ↗</a>} />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props ds-props--wrap">

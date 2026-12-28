@@ -73,6 +73,7 @@ export const Fold = ({ title, desc, children }) =>
 
 // tag = 제목 옆 표시(「추천」), basis = 시안 근거 한 줄(디자인 필수 가이드 7장)
 // why = 「추천」 카드에서 추천하는 이유: 굵은 소제목과 글(.ds-card__why)
+// title = 글자 하나, 또는 제품마다 다르면 { default, ootb, assistant }
 // brands = 이 카드를 보일 브랜드(예: ['ootb']). 다른 브랜드를 고르면 카드를 그리지 않는다: 그 브랜드에서 뜻이 없는 시안
 const useBrand = () => {
   const [b, setB] = React.useState(() => readGlobals().brand);
@@ -130,10 +131,11 @@ const CodeCss = ({ of, cardRef }) => {   // 「코드 · CSS」 한 줄: 펼치�
     h('p', { className: 'ds-card__code-label' }, '이 예시가 쓰는 CSS'),
     code ? h(Source, { code, language: 'css' }) : null);
 };
-export const Card = ({ of, title, desc, tag, why, basis, brands, code = true, children }) => {
+export const Card = ({ of, title: name, desc, tag, why, basis, brands, code = true, children }) => {
   const brand = useBrand();
   const ref = React.useRef(null);
   if (brands && !brands.includes(brand)) return null;
+  const title = name && typeof name === 'object' ? name[brand] || name.default : name;
   return h('section', { className: 'ds-card', ref },
     title ? h('header', { className: 'ds-card__head' },
       h('h3', { className: 'ds-card__title' }, title, tag ? h('span', { className: 'ds-card__tag' }, tag) : null),

@@ -19,9 +19,9 @@ import * as S from './Motion.stories.js';
 <p className="ds-sec__desc ds-after">불러오는 중 표시(스피너 · 로고 로더 · 스켈레톤)의 움직임은 <a className="ds-link" href="./?path=/docs/feedback-loading--docs" target="_top">Feedback › Loading</a> · <a className="ds-link" href="./?path=/docs/feedback-skeleton--docs" target="_top">Skeleton</a> 문서에 있습니다. 누른 결과와 바뀐 곳을 한 번만 알리는 움직임은 <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a>에 있습니다.</p>
 </Section>
 <Section title="예시" en="Samples" desc="실제 컴포넌트 마크업입니다. 화면에서 보는 움직임과 같습니다.">
-<Card of={S.빛} title="Shimmer" en="In progress" desc="파일을 올리는 동안 막대에 빛이 왼쪽에서 오른쪽으로 지나갑니다. 다 올린 파일 줄에는 막대가 없습니다." />
-<Card of={S.깜빡임} title="Pulse" en="Warning" desc="상태가 지연이면 막대 다섯 개가 두 번 깜빡이고 쉽니다. 같은 줄의 진행률 막대에는 옅은 빛이 지나가며 붉게 번집니다." />
-<Card of={S.정지} title="Static" en="Saved value" desc="완료 · 진행 중 · 예정 · 보류 상태와 진행률 막대는 움직이지 않습니다." />
+<Card of={S.빛} brands={['assistant', 'mobility']} title="Shimmer" en="In progress" desc="파일을 올리는 동안 막대에 빛이 왼쪽에서 오른쪽으로 지나갑니다. 다 올린 파일 줄에는 막대가 없습니다." />
+<Card of={S.깜빡임} brands={['assistant', 'mobility']} title="Pulse" en="Warning" desc="상태가 지연이면 막대 다섯 개가 두 번 깜빡이고 쉽니다. 같은 줄의 진행률 막대에는 옅은 빛이 지나가며 붉게 번집니다." />
+<Card of={S.정지} title="움직임을 끈 화면" en="Saved value" desc="완료 · 진행 중 · 예정 · 보류 상태와 진행률 막대는 움직이지 않습니다." />
 </Section>
 <Section title="기다림" en="Waiting" desc="처리나 편집이 끝날 때까지 되풀이해, 화면이 멈춘 것이 아님을 알립니다.">
 <table className="ds-table">
@@ -33,13 +33,13 @@ import * as S from './Motion.stories.js';
 <tr><td><b>편집 중 점</b><span className="ds-muted">상태</span></td><td>다른 사람이 같은 문서를 편집하고 있습니다. 글자 앞의 점 세 개가 차례로 진해집니다.</td><td>편집 창 제목 뒤</td><td><code>.edit-presence__dots</code></td></tr>
 </tbody>
 </table>
-<Card of={S.처리_중_글자} title="처리 중 글자" en="Working text" desc="3초에서 10초 걸리는 처리에 스피너와 안내 문구를 함께 둡니다." />
-<Card of={S.단계_목록} title="단계 목록" en="Steps" desc="단계가 여럿이고 끝난 단계를 하나씩 보여 줄 때 사용합니다." />
-<Card of={S.답변_기다리는_점} title="답변 기다리는 점" en="Answer dots" desc="답변의 첫 글자가 나오기 전까지 보입니다. 크기는 Loading 문서에 있습니다." />
-<Card of={S.편집_중_점} title="편집 중 점" en="Editing dots" desc="다른 사람이 편집하는 동안 창 제목 뒤에 둡니다." />
+<Card of={S.처리_중_글자} brands={['assistant', 'mobility']} title="처리 중 글자" en="Working text" desc="3초에서 10초 걸리는 처리에 스피너와 안내 문구를 함께 둡니다." />
+<Card of={S.단계_목록} brands={['assistant', 'mobility']} title="단계 목록" en="Steps" desc="단계가 여럿이고 끝난 단계를 하나씩 보여 줄 때 사용합니다." />
+<Card of={S.답변_기다리는_점} brands={['assistant', 'mobility']} title="답변 기다리는 점" en="Answer dots" desc="답변의 첫 글자가 나오기 전까지 보입니다. 크기는 Loading 문서에 있습니다." />
+<Card of={S.편집_중_점} brands={['default', 'assistant', 'mobility']} title="편집 중 점" en="Editing dots" desc="다른 사람이 편집하는 동안 창 제목 뒤에 둡니다." />
 </Section>
-<Section title="로고 로더" en="Logo loader" desc="로그인 직후처럼 페이지 전체를 처음 불러올 때만 사용합니다. 예시 로고는 가상 제품의 그림입니다.">
-<Card of={S.로고_로더} title="조각이 맞물리는 로고" en="Pieces" desc="로고 조각 다섯 개가 바깥에서 차례로 모여 하나로 맞물립니다. 로고 로더가 없는 LLM 어시스턴트는 큰 스피너를 사용합니다." />
+<Section title="로고 로더" en="Logo loader" desc="로그인 직후처럼 페이지 전체를 처음 불러올 때만 사용합니다. 예시 로고는 가상 제품의 그림입니다." brands={['assistant', 'mobility']}>
+<Card of={S.로고_로더} brands={['assistant', 'mobility']} title="조각이 맞물리는 로고" en="Pieces" desc="로고 조각 다섯 개가 바깥에서 차례로 모여 하나로 맞물립니다. 로고 로더가 없는 LLM 어시스턴트는 큰 스피너를 사용합니다." />
 </Section>
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
