@@ -78,7 +78,7 @@ export const sentFile = () => sent(fileCard('시험 성적서.pdf', '242KB · 3�
 
 // ── 답변에 딸린 것 ──
 export const choices = () => '<div class="chat-choices" role="group" aria-label="확인할 프로젝트"><span>눌러서 선택</span>' + ['브레이크 캘리퍼 경량화 개발', '모터 마운트 진동 개선', '방열판 구조 변경'].map((t) => '<button type="button" class="chat-choice">' + t + '</button>').join('') + '</div>';
-export const follow = () => '<div class="chat-follow" role="group" aria-label="이어 물을 질문">' + ['승인된 문서만 보여줘', '최근에 수정한 순서로 보여줘'].map((t) => '<button type="button" class="chat-follow__item">' + t + '</button>').join('') + '</div>';
+export const follow = () => '<div class="chat-follow" role="group" aria-label="후속 질문">' + ['승인된 문서만 보여줘', '최근에 수정한 순서로 보여줘'].map((t) => '<button type="button" class="chat-follow__item">' + t + '</button>').join('') + '</div>';
 export const answerText = (t, extra = '') => '<article class="chat-answer"><div class="chat-answer__body"><p>' + t + '</p>' + extra + '</div></article>';
 const values = (rows) => '<dl class="chat-values">' + rows.map(([l, v, cls]) => '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + l + '</dt><dd>' + v + '</dd></div>').join('') + '</dl>';
 export const done = () => '<article class="chat-answer chat-done"><h3 class="chat-done__title">' + svg(I.ok) + '문서를 삭제했습니다</h3>' + values([['문서', '0000000261 (시험 성적서)']]) + '</article>';
