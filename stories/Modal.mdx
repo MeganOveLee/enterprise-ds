@@ -7,12 +7,13 @@ import * as S from './Modal.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Overlay" title="Modal" lead="화면 위에 떠서 사용자의 답을 받는 창입니다. 답하기 전에는 뒤 화면을 누를 수 없습니다." />
-<Section title="예시" desc={<span className="ds-not-llm">되돌릴 수 있는 삭제는 Modal 없이 지우고 되돌리기 Toast를 남깁니다.</span>}>
-<Card of={S.저장하지_않고_나가기} brands={PLM} title="저장하지 않고 나가기" desc="내용을 바꾼 뒤 저장하지 않고 등록 창을 닫을 때 열립니다." basis="WAI-ARIA APG Dialog" />
-<Card of={S.직접_열어_보기} brands={PLM} title="직접 열어 보기" desc="등록 창 오른쪽 위의 ×를 누르면 열립니다. 문서 명과 설명을 비우고 닫으면 Modal 없이 닫힙니다." />
-<Card of={S.시안_위험_동작_확인} brands={PLM} title="삭제 확인" desc="되돌릴 수 없는 동작을 확인할 때 사용합니다. 제목 앞에 빨간 경고 아이콘을 두고, 무엇이 삭제되는지 이름으로 적습니다. 실행 버튼만 빨강입니다." basis="Atlassian Modal dialog" />
-<Card of={S.작은_창_오류} brands={PLM} title="오류" desc="저장하지 못한 이유와 해결 방법을 알립니다. 해결하는 버튼은 맨 오른쪽에 둡니다." basis="SAP Fiori Message Box" />
-<Card of={S.작은_창_입력} brands={PLM} title="입력 받기" desc="이름 하나처럼 짧은 값만 받을 때 사용합니다. 받을 값이 여럿이면 팝업 창을 엽니다." />
+<Section title="예시" desc={<span className="ds-not-llm">되돌릴 수 있는 삭제는 Modal 없이 지우고 되돌리기 Toast를 남깁니다.</span>} brands={['default']}>
+<Card of={S.저장하지_않고_나가기} brands={[]} title="저장하지 않고 나가기" desc="내용을 바꾼 뒤 저장하지 않고 등록 창을 닫을 때 열립니다." basis="WAI-ARIA APG Dialog" />
+<Card of={S.직접_열어_보기} brands={[]} title="직접 열어 보기" desc="등록 창 오른쪽 위의 ×를 누르면 열립니다. 문서 명과 설명을 비우고 닫으면 Modal 없이 닫힙니다." />
+<Card of={S.시안_위험_동작_확인} brands={['default']} title="삭제 확인" desc="되돌릴 수 없는 동작을 확인할 때 사용합니다. 제목 앞에 빨간 경고 아이콘을 두고, 무엇이 삭제되는지 이름으로 적습니다. 실행 버튼만 빨강입니다." basis="Atlassian Modal dialog" />
+<Card of={S.작은_창_오류} brands={['default']} title="저장하지 못했을 때" desc="저장하지 못한 이유와 해결 방법을 알립니다. 해결하는 버튼은 맨 오른쪽에 둡니다." basis="SAP Fiori Message Box" />
+<Card of={S.작은_창_입력} brands={['default']} title="입력 받기" desc="이름 하나처럼 짧은 값만 받을 때 사용합니다. 받을 값이 여럿이면 팝업 창을 엽니다." />
+<Card of={S.보내기_전_확인} brands={['default']} title="보내기 전 확인" desc="다른 사람에게 요청을 보내기 전에 받는 사람과 내용을 확인할 때 사용합니다. 보낼 글은 창 안에서 고칠 수 있습니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
@@ -56,8 +57,8 @@ import * as S from './Modal.stories.js';
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
 </Section>
-<Section title="전체 상태" brands={PLM} en="States" desc="창 안에서 상태가 바뀌는 것은 버튼입니다. 모양 · 상태는 Button과 같습니다. Hovered · Pressed · Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
-<Card of={S.전체_상태} title="닫기 · 푸터 버튼" desc="행은 상태, 열은 버튼입니다." />
+<Section title="전체 상태" en="States" desc="창 안에서 상태가 바뀌는 것은 버튼입니다. 모양 · 상태는 Button과 같습니다. Hovered · Pressed · Focused는 비교하기 쉽게 고정해 표시한 것입니다." brands={[]}>
+<Card of={S.전체_상태} brands={[]} title="닫기 · 푸터 버튼" desc="행은 상태, 열은 버튼입니다." />
 </Section>
 <Section title="Playground" brands={PLM} desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>

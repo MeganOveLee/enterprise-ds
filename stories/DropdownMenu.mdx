@@ -7,10 +7,12 @@ import * as S from './DropdownMenu.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Overlay" title="Dropdown Menu" lead="버튼을 누르면 열리는 동작 목록입니다. 항목을 누르면 바로 실행됩니다. 값을 하나 고를 때는 Input의 셀렉트를 씁니다." />
-<Section title="예시">
-<Card of={S.예시} title="동작 목록" desc="여러 동작을 버튼 하나에 모을 때 사용합니다. 자주 쓰는 동작은 메뉴 밖에 버튼으로 둡니다." />
-<Card of={S.끝에_붙는_메뉴} title="끝에 붙는 메뉴" desc="버튼이 화면 오른쪽 끝에 있을 때 사용합니다. 목록의 오른쪽 끝을 버튼에 맞춰 화면 밖으로 나가지 않습니다." />
-<Card of={S.시안_찾기와_묶음} brands={PLM} title="찾기와 묶음" desc="동작이 많아 둘 이상의 묶음으로 나뉠 때 사용합니다. 맨 위에 찾기 필드를 두고, 오른쪽에는 단축키를 적습니다." basis="Jira 업무 상세 더하기 메뉴" />
+<Section title="예시" brands={['ootb', 'assistant', 'mobility']}>
+<Card of={S.예시} brands={['ootb', 'mobility']} title="작업 메뉴" desc="여러 동작을 버튼 하나에 모을 때 사용합니다. 자주 쓰는 동작은 메뉴 밖에 버튼으로 둡니다." />
+<Card of={S.끝에_붙는_메뉴} brands={['mobility']} title="끝에 붙는 메뉴" desc="버튼이 화면 오른쪽 끝에 있을 때 사용합니다. 목록의 오른쪽 끝을 버튼에 맞춰 화면 밖으로 나가지 않습니다." />
+<Card of={S.단축키가_붙은_메뉴} brands={LLM} title="단축키가 붙은 메뉴" desc="키보드로도 실행할 수 있는 동작에 사용합니다. 단축키는 오른쪽 끝에 적습니다." />
+<Card of={S.설명이_붙은_메뉴} brands={LLM} title="설명이 붙은 메뉴" desc="이름만으로 차이를 알기 어려운 설정을 고를 때 사용합니다. 고른 항목에 체크를 둡니다." />
+<Card of={S.시안_찾기와_묶음} brands={[]} title="찾기와 묶음" desc="동작이 많아 둘 이상의 묶음으로 나뉠 때 사용합니다. 맨 위에 찾기 필드를 두고, 오른쪽에는 단축키를 적습니다." basis="Jira 업무 상세 더하기 메뉴" />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
@@ -21,10 +23,11 @@ import * as S from './DropdownMenu.stories.js';
 <tr><td><b>목록</b></td><td><code>.ui-menu__list</code> · <code>role="menu"</code> · <code>hidden</code></td><td>최소 너비는 160px입니다. 항목이 길면 목록도 넓어집니다.</td></tr>
 <tr><td><b>항목</b></td><td><code>.ui-menu__item</code> · <code>role="menuitem"</code></td><td>높이는 28px입니다. 지금 실행할 수 없는 항목에는 <code>aria-disabled="true"</code>를, 되돌릴 수 없는 항목에는 <code>.ui-menu__item--danger</code>를 붙입니다.</td></tr>
 <tr><td><b>지금 가리키는 항목</b></td><td><code>.ui-menu__item.is-current</code><span className="ds-muted">js/menu.js</span></td><td>마우스를 올린 항목과 키보드로 옮긴 항목은 같은 회색 바탕입니다. 스크립트가 클래스를 붙입니다.</td></tr>
+<tr><td><b>설명이 붙은 항목</b></td><td><code>.ui-menu__item--desc</code> › <code>.ui-menu__text</code> › <code>b</code> · <code>small</code></td><td>아이콘, 이름과 설명, 체크 순서로 둡니다. 고른 항목을 <code>aria-checked="true"</code>로 알립니다.</td></tr>
 <tr><td><b>구분선</b></td><td><code>.ui-menu__divider</code> · <code>role="separator"</code></td><td>동작 묶음 사이에 둡니다.</td></tr>
 <tr className="ds-not-llm"><td><b>찾기 필드</b></td><td><code>.ui-menu__search</code> › <code>input.input</code><span className="ds-muted">찾기와 묶음</span></td><td>글자를 입력하면 맞는 항목만 남습니다. 메뉴를 열면 포커스가 이 필드에 오고, ↓를 누르면 첫 항목으로 갑니다.</td></tr>
 <tr className="ds-not-llm"><td><b>묶음 제목</b></td><td><code>.ui-menu__group-label</code> · <code>role="presentation"</code><span className="ds-muted">찾기와 묶음</span></td><td>묶음 위에 두는 작은 글자입니다. 누를 수 없습니다.</td></tr>
-<tr className="ds-not-llm"><td><b>단축키</b></td><td><code>.ui-menu__shortcut</code><span className="ds-muted">찾기와 묶음</span></td><td>항목 오른쪽 끝에 적습니다. 화면에서 실제로 되는 단축키만 적습니다.</td></tr>
+<tr><td><b>단축키</b></td><td><code>.ui-menu__shortcut</code></td><td>항목 오른쪽 끝에 적습니다. 화면에서 실제로 되는 단축키만 적습니다.</td></tr>
 <tr className="ds-not-llm"><td><b>찾는 결과 없음</b></td><td><code>.ui-menu__empty</code> · <code>hidden</code></td><td>맞는 항목이 없으면 「찾는 항목이 없습니다」를 보입니다.</td></tr>
 <tr><td><b>스크립트</b></td><td><code>js/menu.js</code></td><td>메뉴 여닫기와 키보드 이동을 맡습니다. 페이지에 한 번만 불러옵니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--radius-popover</code></td><td><p className="ds-vals__note">목록의 모서리입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>4px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>4px</dd></dl></td></tr>

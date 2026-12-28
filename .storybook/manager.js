@@ -43,10 +43,17 @@ const PRODUCTS = [
 const productOf = (brand) => PRODUCTS.find((p) => p.value === brand) || PRODUCTS[0];
 const rootOf = (title) => (title || '').split('/')[0];
 /** LLM 어시스턴트 앱에 있는 공통 부품만 보인다. 앱에 부품이 더해지면 여기에도 더한다. Foundation 은 모든 제품에 보인다 */
-const ASSISTANT_COMMON = ['Form/Button', 'Form/Input', 'Form/Selection Controls', 'Navigation/Link',
-  'Data Display/Table', 'Feedback/Loading', 'Feedback/Skeleton', 'Feedback/Tooltip'].map((t) => '공통/' + t);
+const ASSISTANT_COMMON = ['Form/Button', 'Form/Input', 'Form/Selection Controls', 'Form/Filter Chip', 'Form/Zoom Control', 'Navigation/Link',
+  'Overlay/Dropdown Menu', 'Data Display/Table', 'Data Display/Splitter', 'Feedback/Loading', 'Feedback/Skeleton', 'Feedback/Tooltip'].map((t) => '공통/' + t);
+// 그 제품 화면에 없는 부품의 문서는 그 제품 메뉴에서 뺀다. 다른 제품을 고르면 다시 보인다
+const NOT_IN = {
+  default: ['Overlay/Dropdown Menu', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter'],
+  ootb: ['Blocks/BOM Compare', 'Blocks/Dashboard', 'Blocks/Item Picker', 'Blocks/Save Conflict', 'Overlay/Modal',
+    'Data Display/Card', 'Feedback/Loading', 'Feedback/Tooltip', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter'],
+};
 const isShown = (title, brand) => {
   const root = rootOf(title);
+  if (root === '공통' && (NOT_IN[brand] || []).includes(title.slice(3))) return false;
   if (PRODUCTS.some((p) => p.root === root)) return root === productOf(brand).root;
   if (brand === 'assistant' && root === '공통') return title.startsWith('공통/Foundation/') || ASSISTANT_COMMON.includes(title);
   return true;

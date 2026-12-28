@@ -1,0 +1,30 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './SearchHistory.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="Windchill · Navigation" title="Search History" lead="왼쪽 검색 패널에서 앞서 검색한 조건을 보여 주는 목록입니다. 행을 누르면 같은 조건으로 다시 검색합니다." />
+<Section title="예시" en="Examples">
+<Card of={S.최근_검색} title="최근 검색" desc="조건이 길면 한 줄로 줄이고, 마우스를 올리면 전체 조건을 보여 줍니다. 연필 버튼을 누르면 조건을 고쳐서 검색합니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>목록</b></td><td><code>ul.search-history</code></td><td>최근에 검색한 조건을 맨 위에 둡니다. 스크린 리더가 읽을 이름을 <code>aria-label</code>로 붙입니다.</td></tr>
+<tr><td><b>행</b></td><td><code>.search-history__item</code></td><td>링크와 연필 버튼으로 구성합니다. 마우스를 올리면 옅은 회색 바탕이 됩니다.</td></tr>
+<tr><td><b>링크</b></td><td><code>.search-history__link</code><span className="ds-muted">title</span></td><td>검색 조건을 한 줄로 적습니다. 줄인 글자는 <code>title</code>에 모두 적습니다.</td></tr>
+<tr><td><b>지금 보는 결과</b></td><td><code>aria-current="true"</code></td><td>굵은 브랜드색 글자로 표시합니다.</td></tr>
+<tr><td><b>편집 버튼</b></td><td><code>.btn--icon</code> · <code>aria-label</code></td><td>「공지사항 검색 조건 편집」처럼 어느 조건인지 이름에 넣습니다.</td></tr>
+<tr><td><b>파일</b></td><td><code>css/blocks/ootb.css</code></td><td>Windchill에서만 쓰는 파일입니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
+</tbody>
+</table>
+</Section>
+<Section title="상태">
+<Card of={S.전체_상태} title="행 상태" />
+</Section>
+</div>
+</Unstyled>

@@ -6,18 +6,16 @@ import * as S from './ChatMenu.stories.js';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="LLM 어시스턴트 · Navigation" title="Menu Bar" lead="창 맨 위의 메뉴와, 메뉴를 누르거나 오른쪽 클릭했을 때 열리는 목록입니다." />
+<PageHead eyebrow="LLM 어시스턴트 · Navigation" title="Menu Bar" lead="창 맨 위의 메뉴 줄입니다. 메뉴를 누르면 바로 아래에 목록이 열립니다." />
 <Section title="예시" en="Examples">
-<Card of={S.메뉴_막대} title="메뉴 바" desc="창 맨 위에 둡니다. 도움말만 오른쪽 끝에 두고, 펼친 메뉴의 이름은 바탕이 짙어집니다." />
-<Card of={S.펼침_메뉴} title="드롭다운 메뉴" desc="메뉴 바에서 이름을 누르면 바로 아래에 열립니다. 단축키는 오른쪽에 적고, 지금 할 수 없는 항목은 흐리게 둡니다." />
-<Card of={S.유사_부품_메뉴} title="유사 부품 메뉴" desc="유사 부품을 오른쪽 클릭하면 열립니다." />
+<Card of={S.메뉴_바} title="메뉴 바" desc="창 맨 위에 둡니다. 도움말만 오른쪽 끝에 두고, 펼친 메뉴의 이름은 바탕이 짙어집니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props ds-props--wrap">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
 <tr><td><b>메뉴 바</b></td><td><code>.chat-menubar</code> › <code>__item</code></td><td>높이는 24px입니다. 메뉴가 열려 있으면 <code>aria-expanded="true"</code>로 알립니다.</td></tr>
-<tr><td><b>드롭다운 메뉴</b></td><td><code>.chat-menu</code> › <code>__item</code> · <code>__key</code> · <code>__line</code></td><td>항목 높이는 32px입니다. 할 수 없는 항목에는 <code>disabled</code>를 붙입니다.</td></tr>
+<tr><td><b>열리는 목록</b></td><td><code>.chat-menu</code></td><td>메뉴마다 들어가는 항목은 <a className="ds-link" href="./?path=/docs/assistant-menu--docs" target="_top">Menu</a>에 있습니다.</td></tr>
 <tr><td><b>파일</b></td><td><code>css/blocks/assistant.css</code></td><td>LLM 어시스턴트에서만 쓰는 파일입니다. <code>components.css</code> 다음에 불러옵니다.</td></tr>
 </tbody>
 </table>

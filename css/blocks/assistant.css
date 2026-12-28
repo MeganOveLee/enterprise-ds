@@ -34,7 +34,13 @@
 .chat-tool__line::after { content: ''; flex: none; box-sizing: border-box; width: 0.5em; height: 0.5em; margin: 0 var(--spacing-4); border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor; transform: rotate(-45deg); transition: transform var(--duration-fast) ease; }
 .chat-tool[open] > .chat-tool__line::after { transform: translateY(-25%) rotate(45deg); }
 .chat-tool__line:hover { color: var(--color-text-base); }
-.chat-tool__line:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 2px var(--color-border-focus), 0 0 0 5px var(--color-focus-ring); }
+/* 누름 · 포커스 바탕은 글자보다 좌우로 4 넓게. 글자 자리는 그대로 */
+.chat-tool__line { position: relative; isolation: isolate; }
+.chat-tool__line::before { content: ''; position: absolute; inset: 0 calc(var(--spacing-4) * -1); z-index: -1; border-radius: inherit; }
+.chat-tool__line:active { color: var(--color-text-base); }
+.chat-tool__line:active::before { background: var(--color-bg-subtle); }
+.chat-tool__line:focus-visible { outline: 2px solid transparent; }
+.chat-tool__line:focus-visible::before { box-shadow: 0 0 0 2px var(--color-border-focus), 0 0 0 5px var(--color-focus-ring); }
 .chat-tool__icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
 .chat-tool__icon svg { width: 14px; height: 14px; }
 .chat-tool__state { font-weight: var(--font-weight-semibold); color: var(--color-text-danger); }
@@ -101,6 +107,7 @@
  *   <button type="button" class="chat-status chat-status--on"><i class="chat-status__dot" aria-hidden="true"></i><b>PLM 서버</b><span>· 도구 12개</span></button> */
 .chat-status { display: inline-flex; align-items: center; gap: var(--spacing-4); min-height: var(--size-btn-sm); padding: 0 var(--spacing-4); border: 0; border-radius: var(--radius-btn); background: transparent; color: var(--color-text-muted); font-family: inherit; font-size: var(--body-sm); cursor: pointer; }
 .chat-status:hover { background: var(--color-bg-interactive-secondary); }
+.chat-status:active { background: var(--color-bg-subtle); }
 .chat-status:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 2px var(--color-border-focus), 0 0 0 5px var(--color-focus-ring); }
 .chat-status b { font-weight: var(--font-weight-semibold); color: var(--color-text-base); }
 .chat-status__dot { box-sizing: border-box; width: 8px; height: 8px; margin: 3px; border: 1.5px solid var(--color-border-input); border-radius: var(--radius-rounded); }
@@ -154,15 +161,13 @@
 .chat-header .btn--icon[aria-pressed="true"] { background: var(--color-bg-subtle); color: var(--color-text-base); }
 .chat-mark { flex: none; width: 32px; height: 32px; fill: var(--color-icon-brand); }
 
-/* 대화와 설정 패널 사이 선: 끌어서 폭을 바꿈. role="separator" · aria-orientation="vertical" · tabindex="0" */
-.chat-divider { flex: none; width: 5px; background: var(--color-border-base); cursor: col-resize; transition: background-color var(--duration-fast) ease; }
-.chat-divider:is(:hover, :focus-visible) { outline: 2px solid transparent; background: var(--color-bg-brand); }
 
 /* 스크롤바: 2px 막대가 마우스를 올리면 6px로 굵어짐. 스크롤하는 상자에 붙임 */
 .chat-scroll { overflow-y: auto; }
 .chat-scroll::-webkit-scrollbar { width: 12px; }
 .chat-scroll::-webkit-scrollbar-thumb { border: 5px solid transparent; border-radius: var(--radius-rounded); background: var(--color-scrollbar-thumb) padding-box; }
 .chat-scroll::-webkit-scrollbar-thumb:hover { border-width: 3px; }
+.chat-scroll::-webkit-scrollbar-thumb:active { border-width: 3px; background-color: var(--color-scrollbar-thumb-hover); }
 
 /* ═══ 첫 화면 ═════════════════════════════════════════════════════════════ */
 
@@ -205,21 +210,20 @@
 .chat-preview > img { width: 100%; height: 100%; object-fit: contain; }
 .chat-attachments { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-8); margin-bottom: var(--spacing-8); }
 .chat-attachment { display: inline-flex; align-items: center; gap: var(--spacing-8); padding: var(--spacing-4); border: var(--border-width-sm) solid var(--color-border-subtle); border-radius: var(--radius-btn); background: var(--color-bg-muted); font-size: var(--body-sm); }
-.chat-attachment__icon { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 36px; border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-btn); background: var(--color-bg-base); }
+.chat-attachment__icon { display: inline-flex; flex: none; }
+.chat-attachment__icon .file-icon, .chat-attachment__icon .file-icon :is(svg, img) { width: 32px; height: 32px; }   /* 파일 이름과 크기 두 줄 높이에 맞춤 */
 .chat-attachment__text :is(b, span) { display: block; font-weight: var(--font-weight-regular); line-height: 1.5; }
 .chat-attachment__text span { color: var(--color-text-muted); }
+/* 입력 필드 속 파일은 폭을 다 쓰고 버튼을 오른쪽 끝에 맞춤. 긴 이름은 한 줄에서 자름 */
+.chat-attachments > .chat-attachment:not(.chat-attachment--image) { flex: 1 1 100%; box-sizing: border-box; min-width: 0; }
+.chat-attachments .chat-attachment__text { flex: 1; min-width: 0; }
+.chat-attachments .chat-attachment__text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chat-attachment--image { flex-direction: column; align-items: flex-end; gap: 0; border-color: var(--color-border-base); background: var(--color-bg-base); }
 .chat-attachment--image .chat-preview { width: 112px; height: 80px; }
 /* 사용자 메시지 속 첨부 */
 .chat-message .chat-attachment, .chat-message__media { margin-bottom: var(--spacing-8); }
 .chat-message__media { display: flex; width: 248px; max-width: 100%; height: 164px; }
 
-/* 글자 크기: 상태 줄 오른쪽. 누르면 .chat-zoom-menu 가 위로 열림 */
-.chat-zoom { display: inline-flex; align-items: center; gap: var(--spacing-4); height: var(--size-btn-sm); padding: 0 var(--spacing-4) 0 var(--spacing-8); border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-btn); background: var(--color-bg-base); color: var(--color-text-muted); font: inherit; font-size: var(--body-sm); cursor: pointer; }
-.chat-zoom:hover { background: var(--color-bg-interactive-secondary); }
-.chat-zoom svg { width: 14px; height: 14px; }
-.chat-zoom-menu { display: inline-flex; align-items: center; gap: var(--spacing-4); padding: var(--spacing-4); border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-popover); background: var(--color-bg-base); box-shadow: var(--shadow-popover); font-size: var(--body-sm); }
-.chat-zoom-menu output { min-width: 3em; text-align: center; }
 /* 상태 줄: 왼쪽 연결 상태, 오른쪽 글자 크기 */
 .chat-statusbar { display: flex; align-items: center; justify-content: space-between; }
 
@@ -228,9 +232,9 @@
 /* 되물을 때 고르는 빠른 응답 · 후속 질문 */
 .chat-choices { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4); }
 .chat-choices > span { color: var(--color-text-muted); font-size: var(--body-sm); }
-.chat-choice { width: 220px; padding: var(--spacing-4) var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-panel); background: var(--color-bg-muted); color: var(--color-text-brand); font: inherit; font-size: var(--body-sm); text-align: left; cursor: pointer; }
+.chat-choice { width: 220px; padding: var(--spacing-4) var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-input); border-radius: var(--radius-panel); background: var(--color-bg-base); color: var(--color-text-base); font: inherit; font-size: var(--body-sm); text-align: left; cursor: pointer; }
 .chat-follow { display: flex; flex-wrap: wrap; gap: var(--spacing-8); padding: 0 var(--spacing-12); }
-.chat-follow__item { height: var(--size-btn); padding: 0 var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-brand); border-radius: var(--radius-rounded); background: var(--color-bg-base); color: var(--color-text-brand); font: inherit; font-size: var(--body-sm); cursor: pointer; }
+.chat-follow__item { height: var(--size-btn); padding: 0 var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-input); border-radius: var(--radius-rounded); background: var(--color-bg-base); color: var(--color-text-base); font: inherit; font-size: var(--body-sm); cursor: pointer; }
 :is(.chat-choice, .chat-follow__item):hover { border-color: var(--color-border-brand); background: var(--color-bg-brand-subtle); }
 
 /* 처리 결과: 상자 없이 초록 체크와 한 일, 가로선 아래 라벨과 값 */
@@ -321,13 +325,6 @@
 .chat-similar__tag { margin-right: var(--spacing-4); padding: 1px var(--spacing-4); border-radius: var(--radius-btn); background: var(--color-bg-brand); color: var(--color-text-on-color); }
 .chat-similar__score { padding: var(--spacing-2) var(--spacing-8); border: var(--border-width-sm) solid var(--color-border-brand); border-radius: var(--radius-btn); background: var(--color-bg-brand-subtle); color: var(--color-text-on-brand-subtle); font-weight: var(--font-weight-semibold); }
 
-/* 필터 버튼: 유사 부품의 기준 · 간트차트의 눈금과 상태. 고르면 파란 테두리(aria-pressed="true") */
-.chat-pick { display: inline-flex; align-items: center; gap: var(--spacing-8); height: var(--size-btn); padding: 0 var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-btn); background: var(--color-bg-base); color: var(--color-text-base); font: inherit; font-size: var(--body-sm); white-space: nowrap; cursor: pointer; }
-.chat-pick:hover { background: var(--color-bg-interactive-secondary); }
-.chat-pick[aria-pressed="true"] { border-color: var(--color-border-brand); background: var(--color-bg-brand-subtle); color: var(--color-text-on-brand-subtle); font-weight: var(--font-weight-semibold); }
-.chat-pick i { box-sizing: border-box; width: 8px; height: 8px; border-radius: var(--radius-rounded); background: var(--color-bg-brand); }
-.chat-pick--late i { background: var(--color-bg-danger); }
-.chat-pick--progress i { border: 1.5px solid var(--color-border-brand); background: var(--color-bg-brand-subtle); }
 
 /* ═══ 창 ═════════════════════════════════════════════════════════════════ */
 
@@ -466,5 +463,11 @@
 @container (max-width: 640px) { .gantt__tasks { width: 260px; } .gantt__tasks :is(th, td):nth-child(2) { display: none; } }   /* 좁은 창에서는 담당자 열을 숨김 */
 
 /* 키보드로 옮겨 왔을 때: 위 부품의 버튼이 모두 같은 테두리를 씀 */
-:is(.chat-menubar__item, .chat-menu__item, .chat-menu__option, .chat-suggest__item, .chat-zoom, .chat-choice, .chat-follow__item, .chat-jump, .chat-view button, .chat-pick, .chat-tabs button, .chat-server__permission, .chat-fold > summary):focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
-@media (prefers-reduced-motion: reduce) { .chat-divider, .chat-fold > summary svg { transition: none; } }
+:is(.chat-menu__item, .chat-menu__option, .chat-view button, .chat-tabs button, .chat-server__permission, .chat-fold > summary):focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+/* 따로 떨어져 있는 버튼은 바깥 번짐: 디자인 시스템 버튼 · 입력칸과 같은 모양 */
+:is(.chat-menubar__item, .chat-suggest__item, .chat-choice, .chat-follow__item, .chat-jump):focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 2px var(--color-border-focus), 0 0 0 5px var(--color-focus-ring); }
+@media (prefers-reduced-motion: reduce) { .chat-fold > summary svg { transition: none; } }
+
+/* 누르는 동안. 회색 바탕 버튼은 한 단계 진한 회색, 테마 색 버튼은 한 단계 진한 테마 색 */
+:is(.chat-menubar__item, .chat-menu__item, .chat-menu__option, .chat-suggest__item, .chat-jump, .chat-view button):active:where(:not(:disabled)) { background: var(--color-bg-interactive-secondary-pressed); }
+:is(.chat-choice, .chat-follow__item):active { background: var(--color-bg-interactive-primary-tint-pressed); }

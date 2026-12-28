@@ -377,3 +377,67 @@ const llmStory = (code) => ({ parameters: optSrc(code), render: () => '<div clas
 export const LLM_목록 = llmStory(LLM_LIST);
 export const LLM_관련_표 = llmStory(LLM_REL);
 export const LLM_고르는_표 = llmStory(LLM_PICK);
+
+// ── 트리 표: BOM처럼 단계가 있는 행. 접고 펴는 동작은 화면이 맡고, 스토리는 눌러 볼 수 있게 짧은 스크립트만 붙임 ──
+const BOM = [   // 단계, 부품 번호, 부품 명, 버전, 수량, 작업현황, 하위 행이 있음
+  [0, 'PT-2611-00427', '배터리 케이스 크로스 멤버', 'B.3', 1, '검토', true],
+  [1, 'PT-2611-00431', '배터리 케이스 상부 커버', 'A.4', 1, '승인', true],
+  [2, 'PT-2611-00502', '상부 커버 개스킷', 'A.1', 2, '승인', false],
+  [2, 'PT-2611-00503', 'M6 플랜지 볼트', 'A.1', 24, '승인', false],
+  [1, 'PT-2611-00436', '인버터 방열판', 'C.1', 2, '작업', true],
+  [2, 'PT-2611-00511', '방열 패드', 'B.2', 4, '작업', false],
+];
+const BOM_TABLE = '<div class="table_list table_list--scroll-x"><div class="list" tabindex="0" role="region" aria-label="표, 가로로 밀어 보기"><table class="grid-table" role="treegrid" aria-label="BOM">' +
+  '<colgroup><col style="width:210px"><col style="width:260px"><col style="width:72px"><col style="width:72px"><col style="width:104px"></colgroup>' +
+  '<thead><tr><th>부품 번호</th><th>부품 명</th><th>버전</th><th>수량</th><th>작업현황</th></tr></thead><tbody>' +
+  BOM.map((r) => '<tr aria-level="' + (r[0] + 1) + '"' + (r[6] ? ' aria-expanded="true"' : '') + '><td><div class="tree-cell" style="--tree-level:' + r[0] + '">' +
+    (r[6] ? '<button type="button" class="tree-cell__toggle" aria-label="' + r[1] + ' 하위 부품">' + CHEVRON_DOWN + '</button>' : '<span class="tree-cell__toggle"></span>') +
+    '<a href="#" class="grid-custom-rows-link">' + r[1] + '</a></div></td><td class="is-left">' + r[2] + '</td><td>' + r[3] + '</td><td class="is-right">' + r[4] + '</td><td>' + chip(r[5]) + '</td></tr>').join('') +
+  '</tbody></table></div></div>';
+const wireTree = (el) => {
+  const rows = [...el.querySelectorAll('tbody tr')], level = (tr) => +tr.getAttribute('aria-level');
+  el.addEventListener('click', (e) => {
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+    const b = e.target.closest('button.tree-cell__toggle'); if (!b) return;
+    const tr = b.closest('tr'); tr.setAttribute('aria-expanded', String(tr.getAttribute('aria-expanded') !== 'true'));
+    let hideFrom = Infinity;   // 접힌 행보다 깊은 행을 숨김
+    rows.forEach((r) => {
+      if (level(r) <= hideFrom) hideFrom = Infinity;
+      r.hidden = hideFrom !== Infinity;
+      if (!r.hidden && r.getAttribute('aria-expanded') === 'false') hideFrom = level(r);
+    });
+  });
+  return el;
+};
+const tableEl = (code) => { const el = document.createElement('div'); el.className = 'sb-field--table'; el.innerHTML = code; return el; };
+export const 트리_표 = { parameters: optSrc(BOM_TABLE), render: () => wireTree(tableEl(BOM_TABLE)) };
+
+// ── 행 순서 바꾸기: 손잡이를 끌거나 Alt + ↑ ↓ (js/motion.js). No.는 옮긴 뒤 화면이 다시 매김 ──
+const GRIP = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="6" cy="4" r="1.2"/><circle cx="10" cy="4" r="1.2"/><circle cx="6" cy="8" r="1.2"/><circle cx="10" cy="8" r="1.2"/><circle cx="6" cy="12" r="1.2"/><circle cx="10" cy="12" r="1.2"/></svg>';
+const LINE = [['설계1팀', '정우진', '책임'], ['생산본부', '강민호', '수석'], ['기술연구소', '송하늘', '책임'], ['경영지원팀', '임재원', '수석']];
+const ORDER_TABLE = '<div class="table_list table_list--scroll-x"><div class="list" tabindex="0" role="region" aria-label="표, 가로로 밀어 보기"><table class="grid-table grid-table--light" aria-label="승인자">' +
+  '<colgroup><col style="width:36px"><col style="width:52px"><col style="width:200px"><col style="width:140px"><col style="width:100px"></colgroup>' +
+  '<thead><tr><th><span class="sr-only">순서 바꾸기</span></th><th class="is-lead-end">No.</th><th>부서</th><th>이름</th><th>직급</th></tr></thead><tbody data-ds-reorder>' +
+  LINE.map((r, i) => '<tr><td class="is-lead"><button type="button" class="reorder-handle" aria-label="' + r[1] + ' 순서 바꾸기" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">' + GRIP + '</button></td>' +
+    '<td class="is-lead is-lead-end">' + (i + 1) + '</td>' + r.map((v) => '<td>' + v + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></div>';
+export const 행_순서_바꾸기 = {
+  parameters: optSrc(ORDER_TABLE),
+  render: () => {
+    const el = tableEl(ORDER_TABLE);
+    el.addEventListener('ds-reorder', () => el.querySelectorAll('tbody tr').forEach((tr, i) => { tr.children[1].textContent = i + 1; }));
+    if (window.dsMotion) window.dsMotion.reorderInit(el);
+    return el;
+  },
+};
+
+// ── 테이블 툴바: 제목 줄과 표 사이. 왼쪽 = 표에 하는 동작, 오른쪽 = 표 안에서 찾기 · 보기 · 도움말 ──
+const tool = (label, d, attrs = '') => '<button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="' + label + '"' + attrs + '>' + ico(d) + '</button>';
+const FIND = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>';
+const TOOLBAR = '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">첨부 파일</h3></header>\n' +
+  '<div class="table-panel__toolbar" role="toolbar" aria-label="첨부 파일 표">' + tool('파일 추가', '<path d="M12 5v14M5 12h14"/>') + tool('선택한 파일 제거', '<path d="M5 12h14"/>') + tool('내려받기', '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>') +
+  '<span class="table-panel__spacer"></span><span class="table-panel__search"><span class="field-action-wrap"><input class="input" type="search" aria-label="테이블에서 검색" placeholder="테이블에서 검색"><button type="button" class="field-action" aria-label="검색">' + FIND + '</button></span></span>' +
+  tool('테이블 보기', '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 14.5h16M10 10v9"/>', ' aria-haspopup="menu"') + tool('도움말', '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01"/>') + '</div>\n' +
+  '<table class="grid-table"><colgroup><col style="width:44px"><col><col style="width:90px"></colgroup><thead><tr><th>' + ck('전체 선택') + '</th><th>파일 이름</th><th>크기</th></tr></thead><tbody>' +
+  [['브레이크 캘리퍼 조립 사양서.pdf', '2.4 MB'], ['하우징 재질 시험 성적서.xlsx', '318 KB']].map((r) => '<tr><td>' + ck(r[0] + ' 선택') + '</td><td class="is-left">' + r[0] + '</td><td class="is-right">' + r[1] + '</td></tr>').join('') + '</tbody></table>\n' +
+  '<footer class="table-panel__footer">0개 선택됨</footer></section>';
+export const 테이블_툴바 = { parameters: optSrc(TOOLBAR), render: () => tableEl(TOOLBAR) };

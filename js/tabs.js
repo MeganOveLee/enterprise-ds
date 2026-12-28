@@ -50,7 +50,7 @@
         if (!list) return;
         bar.setAttribute('data-ds-tabs', 'on');
 
-        initIndicator(list);
+        if (!bar.matches('.tab--pill, .tab--box')) initIndicator(list);   /* 밑줄은 밑줄 탭에만. 세그먼트 · 상자 탭은 바탕과 테두리로 고른 탭을 표시 */
 
         var prev = makeButton('prev');
         var next = makeButton('next');

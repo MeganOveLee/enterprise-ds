@@ -1,0 +1,29 @@
+/* ════════════════════════════════════════════════════════════════
+ * Windchill 전용 부품
+ *   왼쪽 검색 패널에서만 쓰는 것. PLM 웹 · LLM 어시스턴트 화면은 이 파일을 링크하지 않음
+ *   불러오는 순서: tokens → brands → globals → components → blocks/ootb.css
+ *   공통 토큰만 읽음: 색상 값을 두지 않음. 체크박스 · 버튼은 components.css 의 것을 그대로 씀
+ * ════════════════════════════════════════════════════════════════ */
+
+/* 최근 검색 목록 .search-history: 앞서 검색한 조건을 한 줄씩. 줄을 누르면 같은 조건으로 다시 검색하고, 연필은 조건을 고쳐 검색
+ *   <ul class="search-history" aria-label="최근 검색">
+ *     <li class="search-history__item"><a class="search-history__link" href="…" title="조건 전체">키워드=공지사항; 유형=문서</a>
+ *       <button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="공지사항 검색 조건 편집">(연필 svg)</button></li>
+ *   지금 결과를 보고 있는 줄 = 링크에 aria-current="true" */
+.search-history { margin: 0; padding: 0; list-style: none; border: var(--border-width-sm) solid var(--color-border-base); background: var(--color-bg-base); }
+.search-history__item { display: flex; align-items: center; gap: var(--spacing-8); padding: var(--spacing-2) var(--spacing-8); }
+.search-history__item + .search-history__item { border-top: var(--border-width-sm) solid var(--color-border-base); }
+.search-history__item:is(:hover, .ps-hover) { background: var(--color-bg-row-alt); }
+.search-history__link { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--body-sm); line-height: var(--size-btn); color: var(--color-text-base); text-decoration: none; }
+.search-history__link:is(:hover, .ps-hover) { text-decoration: underline; }
+.search-history__link:is(:focus-visible, .ps-focus-visible) { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+.search-history__link[aria-current="true"] { color: var(--color-text-brand); font-weight: var(--font-weight-semibold); }
+
+/* 유형 체크 목록 .type-check-list: 고급 검색에서 찾을 유형을 여럿 고름. 체크박스와 이름 사이에 유형 아이콘 16
+ *   <fieldset class="type-check-list"><legend class="sr-only">유형</legend>
+ *     <label class="checkbox type-check"><input type="checkbox"><span class="type-check__icon" aria-hidden="true">(svg)</span>문서</label> … </fieldset>
+ *   칸 수는 정하지 않음: 패널 너비에 맞춰 줄이 바뀜 */
+.type-check-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--spacing-8) var(--spacing-16); margin: 0; padding: 0; border: 0; min-width: 0; }
+.type-check { align-items: center; margin-right: 0; font-size: var(--body-sm); }
+.type-check__icon { display: inline-flex; flex: none; color: var(--color-icon-base); }
+.type-check__icon svg { width: 16px; height: 16px; }

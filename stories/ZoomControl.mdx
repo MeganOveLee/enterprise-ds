@@ -1,0 +1,23 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './ZoomControl.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="Form" title="Zoom Control" lead="화면의 배율을 보여 주고 바꾸는 버튼입니다." />
+<Section title="예시" en="Examples">
+<Card of={S.배율_버튼} title="배율 바꾸기" desc="배율을 누르면 축소 · 확대 · 재설정이 열립니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>버튼</b></td><td><code>button.zoom-control</code> · <code>aria-expanded</code></td><td>지금 배율을 적습니다. 높이는 <code>--size-btn-sm</code>입니다.</td></tr>
+<tr><td><b>펼친 메뉴</b></td><td><code>.zoom-menu</code> › <code>.btn--icon</code> · <code>output</code></td><td>버튼은 <a className="ds-link" href="./?path=/docs/form-button--docs" target="_top">Button</a>을 씁니다. [재설정]을 누르면 100%로 돌아갑니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>

@@ -9,19 +9,20 @@ import * as S from './Input.stories.js';
 <PageHead eyebrow="Form" title="Input" lead={<>텍스트 필드와 셀렉트<span className="ds-not-llm">, 텍스트 영역</span>으로 값을 입력받는 컴포넌트입니다.</>} />
 <Section title="쓰임" en="Usage">
 <Card of={S.시안_윤곽_칸} brands={PLM} title="기본" desc="라벨을 필드 위에 두고, 필드에 넣은 값보다 작은 글자로 씁니다. 테두리는 바탕과 명암비 3:1 이상입니다." basis="DS-ADR-013" />
-<Card of={S.Kind} title="종류" en="Kind" desc="한 줄로 입력하면 텍스트 필드, 목록에서 하나를 고르면 셀렉트를 사용합니다." />
-<Card of={S.라벨_고르는_칸} brands={PLM} title="누른 필드의 라벨만 강조" en="Focus label" desc="검색 조건이 많아 라벨이 값보다 먼저 보일 때 사용합니다. 필드를 누르면 그 필드의 라벨만 진해집니다. 폼 그리드에 .form-grid--focus-label을 붙입니다." basis="Lusha 필터" />
+<Card of={S.Kind} brands={['assistant', 'mobility']} title="종류" en="Kind" desc="한 줄로 입력하면 텍스트 필드, 목록에서 하나를 고르면 셀렉트를 사용합니다." />
+<Card of={S.라벨_고르는_칸} brands={[]} title="누른 필드의 라벨만 강조" en="Focus label" desc="검색 조건이 많아 라벨이 값보다 먼저 보일 때 사용합니다. 필드를 누르면 그 필드의 라벨만 진해집니다. 폼 그리드에 .form-grid--focus-label을 붙입니다." basis="Lusha 필터" />
 <Card of={S.지우기} brands={PLM} title="값 지우기" en="Clear" desc="조회 조건 필드에 값이 있을 때 사용합니다. 오른쪽 ×를 누르면 값이 지워지고, 바로 다시 입력할 수 있습니다. 읽기 전용 필드와 등록 폼에는 붙지 않습니다." />
-<Card of={S.칸_뒤_버튼} brands={PLM} title="필드 뒤 아이콘 버튼" en="Field action" desc="필드에 넣을 값을 다른 창에서 찾을 때 사용합니다. 필드 안 오른쪽에 아이콘 버튼을 하나 둡니다." />
+<Card of={S.칸_뒤_버튼} brands={PLM} title="찾기 버튼이 있는 필드" en="Field action" desc="필드에 넣을 값을 다른 창에서 찾을 때 사용합니다. 필드 안 오른쪽에 아이콘 버튼을 하나 둡니다." />
 <Card of={S.Locked} brands={PLM} title="비활성 · 읽기 전용" en="Disabled · Readonly" desc="둘 다 편집할 수 없지만, 읽기 전용 값은 제출되고 비활성 값은 제출되지 않습니다." />
-<Card of={S.내용_보기_상자} brands={PLM} title="뷰 박스" en="View box" desc="변경 사유나 의견처럼 읽기만 하는 긴 글을 상세 화면에 보일 때 사용합니다. 오른쪽 위 버튼을 누르면 글을 크게 봅니다." />
-<Card of={S.선택_목록} title="셀렉트 목록" en="Select list" desc="셀렉트를 누르면 열리는 목록입니다. js/select.js를 불러오면 어느 브라우저에서나 같은 모양입니다." />
-<Card of={S.걸린_조건} brands={PLM} title="적용한 조건" en="Applied filter" desc="표를 거르는 셀렉트에서 「전체」가 아닌 값을 고르면 옅은 브랜드 바탕과 브랜드 테두리로 바뀝니다." basis="DS-ADR-085" />
-<Card of={S.묶음_제목} brands={PLM} title="목록 묶음 제목" en="Option group" desc="옵션을 종류별로 나눠 보일 때 사용합니다. 묶음 제목은 고를 수 없습니다." />
+<Card of={S.여러_줄_입력} brands={['default']} title="여러 줄 입력" en="Textarea" desc="변경 사유나 요청 내용처럼 길이가 정해지지 않은 글을 입력할 때 사용합니다. 처음 높이는 rows로 정합니다." />
+<Card of={S.내용_보기_상자} brands={['default', 'ootb']} title="뷰 박스" en="View box" desc="변경 사유나 의견처럼 읽기만 하는 긴 글을 상세 화면에 보일 때 사용합니다. 오른쪽 위 버튼을 누르면 글을 크게 봅니다." />
+<Card of={S.선택_목록} title="셀렉트" en="Select list" desc="셀렉트를 누르면 열리는 목록입니다. js/select.js를 불러오면 어느 브라우저에서나 같은 모양입니다." />
+<Card of={S.걸린_조건} brands={['default']} title="적용한 조건" en="Applied filter" desc="표를 거르는 셀렉트에서 「전체」가 아닌 값을 고르면 옅은 브랜드 바탕과 브랜드 테두리로 바뀝니다." basis="DS-ADR-085" />
+<Card of={S.묶음_제목} brands={[]} title="목록 묶음 제목" en="Option group" desc="옵션을 종류별로 나눠 보일 때 사용합니다. 묶음 제목은 고를 수 없습니다." />
 </Section>
-<Section title="비활성과 읽기 전용의 구분" brands={PLM} en="Disabled and readonly">
-<Card of={S.잠긴_위계_옅게} title="옅은 비활성" tag="추천" why="읽어야 하는 읽기 전용 값이 비활성 필드보다 먼저 눈에 들어옵니다." desc="폼에 .form-disabled--subtle을 붙이면 비활성 필드의 바탕이 읽기 전용보다 옅어집니다." basis="DS-ADR-082" />
-<Card of={S.잠긴_위계_짙게} title="짙은 비활성" desc="클래스를 붙이지 않은 기본 모습입니다. 기존 PLM 화면과 같습니다." basis="DS-ADR-082" />
+<Section title="비활성과 읽기 전용의 구분" en="Disabled and readonly" brands={[]}>
+<Card of={S.잠긴_위계_옅게} brands={[]} title="옅은 비활성" tag="추천" why="읽어야 하는 읽기 전용 값이 비활성 필드보다 먼저 눈에 들어옵니다." desc="폼에 .form-disabled--subtle을 붙이면 비활성 필드의 바탕이 읽기 전용보다 옅어집니다." basis="DS-ADR-082" />
+<Card of={S.잠긴_위계_짙게} brands={[]} title="짙은 비활성" desc="클래스를 붙이지 않은 기본 모습입니다. 기존 PLM 화면과 같습니다." basis="DS-ADR-082" />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
@@ -49,8 +50,8 @@ import * as S from './Input.stories.js';
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="전체 상태" en="States" desc="상태별 모습을 모았습니다. Hovered · Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
-<Card of={S.전체_상태} title="입력 필드 종류별" desc="행은 상태, 열은 종류입니다." />
-<Card of={S.옵션_상태} title="셀렉트 옵션 행" desc="열린 목록 안 옵션 한 줄의 상태입니다. 고른 옵션에는 오른쪽에 ✓가 붙습니다." basis="DS-ADR-084" />
+<Card of={S.전체_상태} title="상태" desc="행은 상태, 열은 종류입니다." />
+<Card of={S.옵션_상태} brands={['assistant', 'mobility']} title="셀렉트 옵션 행" desc="열린 목록 안 옵션 한 줄의 상태입니다. 고른 옵션에는 오른쪽에 ✓가 붙습니다." basis="DS-ADR-084" />
 </Section>
 <Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>

@@ -185,3 +185,13 @@ export const 닫을_수_있는_탭 = {
   },
 };
 
+
+// ── 탭 안의 탭: 팝업 탭(1단계) 아래 세그먼트 탭(2단계). 밑줄 탭을 두 번 겹치지 않음 ──
+const NESTED = '<div class="pop" style="height:auto;min-width:0;overflow:visible">' + popTabs(['세부 내용', '관련 객체', '사용 부품', '이력'], 1, { actions: false }) +
+  '<div style="padding:16px"><div class="tab tab--pill"><ul role="tablist" aria-label="관련 객체">' +
+  ['전체', '도면', '문서'].map((t, i) => '<li role="tab" tabindex="' + (i ? -1 : 0) + '" aria-selected="' + !i + '"' + (i ? '' : ' class="is-active"') + '>' + t + '</li>').join('') + '</ul></div>' +
+  '<p style="margin:16px 0 0;color:var(--color-text-muted);font-size:var(--body-sm)">관련 객체 목록</p></div></div>';
+export const 탭_안의_탭 = {
+  parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: '<div class="pop">\n  ' + popTabs(['세부 내용', '관련 객체', '사용 부품', '이력'], 1, { actions: false }) + '\n  <div class="contents">\n    ' + '<div class="tab tab--pill">…</div>' + '\n  </div>\n</div>' } } },
+  render: () => live(NESTED),
+};

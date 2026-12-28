@@ -212,3 +212,16 @@ export const 작은_창_오류 = {
   parameters: { docs: { source: { code: '<div class="modal" id="save-error" hidden>\n  ' + errorDialog('save-error').replace('role="alertdialog"', 'role="alertdialog" aria-modal="true"') + '\n</div>' } } },
   render: () => '<div class="sb-frame"><div class="modal">' + errorDialog(next()) + '</div></div>',
 };
+
+// 보내기 전 확인: 제목은 질문, 본문은 받는 사람 · 바뀌는 값 · 보낼 글. 보낼 글은 이 창에서 고칠 수 있음
+const sendDialog = (id) => '<div class="modal__dialog" role="dialog" aria-labelledby="' + id + '-title">' +
+  '<div class="modal__header"><h2 class="modal__title" id="' + id + '-title">일정 변경 요청을 보내시겠어요?</h2>' + CLOSE() + '</div>' +
+  '<div class="modal__body"><div class="form-grid-2">' +
+  '<div class="ff-field col-2"><label class="search-label" for="' + id + '-to">받는 사람</label><div class="td"><input class="input" id="' + id + '-to" value="박서연" readonly></div></div>' +
+  '<div class="ff-field col-2"><label class="search-label" for="' + id + '-due">바꿀 마감일</label><div class="td"><div class="ui-datepicker"><button type="button" class="ui-datepicker__icon" aria-label="바꿀 마감일 달력">' + svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>') + '</button><input class="ui-datepicker__input" id="' + id + '-due" value="2026-10-16"></div></div></div>' +
+  '<div class="ff-field col-2"><label class="search-label" for="' + id + '-msg">요청 내용</label><div class="td"><textarea class="textarea" id="' + id + '-msg" rows="4">시험 성적서가 10월 15일에 나옵니다. 확인한 뒤 검토를 마칠 수 있게 마감일을 늦춰 주세요.</textarea></div></div></div></div>' +
+  '<div class="modal__footer">' + btn('취소', 'btn--secondary btn--transparent', ' data-modal-close="cancel"') + btn('보내기', 'btn--primary btn--filled', ' data-modal-close="send"') + '</div></div>';
+export const 보내기_전_확인 = {
+  parameters: { docs: { source: { code: '<div class="modal" id="send-request" hidden>\n  ' + sendDialog('send-request').replace('role="dialog"', 'role="dialog" aria-modal="true"') + '\n</div>' } } },
+  render: () => '<div class="sb-frame" style="min-height:470px"><div class="modal">' + sendDialog(next()) + '</div></div>',
+};

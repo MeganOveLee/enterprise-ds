@@ -8,10 +8,10 @@ import * as S from './Link.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Navigation" title="Link" lead={<>다른 화면이나 상세 내용으로 이동하는 텍스트 링크입니다.<span className="ds-not-llm"> 표 안 링크, 본문 링크, 브레드크럼이 있습니다.</span></>} />
 <Section title="예시">
-<Card of={S.본문_링크} brands={PLM} title="본문 링크" desc="상세 정보나 폼 옆처럼 링크가 몇 개뿐인 곳에 사용합니다. 평소에는 굵은 브랜드색 글자이고, 마우스를 올리면 밑줄이 생깁니다." basis="DS-ADR-027" />
-<Card of={S.시안_늘_밑줄} title="문장 안 링크" desc="안내나 도움말처럼 문장에 링크가 섞일 때 사용합니다. 색만으로 구분하지 않게 항상 밑줄을 긋습니다." basis="WCAG 1.4.1 · GOV.UK Links" />
+<Card of={S.본문_링크} brands={[]} title="본문 링크" desc="상세 정보나 폼 옆처럼 링크가 몇 개뿐인 곳에 사용합니다. 평소에는 굵은 브랜드색 글자이고, 마우스를 올리면 밑줄이 생깁니다." basis="DS-ADR-027" />
+<Card of={S.시안_늘_밑줄} brands={['ootb', 'assistant', 'mobility']} title="문장 안 링크" desc="안내나 도움말처럼 문장에 링크가 섞일 때 사용합니다. 색만으로 구분하지 않게 항상 밑줄을 긋습니다." basis="WCAG 1.4.1 · GOV.UK Links" />
 <Card of={S.그리드_링크} title="표 안 링크" desc="표 안 링크는 모두 브랜드색 글자와 밑줄로 표시합니다. 선택한 행에서는 글자가 한 단계 진해집니다." basis="Cloudscape Link · SAP Fiori Link" />
-<Card of={S.시안_화살표_링크} brands={PLM} title="화살표 링크" desc="목록이나 카드 끝에서 전체 목록으로 옮겨 갈 때 사용합니다. 같은 창에서 이동하므로 ↗ 대신 →를 붙이고, 「문서 전체 보기」처럼 무엇의 전체인지 씁니다." basis="WCAG 2.4.4" />
+<Card of={S.시안_화살표_링크} brands={['default']} title="전체 보기 링크" desc="목록이나 카드 끝에서 전체 목록으로 옮겨 갈 때 사용합니다. 같은 창에서 이동하므로 ↗ 대신 →를 붙이고, 「문서 전체 보기」처럼 무엇의 전체인지 씁니다." basis="WCAG 2.4.4" />
 <Card of={S.위치_표시} brands={PLM} title="브레드크럼" desc="GNB 안과 페이지 헤더 안의 브레드크럼입니다." />
 </Section>
 <Section title="구성" en="Spec">
@@ -35,8 +35,8 @@ import * as S from './Link.stories.js';
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="전체 상태" en="States" desc="Hovered · Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
-<Card of={S.전체_상태} title="표 안 링크" desc="행 하나 안의 링크입니다. Focused의 테두리는 글자 바깥에 그려져서 글자 크기와 폭은 바뀌지 않습니다." />
-<Card of={S.본문_링크_상태} brands={PLM} title="본문 링크" />
+<Card of={S.전체_상태} title="상태" desc="행 하나 안의 링크입니다. Focused의 테두리는 글자 바깥에 그려져서 글자 크기와 폭은 바뀌지 않습니다." />
+<Card of={S.본문_링크_상태} brands={[]} title="본문 링크" />
 </Section>
 </div>
 </Unstyled>

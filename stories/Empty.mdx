@@ -9,11 +9,11 @@ import * as S from './Empty.stories.js';
 <PageHead eyebrow="Feedback" title="Empty" lead="보여 줄 데이터가 없을 때 이유와 다음에 할 일을 알리는 영역입니다." />
 <Section title="예시" en="Examples">
 <Card of={S.아직_없음} title="아직 없음" en="Nothing yet" desc="사용자가 만들 수 있는 데이터가 아직 하나도 없을 때 사용합니다." />
-<Card of={S.검색_결과_없음} title="검색 결과 없음" en="No results" desc="조건에 맞는 결과가 없을 때 사용합니다." />
-<Card of={S.네트워크_오류} title="네트워크 오류" en="Offline" desc="사용자의 인터넷 연결에 문제가 있을 때 사용합니다." />
-<Card of={S.서버_오류} title="서버 오류" en="Error" desc="서버에서 실패했을 때 사용합니다. 다시 시도해도 안 될 수 있어 문의할 방법과 오류 코드를 함께 둡니다." />
-<Card of={S.카드_안} title="카드 안" en="In card" desc="대시보드 카드처럼 좁은 곳에 사용합니다. 결재할 문서는 사용자가 만드는 데이터가 아니어서 버튼이 없습니다." />
-<Card of={S.페이지} title="페이지" en="Page" desc="화면 전체에 보여 줄 내용이 없을 때 사용합니다." />
+<Card of={S.검색_결과_없음} brands={['default', 'assistant', 'mobility']} title="검색 결과 없음" en="No results" desc="조건에 맞는 결과가 없을 때 사용합니다." />
+<Card of={S.네트워크_오류} brands={['assistant', 'mobility']} title="네트워크 오류" en="Offline" desc="사용자의 인터넷 연결에 문제가 있을 때 사용합니다." />
+<Card of={S.서버_오류} brands={['assistant', 'mobility']} title="서버 오류" en="Error" desc="서버에서 실패했을 때 사용합니다. 다시 시도해도 안 될 수 있어 문의할 방법과 오류 코드를 함께 둡니다." />
+<Card of={S.카드_안} brands={['assistant', 'mobility']} title="카드 안" en="In card" desc="대시보드 카드처럼 좁은 곳에 사용합니다. 결재할 문서는 사용자가 만드는 데이터가 아니어서 버튼이 없습니다." />
+<Card of={S.페이지} brands={['assistant', 'mobility']} title="페이지" en="Page" desc="화면 전체에 보여 줄 내용이 없을 때 사용합니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
@@ -30,9 +30,9 @@ import * as S from './Empty.stories.js';
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
 </Section>
-<Section title="전체 상태" en="States" desc="두 가지 그림과 배치별 크기를 모았습니다.">
-<Card of={S.두_모양} title="솔리드 · 라인" en="Solid · Line" desc="유형마다 솔리드와 라인 그림입니다. 지금 세 제품은 모두 솔리드를 씁니다." />
-<Card of={S.배치별_크기} title="배치별 크기" en="Size" desc="앞 숫자는 솔리드의 너비, 뒤 숫자는 라인의 크기입니다. 단위는 px입니다." />
+<Section title="전체 상태" en="States" desc="두 가지 그림과 배치별 크기를 모았습니다." brands={['assistant', 'mobility']}>
+<Card of={S.두_모양} brands={['assistant', 'mobility']} title="솔리드 · 라인" en="Solid · Line" desc="유형마다 솔리드와 라인 그림입니다. 지금 세 제품은 모두 솔리드를 씁니다." />
+<Card of={S.배치별_크기} brands={['assistant', 'mobility']} title="배치별 크기" en="Size" desc="앞 숫자는 솔리드의 너비, 뒤 숫자는 라인의 크기입니다. 단위는 px입니다." />
 </Section>
 <Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>
