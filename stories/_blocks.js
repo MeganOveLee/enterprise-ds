@@ -9,12 +9,30 @@ import assistantBlocksCss from '../css/blocks/assistant.css?raw';
 
 const h = React.createElement;
 
-export const PageHead = ({ eyebrow, title, lead, children }) =>
-  h('header', { className: 'ds-head' },
+// 제품 클래스(theme-*)는 스토리가 그려질 때 붙는다. 지금 제품에서 보이는 카드가 하나도 없으면 붙일 스토리가 없으므로, 머리가 대신 붙인다
+const useThemeWithoutStory = () => React.useEffect(() => {
+  const apply = (brand, mode) => {
+    if (document.querySelector('.ds-card')) return;
+    ['mobility', 'ootb', 'assistant'].forEach((b) => document.documentElement.classList.toggle('theme-' + b, brand === b));
+    document.body.classList.toggle('dark-mode', mode === 'dark');
+  };
+  const channel = addons.getChannel();
+  const last = channel.last('globalsUpdated');   // 위쪽 메뉴에서 바꾼 값이 있으면 주소보다 먼저
+  const url = Object.fromEntries((new URLSearchParams(window.location.search).get('globals') || '').split(';').filter(Boolean).map((x) => x.split(':')));
+  const now = last && last[0] ? last[0].globals : url;
+  if (now.brand) apply(now.brand, now.mode);
+  const onGlobals = ({ globals }) => apply(globals.brand, globals.mode);
+  channel.on('globalsUpdated', onGlobals);
+  return () => channel.off('globalsUpdated', onGlobals);
+}, []);
+export const PageHead = ({ eyebrow, title, lead, children }) => {
+  useThemeWithoutStory();
+  return h('header', { className: 'ds-head' },
     eyebrow ? h('p', { className: 'ds-eyebrow' }, eyebrow) : null,
     h('h1', null, title),
     lead ? h('p', { className: 'ds-lead' }, lead) : null,
     children);
+};
 
 // 제목 옆 영어 라벨(en)은 그리지 않는다: 제목을 영어로 되풀이하는 부연 설명이라서. mdx의 en 속성은 남겨 둔다
 // 제품별 문서: 앱에 없는 부품은 그 제품 문서에서 뺀다. Section · Card 는 brands, 표의 행은 .ds-not-llm · .ds-only-llm
