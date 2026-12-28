@@ -5,7 +5,7 @@
 ## 2026-12 정기 반영
 
 - 2026-12-28 · LLM 어시스턴트 메뉴를 Prompt Input · Attachments · Tool · Alert처럼 LLM 디자인 시스템에서 쓰는 이름으로 바꾸고, Filter Chip · Zoom Control · Splitter를 공통 부품으로 옮겼습니다. 클래스는 .chat-pick → .filter-chip, .chat-zoom → .zoom-control, .chat-zoom-menu → .zoom-menu, .chat-divider → .splitter로 바뀝니다.
-- 2026-12-28 · 입력창의 첨부 파일을 입력창 폭에 맞추고, 빠른 응답과 후속 질문을 검은 글자와 회색 테두리로 바꿨습니다. 메뉴 항목에 누름 상태와 설명이 붙는 유형을 더했습니다.
+- 2026-12-28 · 입력창의 첨부 파일을 입력창 폭에 맞추고 파일 아이콘을 두르던 상자를 뺐으며, 빠른 응답과 후속 질문을 검은 글자와 회색 테두리로 바꿨습니다. 메뉴 항목에 누름 상태와 설명이 붙는 유형을 더했습니다.
 - 2026-12-27 · LLM 어시스턴트 메뉴를 Input · Feedback · Display · Navigation으로 나누고, 부품을 조립한 표 · 상세 카드 · 창 · 설정 패널 · 간트차트는 Blocks로 모았습니다. 새 메뉴와 겹치는 Modal · Dropdown Menu 문서는 LLM 어시스턴트에서 보이지 않습니다.
 - 2026-12-27 · LLM 어시스턴트를 고르면 앱에 있는 부품과 예시만 보입니다. Table에 앱의 표 세 가지를 더하고, 앱에 없는 Card · Alert · Accordion 문서를 메뉴에서 뺐습니다.
 - 2026-12-27 · 열이 많은 표(.table_list--scroll-x)가 가로로 스크롤되지 않던 오류를 고쳤습니다.

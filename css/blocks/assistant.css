@@ -210,7 +210,8 @@
 .chat-preview > img { width: 100%; height: 100%; object-fit: contain; }
 .chat-attachments { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-8); margin-bottom: var(--spacing-8); }
 .chat-attachment { display: inline-flex; align-items: center; gap: var(--spacing-8); padding: var(--spacing-4); border: var(--border-width-sm) solid var(--color-border-subtle); border-radius: var(--radius-btn); background: var(--color-bg-muted); font-size: var(--body-sm); }
-.chat-attachment__icon { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 36px; border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-btn); background: var(--color-bg-base); }
+.chat-attachment__icon { display: inline-flex; flex: none; }
+.chat-attachment__icon .file-icon, .chat-attachment__icon .file-icon :is(svg, img) { width: 32px; height: 32px; }   /* 파일 이름과 크기 두 줄 높이에 맞춤 */
 .chat-attachment__text :is(b, span) { display: block; font-weight: var(--font-weight-regular); line-height: 1.5; }
 .chat-attachment__text span { color: var(--color-text-muted); }
 /* 입력 필드 속 파일은 폭을 다 쓰고 버튼을 오른쪽 끝에 맞춤. 긴 이름은 한 줄에서 자름 */
