@@ -318,3 +318,7 @@ export const 내용_보기_상자 = {
   parameters: html(VIEWBOX),
   render: () => '<div style="max-width:560px">' + VIEWBOX.join('') + '</div>',
 };
+
+// 여러 줄 입력(.textarea): 라벨은 위, rows 로 처음 높이를 정함
+const MULTI = '<div class="form-grid-2"><div class="ff-field col-2"><label class="search-label" for="multi-reason">변경 사유</label><div class="td"><textarea class="textarea" id="multi-reason" rows="4" placeholder="변경 사유 입력">하우징 홀 위치가 커넥터와 맞지 않아 2mm 옮깁니다.\n도면 주석도 함께 수정합니다.</textarea></div></div></div>';
+export const 여러_줄_입력 = { parameters: html([MULTI]), render: () => '<div style="max-width:480px">' + MULTI + '</div>' };

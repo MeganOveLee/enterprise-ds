@@ -5366,6 +5366,28 @@ body.dark-mode :is(.skeleton-line, .skeleton-title, .skeleton-block) { --skeleto
 .reorder-drop { position: fixed; z-index: var(--z-index-toast); height: 2px; background: var(--color-border-brand); border-radius: 1px; pointer-events: none; }
 .reorder-drop::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; box-sizing: border-box; border: 2px solid var(--color-border-brand); border-radius: 50%; background: var(--color-bg-base); }
 
+/* 표 안의 트리 .tree-cell: BOM처럼 단계가 있는 행을 표에서 접고 편다. table 에 role="treegrid", 행에 aria-level · aria-expanded.
+ *   단계 = --tree-level(0부터) × 16 들여쓰기(.tree 와 같은 값). 하위 행이 없는 행은 .tree-cell__toggle 을 span 으로 비워 번호의 왼쪽 끝을 맞춤 */
+.tree-cell { display: flex; align-items: center; gap: var(--spacing-4); padding-left: calc(var(--tree-level, 0) * 16px); text-align: left; }
+.tree-cell__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-icon-base);
+}
+button.tree-cell__toggle { cursor: pointer; }
+button.tree-cell__toggle:hover { background: var(--color-bg-muted); }
+button.tree-cell__toggle:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+.tree-cell__toggle svg { width: 12px; height: 12px; }
+tr[aria-expanded="false"] .tree-cell__toggle svg { transform: rotate(-90deg); }
+
 /* 11 되돌리기 시간 막대 .toast--undo: 삭제 뒤 확인 창 대신 [되돌리기]가 든 토스트를 --duration-undo 동안 두고, 아래 막대로 남은 시간을 보임.
  *   마우스 · 키보드 포커스가 토스트에 있으면 시간이 멈춤(.is-paused). 시간이 끝나면 삭제가 확정되고 토스트가 닫힘(dsMotion.undoToast) */
 .toast--undo { position: relative; overflow: hidden; }
