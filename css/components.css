@@ -6870,6 +6870,8 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .table-panel__head { display: flex; align-items: center; gap: var(--spacing-12); min-height: calc(var(--size-btn) + var(--spacing-4) * 2 + var(--border-width-sm)); padding: var(--spacing-4) var(--spacing-12); background: var(--color-bg-panel-header); border-bottom: var(--border-width-sm) solid var(--color-border-base); }
 .table-panel__title { margin: 0; font-size: var(--heading-xs); font-weight: var(--font-weight-semibold); color: var(--color-text-base); }
 .table-panel__toolbar { display: flex; align-items: center; gap: var(--spacing-4); padding: var(--spacing-4) var(--spacing-12); }
+.table-panel__spacer { flex: 1; }   /* 왼쪽 동작과 오른쪽 검색 · 보기 사이를 벌림 */
+.table-panel__search { flex: 0 1 220px; min-width: 0; }   /* 테이블에서 검색 칸: Figma Table panel/Toolbar 220. 좁으면 줄어듦 */
 .table-panel__footer { padding: var(--spacing-4) var(--spacing-12); border-top: var(--border-width-sm) solid var(--color-border-base); font-size: var(--body-xs); color: var(--color-text-muted); }
 .table-panel__footer.is-selected { color: var(--color-text-brand); font-weight: var(--font-weight-semibold); }   /* 줄을 하나라도 고르면 바닥 줄 「N개 선택됨」을 브랜드색 반굵게 (DS-ADR-085). 클래스는 화면 스크립트가 붙임 */
 /* 표 패널 머리의 동작 묶음과 선택 상태: 줄을 하나라도 고르면 머리가 채운 띠로 바뀜. 제목 자리에 고른 개수(같은 글자 크기) + [선택 취소], 오른쪽 동작 묶음에는 고른 줄에 하는 동작이 앞에 나타남

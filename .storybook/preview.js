@@ -9,6 +9,7 @@ import '../css/fonts/ibm-plex-sans-kr.css';   // OOTB 본문 글꼴 등록: 브�
 import '../css/globals.css';
 import '../css/components.css';
 import '../css/blocks/mobility.css';   // 모바일 앱 전용 Blocks: PLM 화면은 링크하지 않음
+import '../css/blocks/ootb.css';   // Windchill 전용 부품: 다른 제품은 링크하지 않음
 import '../css/blocks/assistant.css';   // LLM 어시스턴트 전용 부품: 다른 제품은 링크하지 않음
 import './fonts.css';
 

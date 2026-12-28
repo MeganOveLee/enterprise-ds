@@ -5,6 +5,7 @@ import { Story, Source } from '@storybook/addon-docs/blocks';
 import { addons } from 'storybook/preview-api';
 import componentsCss from '../css/components.css?raw';
 import mobilityBlocksCss from '../css/blocks/mobility.css?raw';
+import ootbBlocksCss from '../css/blocks/ootb.css?raw';
 import assistantBlocksCss from '../css/blocks/assistant.css?raw';
 
 const h = React.createElement;
@@ -107,7 +108,7 @@ const useBrand = () => {
 // 선택자 하나에 든 클래스가 모두 미리보기에 있을 때만 고른다(.tab.is-active 는 .tab 이 있을 때만). 열 때 한 번 계산
 const CSS_SHEETS = (() => {
   const out = [];
-  [['css/components.css', componentsCss], ['css/blocks/mobility.css', mobilityBlocksCss], ['css/blocks/assistant.css', assistantBlocksCss]].forEach(([file, text]) => {
+  [['css/components.css', componentsCss], ['css/blocks/mobility.css', mobilityBlocksCss], ['css/blocks/ootb.css', ootbBlocksCss], ['css/blocks/assistant.css', assistantBlocksCss]].forEach(([file, text]) => {
     try { const sh = new CSSStyleSheet(); sh.replaceSync(text); out.push([file, sh]); } catch (e) { /* 읽지 못하면 그 파일은 건너뜀 */ }
   });
   return out;

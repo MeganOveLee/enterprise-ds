@@ -429,3 +429,15 @@ export const 행_순서_바꾸기 = {
     return el;
   },
 };
+
+// ── 테이블 툴바: 제목 줄과 표 사이. 왼쪽 = 표에 하는 동작, 오른쪽 = 표 안에서 찾기 · 보기 · 도움말 ──
+const tool = (label, d, attrs = '') => '<button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="' + label + '"' + attrs + '>' + ico(d) + '</button>';
+const FIND = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>';
+const TOOLBAR = '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">첨부 파일</h3></header>\n' +
+  '<div class="table-panel__toolbar" role="toolbar" aria-label="첨부 파일 표">' + tool('파일 추가', '<path d="M12 5v14M5 12h14"/>') + tool('선택한 파일 제거', '<path d="M5 12h14"/>') + tool('내려받기', '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>') +
+  '<span class="table-panel__spacer"></span><span class="table-panel__search"><span class="field-action-wrap"><input class="input" type="search" aria-label="테이블에서 검색" placeholder="테이블에서 검색"><button type="button" class="field-action" aria-label="검색">' + FIND + '</button></span></span>' +
+  tool('테이블 보기', '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 14.5h16M10 10v9"/>', ' aria-haspopup="menu"') + tool('도움말', '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01"/>') + '</div>\n' +
+  '<table class="grid-table"><colgroup><col style="width:44px"><col><col style="width:90px"></colgroup><thead><tr><th>' + ck('전체 선택') + '</th><th>파일 이름</th><th>크기</th></tr></thead><tbody>' +
+  [['브레이크 캘리퍼 조립 사양서.pdf', '2.4 MB'], ['하우징 재질 시험 성적서.xlsx', '318 KB']].map((r) => '<tr><td>' + ck(r[0] + ' 선택') + '</td><td class="is-left">' + r[0] + '</td><td class="is-right">' + r[1] + '</td></tr>').join('') + '</tbody></table>\n' +
+  '<footer class="table-panel__footer">0개 선택됨</footer></section>';
+export const 테이블_툴바 = { parameters: optSrc(TOOLBAR), render: () => tableEl(TOOLBAR) };
