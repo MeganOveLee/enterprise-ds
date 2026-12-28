@@ -303,7 +303,7 @@ const LOCK_2 = ['<form class="form-disabled--subtle">', ...LOCK_CODE.map((c) => 
 export const 잠긴_위계_짙게 = { parameters: html(LOCK_CODE), render: () => { enablePseudo(); return lockTable('--color-bg-disabled'); } };
 export const 잠긴_위계_옅게 = { parameters: html(LOCK_2), render: () => { enablePseudo(); return '<div class="form-disabled--subtle">' + lockTable('--color-bg-muted', '--color-bg-base') + '</div>'; } };
 
-// ── 내용 보기 상자: 긴 읽기 전용 본문 + 오른쪽 위 크게 보기 아이콘 버튼 (DS-ADR-072) ──
+// ── 뷰 박스: 긴 읽기 전용 본문 + 오른쪽 위 크게 보기 아이콘 버튼 (DS-ADR-072) ──
 const EXPAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 const VIEWBOX = [
   '<div class="form-grid-2">',

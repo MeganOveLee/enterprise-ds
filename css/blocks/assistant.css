@@ -5,10 +5,10 @@
  *   공통 토큰만 읽음: 색상 값을 두지 않음. 버튼 · 표 · 점 로더는 components.css 의 것을 그대로 씀
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-/* 대화 바탕: 보낸 말 · 도구 실행 줄 · 답변을 위에서 아래로 쌓음 */
+/* 대화 바탕: 사용자 메시지 · 도구 호출 · 답변을 위에서 아래로 쌓음 */
 .chat { display: flex; flex-direction: column; gap: var(--spacing-8); padding: var(--spacing-12); background: var(--color-bg-muted); color: var(--color-text-base); font-size: var(--body-md); }
 
-/* 보낸 말
+/* 사용자 메시지
  *   <div class="chat-message"><p class="chat-message__text">질문</p></div>
  *   바로 뒤에 <div class="chat-message-actions"> 시간 · 다시 시도 · 편집 · 복사 </div>: 상자나 버튼 줄에 마우스를 올리거나 키보드로 들어오면 보임
  *   고치는 중: .chat-message--editing 안에 textarea.chat-message__edit, 바로 뒤에 .chat-message-actions--edit(취소 · 보내기)는 늘 보임 */
@@ -24,7 +24,7 @@
 .chat-message-actions--edit { gap: var(--spacing-8); margin-top: 0; padding-top: 0; }
 @media (hover: none) { .chat-message-actions { opacity: 1; } }   /* 마우스가 없는 기기에서는 늘 보임 */
 
-/* 도구 실행 줄: 답변 앞에 붙는 한 줄. 누르면 요청과 결과가 펼쳐짐
+/* 도구 호출: 답변 앞에 붙는 한 줄. 누르면 요청과 결과가 펼쳐짐
  *   <details class="chat-tool"><summary class="chat-tool__line"> 아이콘 · <span>글</span> </summary>
  *     <ol class="chat-tool__steps"><li class="chat-tool__step"> 아이콘 · <b class="chat-tool__title"> · <div class="chat-tool__body"> </li></ol></details>
  *   실행 중 = 아이콘 자리에 점 로더(.dots-loader--flip.dots-loader--sm) · 실패 = .chat-tool--failed */
@@ -53,7 +53,7 @@
 .chat-tool--failed .chat-tool__step:last-child .chat-tool__icon { color: var(--color-icon-danger); }
 .chat-tool--failed .chat-tool__result { padding: var(--spacing-8) var(--spacing-12); border-color: transparent; background: var(--color-bg-danger-subtle); color: var(--color-text-base); }
 
-/* 목록 뼈대: 목록을 조회하는 동안 도구 실행 줄 아래에 표 자리를 잡아 둠. 막대는 .skeleton-block
+/* 목록 스켈레톤: 목록을 조회하는 동안 도구 호출 아래에 표 자리를 잡아 둠. 막대는 .skeleton-block
  *   <div class="chat-skeleton" role="status" aria-label="목록을 불러오는 중"><div class="chat-skeleton__head"> 막대 둘 </div><div class="chat-skeleton__row"> 막대 셋 </div> … </div> */
 .chat-skeleton { margin: 0 var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-subtle); border-radius: var(--radius-panel); background: var(--color-bg-base); }
 .chat-skeleton__head { display: grid; gap: var(--spacing-4); padding: var(--spacing-12); border-bottom: var(--border-width-sm) solid var(--color-border-subtle); }
@@ -117,14 +117,14 @@
 
 /* ═══ 앱 창 ═══════════════════════════════════════════════════════════════ */
 
-/* 메뉴 막대: 창 맨 위 한 줄. 누르면 바로 아래에 .chat-menu 가 열림. 도움말만 오른쪽 끝
+/* 메뉴 바: 창 맨 위 한 줄. 누르면 바로 아래에 .chat-menu 가 열림. 도움말만 오른쪽 끝
  *   <div class="chat-menubar" role="menubar"><button type="button" class="chat-menubar__item" role="menuitem" aria-haspopup="menu" aria-expanded="false">파일</button> … </div> */
 .chat-menubar { display: flex; align-items: center; padding: 0 var(--spacing-4); background: var(--color-bg-muted); }
 .chat-menubar__item { height: 24px; padding: 0 var(--spacing-8); border: 0; border-radius: var(--radius-btn); background: transparent; color: var(--color-text-base); font: inherit; font-size: var(--body-sm); cursor: pointer; }
 .chat-menubar__item:last-child { margin-left: auto; }
 .chat-menubar__item:is(:hover, [aria-expanded="true"]) { background: var(--color-bg-subtle); }
 
-/* 펼친 메뉴: 메뉴 막대 · 오른쪽 클릭 · 도구 권한이 함께 씀. 여는 쪽이 자리를 정함
+/* 드롭다운 메뉴: 메뉴 바 · 오른쪽 클릭 · 도구 권한이 함께 씀. 여는 쪽이 자리를 정함
  *   <div class="chat-menu" role="menu"><button type="button" class="chat-menu__item" role="menuitem">복사<span class="chat-menu__key">Ctrl+C</span></button><hr class="chat-menu__line"></div> */
 .chat-menu { box-sizing: border-box; display: inline-flex; flex-direction: column; min-width: 180px; padding: var(--spacing-4); border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-popover); background: var(--color-bg-base); box-shadow: var(--shadow-popover); color: var(--color-text-base); font-size: var(--body-sm); }
 .chat-menu__item { display: flex; align-items: center; gap: var(--spacing-24); min-height: var(--spacing-32); padding: 0 var(--spacing-12); border: 0; border-radius: var(--radius-btn); background: transparent; color: inherit; font: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
@@ -158,7 +158,7 @@
 .chat-divider { flex: none; width: 5px; background: var(--color-border-base); cursor: col-resize; transition: background-color var(--duration-fast) ease; }
 .chat-divider:is(:hover, :focus-visible) { outline: 2px solid transparent; background: var(--color-bg-brand); }
 
-/* 스크롤 막대: 2px 막대가 마우스를 올리면 6px로 굵어짐. 스크롤하는 상자에 붙임 */
+/* 스크롤바: 2px 막대가 마우스를 올리면 6px로 굵어짐. 스크롤하는 상자에 붙임 */
 .chat-scroll { overflow-y: auto; }
 .chat-scroll::-webkit-scrollbar { width: 12px; }
 .chat-scroll::-webkit-scrollbar-thumb { border: 5px solid transparent; border-radius: var(--radius-rounded); background: var(--color-scrollbar-thumb) padding-box; }
@@ -210,7 +210,7 @@
 .chat-attachment__text span { color: var(--color-text-muted); }
 .chat-attachment--image { flex-direction: column; align-items: flex-end; gap: 0; border-color: var(--color-border-base); background: var(--color-bg-base); }
 .chat-attachment--image .chat-preview { width: 112px; height: 80px; }
-/* 보낸 말풍선 속 첨부 */
+/* 사용자 메시지 속 첨부 */
 .chat-message .chat-attachment, .chat-message__media { margin-bottom: var(--spacing-8); }
 .chat-message__media { display: flex; width: 248px; max-width: 100%; height: 164px; }
 
@@ -225,7 +225,7 @@
 
 /* ═══ 답변에 딸린 것 ══════════════════════════════════════════════════════ */
 
-/* 되물을 때 고르는 선택지 · 이어 물을 질문 */
+/* 되물을 때 고르는 빠른 응답 · 후속 질문 */
 .chat-choices { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4); }
 .chat-choices > span { color: var(--color-text-muted); font-size: var(--body-sm); }
 .chat-choice { width: 220px; padding: var(--spacing-4) var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-panel); background: var(--color-bg-muted); color: var(--color-text-brand); font: inherit; font-size: var(--body-sm); text-align: left; cursor: pointer; }
@@ -248,7 +248,7 @@
 .chat-done .chat-values { grid-template-columns: minmax(0, 1fr); }
 .chat-done .chat-values > div { padding: 0; }
 
-/* 맨 아래로: 위로 올려 보는 동안 대화 아래 가운데에 뜸 */
+/* 맨 아래로 버튼: 위로 올려 보는 동안 대화 아래 가운데에 뜸 */
 .chat-jump { display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-32); height: var(--spacing-32); padding: 0; border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-rounded); background: var(--color-bg-base); box-shadow: var(--shadow-popover); color: var(--color-icon-muted); cursor: pointer; }
 .chat-jump:hover { background: var(--color-bg-subtle); }
 
@@ -321,7 +321,7 @@
 .chat-similar__tag { margin-right: var(--spacing-4); padding: 1px var(--spacing-4); border-radius: var(--radius-btn); background: var(--color-bg-brand); color: var(--color-text-on-color); }
 .chat-similar__score { padding: var(--spacing-2) var(--spacing-8); border: var(--border-width-sm) solid var(--color-border-brand); border-radius: var(--radius-btn); background: var(--color-bg-brand-subtle); color: var(--color-text-on-brand-subtle); font-weight: var(--font-weight-semibold); }
 
-/* 고르기 버튼: 유사 부품의 기준 · 간트차트의 눈금과 상태. 고르면 파란 테두리(aria-pressed="true") */
+/* 필터 버튼: 유사 부품의 기준 · 간트차트의 눈금과 상태. 고르면 파란 테두리(aria-pressed="true") */
 .chat-pick { display: inline-flex; align-items: center; gap: var(--spacing-8); height: var(--size-btn); padding: 0 var(--spacing-12); border: var(--border-width-sm) solid var(--color-border-base); border-radius: var(--radius-btn); background: var(--color-bg-base); color: var(--color-text-base); font: inherit; font-size: var(--body-sm); white-space: nowrap; cursor: pointer; }
 .chat-pick:hover { background: var(--color-bg-interactive-secondary); }
 .chat-pick[aria-pressed="true"] { border-color: var(--color-border-brand); background: var(--color-bg-brand-subtle); color: var(--color-text-on-brand-subtle); font-weight: var(--font-weight-semibold); }

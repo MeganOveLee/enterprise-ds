@@ -18,14 +18,14 @@ const dots = (motion) => '<span class="dots-loader dots-loader--sm dots-loader--
 const DOTS = dots('flip');
 const iconBtn = (icon, label, attrs = '') => '<button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="' + label + '"' + attrs + '>' + icon + '</button>';
 
-// ── 보낸 말 ──
+// ── 사용자 메시지 ──
 const smallIcon = (icon, label) => iconBtn(svg(icon), label).replace('btn--icon', 'btn--icon btn--sm');
 export const message = (text, { hover = false } = {}) => '<div class="chat-message"><p class="chat-message__text">' + text + '</p></div>' +
   '<div class="chat-message-actions' + (hover ? ' ps-hover' : '') + '"><time datetime="2026-11-20T14:05">3분 전</time>' + smallIcon(I.redo, '다시 시도') + smallIcon(I.edit, '편집') + smallIcon(I.copy, '복사') + '</div>';
-export const messageEdit = (text) => '<div class="chat-message chat-message--editing"><textarea class="chat-message__edit" rows="2" aria-label="보낸 말 고치기">' + text + '</textarea></div>' +
+export const messageEdit = (text) => '<div class="chat-message chat-message--editing"><textarea class="chat-message__edit" rows="2" aria-label="메시지 편집">' + text + '</textarea></div>' +
   '<div class="chat-message-actions chat-message-actions--edit"><button type="button" class="btn btn--secondary btn--outlined">취소</button><button type="button" class="btn btn--primary btn--filled">보내기</button></div>';
 
-// ── 도구 실행 줄 ──
+// ── 도구 호출 ──
 const step = (icon, title, body) => '<li class="chat-tool__step"><span class="chat-tool__icon">' + svg(I[icon]) + '</span><b class="chat-tool__title">' + title + '</b><div class="chat-tool__body">' + body + '</div></li>';
 const row = (icon, name, value, head = false) => '<div class="chat-tool__row' + (head ? ' chat-tool__row--head' : '') + '">' + icon + '<span>' + name + '</span><span>' + value + '</span></div>';
 const request = step('check', '요청 확인', '이름: 브래킷<br>상태: 승인');
