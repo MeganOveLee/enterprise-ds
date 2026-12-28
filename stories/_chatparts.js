@@ -101,7 +101,7 @@ export const taskPanel = () => panel('태스크 목록 (3건)', table(['태스�
 export const shapePanel = () => panel('형상 목록 (2건)', table(['형상', '부품명', '외곽 치수', '부피'], [['브래킷', 'BRK-20417.PRT'], ['브래킷 커버', 'BRK-20418.PRT']].map(([n, no]) => [preview, two(n, no), '120 x 40 x 8', '0.06'])));
 export const textPanel = () => panel('월별 설계 변경 건수', table(['월', '건수'], [['8월', '7'], ['9월', '5'], ['10월', '4']]), { right: exportBtn('Excel', 'a.xlsx') });
 export const emptyPanel = () => panel('문서 목록 (0건)', empty('찾은 항목 없음'));
-export const relatedPanel = () => panel('관련 문서 (1건)', table(DOC_HEAD, docRows.slice(0, 1)), { right: small('문서 연결', 'link') });
+export const relatedPanel = () => panel('관련 문서 (1건)', table(['번호', '이름', '버전', '<span class="sr-only">연결 해제</span>'], [[...docRows[0].filter((_, i) => i !== 2), '<a href="#" class="grid-link" role="button" aria-label="0000000261 연결 해제">연결 해제</a>']]), { right: small('문서 연결', 'link') });
 export const relatedEmpty = () => panel('관련 도면 (0건)', empty('연결된 항목 없음'));
 
 // 트리: [이름, 종류, 아래 항목, 고름]
