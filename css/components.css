@@ -6741,7 +6741,8 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .ui-menu__item:hover { background-color: var(--color-bg-interactive-secondary-hover); }
 .ui-menu__item.is-current { background-color: var(--color-bg-interactive-secondary-hover); outline: none; }
 .ui-menu__item[aria-disabled="true"] { color: var(--color-text-disabled); cursor: not-allowed; }
-.ui-menu__item[aria-disabled="true"]:hover { background-color: transparent; }
+.ui-menu__item:active { background-color: var(--color-bg-interactive-secondary-pressed); }
+.ui-menu__item[aria-disabled="true"]:is(:hover, :active) { background-color: transparent; }
 .ui-menu__item[aria-disabled="true"] > svg { color: var(--color-icon-disabled); }
 .ui-menu__item--danger { color: var(--color-text-danger); }
 .ui-menu__item--danger:is(:hover, .is-current) { color: var(--color-text-danger-bold); }   /* 회색 바탕 위에서 text-danger 는 4.5에 못 미쳐 한 단계 진한 짝 (DS-ADR-094) */
@@ -6766,6 +6767,13 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
     color: var(--color-text-muted); white-space: nowrap;
 }
 .ui-menu__shortcut { margin-left: auto; padding-left: var(--spacing-16); font-size: var(--body-xs); color: var(--color-text-muted); }
+/* 설명이 붙은 항목: 아이콘 · 이름과 설명 두 줄 · 고른 표시
+ *   <button class="ui-menu__item ui-menu__item--desc"> 아이콘 <span class="ui-menu__text"><b>이름</b><small>설명</small></span> 체크 </button> */
+.ui-menu__item--desc { align-items: flex-start; height: auto; padding-block: var(--spacing-8); white-space: normal; }
+.ui-menu__text { flex: 1; min-width: 0; line-height: var(--line-height-base); word-break: keep-all; }
+.ui-menu__text > :is(b, small) { display: block; }
+.ui-menu__text > b { font-weight: var(--font-weight-semibold); }
+.ui-menu__text > small { color: var(--color-text-muted); font-size: var(--body-sm); font-weight: var(--font-weight-regular); }
 .ui-menu__empty { padding: var(--spacing-8) var(--spacing-12); font-size: var(--body-sm); color: var(--color-text-muted); }
 .ui-menu__item[hidden], .ui-menu__group-label[hidden], .ui-menu__divider[hidden], .ui-menu__empty[hidden] { display: none; }
 
