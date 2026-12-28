@@ -6,11 +6,11 @@ import * as S from './ChatNotice.stories.js';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="LLM 어시스턴트 · Feedback" title="Notice" lead="대화 화면에서 상태와 오류를 알리는 안내입니다. 바로 할 일이 있을 때만 버튼을 둡니다." />
+<PageHead eyebrow="LLM 어시스턴트 · Feedback" title="Alert" lead="대화 화면에서 상태와 오류를 알립니다. 바로 할 일이 있을 때만 버튼을 둡니다." />
 <Section title="예시" en="Examples">
 <Card of={S.연결_안내} title="인라인 알림" desc="입력 필드 바로 위에 둡니다. 서버 연결처럼 질문하기 전에 할 일을 알립니다." />
 <Card of={S.첨부_안내} title="첨부할 수 없는 파일" desc="할 일이 없으면 버튼을 두지 않고 알맞은 파일 종류만 알립니다." />
-<Card of={S.오류_카드} title="오류 알림" desc="답변을 끝까지 만들지 못했을 때 대화 안에 남습니다. 할 일과 다시 시도 버튼을 둡니다." />
+<Card of={S.오류_카드} title="오류 카드" desc="답변을 끝까지 만들지 못했을 때 대화 안에 남습니다. 할 일과 다시 시도 버튼을 둡니다." />
 <Card of={S.시스템_알림} title="시스템 메시지" desc="저장된 대화를 불러온 때처럼 읽기만 하면 되는 일을 대화 가운데에 적습니다." />
 <Card of={S.답변_중지} title="답변 중지 안내" desc="답변을 멈추면 쓰던 답변 바로 아래에 적습니다." />
 </Section>

@@ -91,3 +91,13 @@ export const 끝에_붙는_메뉴 = {
   parameters: { docs: { source: { code: CODE.join('\n').replace('class="ui-menu__list"', 'class="ui-menu__list ui-menu__list--end"') } } },
   render: () => '<div style="min-height:230px;text-align:right">' + endMenu('dm-end-' + (n++)) + '</div>',
 };
+
+// 단축키가 붙은 메뉴 · 설명이 붙은 메뉴: 열린 모습
+const openMenu = (id, label, items) => '<div class="ui-menu"><button type="button" class="btn btn--secondary btn--outlined" id="' + id + '-btn" aria-haspopup="menu" aria-expanded="true" aria-controls="' + id + '">' + label + ' ' + svg(I.chev) + '</button><div class="ui-menu__list" role="menu" id="' + id + '" aria-labelledby="' + id + '-btn">' + items + '</div></div>';
+const staged = (html) => ({ parameters: { docs: { source: { code: html } } }, render: () => '<div class="sb-menu-stage">' + html + '</div>' });
+const keyItem = ([t, key, off]) => '<button type="button" class="ui-menu__item" role="menuitem" tabindex="-1"' + (off ? ' aria-disabled="true"' : '') + '>' + t + '<span class="ui-menu__shortcut">' + key + '</span></button>';
+export const 단축키가_붙은_메뉴 = staged(openMenu('dm-key', '편집', [['복사', 'Ctrl+C', true], ['붙여넣기', 'Ctrl+V'], ['모두 선택', 'Ctrl+A']].map(keyItem).join('')));
+const HAND = '<path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2 6.5-5.5 6.5-3 0-4.3-1.5-5.5-4l-1.7-3.3a1.4 1.4 0 0 1 2.4-1.4L8 14"/>';
+const OK = '<circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.6L16 9.6"/>';
+const descItem = ([icon, t, d, on]) => '<button type="button" class="ui-menu__item ui-menu__item--desc" role="menuitemradio" tabindex="-1" aria-checked="' + on + '">' + svg(icon) + '<span class="ui-menu__text"><b>' + t + '</b><small>' + d + '</small></span>' + svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>') + '</button>';
+export const 설명이_붙은_메뉴 = staged(openMenu('dm-desc', '도구 권한', [[HAND, '매번 묻기', '도구를 실행하기 전에 승인 창을 띄웁니다.', true], [OK, '자동 승인', '이 서버의 도구를 묻지 않고 실행합니다.', false]].map(descItem).join('')));

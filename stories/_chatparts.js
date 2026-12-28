@@ -1,5 +1,5 @@
 // LLM 어시스턴트 부품 마크업 2(가상 데이터): 창 · 첫 화면 · 알림 · 답변 속 카드 · 창 · 설정 · 간트차트. 대화의 기본 부품은 _chat.js
-// 모양과 이름의 원본 = Figma UI Kit 「LLM Input · Feedback · Display · Navigation」 섹션. CSS = css/blocks/assistant.css
+// 모양과 이름의 원본 = Figma UI Kit 「LLM Input · Feedback · Display · Navigation Components」 페이지. CSS = css/blocks/assistant.css
 import { fileIcon } from './_fileicon.js';
 
 const svg = (d, w = 1.6) => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
@@ -53,9 +53,11 @@ const MENUS = {
   '유사 부품': [['3D 보기'], ['기준 부품과 비교'], 0, ['도면 상세 보기']],
 };
 export const menu = (name) => '<div class="chat-menu" role="menu" aria-label="' + name + '">' + MENUS[name].map((m) => m ? '<button type="button" class="chat-menu__item" role="menuitem"' + (m[2] ? ' disabled' : '') + '>' + m[0] + (m[1] ? '<span class="chat-menu__key">' + m[1] + '</span>' : '') + '</button>' : '<hr class="chat-menu__line">').join('') + '</div>';
-export const zoom = () => '<button type="button" class="chat-zoom" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기 100%">100%' + svg(I.down) + '</button>';
-export const zoomMenu = () => '<div class="chat-zoom-menu" role="group" aria-label="글자 크기">' + iconBtn('minus', '축소') + '<output>100%</output>' + iconBtn('plus', '확대') + '<button type="button" class="btn btn--secondary btn--transparent btn--sm">재설정</button></div>';
-export const divider = () => '<div class="sb-llm-split"><div class="chat-scroll" tabindex="0" role="region" aria-label="대화">' + ('<p>대화 내용</p>').repeat(9) + '</div><div class="chat-divider" role="separator" aria-orientation="vertical" aria-label="설정 패널 폭" tabindex="0"></div><div class="chat-scroll" tabindex="0" role="region" aria-label="설정 패널">' + ('<p>설정 패널</p>').repeat(9) + '</div></div>';
+export const zoom = () => '<button type="button" class="zoom-control" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기 100%">100%' + svg(I.down) + '</button>';
+export const zoomMenu = () => '<div class="zoom-menu" role="group" aria-label="글자 크기">' + iconBtn('minus', '축소') + '<output>100%</output>' + iconBtn('plus', '확대') + '<button type="button" class="btn btn--secondary btn--transparent btn--sm">재설정</button></div>';
+export const divider = () => '<div class="sb-llm-split"><div class="chat-scroll" tabindex="0" role="region" aria-label="대화">' + ('<p>대화 내용</p>').repeat(9) + '</div><div class="splitter" role="separator" aria-orientation="vertical" aria-label="설정 패널 폭" tabindex="0"></div><div class="chat-scroll" tabindex="0" role="region" aria-label="설정 패널">' + ('<p>설정 패널</p>').repeat(9) + '</div></div>';
+
+export const scrollArea = () => '<div class="sb-llm-split"><div class="chat-scroll" tabindex="0" role="region" aria-label="대화">' + ('<p>대화 내용</p>').repeat(9) + '</div></div>';
 
 // ── 첫 화면 ──
 export const welcome = () => '<div class="chat-welcome">' + mark + '<h2>무엇을 도와드릴까요?</h2><p>문서 · 부품 · 도면 일을 물어보세요</p></div>';
@@ -135,7 +137,7 @@ const DETAIL = {
   task: ['태스크 · PJT-2026-014', '주요 모듈 구성안', '<span class="chat-detail__state">진행 중</span>', [['프로젝트명', '브레이크 캘리퍼 경량화 개발'], ['PM', '김도윤'], ['담당자', '이서연'], ['기간(공수)', '-'], ['계획 시작일', '2026-11-09'], ['계획 종료일', '2026-12-04'], ['실제 시작일', '-', 'is-last'], ['진척률 (실제/계획)', '80% / 100%', 'is-last']]],
 };
 export const detail = (type) => { const [cap, title, right, rows] = DETAIL[type]; return '<section class="chat-detail"><header class="chat-detail__head"><div class="chat-detail__title"><span>' + cap + '</span><h3>' + title + '</h3></div>' + right + '</header>' + values(rows) + '</section>'; };
-export const pick = (label, on, kind = '') => '<button type="button" class="chat-pick' + (kind ? ' chat-pick--' + kind : '') + '" aria-pressed="' + !!on + '">' + (kind ? '<i aria-hidden="true"></i>' : '') + label + '</button>';
+export const pick = (label, on, kind = '') => '<button type="button" class="filter-chip' + (kind ? ' filter-chip--' + kind : '') + '" aria-pressed="' + !!on + '">' + (kind ? '<i aria-hidden="true"></i>' : '') + label + '</button>';
 export const similar = () => '<section class="chat-similar"><h3>유사 부품</h3><div class="chat-similar__base">' + preview + '<span class="chat-two"><b><span class="chat-similar__tag">기준</span>BRK-20417.PRT</b><span>버전 A.1 · 유사 부품 3건</span></span>' + pick('크기 포함', true) + pick('형상만') + '</div>' +
   '<ol class="chat-similar__list">' + [['브래킷 커버', 'BRK-20418.PRT', '97%'], ['모터 브래킷', 'BRK-20533.PRT', '91%'], ['센서 고정판', 'BRK-20611.PRT', '84%']].map(([n, no, s]) => '<li>' + preview + two(n, no) + '<span class="chat-similar__score" aria-label="유사도 ' + s + '">' + s + '</span>' + small('3D 보기') + small('비교') + '</li>').join('') + '</ol></section>';
 
@@ -201,7 +203,7 @@ const timeline = () => {
 };
 export const ganttHead = () => '<header class="gantt__head"><div><h2>브레이크 캘리퍼 경량화 개발</h2><p><span>2026-10-26 ~ 2027-02-19</span><span>평균 진척률 58% · 태스크 5건</span></p></div>' + btn('엑셀 저장') + '</header>';
 export const ganttTools = () => '<div class="gantt__tools"><div class="gantt__group" role="group" aria-label="눈금"><span>눈금</span>' + pick('일') + pick('주', true) + pick('월') + '</div><div class="gantt__group" role="group" aria-label="상태"><span>상태</span>' + pick('전체', true) + pick('지연 1', false, 'late') + pick('진행 중 2', false, 'progress') + pick('완료 1', false, 'done') + '</div>' + pick('선후행 연결선', true) + '<input type="search" class="input" aria-label="태스크 검색" placeholder="태스크명 · 담당자 검색"></div>';
-export const ganttMain = () => '<div class="gantt__main"><table class="gantt__tasks"><thead><tr><th scope="col">태스크명</th><th scope="col">담당자</th><th scope="col">진척</th></tr></thead><tbody>' + TASKS.map(([n, who, p, cls]) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + n + '</td><td>' + who + '</td><td>' + p + '</td></tr>').join('') + '</tbody></table><div class="chat-divider" role="separator" aria-orientation="vertical" aria-label="표 폭" tabindex="0"></div>' + timeline() + '</div>';
+export const ganttMain = () => '<div class="gantt__main"><table class="gantt__tasks"><thead><tr><th scope="col">태스크명</th><th scope="col">담당자</th><th scope="col">진척</th></tr></thead><tbody>' + TASKS.map(([n, who, p, cls]) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + n + '</td><td>' + who + '</td><td>' + p + '</td></tr>').join('') + '</tbody></table><div class="splitter" role="separator" aria-orientation="vertical" aria-label="표 폭" tabindex="0"></div>' + timeline() + '</div>';
 const key = (label, kind, ratio = 0) => '<span><svg viewBox="0 0 16 12" aria-hidden="true">' + (kind === 'group' ? '<rect class="gantt-bar__' + (ratio ? 'done' : 'all') + '" y="' + (ratio ? 4 : 2) + '" width="16" height="' + (ratio ? 4 : 8) + '"/>' : '<rect class="gantt-bar__all" x=".5" y=".5" width="15" height="11"/>') + '</svg>' + label + '</span>';
 export const ganttLegend = () => '<footer class="gantt__legend">' + [['대기', 'wait'], ['진행 중', 'progress'], ['완료', 'done'], ['지연', 'late'], ['상위 태스크', 'group'], ['실적', 'group', 1]].map(([l, k, r]) => key(l, k, r).replace('<svg ', '<svg class="gantt-bar--' + k + '" ')).join('') + '<span>행이나 막대를 누르면 대화에 태스크 상세가 열립니다.</span></footer>';
 export const gantt = (...parts) => '<section class="gantt" aria-label="간트차트">' + parts.join('') + '</section>';

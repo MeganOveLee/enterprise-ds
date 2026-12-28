@@ -1,0 +1,22 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './Splitter.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="Data Display" title="Splitter" lead="나란한 두 영역 사이의 선입니다. 끌어서 두 영역의 폭을 바꿉니다." />
+<Section title="예시" en="Examples">
+<Card of={S.두_영역} title="두 영역 나누기" desc="대화와 설정 패널처럼 폭을 사용자가 정하는 두 영역 사이에 둡니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>선</b></td><td><code>.splitter</code> · <code>role="separator"</code> · <code>tabindex="0"</code></td><td>폭은 5px입니다. 마우스를 올리거나 키보드로 옮겨 오면 테마 색이 됩니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>

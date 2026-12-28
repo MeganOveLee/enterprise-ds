@@ -56,10 +56,11 @@ const bone = '<span class="skeleton-block" aria-hidden="true"></span>';
 export const listSkeleton = () => '<div class="chat-skeleton" role="status" aria-label="목록을 불러오는 중"><div class="chat-skeleton__head">' + bone.repeat(2) + '</div>' + ('<div class="chat-skeleton__row">' + bone.repeat(3) + '</div>').repeat(4) + '</div>';
 
 // ── 입력 필드 ──
+export const sendButton = ({ busy = false, disabled = false } = {}) => busy ? '<button type="button" class="chat-send" aria-label="응답 중지"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2" fill="currentColor"/></svg></button>'
+  : '<button type="button" class="chat-send" aria-label="보내기"' + (disabled ? ' disabled' : '') + '>' + svg(I.send, 2) + '</button>';
 export const composer = ({ value = '', busy = false, files = '' } = {}) => '<form class="chat-composer">' + (files ? '<div class="chat-attachments">' + files + '</div>' : '') + '<textarea class="chat-composer__field" rows="2" aria-label="메시지" placeholder="메시지 보내기">' + value + '</textarea>' +
   '<div class="chat-composer__tools">' + iconBtn(svg(I.attach), '파일 첨부') +
-  (busy ? '<button type="button" class="chat-send" aria-label="응답 중지"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2" fill="currentColor"/></svg></button>'
-    : '<button type="button" class="chat-send" aria-label="보내기"' + (value || files ? '' : ' disabled') + '>' + svg(I.send, 2) + '</button>') + '</div></form>';
+  sendButton({ busy, disabled: !(value || files) }) + '</div></form>';
 
 // ── 연결 상태 ──
 const STATUS = { on: ['PLM 서버', '· 도구 12개'], busy: ['PLM 서버', '연결 중…'], failed: ['PLM 서버', '연결 실패'], off: ['서버 연결 안 됨', ''] };

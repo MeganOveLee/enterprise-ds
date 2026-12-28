@@ -1,0 +1,24 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { PageHead, Section, Card } from './_blocks.js';
+import * as S from './FilterChip.stories.js';
+
+<Meta of={S} />
+
+<Unstyled>
+<div className="ds-page">
+<PageHead eyebrow="Form" title="Filter Chip" lead="목록이나 차트에 표시할 항목을 고르는 버튼입니다. 자주 바꾸는 조건을 목록 위에 펼쳐 둘 때 씁니다." />
+<Section title="예시" en="Examples">
+<Card of={S.하나_고르기} title="단일 선택" desc="나란한 칩 가운데 하나만 고릅니다. 간트차트의 눈금처럼 보는 단위를 바꿀 때 사용합니다." />
+<Card of={S.상태_고르기} title="상태 필터" desc="상태마다 색 점과 건수를 함께 적습니다. 항목이 몇 건인지 보고 고를 때 사용합니다." />
+</Section>
+<Section title="구성" en="Spec">
+<table className="ds-table ds-props ds-props--wrap">
+<thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><b>칩</b></td><td><code>button.filter-chip</code></td><td>고른 칩을 <code>aria-pressed="true"</code>로 알립니다. 고르면 테두리가 테마 색이 되고 글자가 굵어집니다.</td></tr>
+<tr><td><b>색 점</b></td><td><code>i</code> · <code>.filter-chip--late</code> · <code>.filter-chip--progress</code></td><td>상태 이름을 글자로 함께 적습니다.</td></tr>
+</tbody>
+</table>
+</Section>
+</div>
+</Unstyled>
