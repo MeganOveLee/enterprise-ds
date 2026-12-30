@@ -542,6 +542,7 @@
   --color-border-grid-header-cell: var(--color-border-grid-cell); /* 표 머리 칸 사이 세로선. 브랜드가 덮을 수 있음 (DS-ADR-091) */
   --color-border-grid-column: var(--color-border-grid-cell); /* 내용 칸 사이 세로선(가로선은 --color-border-grid-cell). 브랜드가 덮을 수 있음 (DS-ADR-091) */
   --color-border-grid-accent: var(--brand-600); /* 옅은 머리(.grid-table--light) 표의 맨 위 선 · 앞 열 오른쪽 두 줄 선 (DS-ADR-091, 정렬 밑줄은 TD-345에서 뺌) */
+  --color-border-grid-resize-light: var(--brand-200); /* 옅은 머리 표에서 열 너비를 끄는 선: 올린 바탕(--color-bg-brand-subtle)보다 두 단계 진한 같은 계열 */
   --shadow-grid-header-sorted: none;          /* 짙은 머리에서 정렬한 열 머리 아래 밑줄(안쪽 그림자 한 줄). 기본 = 없음, 브랜드가 덮을 수 있음 (DS-ADR-091) */
 
   /* 차트 시리즈: 브랜드색 진→연 5단계(단조 감소). 홈 도넛은 1~3, 과거차 통계 파이는 1~5 */
@@ -901,6 +902,7 @@ body.dark-mode,
   --color-border-grid-header-cell: var(--color-border-grid-cell);
   --color-border-grid-column: var(--color-border-grid-cell);
   --color-border-grid-accent: var(--color-border-brand); /* 다크 옅은 머리 표의 선: 다크 브랜드 테두리 */
+  --color-border-grid-resize-light: var(--brand-400); /* 다크: 올린 바탕 위에서 보이는 같은 계열 */
 
   /* Shadow: 다크에선 더 진하게 (modal = 구 다크 떠 있는 층 묶음 값) */
   --shadow-core: 0 1px 2px  rgba(0, 0, 0, 0.4);
