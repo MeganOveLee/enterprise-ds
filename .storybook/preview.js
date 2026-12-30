@@ -32,17 +32,6 @@ document.addEventListener('click', (e) => {
   if (path && !b.matches('.section-toggle--chevron')) path.setAttribute('d', open ? 'M6 12h12' : 'M12 5v14M5 12h14');
   panel.hidden = !open;
 });
-// 표의 체크 열: 체크한 행에 선택 상태(.is-selected)를 붙이고, 헤더의 전체 선택과 맞춤
-document.addEventListener('change', (e) => {
-  const cell = e.target.matches?.('input[type="checkbox"]') && e.target.closest('.grid-table :is(th, td).is-lead');
-  if (!cell) return;
-  const table = cell.closest('table'), all = table.querySelector('thead .is-lead input[type="checkbox"]');
-  const boxes = [...table.querySelectorAll('tbody td.is-lead input[type="checkbox"]:not(:disabled)')];
-  if (e.target === all) boxes.forEach((b) => { b.checked = all.checked; });
-  boxes.forEach((b) => { const tr = b.closest('tr'); tr.classList.toggle('is-selected', b.checked); tr.setAttribute('aria-selected', String(b.checked)); });
-  const n = boxes.filter((b) => b.checked).length;
-  if (all) { all.checked = n > 0 && n === boxes.length; all.indeterminate = n > 0 && n < boxes.length; }
-});
 
 /** 브랜드 = <html class="theme-*">, 다크 = <body class="dark-mode">: 실제 화면과 같은 스위치 */
 const withTheme = (Story, ctx) => {
@@ -55,6 +44,8 @@ const withTheme = (Story, ctx) => {
   const wrap = document.createElement('div');
   wrap.className = 'sb-ds';
   if (typeof out === 'string') wrap.innerHTML = out; else wrap.appendChild(out);
+  // 체크 열이 있는 표 = 행 선택(js/table.js)
+  wrap.querySelectorAll('.grid-table').forEach((t) => { if (t.querySelector('tbody td.is-lead input[type="checkbox"]')) t.setAttribute('data-ds-select', ''); });
   // 날짜 선택은 그려진 뒤 초기화 (이미 붙은 칸은 건너뜀)
   requestAnimationFrame(() => { window.datepickerInit && window.datepickerInit(); window.dsClearInit && window.dsClearInit(); window.dsTableInit && window.dsTableInit(); window.dsChipsInit && window.dsChipsInit(); window.dsNumberInputInit && window.dsNumberInputInit(); window.dsAppBarInit && window.dsAppBarInit(); window.dsChartInit && window.dsChartInit(wrap); });   // 지우기(×)는 날짜 칸이 그려진 뒤
   return wrap;

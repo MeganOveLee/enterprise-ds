@@ -1365,6 +1365,17 @@
      * .product 없는 팝업(selectRole 등)만 이 규칙이 받아준다: 화면별 예외 불필요 */
 /* .pop 이 스크롤 컨테이너가 됐으므로 타이틀바는 sticky 로 고정. 배경은 overrides 408 이 이미 흰색 지정 */
 .pop > .top { position: sticky; top: 0; z-index: var(--z-index-sticky); }
+/* 내용이 제목 줄 밑으로 들어가면 아래 선이 진해지고 그림자가 생김. 맨 위에 있으면 옅은 선만. 스크롤 연동 애니메이션이 없는 브라우저는 옅은 선 그대로 */
+@supports (animation-timeline: scroll()) {
+    .pop { timeline-scope: --pop-scroll; }
+    .pop > :is(.contents, .pop-body) { scroll-timeline: --pop-scroll block; }
+    .pop > .top {
+        animation: pop-top-lift linear both, pop-top-lift linear both;
+        animation-timeline: --pop-scroll, scroll(nearest);   /* 안쪽 내용이 스크롤될 때, 창 전체가 스크롤될 때 */
+        animation-range: 0 8px;
+    }
+}
+@keyframes pop-top-lift { to { border-bottom-color: var(--color-border-strong); box-shadow: var(--shadow-popover); } }
 .pop .top {
     display: flex;
     align-items: center;

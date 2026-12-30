@@ -1,4 +1,4 @@
-/* 표: 왼쪽 열 고정 · 열 필터와 걸린 조건 칩 잇기 (DS-ADR-104 · 106) · 열 너비 조절
+/* 표: 왼쪽 열 고정 · 열 필터와 걸린 조건 칩 잇기 (DS-ADR-104 · 106) · 열 너비 조절 · 행 선택
  *
  * 1. 왼쪽 열 고정: <table class="grid-table" data-ds-freeze="3">
  *    - 왼쪽부터 센 개수만큼의 열에 .is-frozen 을 달고, 열 너비를 재서 붙을 자리(left)를 넣는다
@@ -15,6 +15,11 @@
  *    - 손잡이를 끌면 그 열만 넓어지고 좁아진다. 표가 틀보다 넓어지면 틀(.table_list--scroll-x) 안에서 가로로 밀리고, 좁으면 마지막 열이 남은 자리를 채운다
  *    - 키보드는 손잡이에서 ← → (16씩). 가장 좁은 너비는 56
  *    - 너비가 바뀌면 표에서 ds-column-resize 이벤트를 보낸다: detail = { index, width }. 바뀐 너비를 기억하는 일은 화면 코드가 맡는다
+ *
+ * 4. 행 선택: <table class="grid-table" data-ds-select>
+ *    - 체크 열(td.is-lead 의 체크박스)이 있는 표에서 행 아무 데나 누르면 그 행이 체크된다. 링크 · 버튼 · 입력칸 · 글자를 끌어 고를 때는 체크하지 않는다
+ *    - 체크한 행에 .is-selected 와 aria-selected 를 달고, 머리의 전체 선택(부분 선택 포함)을 맞춘다
+ *    - 체크가 바뀌면 체크박스의 change 이벤트가 그대로 일어난다. 키보드는 체크박스에서 Space
  *
  * 접근성: 칩을 빼면 포커스는 다음 칩의 ×, 없으면 비운 칸으로 간다
  * 나중에 그린 표는 window.dsTableInit(영역) 으로 직접 붙인다. select.js 를 먼저 불러온다
@@ -115,6 +120,40 @@
         });
     }
 
+    // ── 행 선택 ──
+    var SKIP = 'a, button, input, select, textarea, label, summary, [role="button"], [role="separator"], [contenteditable="true"], .ui-select, .ui-datepicker, .checkSelect';
+    function selectable(table) {
+        if (table._dsSelect) return;
+        table._dsSelect = true;
+        var ROW = 'td.is-lead input[type="checkbox"]';
+        function boxes() { return Array.prototype.slice.call(table.querySelectorAll('tbody ' + ROW)); }
+        function sync() {
+            var all = table.querySelector('thead .is-lead input[type="checkbox"]');
+            var list = boxes(), free = list.filter(function (b) { return !b.disabled; });
+            var n = free.filter(function (b) { return b.checked; }).length;
+            list.forEach(function (b) {
+                var row = b.closest('tr');
+                row.classList.toggle('is-selected', b.checked);
+                row.setAttribute('aria-selected', String(b.checked));
+            });
+            if (all) { all.checked = n > 0 && n === free.length; all.indeterminate = n > 0 && n < free.length; }
+        }
+        table.addEventListener('change', function (e) {
+            if (!e.target.matches('.is-lead input[type="checkbox"]')) return;
+            if (e.target.closest('thead')) boxes().forEach(function (b) { if (!b.disabled) b.checked = e.target.checked; });
+            sync();
+        });
+        table.addEventListener('click', function (e) {
+            var row = e.target.closest('tbody tr');
+            if (!row || e.defaultPrevented || e.target.closest(SKIP)) return;
+            var picked = window.getSelection && window.getSelection();
+            if (picked && !picked.isCollapsed && picked.containsNode(row, true)) return;
+            var box = row.querySelector(ROW);
+            if (box && !box.disabled) box.click();
+        });
+        sync();
+    }
+
     // ── 걸린 조건 칩 ──
     function isOn(el) { return el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value.trim() !== ''; }
     function textOf(el) { return el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value.trim(); }
@@ -192,6 +231,7 @@
         root.querySelectorAll('.grid-table[data-ds-freeze]').forEach(freeze);
         root.querySelectorAll('.table_list').forEach(filters);
         root.querySelectorAll('.grid-table[data-ds-resize]').forEach(resizable);
+        root.querySelectorAll('.grid-table[data-ds-select]').forEach(selectable);
     }
     window.dsTableInit = init;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });

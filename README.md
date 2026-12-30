@@ -35,7 +35,7 @@ PLM 웹 · Windchill OOTB · LLM 어시스턴트에 함께 쓰는 디자인 시�
 | `js/motion.js` | 인터랙션: 숫자 굴러가기 · 방금 바뀐 행 · 처리 끝 체크 · 다음 차이 · 끌어 순서 바꾸기 · 되돌리기 토스트 (`window.dsMotion`) |
 | `js/clear.js` | 조회 조건 입력 · 날짜 칸의 지우기(×) 버튼: `data-ds-clear`를 단 칸 또는 검색 조건 영역(`.mainTable`) 안의 칸에 붙습니다 |
 | `js/menu.js` | 드롭다운 메뉴: `.ui-menu` 버튼을 누르면 동작 목록이 열립니다. 화살표 · Esc · 바깥 누름으로 닫습니다 (APG Menu Button 패턴) |
-| `js/table.js` | 표: 왼쪽 열 고정(`data-ds-freeze`), 열 너비 조절(`data-ds-resize`), 열 필터 · 검색 조건에서 건 값을 표 머리 위 칩으로 모으고 하나씩 또는 한 번에 빼기(`data-ds-chip`) |
+| `js/table.js` | 표: 왼쪽 열 고정(`data-ds-freeze`), 열 너비 조절(`data-ds-resize`), 행을 눌러 체크하기(`data-ds-select`), 열 필터 · 검색 조건에서 건 값을 표 머리 위 칩으로 모으고 하나씩 또는 한 번에 빼기(`data-ds-chip`) |
 | `js/chart.js` | 쌓은 막대 차트: 표(`.bar-chart__data`)에 적은 숫자를 읽어 막대 · 합계 · 눈금을 그립니다(`data-ds-chart`) |
 | `js/filter-panel.js` | 필터 패널: 자주 쓰는 조건 버튼, [필터 더 보기] 목록, 조건 줄을 쌓는 고급 검색 |
 | `js/modal.js` | 확인 창: `.modal` 열기 · 닫기 · 포커스 가두기 · Esc (APG Dialog (Modal) 패턴) |
