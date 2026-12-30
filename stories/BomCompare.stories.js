@@ -47,10 +47,10 @@ const PAIRS = [
   [null, P('BRK-20417-08', '더스트 부트', 'A.1', 2), 'unassigned'],
 ];
 const COLS = '<colgroup><col style="width:40px"><col style="width:112px"><col><col style="width:48px"><col style="width:48px"><col style="width:48px"><col style="width:96px"></colgroup>';
-const HEAD = '<thead><tr><th>No.</th><th>품목 번호</th><th>품목 명</th><th>버전</th><th>수량</th><th>단위</th><th>비교</th></tr></thead>';
+const HEAD = '<thead><tr><th class="is-lead is-lead-end">No.</th><th>품목 번호</th><th>품목 명</th><th>버전</th><th>수량</th><th>단위</th><th>비교</th></tr></thead>';
 const row = (r, state, i) => {
   const [name, k] = STATE[state];
-  return '<tr' + (k ? ' class="compare-row--' + k + '"' : '') + '><td>' + (i + 1) + '</td>' +
+  return '<tr' + (k ? ' class="compare-row--' + k + '"' : '') + '><td class="is-lead is-lead-end">' + (i + 1) + '</td>' +
     (r ? '<td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td><td' + (state === 'similar' ? ' class="compare-qty"' : '') + '>' + r[3] + '</td><td>' + r[4] + '</td>'
        : '<td></td><td></td><td></td><td></td><td></td>') +
     '<td class="compare-cell">' + name + '</td></tr>';
@@ -137,7 +137,7 @@ const ONE_ROWS = PAIRS.map(([a, b, s], i) => {
   const r = a || b; const [, k] = STATE[s];
   const qty = s === 'similar' ? '<td class="compare-qty"><span class="compare-change"><del>' + a[3] + '</del> → <ins>' + b[3] + '</ins></span></td>' : '<td>' + r[3] + '</td>';
   const res = s === 'identical' ? '같음' : s === 'similar' ? '수량 다름' : a ? '기준에만' : '비교에만';
-  return '<tr' + (k ? ' class="compare-row--' + k + '"' : '') + '><td>' + (i + 1) + '</td><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td>' + qty + '<td class="compare-cell">' + res + '</td></tr>';
+  return '<tr' + (k ? ' class="compare-row--' + k + '"' : '') + '><td class="is-lead is-lead-end">' + (i + 1) + '</td><td><a href="#" class="grid-custom-rows-link">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td>' + qty + '<td class="compare-cell">' + res + '</td></tr>';
 }).join('');
-const ONE = '<div class="table_list"><div class="list"><table class="grid-table" aria-label="B.2 → B.3 비교"><thead><tr><th scope="col">No.</th><th scope="col">품목 번호</th><th scope="col">품목 명</th><th scope="col">버전</th><th scope="col">수량(B.2 → B.3)</th><th scope="col">비교</th></tr></thead><tbody>' + ONE_ROWS + '</tbody></table></div></div>';
+const ONE = '<div class="table_list"><div class="list"><table class="grid-table" aria-label="B.2 → B.3 비교"><thead><tr><th scope="col" class="is-lead is-lead-end">No.</th><th scope="col">품목 번호</th><th scope="col">품목 명</th><th scope="col">버전</th><th scope="col">수량(B.2 → B.3)</th><th scope="col">비교</th></tr></thead><tbody>' + ONE_ROWS + '</tbody></table></div></div>';
 export const 시안_한_표_비교 = { parameters: optSrc(ONE), render: () => '<div class="sb-field--table">' + legend() + ONE + '</div>' };

@@ -36,7 +36,7 @@ export const PageHead = ({ eyebrow, title, lead, children }) => {
 };
 
 // 제목 옆 영어 라벨(en)은 그리지 않는다: 제목을 영어로 되풀이하는 부연 설명이라서. mdx의 en 속성은 남겨 둔다
-// 제품별 문서: 앱에 없는 부품은 그 제품 문서에서 뺀다. Section · Card 는 brands, 표의 행은 .ds-not-llm · .ds-only-llm
+// 제품별 문서: 앱에 없는 부품은 그 제품 문서에서 뺀다. Section · Card 는 brands, 표의 행은 .ds-not-llm · .ds-only-llm · .ds-only-default · .ds-only-ootb, 예시를 내린 줄은 .ds-no-example
 export const PLM = ['default', 'ootb'];
 export const LLM = ['assistant'];
 export const Section = ({ title, desc, brands, children }) => {

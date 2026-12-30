@@ -4,6 +4,9 @@
 
 ## 2026-12 정기 반영
 
+- 2026-12-30 · 셀렉트와 다중 선택의 펼친 목록을 각진 모양으로 바꿨습니다. 옵션 왼쪽 선의 양끝이 모서리에서 깎이지 않습니다.
+- 2026-12-30 · No. 열과 체크 열이 있는 표 예시에 두 줄 선을 모두 넣고, Save Conflict의 표를 상세 창에 쓰는 흰 헤더로 바꿨습니다. Table의 구성 표에는 고른 제품에 예시가 있는 줄만 보입니다.
+- 2026-12-30 · 소개에 Windchill OOTB 전용 컴포넌트를 더하고, PLM 웹에 예시가 없는 컴포넌트 링크는 LLM 어시스턴트로 열리게 했습니다. 전용 CSS 파일의 설명을 실제 쓰임에 맞췄습니다.
 - 2026-12-28 · LLM 어시스턴트 메뉴를 Prompt Input · Attachments · Tool · Alert처럼 LLM 디자인 시스템에서 쓰는 이름으로 바꾸고, Filter Chip · Zoom Control · Splitter를 공통 부품으로 옮겼습니다. 클래스는 .chat-pick → .filter-chip, .chat-zoom → .zoom-control, .chat-zoom-menu → .zoom-menu, .chat-divider → .splitter로 바뀝니다.
 - 2026-12-28 · 입력창의 첨부 파일을 입력창 폭에 맞추고 파일 아이콘을 두르던 상자를 뺐으며, 빠른 응답과 후속 질문을 검은 글자와 회색 테두리로 바꿨습니다. 메뉴 항목에 누름 상태와 설명이 붙는 유형을 더했습니다.
 - 2026-12-27 · LLM 어시스턴트 메뉴를 Input · Feedback · Display · Navigation으로 나누고, 부품을 조립한 표 · 상세 카드 · 창 · 설정 패널 · 간트차트는 Blocks로 모았습니다. 새 메뉴와 겹치는 Modal · Dropdown Menu 문서는 LLM 어시스턴트에서 보이지 않습니다.

@@ -4229,7 +4229,7 @@ body.dark-mode .dropdown-content-top:has(.logoutBtn) .section-title > #theme-tog
     background-color: var(--color-bg-base);
     border: 1px solid var(--color-border-focus);   /* 열린 동안 표시 상자의 포커스 테두리와 이어짐: 기존 시스템 덮어쓰기 「열린 드롭다운」 */
     border-top: none;
-    border-radius: 0 0 var(--radius-input) var(--radius-input);   /* 위 모서리는 표시 상자에 붙어 각지게. 구: --radius-popover 네 모서리 */
+    border-radius: var(--radius-none);   /* 옵션의 왼쪽 선이 끝 행에서 깎이지 않게 각지게. 구: 아래 두 모서리 --radius-input */
     box-shadow: var(--shadow-popover);   /* 값 그대로(기준 값) */
     overflow-y: auto;
 }
@@ -4276,7 +4276,7 @@ body.dark-mode .checkSelect .search-text {   /* = --color-icon-muted 다크 값.
     height: 28px;
     flex-shrink: 0;
     padding: 0 var(--spacing-8);
-    border-radius: var(--radius-item);
+    border-radius: var(--radius-none);   /* 왼쪽 선 양끝이 둥글게 말리지 않게. 구: --radius-item */
     font-size: var(--body-sm);
     font-weight: var(--font-weight-medium);   /* = Figma Option 12/Medium. 구: 400 */
     color: var(--color-text-base);
@@ -4366,7 +4366,7 @@ body.dark-mode .checkSelect .search-text {   /* = --color-icon-muted 다크 값.
     overflow-y: auto;
     background-color: var(--color-bg-base);
     border: 1px solid var(--color-border-strong);   /* = Figma Option group color/border/strong. 구: border-base */
-    border-radius: var(--radius-popover);
+    border-radius: var(--radius-none);   /* 옵션의 왼쪽 선이 첫 행 · 끝 행에서 깎이지 않게 각지게. 구: --radius-popover */
     box-shadow: var(--shadow-popover);
     font-family: var(--font-family-base);
 }
@@ -4379,7 +4379,7 @@ body.dark-mode .checkSelect .search-text {   /* = --color-icon-muted 다크 값.
     height: 28px;
     flex-shrink: 0;
     padding: 0 var(--spacing-8);
-    border-radius: var(--radius-item);
+    border-radius: var(--radius-none);   /* 왼쪽 선 양끝이 둥글게 말리지 않게. 구: --radius-item */
     font-size: var(--body-sm);
     font-weight: var(--font-weight-medium);   /* = Figma Option 12/Medium. 구: 400 */
     color: var(--color-text-base);

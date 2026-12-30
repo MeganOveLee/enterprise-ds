@@ -31,13 +31,13 @@ const head = (locked, id) => '<div class="detail-header"><div class="detail-head
     : btn('취소', 'btn--secondary btn--transparent') + btn('저장 (' + Object.keys(EDITS).length + '행)', 'btn--primary btn--filled', ' data-save')) + '</div></div>';
 const row = ([no, name, text, who, st], i, locked) => {
   const mine = !locked && EDITS[i] !== undefined;
-  return '<tr' + (mine ? ' class="is-edited"' : '') + '><td>' + (i + 1) + (mine ? SR : '') + '</td><td>' + no + '</td><td class="is-left">' + name + '</td><td class="is-left">' +
+  return '<tr' + (mine ? ' class="is-edited"' : '') + '><td class="is-lead is-lead-end">' + (i + 1) + (mine ? SR : '') + '</td><td>' + no + '</td><td class="is-left">' + name + '</td><td class="is-left">' +
     (locked ? text : '<input class="input" aria-label="' + (i + 1) + '행 변경 내용" data-saved="' + text + '" value="' + (mine ? EDITS[i] : text) + '">') + '</td><td>' + who + '</td>' +
     '<td><span class="status-chip status-chip--' + (st === '검토' ? 'info' : 'neutral') + '">' + st + '</span></td></tr>';
 };
-const table = (locked) => '<div class="table_list"><div class="list"><table class="grid-table' + (locked ? '' : ' grid-table--edit') + '" aria-label="영향 품목">' +
+const table = (locked) => '<div class="table_list"><div class="list"><table class="grid-table grid-table--light' + (locked ? '' : ' grid-table--edit') + '" aria-label="영향 품목">' +
   '<colgroup><col class="sc-col--no"><col class="sc-col--code"><col class="sc-col--name"><col><col class="sc-col--who"><col class="sc-col--state"></colgroup>' +
-  '<thead><tr><th>No.</th><th>품목 번호</th><th>품목 명</th><th>변경 내용</th><th>담당자</th><th>상태</th></tr></thead><tbody>' + ROWS.map((r, i) => row(r, i, locked)).join('') + '</tbody></table></div></div>';
+  '<thead><tr><th class="is-lead is-lead-end">No.</th><th>품목 번호</th><th>품목 명</th><th>변경 내용</th><th>담당자</th><th>상태</th></tr></thead><tbody>' + ROWS.map((r, i) => row(r, i, locked)).join('') + '</tbody></table></div></div>';
 const body = (locked) => '<div class="main-content sc-body">' + (locked ? banner() : '') + '<div class="right-panel">' + head(locked, 'sc-who-' + (++uid)) + table(locked) + '</div></div>';
 const dialog = () => {
   const id = 'sc-conflict-' + (++uid);

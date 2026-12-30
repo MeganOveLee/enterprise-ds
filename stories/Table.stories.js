@@ -17,13 +17,13 @@ const ROWS = [
 const chip = (k) => '<span class="status-chip status-chip--' + STATUS[k][0] + '">' + STATUS[k][1] + '</span>';
 const ck = (label, on = false) => '<label class="checkbox"><input type="checkbox" aria-label="' + label + '"' + (on ? ' checked' : '') + '></label>';
 const COLS = '<colgroup><col style="width:52px"><col style="width:44px"><col style="width:132px"><col><col style="width:64px"><col style="width:96px"><col style="width:84px"><col style="width:104px"></colgroup>';
-const HEAD = '<thead><tr><th>No.</th><th>' + ck('전체 선택') + '</th><th>문서 번호</th><th>문서 명</th><th>버전</th><th>작업현황</th><th>등록자</th><th>등록일</th></tr></thead>';
+const HEAD = '<thead><tr><th class="is-lead">No.</th><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th><th>문서 번호</th><th>문서 명</th><th>버전</th><th>작업현황</th><th>등록자</th><th>등록일</th></tr></thead>';
 
 // 행 하나: sel = 선택한 행(체크 + 선택 바탕), ps = 정지 화면 상태 클래스(.ps-hover), linkPs = 링크 상태 클래스(.ps-focus-visible)
 const row = (r, i, { sel = false, ps = '', linkPs = '' } = {}) => {
   const cls = [sel ? 'is-selected' : '', ps].filter(Boolean).join(' ');
   return '<tr' + (cls ? ' class="' + cls + '"' : '') + (sel ? ' aria-selected="true"' : '') + '>' +
-    '<td>' + (i + 1) + '</td><td>' + ck(r[0] + ' 선택', sel) + '</td>' +
+    '<td class="is-lead">' + (i + 1) + '</td><td class="is-lead is-lead-end">' + ck(r[0] + ' 선택', sel) + '</td>' +
     '<td><a href="#" class="grid-custom-rows-link' + (linkPs ? ' ' + linkPs : '') + '">' + r[0] + '</a></td><td class="is-left">' + r[1] + '</td>' +
     '<td><a href="#" class="grid-link" aria-label="' + r[2] + ' 버전 이력 (' + r[0] + ')">' + r[2] + '</a></td><td>' + chip(r[3]) + '</td><td>' + r[4] + '</td><td>' + r[5] + '</td></tr>';
 };
@@ -81,8 +81,8 @@ export const 결과_0건 = {
 const EROWS = [['설계 사양서', '브레이크 캘리퍼 조립 사양서', '김도윤'], ['시험 성적서', '', '김도윤'], ['도면', '하우징 3D 모델', '김도윤']];
 const sel = (label, v) => '<select class="select" aria-label="' + label + '">' + ['설계 사양서', '시험 성적서', '도면'].map((o) => '<option' + (o === v ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
 const ECOLS = '<colgroup><col style="width:52px"><col style="width:44px"><col style="width:150px"><col><col style="width:120px"></colgroup>';
-const EHEAD = '<thead><tr><th>No.</th><th>' + ck('전체 선택') + '</th><th>문서 분류</th><th>문서 명</th><th>등록자</th></tr></thead>';
-const erow = (r, i, on = false) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td>' + (i + 1) + '</td><td>' + ck((i + 1) + '행 선택', on) + '</td>' +
+const EHEAD = '<thead><tr><th class="is-lead">No.</th><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th><th>문서 분류</th><th>문서 명</th><th>등록자</th></tr></thead>';
+const erow = (r, i, on = false) => '<tr' + (on ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead">' + (i + 1) + '</td><td class="is-lead is-lead-end">' + ck((i + 1) + '행 선택', on) + '</td>' +
   '<td>' + sel((i + 1) + '행 문서 분류', r[0]) + '</td>' +
   '<td><input class="input" aria-label="' + (i + 1) + '행 문서 명" placeholder="문서 명 입력" value="' + r[1] + '"></td>' +
   '<td><input class="input" aria-label="' + (i + 1) + '행 등록자" value="' + r[2] + '" readonly></td></tr>';
@@ -90,7 +90,7 @@ const ESRC = [
   '<table class="grid-table grid-table--edit">',
   '  <thead>…</thead>',
   '  <tbody>',
-  '    <tr><td>1</td><td><label class="checkbox"><input type="checkbox" aria-label="1행 선택"></label></td>',
+  '    <tr><td class="is-lead">1</td><td class="is-lead is-lead-end"><label class="checkbox"><input type="checkbox" aria-label="1행 선택"></label></td>',
   '        <td><select class="select" aria-label="1행 문서 분류">…</select></td>',
   '        <td><input class="input" aria-label="1행 문서 명" placeholder="문서 명 입력"></td>',
   '        <td><input class="input" aria-label="1행 등록자" value="김도윤" readonly></td></tr>',
@@ -140,7 +140,7 @@ export const 전체_상태 = {
 
 // ── Do · Don't: 미리보기만, 코드는 위 예시 카드에. 열 넷으로 줄인 표 ──
 const DCOLS = '<colgroup><col style="width:44px"><col style="width:120px"><col><col style="width:100px"></colgroup>';
-const DHEAD = '<thead><tr><th>' + ck('전체 선택') + '</th><th>문서 번호</th><th>문서 명</th><th>작업현황</th></tr></thead>';
+const DHEAD = '<thead><tr><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th><th>문서 번호</th><th>문서 명</th><th>작업현황</th></tr></thead>';
 const ddZero = (withTable) => '<div style="width:100%;align-self:flex-start">' + resultHead(0) +
   '<div class="table_list"><div class="list">' + (withTable ? '<table class="grid-table">' + DCOLS + DHEAD.replace('aria-label="전체 선택"', 'aria-label="전체 선택" disabled') + '<tbody></tbody></table>' : '') +
   EMPTY_HIT(false) + '</div></div></div>';
@@ -437,7 +437,7 @@ const TOOLBAR = '<section class="table-panel"><header class="table-panel__head">
   '<div class="table-panel__toolbar" role="toolbar" aria-label="첨부 파일 표">' + tool('파일 추가', '<path d="M12 5v14M5 12h14"/>') + tool('선택한 파일 제거', '<path d="M5 12h14"/>') + tool('내려받기', '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>') +
   '<span class="table-panel__spacer"></span><span class="table-panel__search"><span class="field-action-wrap"><input class="input" type="search" aria-label="테이블에서 검색" placeholder="테이블에서 검색"><button type="button" class="field-action" aria-label="검색">' + FIND + '</button></span></span>' +
   tool('테이블 보기', '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 14.5h16M10 10v9"/>', ' aria-haspopup="menu"') + tool('도움말', '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01"/>') + '</div>\n' +
-  '<table class="grid-table"><colgroup><col style="width:44px"><col><col style="width:90px"></colgroup><thead><tr><th>' + ck('전체 선택') + '</th><th>파일 이름</th><th>크기</th></tr></thead><tbody>' +
-  [['브레이크 캘리퍼 조립 사양서.pdf', '2.4 MB'], ['하우징 재질 시험 성적서.xlsx', '318 KB']].map((r) => '<tr><td>' + ck(r[0] + ' 선택') + '</td><td class="is-left">' + r[0] + '</td><td class="is-right">' + r[1] + '</td></tr>').join('') + '</tbody></table>\n' +
+  '<table class="grid-table"><colgroup><col style="width:44px"><col><col style="width:90px"></colgroup><thead><tr><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th><th>파일 이름</th><th>크기</th></tr></thead><tbody>' +
+  [['브레이크 캘리퍼 조립 사양서.pdf', '2.4 MB'], ['하우징 재질 시험 성적서.xlsx', '318 KB']].map((r) => '<tr><td class="is-lead is-lead-end">' + ck(r[0] + ' 선택') + '</td><td class="is-left">' + r[0] + '</td><td class="is-right">' + r[1] + '</td></tr>').join('') + '</tbody></table>\n' +
   '<footer class="table-panel__footer">0개 선택됨</footer></section>';
 export const 테이블_툴바 = { parameters: optSrc(TOOLBAR), render: () => tableEl(TOOLBAR) };
