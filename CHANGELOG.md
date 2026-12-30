@@ -5,12 +5,14 @@
 ## 2026-12 정기 반영
 
 - 2026-12-30 · 문서 메뉴를 공통과 LLM 어시스턴트로 정리했습니다. Windchill 메뉴의 Type Check는 Selection Controls의 아이콘이 있는 체크박스로, Search History는 Search Form의 최근 검색으로 옮기고 `css/blocks/ootb.css`를 `css/components.css`에 합쳤습니다. 체크박스 아이콘 클래스는 `.checkbox-grid` · `.checkbox__icon`입니다. Drawing Register는 Blocks의 Register Form이 됐고, Interaction은 Motion에, Send Button은 Prompt Input에 합쳤습니다.
+- 2026-12-30 · 팝업 창을 스크롤할 때 제목 줄 아래에 생기던 그림자를 빼고 구분선만 남겼습니다. 문서 오른쪽에 목차를 두었습니다.
+- 2026-12-30 · Windchill OOTB의 표와 등록 창 예시를 실제 화면에 맞추고, 쓰지 않는 문서를 OOTB 메뉴에서 뺐습니다.
 - 2026-12-30 · Windchill OOTB의 App Shell 예시를 실제 화면에 맞췄습니다. LNB 레일은 세로 글자 탭으로, 서브 패널은 검색 · 찾아보기 탭이 있는 사이드 패널로, 헤더 바는 알림 · 작업 범위 · 검색 · 빠른 링크로 바꿨습니다.
 - 2026-12-30 · Approval Line에 있던 「등록 단계」를 Navigation의 Steps 문서로 나눴습니다. 문서 맨 앞에 되풀이되던 「예시」 제목을 뺐습니다.
 - 2026-12-30 · 열 너비를 바꿀 수 있는 표(data-ds-resize)의 헤더 셀에 마우스를 올리면 바탕색이 바뀝니다. 다크 모드에서는 헤더 글자가 본문 글자색으로 밝아집니다. 스토리북의 업무 표에서 열 너비를 직접 바꿔 볼 수 있습니다. 줄여 그린 표에서 끌 때 너비가 어긋나던 오류도 고쳤습니다.
 - 2026-12-30 · 셀렉트와 다중 선택의 펼친 목록 테두리를 회색 네 면으로 맞추고, 옵션 행의 모서리를 각지게 바꿨습니다. 옵션 왼쪽 선의 양끝이 둥글게 깎이지 않습니다. Dropdown Menu와 달력 상자의 모서리도 목록과 같은 값으로 맞췄습니다.
 - 2026-12-30 · 섹션을 접어도 표와 업로더가 숨지 않던 오류를 고쳤습니다. 스토리북의 접는 섹션도 눌러 볼 수 있습니다.
-- 2026-12-30 · 체크 열이 있는 표에 data-ds-select를 붙이면 행을 눌러 체크할 수 있습니다. 팝업 창의 내용을 스크롤하면 제목 줄 아래 선이 진해지고 그림자가 생깁니다.
+- 2026-12-30 · 체크 열이 있는 표에 data-ds-select를 붙이면 행을 눌러 체크할 수 있습니다.
 - 2026-12-30 · No. 열과 체크 열이 있는 표 예시에 두 줄 선을 모두 넣고, Save Conflict의 표를 상세 창에 쓰는 흰 헤더로 바꿨습니다. Table의 구성 표에는 고른 제품에 예시가 있는 줄만 보입니다.
 - 2026-12-30 · 소개에 Windchill OOTB 전용 컴포넌트를 더하고, PLM 웹에 예시가 없는 컴포넌트 링크는 LLM 어시스턴트로 열리게 했습니다. 전용 CSS 파일의 설명을 실제 쓰임에 맞췄습니다.
 - 2026-12-28 · LLM 어시스턴트 메뉴를 Prompt Input · Attachments · Tool · Alert처럼 LLM 디자인 시스템에서 쓰는 이름으로 바꾸고, Filter Chip · Zoom Control · Splitter를 공통 부품으로 옮겼습니다. 클래스는 .chat-pick → .filter-chip, .chat-zoom → .zoom-control, .chat-zoom-menu → .zoom-menu, .chat-divider → .splitter로 바뀝니다.

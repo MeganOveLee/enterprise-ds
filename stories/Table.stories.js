@@ -258,14 +258,14 @@ export const 표_패널 = { parameters: optSrc(PANEL), render: () => PANEL };
 const PANEL_PICKED = '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">내 작업</h3></header>' +
   '<div class="table-panel__scroll">' + table(ROWS.map((r, i) => row(r, i, { sel: i === 1 || i === 2 })).join('')) + '</div>' +
   '<footer class="table-panel__footer is-selected" aria-live="polite">2개 선택됨</footer></section>';
-const wireFooter = (el) => {
+const wireFooter = (el, unit = '개 선택됨') => {
   const foot = el.querySelector('.table-panel__footer'), all = el.querySelector('thead input[type="checkbox"]');
   const boxes = [...el.querySelectorAll('tbody input[type="checkbox"]')];
   const sync = () => {
     const n = boxes.filter((b) => b.checked).length;
     boxes.forEach((b) => { const tr = b.closest('tr'); tr.classList.toggle('is-selected', b.checked); tr.setAttribute('aria-selected', String(b.checked)); });
     all.checked = n === boxes.length; all.indeterminate = n > 0 && n < boxes.length;
-    foot.classList.toggle('is-selected', n > 0); foot.textContent = n + '개 선택됨';
+    foot.classList.toggle('is-selected', n > 0); foot.textContent = n + unit;
   };
   el.addEventListener('change', (e) => { if (e.target === all) boxes.forEach((b) => { b.checked = all.checked; }); sync(); });
   sync();
@@ -441,3 +441,14 @@ const TOOLBAR = '<section class="table-panel"><header class="table-panel__head">
   [['브레이크 캘리퍼 조립 사양서.pdf', '2.4 MB'], ['하우징 재질 시험 성적서.xlsx', '318 KB']].map((r) => '<tr><td class="is-lead is-lead-end">' + ck(r[0] + ' 선택') + '</td><td class="is-left">' + r[0] + '</td><td class="is-right">' + r[1] + '</td></tr>').join('') + '</tbody></table></div>\n' +
   '<footer class="table-panel__footer">0개 선택됨</footer></section>';
 export const 테이블_툴바 = { parameters: optSrc(TOOLBAR), render: () => tableEl(TOOLBAR) };
+
+// ── Windchill 목록: 표 패널 = 제목 줄(접기 · 보기 고르기 · 개수) + 툴바 + 표 + 고른 개수. 앞 열은 체크 하나이고 두 줄 선이 없음 ──
+const WT = [['고전압 배터리 팩', 'BP-1007', 'A.2 (Design)', 'info', '작업 중', '2026-11-11 17:29'], ['배터리 시스템', 'BP-1006', 'A.3 (Design)', 'warning', '검토 중', '2026-11-11 17:29'], ['구동 모터 데이터시트', 'DOC-1043', 'A.1', 'info', '작업 중', '2026-11-11 17:24'], ['차체 및 섀시', 'BP-1010', 'A.2 (Design)', 'success', '승인', '2026-11-10 09:18'], ['서스펜션 어셈블리', 'BP-1013', 'A.1 (Design)', 'neutral', '취소됨', '2026-11-09 14:05']];
+const CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const WC_LIST = '<section class="table-panel"><header class="table-panel__head"><button type="button" class="section-toggle section-toggle--chevron" aria-expanded="true" aria-label="업데이트 접기">' + CHEV + '</button><h3 class="table-panel__title">업데이트</h3>' +
+  '<select class="select" style="width:160px" aria-label="보기"><option>최신</option><option>모두</option></select><span class="table-panel__actions">5개 객체</span></header>\n' +
+  '<div class="table-panel__scroll"><table class="grid-table"><colgroup><col style="width:44px"><col><col style="width:110px"><col style="width:120px"><col style="width:100px"><col style="width:140px"></colgroup>' +
+  '<thead><tr><th class="is-lead">' + ck('전체 선택') + '</th>' + ['이름', '번호', '버전', '상태', '최종 수정 날짜'].map((t) => '<th>' + t + '</th>').join('') + '</tr></thead><tbody>' +
+  WT.map((r, i) => '<tr' + (i === 1 ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead">' + ck(r[0] + ' 선택', i === 1) + '</td><td class="is-left">' + r[0] + '</td><td><a href="#" class="grid-custom-rows-link">' + r[1] + '</a></td><td>' + r[2] + '</td><td><span class="status-chip status-chip--outlined status-chip--' + r[3] + '">' + r[4] + '</span></td><td>' + r[5] + '</td></tr>').join('') +
+  '</tbody></table></div>\n<footer class="table-panel__footer is-selected" aria-live="polite">1개 객체 선택됨</footer></section>';
+export const Windchill_목록 = { parameters: optSrc(WC_LIST), render: () => { const el = document.createElement('div'); el.className = 'sb-field--table'; el.innerHTML = WC_LIST; return wireFooter(el, '개 객체 선택됨'); } };

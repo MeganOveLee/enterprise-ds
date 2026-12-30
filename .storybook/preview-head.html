@@ -143,6 +143,18 @@
   .ds-lead { margin: 0; max-width: 880px; font-size: 16px; color: #57606a; text-wrap: pretty; }   /* 마지막 줄 한 단어 · 말 중간 끊김 줄임 */
   .ds-sec { margin-top: 96px; padding-top: 48px; border-top: 1px solid #afb8c1; }   /* 섹션 선 = 예시 선보다 진하고 여백이 넓음 */
   .ds-head + .ds-sec { margin-top: 28px; padding-top: 0; border-top: 0; }   /* 페이지 머리 아래 선과 겹치지 않게 */
+  /* 오른쪽 목차(stories/_blocks.js Toc): 왼쪽 세로선에 지금 보는 제목만 진하게 */
+  .ds-toc { position: fixed; top: 48px; width: 176px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13px; line-height: 1.5; }
+  .ds-toc[hidden] { display: none; }
+  .ds-toc__title { margin: 0 0 8px; padding-left: 14px; font-weight: 600; color: #1f2328; }
+  .ds-toc ul { margin: 0; padding: 0; list-style: none; border-left: 1px solid #d0d7de; }
+  .ds-toc li { margin: 0; }
+  .ds-toc__item { display: block; width: 100%; margin-left: -1px; padding: 4px 0 4px 13px; border: 0; border-left: 2px solid transparent; background: none; color: #57606a; font: inherit; text-align: left; cursor: pointer; }
+  .ds-toc__item--sub { padding-left: 27px; }
+  .ds-toc__item:hover { color: #1f2328; }
+  .ds-toc__item[aria-current] { border-left-color: #1f2328; color: #1f2328; font-weight: 600; }
+  .ds-toc__item:focus-visible { outline: 2px solid #0550ae; outline-offset: -2px; }
+  .ds-page :is(h2, h3)[tabindex="-1"]:focus { outline: 0; }
   .ds-sec__head { padding: 0 0 36px; }
   .ds-sec__head h2 { margin: 0; font-size: 28px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; color: #111418; }
   .ds-sec__body { padding: 0; }

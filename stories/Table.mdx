@@ -16,7 +16,8 @@ import * as S from './Table.stories.js';
 <Card of={S.기본} brands={[]} title="검색 결과" desc="한 행 건너 바탕이 달라 열이 많아도 행을 따라가기 쉽습니다. 두 번째 행은 선택한 모습입니다." />
 </Section>
 <Section title="화면별 모양" desc="표가 놓이는 화면에 따라 헤더 색과 글자 맞춤이 다릅니다." brands={['default', 'ootb']}>
-<Card of={S.머리_짙게_앞_열} brands={PLM} title={{ default: "검색 결과", ootb: "목록 화면", assistant: "목록 화면" }} desc="화면에서 가장 중요한 표에 사용합니다. 헤더에 바탕색을 두고, No. 열과 체크 열은 흰 바탕으로 두고, 그 오른쪽에 두 줄 선을 그어 나머지 열과 구분합니다." basis="DS-ADR-091" />
+<Card of={S.Windchill_목록} brands={['ootb']} title="목록 화면" desc="제목 줄에 접기 버튼과 보기 선택, 전체 개수를 둡니다. 행을 선택하면 표 아래에 개수가 나옵니다." />
+<Card of={S.머리_짙게_앞_열} brands={['default']} title="검색 결과" desc="화면에서 가장 중요한 표에 사용합니다. 헤더에 바탕색을 두고, No. 열과 체크 열은 흰 바탕으로 두고, 그 오른쪽에 두 줄 선을 그어 나머지 열과 구분합니다." basis="DS-ADR-091" />
 <Card of={S.머리_옅게_브랜드_선} brands={['default']} title="팝업 창의 표" desc="팝업 창, 상세 탭, 폼 안의 표에 사용합니다. 맨 위에 브랜드색 선을 두고, 헤더는 흰 바탕에 굵은 브랜드색 글자입니다. .grid-table--light를 붙입니다." basis="DS-ADR-091" />
 </Section>
 <Section title="열" brands={['default', 'ootb']}>
@@ -24,14 +25,14 @@ import * as S from './Table.stories.js';
 <Card of={S.열_필터와_걸린_조건} brands={['default']} title="열 필터" desc="열마다 헤더 아래에 필터를 둡니다. 적용한 조건은 헤더 위에 칩으로 모입니다. 칩 끝의 「열」은 검색 조건이 아니라 열 필터에서 고른 값이라는 뜻입니다. ×로 하나씩 빼거나 [모두 해제]로 한 번에 지웁니다." basis={<><a className="ds-link" href="https://app.notion.com/p/43fa8196682d81bb860edd7bc9ee0376" target="_blank" rel="noreferrer">DS-ADR-104 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/43fa8196682d81b6b65eff7fb9a84032" target="_blank" rel="noreferrer">106 ↗</a></>} />
 <Card of={S.왼쪽_열_고정} brands={['default']} title="왼쪽 열 고정" desc="열이 많아 가로로 스크롤해야 할 때 사용합니다. 왼쪽 열을 고정하면 오른쪽 끝을 볼 때도 어느 부품인지 알 수 있습니다." />
 <Card of={S.트리_표} brands={['default']} title="트리 표" desc="BOM처럼 행에 상위와 하위가 있을 때 사용합니다. 부품 번호 앞의 화살표를 누르면 하위 부품이 접힙니다." basis="WAI-ARIA APG Treegrid" />
-<Card of={S.너비_조절_짧은_선} brands={PLM} title="열 너비 조절" desc="헤더 셀의 오른쪽 끝을 끌면 열 너비가 바뀝니다. 마우스를 올리면 헤더 셀의 바탕색이 바뀌고, 끌 수 있는 자리에 선이 나타납니다." basis="AG Grid" />
+<Card of={S.너비_조절_짧은_선} brands={['default']} title="열 너비 조절" desc="헤더 셀의 오른쪽 끝을 끌면 열 너비가 바뀝니다. 마우스를 올리면 헤더 셀의 바탕색이 바뀌고, 끌 수 있는 자리에 선이 나타납니다." basis="AG Grid" />
 <Card of={S.강조_열} brands={[]} title="강조 열" desc="꼭 봐야 하는 열 하나를 노랑으로 표시할 때 사용합니다. 선택한 행에서는 선택 바탕이 보입니다." basis="Centric 8 표" />
 </Section>
 <Section title="행 선택" desc="선택한 개수와 동작을 표시하는 자리가 화면마다 다릅니다." brands={['default', 'ootb']}>
 <Card of={S.패널_헤더_선택} brands={['default']} title="선택한 행의 동작" desc="동작이 한두 개일 때 사용합니다. 행을 선택하면 헤더에 선택한 개수와 동작 버튼이 나타납니다. [Excel]은 자리를 옮기지 않습니다." basis="Carbon Data table batch actions" />
 <Card of={S.선택_동작_막대} brands={[]} title="아래 동작 막대" desc="동작이 셋 이상이라 패널 헤더에 다 들어가지 않을 때 사용합니다." basis="Jira 업무 목록 선택 막대" />
 <Card of={S.테이블_툴바} brands={['ootb']} title="테이블 툴바" desc="표에서 자주 쓰는 동작을 제목 아래에 모을 때 사용합니다. 왼쪽에는 추가와 제거 버튼을, 오른쪽에는 검색 필드를 둡니다." />
-<Card of={S.바닥_선택_개수} brands={PLM} title="표 아래 개수" desc="패널 헤더를 바꾸지 않고 선택한 개수만 보일 때 사용합니다." basis="DS-ADR-085" />
+<Card of={S.바닥_선택_개수} brands={['default']} title="표 아래 개수" desc="패널 헤더를 바꾸지 않고 선택한 개수만 보일 때 사용합니다." basis="DS-ADR-085" />
 </Section>
 <Section title="셀" brands={['default']}>
 <Card of={S.셀_안_버튼} brands={[]} title="아이콘 버튼" desc="내려받기처럼 행마다 되풀이되는 동작을 아이콘 버튼으로 둡니다." />
@@ -49,10 +50,10 @@ import * as S from './Table.stories.js';
 </table>
 </Card>
 </Section>
-<Section title="상태" brands={['default', 'ootb']}>
-<Card of={S.전체_상태} brands={PLM} title="행 상태" desc="Hovered와 Focused는 비교하기 쉽게 고정해 표시한 것입니다. 선택한 행은 마우스를 올려도 바탕이 바뀌지 않습니다." />
+<Section title="상태" brands={['default']}>
+<Card of={S.전체_상태} brands={['default']} title="행 상태" desc="Hovered와 Focused는 비교하기 쉽게 고정해 표시한 것입니다. 선택한 행은 마우스를 올려도 바탕이 바뀌지 않습니다." />
 <Card of={S.행_상태_선} brands={['default']} title="행 상태 선" desc="행 왼쪽 끝의 색으로 상태를 훑어볼 때 사용합니다. 상태 칩과 함께 씁니다." />
-<Card of={S.결과_0건} brands={PLM} title={{ default: "검색 결과가 없을 때", ootb: "결과 0건", assistant: "결과 0건" }} desc="헤더는 남기고 아래에 빈 상태와 [검색 조건 초기화]를 둡니다. 내려받을 행이 없으므로 [Excel]은 비활성입니다." />
+<Card of={S.결과_0건} brands={['default']} title={{ default: "검색 결과가 없을 때", ootb: "결과 0건", assistant: "결과 0건" }} desc="헤더는 남기고 아래에 빈 상태와 [검색 조건 초기화]를 둡니다. 내려받을 행이 없으므로 [Excel]은 비활성입니다." />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
@@ -93,7 +94,7 @@ import * as S from './Table.stories.js';
 </table>
 <p className="ds-sec__desc ds-after">Figma UI Kit의 Table component · Header · Cell과 짝입니다.<span className="ds-not-llm"> 제품의 목록 표는 그리드 라이브러리로 만들고, 색과 높이는 이 문서와 같은 토큰을 씁니다.</span></p>
 </Section>
-<Section title="Do · Don't" brands={PLM}>
+<Section title="Do · Don't" brands={['default']}>
 <Card of={S.사용_지침} code={false} />
 </Section>
 </div>

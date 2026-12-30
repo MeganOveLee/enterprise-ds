@@ -25,13 +25,55 @@ const useThemeWithoutStory = () => React.useEffect(() => {
   channel.on('globalsUpdated', onGlobals);
   return () => channel.off('globalsUpdated', onGlobals);
 }, []);
+// 오른쪽 목차: 지금 제품에서 보이는 제목(h2 · h3)을 모은다. 옆 여백이 좁으면 그리지 않는다. 미리보기 안 제목은 뺀다
+const TOC_WIDTH = 176, TOC_GAP = 32;
+const Toc = () => {
+  const ref = React.useRef(null);
+  const [items, setItems] = React.useState([]);
+  const [on, setOn] = React.useState(0);
+  const [left, setLeft] = React.useState(null);
+  React.useEffect(() => {
+    const page = ref.current && ref.current.closest('.ds-page');
+    if (!page) return undefined;
+    let raf = 0;
+    const heads = () => [...page.querySelectorAll('.ds-sec__head > h2, .ds-card__title')].filter((e) => e.offsetParent);
+    const read = () => {
+      raf = 0;
+      const next = heads().map((e) => ({ text: e.firstChild ? e.firstChild.textContent : '', sub: e.tagName === 'H3' }));
+      setItems((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next));
+      const r = page.getBoundingClientRect();
+      setLeft(r.right + TOC_GAP + TOC_WIDTH < document.documentElement.clientWidth ? r.right + TOC_GAP : null);
+      const tops = heads().map((e) => e.getBoundingClientRect().top);
+      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      setOn(end ? tops.length - 1 : Math.max(0, tops.filter((t) => t < 120).length - 1));
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
+    const mo = new MutationObserver(ask);
+    mo.observe(page, { childList: true, subtree: true });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask);
+    ask();
+    return () => { mo.disconnect(); cancelAnimationFrame(raf); window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); };
+  }, []);
+  const go = (i) => {
+    const page = ref.current.closest('.ds-page');
+    const e = [...page.querySelectorAll('.ds-sec__head > h2, .ds-card__title')].filter((x) => x.offsetParent)[i];
+    if (!e) return;
+    e.setAttribute('tabindex', '-1'); e.focus({ preventScroll: true });
+    window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 48, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  return h('nav', { ref, className: 'ds-toc', 'aria-label': '목차', hidden: left === null || items.length < 3, style: { left: left || 0 } },
+    h('p', { className: 'ds-toc__title' }, '목차'),
+    h('ul', null, items.map((t, i) => h('li', { key: i }, h('button', { type: 'button', className: 'ds-toc__item' + (t.sub ? ' ds-toc__item--sub' : ''), 'aria-current': i === on ? 'true' : undefined, onClick: () => go(i) }, t.text)))));
+};
 export const PageHead = ({ eyebrow, title, lead, children }) => {
   useThemeWithoutStory();
   return h('header', { className: 'ds-head' },
     eyebrow ? h('p', { className: 'ds-eyebrow' }, eyebrow) : null,
     h('h1', null, title),
     lead ? h('p', { className: 'ds-lead' }, lead) : null,
-    children);
+    children,
+    h(Toc));
 };
 
 // 제목 옆 영어 라벨(en)은 그리지 않는다: 제목을 영어로 되풀이하는 부연 설명이라서. mdx의 en 속성은 남겨 둔다

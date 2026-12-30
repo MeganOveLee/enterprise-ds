@@ -259,3 +259,15 @@ export const 시안_옆_패널 = {
   parameters: { docs: { source: { code: sidePanel('doc-panel') } } },
   render: () => '<div class="sb-frame sb-frame--wide">' + listTable + sidePanel('pw-side-' + (++uid)) + '</div>',
 };
+
+// ── Windchill 등록 창: 제목 줄(도움말) · 단계(Steps) · 라벨이 왼쪽인 폼 · 아래 버튼 줄(뒤로 · 다음 · 마침 · 취소) ──
+const HELP = '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01"/>';
+const wcRow = (label, control, req) => '<div class="ff-field ff-field--inline"><span class="search-label">' + label + (req ? '<span class="required" aria-hidden="true"></span>' : '') + '</span><div class="td">' + control + '</div></div>';
+const wcSteps = '<div class="pop-steps"><ol class="approval-flow approval-flow--label" aria-label="등록 단계"><li class="approval-flow__step is-current" aria-current="step"><span class="approval-flow__mark" aria-hidden="true"></span><span class="approval-flow__name">속성 설정</span></li><li class="approval-flow__step"><span class="approval-flow__mark" aria-hidden="true"></span><span class="approval-flow__name">첨부 파일 설정</span></li></ol></div>';
+const wcPop = (u = 'wc' + (++uid)) => '<div class="top"><div class="top-title-area"><h3>공지사항 등록</h3></div><div class="top-tools">' + iconBtn('도움말', HELP) + '</div></div>' + wcSteps +
+  '<div class="pop-body"><section class="pop-section"><div class="pop-section__body">' + wcRow('제품', '<input class="input" aria-label="제품" readonly value="전동 브레이크">') + wcRow('유형', '<input class="input" aria-label="유형" readonly value="공지사항">', true) + '</div></section>' +
+  sec(u + '-i', '공지 정보', wcRow('제목', '<input class="input" aria-label="제목" aria-required="true">', true) + wcRow('게시 시작일', dateField(u + '-a', ''), true) + wcRow('게시 종료일', dateField(u + '-b', ''), true) +
+    wcRow('중요', '<div class="radio-group" role="radiogroup" aria-label="중요">' + ['정의되지 않음', '예', '아니요'].map((t, i) => '<label class="radio"><input type="radio" name="' + u + '-r"' + (i ? '' : ' checked') + '><span class="radio__mark"></span>' + t + '</label>').join('') + '</div>', true) +
+    wcRow('내용', '<textarea class="textarea" rows="4" aria-label="내용"></textarea>')) + '</div>' +
+  '<div class="pop-foot"><button type="button" class="btn btn--secondary btn--outlined" disabled>뒤로</button>' + btn('다음', 'btn--secondary btn--outlined') + btn('마침', 'btn--primary btn--filled') + btn('취소', 'btn--secondary btn--transparent') + '</div>';
+export const Windchill_등록_창 = { parameters: { docs: { source: { code: '<div class="pop">\n  ' + wcPop() + '\n</div>' } } }, render: () => ko(win(wcPop(), 640)) };

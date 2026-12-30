@@ -57,7 +57,7 @@ const ASSISTANT_COMMON = ['Form/Button', 'Form/Input', 'Form/Selection Controls'
 // 그 제품 화면에 없는 부품의 문서는 그 제품 메뉴에서 뺀다. 다른 제품을 고르면 다시 보인다
 const NOT_IN = {
   default: ['Overlay/Dropdown Menu', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter', 'Navigation/Steps'],
-  ootb: ['Blocks/Approval Line', 'Blocks/BOM Compare', 'Blocks/Dashboard', 'Blocks/Item Picker', 'Blocks/Register Form', 'Blocks/Save Conflict', 'Overlay/Modal',
+  ootb: ['Form/Multi Select', 'Navigation/Pagination', 'Feedback/고르는 법', 'Feedback/Progress', 'Feedback/Skeleton', 'Feedback/Toast', 'Blocks/Approval Line', 'Blocks/BOM Compare', 'Blocks/Dashboard', 'Blocks/Item Picker', 'Blocks/Register Form', 'Blocks/Save Conflict', 'Overlay/Modal',
     'Data Display/Card', 'Feedback/Loading', 'Feedback/Tooltip', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter'],
 };
 const isShown = (title, brand) => {

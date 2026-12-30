@@ -1365,17 +1365,6 @@
      * .product 없는 팝업(selectRole 등)만 이 규칙이 받아준다: 화면별 예외 불필요 */
 /* .pop 이 스크롤 컨테이너가 됐으므로 타이틀바는 sticky 로 고정. 배경은 overrides 408 이 이미 흰색 지정 */
 .pop > .top { position: sticky; top: 0; z-index: var(--z-index-sticky); }
-/* 내용이 제목 줄 밑으로 들어가면 아래 선이 진해지고 그림자가 생김. 맨 위에 있으면 옅은 선만. 스크롤 연동 애니메이션이 없는 브라우저는 옅은 선 그대로 */
-@supports (animation-timeline: scroll()) {
-    .pop { timeline-scope: --pop-scroll; }
-    .pop > :is(.contents, .pop-body) { scroll-timeline: --pop-scroll block; }
-    .pop > .top {
-        animation: pop-top-lift linear both, pop-top-lift linear both;
-        animation-timeline: --pop-scroll, scroll(nearest);   /* 안쪽 내용이 스크롤될 때, 창 전체가 스크롤될 때 */
-        animation-range: 0 8px;
-    }
-}
-@keyframes pop-top-lift { to { border-bottom-color: var(--color-border-strong); box-shadow: var(--shadow-popover); } }
 .pop .top {
     display: flex;
     align-items: center;
@@ -1818,6 +1807,15 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 .doc-head__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-4) var(--spacing-8); font-size: var(--body-sm); color: var(--color-text-muted); }
 .doc-head__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--spacing-8); flex-shrink: 0; }
 /* 탭: 문서 머리 아래. 스크롤하면 헤더 줄 아래에 붙는다 */
+/* 단계 줄: 헤더 아래, 여러 단계로 나눠 등록하는 창 */
+.pop-steps { flex-shrink: 0; padding: var(--spacing-12) var(--spacing-16); background: var(--color-bg-brand-subtle); }
+.pop-steps .approval-flow { justify-content: flex-start; }
+.pop-steps + .pop-body { padding-top: var(--spacing-16); }
+/* 라벨이 왼쪽인 필드 한 줄: 라벨 폭 136 고정이라 필드 왼쪽 끝이 한 줄로 섬 */
+.ff-field.ff-field--inline { display: grid; grid-template-columns: 136px minmax(0, 1fr); align-items: center; gap: 0; }
+.ff-field--inline + .ff-field--inline { margin-top: var(--spacing-8); }
+.ff-field--inline > .search-label { margin: 0; }
+.ff-field--inline:has(.textarea) { align-items: start; }
 .pop > .doc-head + .tab { position: sticky; top: var(--pop-top-height); z-index: var(--z-index-sticky); background: var(--color-bg-base); padding-inline: var(--spacing-24); }
 
 /* 본문 · 구역: 상자 없이 구역 사이 선 하나(본문 좌우 여백 안쪽까지). 소제목 16 반굵게, 앞에 접기 네모, 아래 선 없음 */
