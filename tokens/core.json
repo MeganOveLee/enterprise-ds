@@ -1695,10 +1695,6 @@
     "$value": "{brand-600}",
     "$description": "옅은 머리(.grid-table--light) 표의 맨 위 선 · 앞 열 오른쪽 두 줄 선 (DS-ADR-091, 정렬 밑줄은 TD-345에서 뺌)"
   },
-  "color-border-grid-resize-light": {
-    "$value": "{brand-200}",
-    "$description": "옅은 머리 표에서 열 너비를 끄는 선: 올린 바탕(--color-bg-brand-subtle)보다 두 단계 진한 같은 계열"
-  },
   "shadow-grid-header-sorted": {
     "$value": "none",
     "$description": "짙은 머리에서 정렬한 열 머리 아래 밑줄(안쪽 그림자 한 줄). 기본 = 없음, 브랜드가 덮을 수 있음 (DS-ADR-091)"

@@ -7023,8 +7023,9 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .grid-table--light[data-ds-resize] thead th:not(.is-lead, .is-highlight):is(:hover, :has(.grid-resize:focus-visible), :has(.grid-resize.is-resizing)) { background-color: var(--color-bg-brand-subtle); }
 .grid-resize { position: absolute; top: 0; right: 0; bottom: 0; width: var(--spacing-8); cursor: col-resize; touch-action: none; user-select: none; outline: 2px solid transparent; outline-offset: -2px; }
 .grid-table[data-ds-resize] { --grid-resize-line: currentColor; }   /* 끄는 선: 짙은 헤더는 헤더 글자색(흰색) */
-.grid-table--light[data-ds-resize] { --grid-resize-line: var(--color-border-grid-resize-light); }   /* 흰 헤더: 올린 바탕보다 두 단계 진한 같은 계열 */
-/* 끄는 선은 칸의 세로 구분선 자리까지 덮어 두께 2의 선 하나로 그림: 구분선 옆에 선이 하나 더 생기지 않게 */
+.grid-table--light[data-ds-resize] { --grid-resize-line: var(--color-border-base); }   /* 흰 헤더: 칸 구분선과 같은 회색 계열, 같은 굵기 */
+.grid-table--light[data-ds-resize] .grid-resize::after { width: var(--border-width-sm); }
+/* 끄는 선은 칸의 세로 구분선 자리를 덮어 선 하나로 그림. 짙은 헤더는 두께 2: 구분선 옆에 선이 하나 더 생기지 않게 */
 .grid-resize::after { content: ""; position: absolute; top: 0; right: calc(-1 * var(--border-width-sm)); bottom: 0; width: var(--border-width-md); background: transparent; }
 .grid-resize:is(:hover, :focus-visible, .is-resizing)::after { background: var(--grid-resize-line); }
 .grid-table[data-ds-resize] thead th:has(.grid-resize:is(:hover, :focus-visible, .is-resizing)) { z-index: 2; border-right-color: var(--grid-resize-line); }
