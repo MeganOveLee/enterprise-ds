@@ -251,7 +251,7 @@
   .ds-page .sb-table .grid-table td { padding: 0 var(--spacing-12); text-align: center; }   /* 상태 표 안에 놓인 표는 제품 셀 여백 · 정렬을 따른다 */
   .ds-page .sb-table .grid-table td.is-left { text-align: left; }
   html.theme-assistant .ds-not-llm, html:not(.theme-assistant) .ds-only-llm { display: none; }   /* 제품에 없는 부품의 설명 */
-  html:is(.theme-ootb, .theme-assistant, .theme-mobility) .ds-only-default, html:not(.theme-ootb) .ds-only-ootb, html.theme-ootb .ds-not-ootb, .ds-no-example { display: none; }   /* 그 제품 문서에 예시가 없는 줄 */
+  html:is(.theme-ootb, .theme-assistant, .theme-mobility) .ds-only-default, html:not(.theme-ootb) .ds-only-ootb, html.theme-ootb .ds-not-ootb, html:not(.theme-ootb, .theme-assistant, .theme-mobility) .ds-not-default, .ds-no-example { display: none; }   /* 그 제품 문서에 예시가 없는 줄 */
   .table-panel__footer.sb-pick-foot { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: var(--body-sm); }
   .sb-pick-foot > span { margin-right: auto; }
   /* LLM 어시스턴트 부품 견본 */
