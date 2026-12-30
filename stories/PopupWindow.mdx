@@ -9,7 +9,7 @@ import * as Steps from './Steps.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Overlay" title="Popup Window" lead="상세나 등록 화면을 브라우저 창으로 따로 띄우는 팝업 창입니다." />
 <Section>
-<Card of={S.Windchill_등록_창} brands={['ootb']} title="등록 창" desc="제목 줄 아래에 단계를 두고, 라벨을 입력 필드 왼쪽에 둡니다. 아래 버튼은 뒤로 · 다음 · 마침 · 취소 순서입니다." />
+<Card of={S.Windchill_등록_창} brands={['ootb']} title="등록 창" desc="제목 줄 아래에 단계를 두고, 옅은 바탕 위 흰 판에 입력 필드를 놓습니다. 라벨은 필드 왼쪽에 둡니다. 아래 버튼은 뒤로 · 다음 · 마침 · 취소 순서이고, 왼쪽에 필수 표시 안내를 둡니다." />
 <Card of={Steps.등록_단계} brands={['ootb']} title="단계 줄" desc="여러 단계로 나눠 등록할 때 제목 줄 아래에 둡니다. 끝난 단계에는 체크가 들어가고, 지금 단계는 브랜드색 고리와 굵은 글자로 표시합니다." />
 <Card of={Steps.전체_상태} brands={['ootb']} title="단계 상태" desc="끝난 단계, 지금 단계, 남은 단계입니다." />
 <Card of={S.편집_창} brands={['default', 'assistant', 'mobility']} title="등록 · 수정 창" desc="등록하거나 수정할 때 사용합니다. 헤더와 아래 버튼은 고정되고 가운데 내용만 스크롤합니다." basis="SAP Fiori Action Placement · Atlassian Form" />
@@ -31,7 +31,9 @@ import * as Steps from './Steps.stories.js';
 <tr className="ds-only-default"><td><b>문서 정보</b></td><td><code>.doc-head</code> › <code>__main</code>(<code>__title</code> · <code>__no</code> · <code>__meta</code>) · <code>__actions</code></td><td>보기 창에만 씁니다. 첫 줄에 이름과 번호, 둘째 줄에 상태 · 버전 · 수정자 · 수정일을 적습니다. 채운 버튼은 [수정] 하나만 둡니다.</td></tr>
 <tr className="ds-only-default"><td><b>탭</b></td><td><code>.tab</code><span className="ds-muted">보기 창: .doc-head 바로 뒤</span></td><td>문서 정보 아래에 둡니다. 스크롤하면 헤더 아래에 고정됩니다. 모양은 <a className="ds-link" href="./?path=/docs/navigation-tabs--docs" target="_top">Tabs</a> 문서에 있습니다.</td></tr>
 <tr className="ds-only-ootb"><td><b>단계</b></td><td><code>.pop-steps</code> › <code>ol.approval-flow.approval-flow--label</code> › <code>.approval-flow__step</code><span className="ds-muted">끝난 단계: .is-done · 지금 단계: .is-current + aria-current="step"</span></td><td>여러 단계로 나눠 등록할 때 헤더 아래에 둡니다. 단계마다 너비가 같고, <code>aria-label</code>로 「등록 단계」처럼 이름을 붙입니다.</td></tr>
-<tr className="ds-only-ootb"><td><b>왼쪽 라벨</b></td><td><code>.ff-field.ff-field--inline</code></td><td>라벨을 필드 왼쪽에 두고, 라벨 너비를 맞춰 필드가 한 줄로 섭니다.</td></tr>
+<tr className="ds-only-ootb"><td><b>흰 판</b></td><td><code>.pop-body.pop-body--sheet</code> › <code>.pop-sheet</code> › <code>.pop-sheet__lead</code> · <code>section.table-panel</code></td><td>본문을 옅은 바탕으로 두고 그 위에 흰 판을 놓습니다. 읽기 전용 줄은 <code>.pop-sheet__lead</code>에 모으고, 입력할 묶음은 접는 상자(<code>.table-panel</code> › <code>.table-panel__head</code> · <code>.table-panel__body</code>)에 넣습니다.</td></tr>
+<tr className="ds-only-ootb"><td><b>필수 안내</b></td><td><code>.pop-foot__note</code></td><td>아래 버튼 줄 왼쪽에 「* 필수 필드를 나타냅니다.」를 둡니다.</td></tr>
+<tr className="ds-only-ootb"><td><b>왼쪽 라벨</b></td><td><code>.ff-field.ff-field--inline</code></td><td>라벨을 필드 왼쪽에 두고, 라벨 너비를 맞춰 필드가 한 줄로 섭니다. 라벨 뒤에 콜론을 붙이지 않습니다.</td></tr>
 <tr><td><b>본문 · 구역</b></td><td><code>.pop-body</code> › <code>section.pop-section</code> › <code>__head</code>(<code>.section-toggle</code> · <code>__title</code> · <code>__meta</code> · <code>__actions</code>) · <code>__body</code></td><td>구역마다 제목을 두고 사이를 선 하나로 나눕니다. 상자로 감싸지 않습니다. 접어 둔 구역은 제목 옆에 「2명」처럼 요약을 적습니다.</td></tr>
 <tr><td><b>아래 버튼</b></td><td><code>.pop-foot</code></td><td><span className="ds-only-default">편집 창에만 씁니다. 버튼을 오른쪽에 모으고, 채운 버튼은 [저장] 하나만 둡니다.</span><span className="ds-only-ootb">버튼을 오른쪽에 모으고, 채운 버튼은 [마침] 하나만 둡니다.</span></td></tr>
 <tr><td><b>스크롤바</b></td><td><code>.pop</code><br/><code>.pop-body</code></td><td>창 오른쪽 끝에 얇고 옅게 보이다가, 마우스를 올리면 진해집니다.</td></tr>
