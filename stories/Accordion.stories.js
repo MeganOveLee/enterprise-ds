@@ -82,7 +82,7 @@ const noticeTable = '<table class="grid-table"><colgroup><col style="width:120px
   NOTICE.map((r) => '<tr><td>' + r[0] + '</td><td class="is-left">' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table>';
 const panel = (title, open, n, body) => '<section class="table-panel"><header class="table-panel__head">' + chevToggle(title, open) + '<h3 class="table-panel__title">' + title + '</h3>' +
   '<div class="table-panel__actions"><span class="section-meta"><b>' + n + '</b>건</span></div></header>' + body + '</section>';
-const PANELS = () => '<div style="display:grid;gap:12px">' + panel('공지사항', true, 2, noticeTable) + panel('체크 아웃된 작업', false, 1, '<!-- 표 -->') + '</div>';
+const PANELS = () => '<div style="display:grid;gap:12px">' + panel('공지사항', true, 2, '<div class="table-panel__scroll">' + noticeTable + '</div>') + panel('체크 아웃된 작업', false, 1, '<!-- 표 -->') + '</div>';
 const wireChevron = (html) => {
   const root = document.createElement('div');
   root.innerHTML = html;

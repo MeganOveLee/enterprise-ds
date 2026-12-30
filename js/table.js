@@ -11,9 +11,9 @@
  *    - 조건이 바뀔 때마다 표 틀에서 ds-filter-change 이벤트를 보낸다: detail = [{ name, value, source }]. 줄을 거르는 일은 화면 코드가 맡는다
  *
  * 3. 열 너비 조절: <table class="grid-table" data-ds-resize>
- *    - 머리 첫 줄의 칸마다 오른쪽 끝에 손잡이(.grid-resize)를 넣는다. 글자 없는 칸(체크박스) · 합친 칸 · 마지막 열은 뺀다
+ *    - 머리 첫 줄의 칸마다 오른쪽 끝에 손잡이(.grid-resize)를 넣는다. 앞 열(No. · 체크박스) · 합친 칸 · 마지막 열은 뺀다
  *    - 손잡이를 끌면 그 열만 넓어지고 좁아진다. 표가 틀보다 넓어지면 틀(.table_list--scroll-x) 안에서 가로로 밀리고, 좁으면 마지막 열이 남은 자리를 채운다
- *    - 키보드는 손잡이에서 ← → (16씩). 가장 좁은 너비는 56
+ *    - 키보드는 손잡이에서 ← → (16씩). 가장 좁은 너비는 56이고, 처음부터 더 좁은 열은 그 너비까지
  *    - 너비가 바뀌면 표에서 ds-column-resize 이벤트를 보낸다: detail = { index, width }. 바뀐 너비를 기억하는 일은 화면 코드가 맡는다
  *
  * 4. 행 선택: <table class="grid-table" data-ds-select>
@@ -58,11 +58,11 @@
         var cols = table.querySelectorAll('colgroup > col');
         if (!head || table._dsResize || cols.length !== head.cells.length) return;
         table._dsResize = true;
-        var last = cols.length - 1, widths = null;
+        var last = cols.length - 1, widths = null, first = null;
 
         // 처음 끌 때 지금 보이는 너비를 열마다 적어 둔다: 한 열만 바뀌고 나머지는 그대로 있게
         function measure() {
-            if (!widths) widths = Array.prototype.map.call(head.cells, function (c) { return c.getBoundingClientRect().width; });
+            if (!widths) { widths = Array.prototype.map.call(head.cells, function (c) { return c.offsetWidth; }); first = widths.slice(); }   // 줄여 그린 표(transform)에서도 실제 너비
         }
         function apply() {
             var sum = 0;
@@ -71,7 +71,7 @@
             table.style.minWidth = '100%';
         }
         function set(i, width, handle) {
-            widths[i] = Math.max(MIN_COL, Math.round(width));
+            widths[i] = Math.max(Math.min(MIN_COL, first[i]), Math.round(width));   // 처음부터 좁은 열은 그 너비까지
             apply();
             handle.setAttribute('aria-valuenow', widths[i]);
         }
@@ -79,15 +79,15 @@
 
         Array.prototype.forEach.call(head.cells, function (th, i) {
             var name = th.textContent.trim();
-            if (i === last || !name || th.colSpan > 1) return;
+            if (i === last || !name || th.colSpan > 1 || th.classList.contains('is-lead')) return;
             var handle = document.createElement('span');
             handle.className = 'grid-resize';
             handle.tabIndex = 0;
             handle.setAttribute('role', 'separator');
             handle.setAttribute('aria-orientation', 'vertical');
             handle.setAttribute('aria-label', name + ' 열 너비');
-            handle.setAttribute('aria-valuemin', MIN_COL);
-            handle.setAttribute('aria-valuenow', Math.round(th.getBoundingClientRect().width));
+            handle.setAttribute('aria-valuemin', Math.min(MIN_COL, th.offsetWidth));
+            handle.setAttribute('aria-valuenow', th.offsetWidth);
             handle.addEventListener('click', function (e) { e.stopPropagation(); });   // 정렬하는 머리에서 끌기가 정렬로 이어지지 않게
             handle.addEventListener('keydown', function (e) {
                 if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -101,10 +101,10 @@
                 if (e.button) return;
                 e.preventDefault();
                 measure();
-                var from = e.clientX, start = widths[i];
+                var from = e.clientX, start = widths[i], zoom = th.getBoundingClientRect().width / th.offsetWidth || 1;
                 handle.setPointerCapture(e.pointerId);
                 handle.classList.add('is-resizing');
-                function move(ev) { set(i, start + ev.clientX - from, handle); }
+                function move(ev) { set(i, start + (ev.clientX - from) / zoom, handle); }
                 function end() {
                     handle.classList.remove('is-resizing');
                     handle.removeEventListener('pointermove', move);

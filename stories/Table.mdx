@@ -24,7 +24,7 @@ import * as S from './Table.stories.js';
 <Card of={S.열_필터와_걸린_조건} brands={['default']} title="열 필터" desc="열마다 헤더 아래에 필터를 둡니다. 적용한 조건은 헤더 위에 칩으로 모입니다. 칩 끝의 「열」은 검색 조건이 아니라 열 필터에서 고른 값이라는 뜻입니다. ×로 하나씩 빼거나 [모두 해제]로 한 번에 지웁니다." basis={<><a className="ds-link" href="https://app.notion.com/p/43fa8196682d81bb860edd7bc9ee0376" target="_blank" rel="noreferrer">DS-ADR-104 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/43fa8196682d81b6b65eff7fb9a84032" target="_blank" rel="noreferrer">106 ↗</a></>} />
 <Card of={S.왼쪽_열_고정} brands={['default']} title="왼쪽 열 고정" desc="열이 많아 가로로 스크롤해야 할 때 사용합니다. 왼쪽 열을 고정하면 오른쪽 끝을 볼 때도 어느 부품인지 알 수 있습니다." />
 <Card of={S.트리_표} brands={['default']} title="트리 표" desc="BOM처럼 행에 상위와 하위가 있을 때 사용합니다. 부품 번호 앞의 화살표를 누르면 하위 부품이 접힙니다." basis="WAI-ARIA APG Treegrid" />
-<Card of={S.너비_조절_짧은_선} brands={[]} title="열 너비 조절" desc="헤더 셀의 오른쪽 끝을 끌면 열 너비가 바뀝니다. 마우스를 올리면 끌 수 있는 자리에 선이 나타납니다." basis="AG Grid" />
+<Card of={S.너비_조절_짧은_선} brands={PLM} title="열 너비 조절" desc="헤더 셀의 오른쪽 끝을 끌면 열 너비가 바뀝니다. 마우스를 올리면 헤더 셀의 바탕색이 바뀌고, 끌 수 있는 자리에 선이 나타납니다." basis="AG Grid" />
 <Card of={S.강조_열} brands={[]} title="강조 열" desc="꼭 봐야 하는 열 하나를 노랑으로 표시할 때 사용합니다. 선택한 행에서는 선택 바탕이 보입니다." basis="Centric 8 표" />
 </Section>
 <Section title="행 선택" desc="선택한 개수와 동작을 표시하는 자리가 화면마다 다릅니다." brands={['default', 'ootb']}>
@@ -82,7 +82,7 @@ import * as S from './Table.stories.js';
 <tr className="ds-only-default"><td><b>적용한 조건</b></td><td><code>.applied-filters</code></td><td>적용한 조건을 표 맨 위에 칩으로 모읍니다. 적용한 조건이 없으면 보이지 않습니다.</td></tr>
 <tr className="ds-only-default"><td><b>왼쪽 열 고정</b></td><td><code>data-ds-freeze="3"</code></td><td>왼쪽부터 고정할 열의 개수를 적습니다. 가로로 스크롤하는 <code>.table_list--scroll-x</code>와 함께 씁니다.</td></tr>
 <tr className="ds-only-default"><td><b>트리 표</b></td><td><code>.tree-cell</code> › <code>.tree-cell__toggle</code><span className="ds-muted">role="treegrid" · aria-level · aria-expanded</span></td><td>단계마다 16px씩 들여 씁니다. 단계는 셀의 <code>--tree-level</code>에 0부터 적습니다. 하위 행이 없으면 화살표 자리를 비워 둡니다.</td></tr>
-<tr className="ds-no-example"><td><b>열 너비 조절</b></td><td><code>data-ds-resize</code> · <code>.grid-resize</code><span className="ds-muted">js/table.js</span></td><td>헤더 셀 오른쪽 끝을 끌어 너비를 바꿉니다. 키보드는 ← → 키를 씁니다. 바꾼 너비를 기억하는 일은 화면 코드가 맡습니다.</td></tr>
+<tr className="ds-not-llm"><td><b>열 너비 조절</b></td><td><code>data-ds-resize</code> · <code>.grid-resize</code><span className="ds-muted">js/table.js</span></td><td>헤더 셀 오른쪽 끝을 끌어 너비를 바꿉니다. No. 열, 체크 열, 마지막 열은 바꾸지 않습니다. 표 패널에 넣은 표는 <code>.table-panel__scroll</code>로 감싸, 넓힌 만큼 표만 가로로 스크롤되게 합니다. 키보드는 ← → 키를 씁니다. 바꾼 너비를 기억하는 일은 화면 코드가 맡습니다.</td></tr>
 <tr className="ds-only-default"><td><b>움직임</b></td><td><code>tr.is-flash</code> · <code>tbody[data-ds-reorder]</code><span className="ds-muted">js/motion.js</span></td><td>저장하거나 추가한 행은 바탕이 한 번 표시됩니다. 순서를 바꿀 수 있는 표는 행 앞 손잡이로 끌거나 Alt + ↑ ↓ 키로 옮깁니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a>에 있습니다.</td></tr>
 <tr className="ds-only-llm"><td><b>표 상자</b></td><td><code>.table-panel</code> › <code>.table-panel__head</code></td><td>제목 줄과 표를 한 상자로 묶습니다. 제목과 개수는 <code>.table-panel__title</code>, 오른쪽 버튼은 <code>.table-panel__actions</code>에 둡니다.</td></tr>
 <tr className="ds-only-llm"><td><b>헤더와 행</b></td><td><code>th</code> · <code>td</code></td><td>헤더는 34px, 행은 30px이고 글자는 12px입니다. 헤더 셀 사이의 짧은 세로선을 끌면 열 너비가 바뀝니다.</td></tr>

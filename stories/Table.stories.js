@@ -197,7 +197,7 @@ const subtle = (picked) => { const n = picked.length; return '<section class="ta
   '<header class="table-panel__head' + (n ? ' is-selected' : '') + '"><h3 class="table-panel__title" aria-live="polite">' + (n ? n + '개 선택됨' : '검색 결과 (' + ROWS.length + ')') + '</h3>' +
   '<button type="button" class="btn btn--secondary btn--transparent" data-clear' + (n ? '' : ' hidden') + '>선택 취소</button>' +
   '<div class="table-panel__actions"><button type="button" class="btn btn--primary btn--outlined" data-bulk' + (n ? '' : ' hidden') + '>선택 일괄 결재</button><button type="button" class="btn btn--excel">' + XLS + 'Excel</button></div></header>' +
-  table(ROWS.map((r, i) => row(r, i, { sel: picked.includes(i) })).join('')).replace('class="grid-table"', 'class="grid-table"') + '</section>'; };
+  '<div class="table-panel__scroll">' + table(ROWS.map((r, i) => row(r, i, { sel: picked.includes(i) })).join('')) + '</div></section>'; };
 const wireSelection = (el) => {
   const head = el.querySelector('.table-panel__head'), title = el.querySelector('.table-panel__title'), all = el.querySelector('thead input[type="checkbox"]');
   const boxes = [...el.querySelectorAll('tbody input[type="checkbox"]')];
@@ -256,7 +256,7 @@ const PANEL = '<section class="table-panel"><header class="table-panel__head"><h
 export const 표_패널 = { parameters: optSrc(PANEL), render: () => PANEL };
 // 바닥 줄 선택 개수(DS-ADR-085): 2 · 옅은 머리 표(줄 상태 선 포함)에서 줄을 고르면 바닥 줄 「N개 선택됨」이 브랜드색 반굵게(.is-selected). 패널 머리는 그대로
 const PANEL_PICKED = '<section class="table-panel"><header class="table-panel__head"><h3 class="table-panel__title">내 작업</h3></header>' +
-  table(ROWS.map((r, i) => row(r, i, { sel: i === 1 || i === 2 })).join('')).replace('class="grid-table"', 'class="grid-table"') +
+  '<div class="table-panel__scroll">' + table(ROWS.map((r, i) => row(r, i, { sel: i === 1 || i === 2 })).join('')) + '</div>' +
   '<footer class="table-panel__footer is-selected" aria-live="polite">2개 선택됨</footer></section>';
 const wireFooter = (el) => {
   const foot = el.querySelector('.table-panel__footer'), all = el.querySelector('thead input[type="checkbox"]');
@@ -437,7 +437,7 @@ const TOOLBAR = '<section class="table-panel"><header class="table-panel__head">
   '<div class="table-panel__toolbar" role="toolbar" aria-label="첨부 파일 표">' + tool('파일 추가', '<path d="M12 5v14M5 12h14"/>') + tool('선택한 파일 제거', '<path d="M5 12h14"/>') + tool('내려받기', '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>') +
   '<span class="table-panel__spacer"></span><span class="table-panel__search"><span class="field-action-wrap"><input class="input" type="search" aria-label="테이블에서 검색" placeholder="테이블에서 검색"><button type="button" class="field-action" aria-label="검색">' + FIND + '</button></span></span>' +
   tool('테이블 보기', '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 14.5h16M10 10v9"/>', ' aria-haspopup="menu"') + tool('도움말', '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01"/>') + '</div>\n' +
-  '<table class="grid-table"><colgroup><col style="width:44px"><col><col style="width:90px"></colgroup><thead><tr><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th><th>파일 이름</th><th>크기</th></tr></thead><tbody>' +
-  [['브레이크 캘리퍼 조립 사양서.pdf', '2.4 MB'], ['하우징 재질 시험 성적서.xlsx', '318 KB']].map((r) => '<tr><td class="is-lead is-lead-end">' + ck(r[0] + ' 선택') + '</td><td class="is-left">' + r[0] + '</td><td class="is-right">' + r[1] + '</td></tr>').join('') + '</tbody></table>\n' +
+  '<div class="table-panel__scroll"><table class="grid-table"><colgroup><col style="width:44px"><col><col style="width:90px"></colgroup><thead><tr><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th><th>파일 이름</th><th>크기</th></tr></thead><tbody>' +
+  [['브레이크 캘리퍼 조립 사양서.pdf', '2.4 MB'], ['하우징 재질 시험 성적서.xlsx', '318 KB']].map((r) => '<tr><td class="is-lead is-lead-end">' + ck(r[0] + ' 선택') + '</td><td class="is-left">' + r[0] + '</td><td class="is-right">' + r[1] + '</td></tr>').join('') + '</tbody></table></div>\n' +
   '<footer class="table-panel__footer">0개 선택됨</footer></section>';
 export const 테이블_툴바 = { parameters: optSrc(TOOLBAR), render: () => tableEl(TOOLBAR) };

@@ -46,6 +46,8 @@ const withTheme = (Story, ctx) => {
   if (typeof out === 'string') wrap.innerHTML = out; else wrap.appendChild(out);
   // 체크 열이 있는 표 = 행 선택(js/table.js)
   wrap.querySelectorAll('.grid-table').forEach((t) => { if (t.querySelector('tbody td.is-lead input[type="checkbox"]')) t.setAttribute('data-ds-select', ''); });
+  // 열 너비를 정한 표 = 열 너비 조절(js/table.js)
+  wrap.querySelectorAll('.grid-table:not(.grid-table--message)').forEach((t) => { if (t.tHead && t.tHead.rows[0] && t.querySelectorAll('colgroup > col').length === t.tHead.rows[0].cells.length) t.setAttribute('data-ds-resize', ''); });
   // 날짜 선택은 그려진 뒤 초기화 (이미 붙은 칸은 건너뜀)
   requestAnimationFrame(() => { window.datepickerInit && window.datepickerInit(); window.dsClearInit && window.dsClearInit(); window.dsTableInit && window.dsTableInit(); window.dsChipsInit && window.dsChipsInit(); window.dsNumberInputInit && window.dsNumberInputInit(); window.dsAppBarInit && window.dsAppBarInit(); window.dsChartInit && window.dsChartInit(wrap); });   // 지우기(×)는 날짜 칸이 그려진 뒤
   return wrap;
