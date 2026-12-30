@@ -4227,9 +4227,8 @@ body.dark-mode .dropdown-content-top:has(.logoutBtn) .section-title > #theme-tog
     padding: 0;
     box-sizing: border-box;
     background-color: var(--color-bg-base);
-    border: 1px solid var(--color-border-focus);   /* 열린 동안 표시 상자의 포커스 테두리와 이어짐: 기존 시스템 덮어쓰기 「열린 드롭다운」 */
-    border-top: none;
-    border-radius: var(--radius-none);   /* 옵션의 왼쪽 선이 끝 행에서 깎이지 않게 각지게. 구: 아래 두 모서리 --radius-input */
+    border: 1px solid var(--color-border-strong);   /* 표시 상자와 4px 떨어져 뜨는 목록이라 네 면 회색: .ui-select__menu 와 같음. 포커스 색은 표시 상자에만. 구: 윗선 없는 포커스 색 */
+    border-radius: var(--radius-item);   /* 바깥 상자만 살짝 둥글게, 안쪽 옵션 행은 각지게: .ui-select__menu 와 같음 */
     box-shadow: var(--shadow-popover);   /* 값 그대로(기준 값) */
     overflow-y: auto;
 }
@@ -4366,7 +4365,7 @@ body.dark-mode .checkSelect .search-text {   /* = --color-icon-muted 다크 값.
     overflow-y: auto;
     background-color: var(--color-bg-base);
     border: 1px solid var(--color-border-strong);   /* = Figma Option group color/border/strong. 구: border-base */
-    border-radius: var(--radius-none);   /* 옵션의 왼쪽 선이 첫 행 · 끝 행에서 깎이지 않게 각지게. 구: --radius-popover */
+    border-radius: var(--radius-item);   /* 바깥 상자만 살짝 둥글게, 안쪽 옵션 행은 각지게: 왼쪽 선이 첫 행 · 끝 행에서 깎여 보이지 않는 크기. 구: --radius-popover */
     box-shadow: var(--shadow-popover);
     font-family: var(--font-family-base);
 }
@@ -6088,8 +6087,6 @@ tr[aria-expanded="false"] .tree-cell__toggle svg { transform: rotate(-90deg); }
     top: calc(100% + var(--spacing-4));
     width: max-content;
     min-width: 100%;
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-popover);
 }
 
 /* Search Form 한 줄 바: 검색 칸 + 조건 버튼(.checkSelect--filter)를 한 줄에 두고, 오른쪽 끝에 [검색] · [초기화]. 칸이 좁으면 다음 줄로 (DS-ADR-048)
