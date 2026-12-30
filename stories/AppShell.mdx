@@ -6,51 +6,59 @@ import * as S from './AppShell.stories.js';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Navigation" title="App Shell" lead="모든 업무 화면이 공통으로 쓰는 레이아웃입니다. GNB · LNB(레일 · 서브 패널) · 페이지 헤더 · 푸터로 구성됩니다." />
-<Section title="예시" en="Examples">
+<PageHead eyebrow="Navigation" title="App Shell" lead="모든 업무 화면이 함께 쓰는 레이아웃입니다." />
+<Section>
 <Card of={S.상단_바} brands={['default', 'assistant', 'mobility']} title="GNB" en="GNB" desc="LNB 레일이 있는 화면에서 사용합니다. 로고는 레일 위에 있고, GNB에는 뒤로 · 앞으로 버튼과 브레드크럼을 둡니다." />
 <Card of={S.상단_바_워드마크} brands={['assistant', 'mobility']} title="워드마크 로고형 GNB" en="Wordmark" desc="LNB 레일이 없고, 로고 그림에 제품 이름이 들어 있을 때 사용합니다. 예시 로고는 가상 제품의 그림입니다." />
-<Card of={S.상단_바_로고} brands={['ootb', 'assistant', 'mobility']} title="헤더 바" en="Symbol + text" desc="LNB 레일이 없고, 로고 그림이 심볼뿐일 때 사용합니다. 심볼 옆에 제품 이름과 버전을 글자로 둡니다." />
+<Card of={S.헤더_바} brands={['ootb']} title="헤더 바" en="Header bar" desc="왼쪽에 로고와 버전, 오른쪽에 알림 · 작업 범위 · 검색 · 빠른 링크를 둡니다." />
+<Card of={S.글자_탭_레일} brands={['ootb']} title="LNB 레일" en="Tab rail" desc="검색, 찾아보기, 탐색기를 세로 글자 탭으로 둡니다. 탭을 누르면 사이드 패널이 펼쳐집니다." />
+<Card of={S.사이드_패널} brands={['ootb']} title="사이드 패널" en="Side panel" desc="찾아보기 탭을 펼친 모습입니다. 위쪽 탭으로 검색과 찾아보기를 오갑니다." />
+<Card of={S.상단_바_로고} brands={['assistant', 'mobility']} title="심볼과 이름이 있는 GNB" en="Symbol + text" desc="LNB 레일이 없고, 로고 그림이 심볼뿐일 때 사용합니다. 심볼 옆에 제품 이름과 버전을 글자로 둡니다." />
 <Card of={S.상단_바_심볼} brands={['assistant', 'mobility']} title="심볼 로고형 GNB" en="Symbol" desc="GNB 왼쪽 자리가 좁을 때 사용합니다. 제품 이름은 화면에 보이지 않고 스크린 리더만 읽습니다." />
-<Card of={S.개수_배지} title={{ default: "업무 개수", ootb: "카운트 배지", assistant: "카운트 배지" }} en="Count badge" desc="0, 한 자리, 두 자리, 99를 넘을 때의 모습입니다." />
+<Card of={S.개수_배지} brands={['default', 'assistant', 'mobility']} title={{ default: "업무 개수", assistant: "카운트 배지" }} en="Count badge" desc="0, 한 자리, 두 자리, 99를 넘을 때의 모습입니다." />
 <Card of={S.사용자_메뉴} brands={['default', 'assistant', 'mobility']} title="사용자 메뉴" en="User menu" desc="헤더, 설정 메뉴, 로그아웃으로 구성합니다." />
-<Card of={S.아이콘_메뉴} title="LNB 레일" en="Rail" desc="위에 로고와 메뉴, 아래에 관리자를 둡니다. 예시의 현재 화면은 문서 관리입니다." />
-<Card of={S.보조_메뉴_패널} title="LNB 서브 패널" en="Sub panel" desc="헤더, 탭, 검색, 폴더 트리로 구성합니다. 폴더 탭을 선택한 모습입니다." />
+<Card of={S.아이콘_메뉴} brands={['default', 'assistant', 'mobility']} title="LNB 레일" en="Rail" desc="위에 로고와 메뉴, 아래에 관리자를 둡니다. 예시의 현재 화면은 문서 관리입니다." />
+<Card of={S.보조_메뉴_패널} brands={['default', 'assistant', 'mobility']} title="LNB 서브 패널" en="Sub panel" desc="헤더, 탭, 검색, 폴더 트리로 구성합니다. 폴더 탭을 선택한 모습입니다." />
 <Card of={S.시안_떨어진_칸} brands={['assistant', 'mobility']} title="LNB 레일과 서브 패널" desc="두 가지를 붙여 둔 모습입니다. 선택한 메뉴는 레일 안에서 옅은 브랜드 바탕으로 표시합니다." />
 <Card of={S.보조_메뉴} brands={['default', 'assistant', 'mobility']} title="서브 메뉴" en="Sub menu" desc="2단계 메뉴와 펼친 3단계 메뉴, 접힌 3단계 메뉴입니다." />
-<Card of={S.페이지_머리} brands={['ootb', 'assistant', 'mobility']} title="페이지 헤더" en="Page head" desc="제목 · 즐겨찾기 · 브레드크럼을 한 행에 둡니다." />
+<Card of={S.페이지_제목} brands={['ootb']} title="페이지 헤더" en="Page title" desc="상세 화면 맨 위에 문서 이름을 둡니다. 브레드크럼은 헤더 바 아래에 따로 있습니다." />
+<Card of={S.페이지_머리} brands={['assistant', 'mobility']} title="페이지 헤더" en="Page head" desc="제목 · 즐겨찾기 · 브레드크럼을 한 행에 둡니다." />
 <Card of={S.바닥} brands={['assistant', 'mobility']} title="푸터" en="Footer" />
 </Section>
 <Section title="구성" en="Spec">
 <table className="ds-table ds-props">
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>Figma</th><th>설명</th></tr></thead>
 <tbody>
-<tr><td><b>GNB</b></td><td><code>.gnb</code><span className="ds-muted">높이 56 · 고정</span></td><td>GNB/Top bar</td><td>모든 화면 맨 위에 고정되는 막대입니다. 왼쪽에서 화면을 이동하고, 오른쪽에서 사용자 메뉴와 결재업무 · 활동업무를 엽니다.</td></tr>
-<tr><td><b>화면 틀</b></td><td>LNB 레일 있음 · 없음</td><td>없음</td><td><dl className="ds-vals"><dt>레일 있음</dt><dd>로고는 레일 위에 두고, GNB는 뒤로 · 앞으로 버튼과 브레드크럼으로 시작합니다.</dd><dt>레일 없음</dt><dd>GNB 왼쪽에 로고를 둡니다. 대시보드만 있는 제품이나 팝업 창으로 여는 업무 화면입니다.</dd></dl></td></tr>
-<tr><td><b>뒤로 · 앞으로</b></td><td><code>.nav-history</code> › <code>.nav-history-btn</code></td><td>GNB/History button</td><td>브레드크럼 왼쪽에 두는 아이콘 버튼 두 개입니다. <code>aria-label</code>로 이름을 붙입니다.</td></tr>
+<tr className="ds-only-ootb"><td><b>헤더 바</b></td><td><code>.gnb</code> › <code>.logo-container</code> · <code>.header-actions</code></td><td>GNB</td><td>화면 맨 위 막대입니다. 로고는 왼쪽에, 알림과 검색은 오른쪽에 둡니다.</td></tr>
+<tr className="ds-only-default"><td><b>GNB</b></td><td><code>.gnb</code><span className="ds-muted">높이 56 · 고정</span></td><td>GNB/Top bar</td><td>모든 화면 맨 위에 고정되는 막대입니다. 왼쪽에서 화면을 이동하고, 오른쪽에서 사용자 메뉴와 결재업무 · 활동업무를 엽니다.</td></tr>
+<tr className="ds-only-default"><td><b>화면 틀</b></td><td>LNB 레일 있음 · 없음</td><td>없음</td><td><dl className="ds-vals"><dt>레일 있음</dt><dd>로고는 레일 위에 두고, GNB는 뒤로 · 앞으로 버튼과 브레드크럼으로 시작합니다.</dd><dt>레일 없음</dt><dd>GNB 왼쪽에 로고를 둡니다. 대시보드만 있는 제품이나 팝업 창으로 여는 업무 화면입니다.</dd></dl></td></tr>
+<tr className="ds-only-default"><td><b>뒤로 · 앞으로</b></td><td><code>.nav-history</code> › <code>.nav-history-btn</code></td><td>GNB/History button</td><td>브레드크럼 왼쪽에 두는 아이콘 버튼 두 개입니다. <code>aria-label</code>로 이름을 붙입니다.</td></tr>
 <tr><td><b>브레드크럼</b></td><td><code>.breadcrumb</code> › <code>.crumb-current</code><span className="ds-muted">aria-current="page"</span></td><td>GNB/Top bar › Breadcrumb</td><td>현재 화면까지의 경로입니다. 규칙은 <a className="ds-link" href="./?path=/docs/navigation-link--docs" target="_top">Link</a> 문서에 있습니다.</td></tr>
-<tr><td><b>사용자 메뉴 버튼</b></td><td><code>.menu-container</code> › <code>.menu-toggle</code><span className="ds-muted">aria-label · aria-haspopup</span></td><td>GNB/Top bar › user</td><td>GNB 오른쪽의 사용자 아이콘입니다. 누르면 사용자 메뉴가 열립니다.</td></tr>
-<tr><td><b>사용자 메뉴</b></td><td><code>.dropdown-content-top</code> › <code>.user-info</code> · <code>.section-title</code> · <code>.logoutBtn</code></td><td>없음</td><td>이름과 소속, 설정 메뉴, 로그아웃이 있는 패널입니다. 화면 모드 스위치에는 <code>role="switch"</code>와 <code>aria-checked</code>를 붙입니다.</td></tr>
-<tr><td><b>카운트 배지</b></td><td><code>.menu-toggle</code> › <code>.title</code> + <code>.count</code></td><td>GNB/Top bar › Count</td><td>결재업무와 활동업무에서 기다리는 건수입니다. 100건부터는 99+로 적습니다. 누르면 목록이 열립니다.</td></tr>
-<tr><td><b>로고형 GNB</b></td><td><code>.logo-container</code> › <code>.brand-logo</code> · <code>.logo-text</code> · <code>.logo-version</code></td><td>CI LOGO</td><td><dl className="ds-vals"><dt>워드마크</dt><dd>제품 이름이 들어 있는 로고 그림과 버전</dd><dt>심볼 + 텍스트</dt><dd>심볼 그림, 글자로 쓴 제품 이름, 버전</dd><dt>심볼</dt><dd>심볼 그림만. 제품 이름은 <code>aria-label</code>로 붙입니다.</dd></dl></td></tr>
-<tr><td><b>LNB 레일</b></td><td><code>.main-menu</code> › <code>nav</code> › <code>li</code> › <code>.menu_icon_box</code> + <code>span</code></td><td>LNB/Rail · LNB/Rail item</td><td>화면 왼쪽의 너비 60px 메뉴입니다. 아이콘 아래에 이름을 두고, 이름이 길면 두 줄까지 보입니다. 현재 화면의 메뉴에는 <code>aria-current="page"</code>를 붙입니다.</td></tr>
-<tr><td><b>LNB 서브 패널</b></td><td><code>.main-sub</code> › <code>.main-sub-header</code> · <code>.main-sub-tabs</code> · <code>.main-sub-content</code></td><td>LNB/Sub panel</td><td>LNB 레일 옆의 너비 215px 패널입니다. 제목과 닫기, 메뉴 · 폴더 탭, 내용이 있습니다. 닫으면 <code>.is-closed</code>를 붙입니다.</td></tr>
-<tr><td><b>서브 메뉴</b></td><td><code>.ui-submenu</code> › <code>.ui-submenu-flat</code> · <code>.ui-submenu-group</code></td><td>LNB/Sub menu item</td><td>LNB 서브 패널의 메뉴 목록입니다. 2단계 메뉴와, 접고 펴는 3단계 메뉴가 있습니다. 현재 화면의 메뉴에는 왼쪽 끝에 짧은 막대가 붙습니다.</td></tr>
-<tr><td><b>폴더 트리</b></td><td><code>.tree</code> › <code>.tree__item</code><span className="ds-muted">role="tree" · "treeitem"</span></td><td>LNB/Sub panel › Folder tree</td><td>LNB 서브 패널과 상세 화면 왼쪽에 쓰는 폴더 목록입니다. 한 단계 내려갈 때마다 16px 들여 씁니다. 선택한 폴더는 옅은 브랜드 바탕에 반굵은 글자입니다.</td></tr>
-<tr><td><b>페이지 헤더</b></td><td><code>.page-head</code> › <code>.page-title-area</code> · <code>.favorite-icon</code></td><td>Page header</td><td>제목, 즐겨찾기, 브레드크럼을 한 줄에 둡니다. GNB에 브레드크럼이 없는 화면에서 씁니다.</td></tr>
-<tr><td><b>푸터</b></td><td><code>.gnb-footer</code></td><td>없음</td><td>화면 맨 아래 한 줄입니다.</td></tr>
+<tr className="ds-only-default"><td><b>사용자 메뉴 버튼</b></td><td><code>.menu-container</code> › <code>.menu-toggle</code><span className="ds-muted">aria-label · aria-haspopup</span></td><td>GNB/Top bar › user</td><td>GNB 오른쪽의 사용자 아이콘입니다. 누르면 사용자 메뉴가 열립니다.</td></tr>
+<tr className="ds-only-default"><td><b>사용자 메뉴</b></td><td><code>.dropdown-content-top</code> › <code>.user-info</code> · <code>.section-title</code> · <code>.logoutBtn</code></td><td>없음</td><td>이름과 소속, 설정 메뉴, 로그아웃이 있는 패널입니다. 화면 모드 스위치에는 <code>role="switch"</code>와 <code>aria-checked</code>를 붙입니다.</td></tr>
+<tr className="ds-only-default"><td><b>카운트 배지</b></td><td><code>.menu-toggle</code> › <code>.title</code> + <code>.count</code></td><td>GNB/Top bar › Count</td><td>결재업무와 활동업무에서 기다리는 건수입니다. 100건부터는 99+로 적습니다. 누르면 목록이 열립니다.</td></tr>
+<tr className="ds-only-default"><td><b>로고형 GNB</b></td><td><code>.logo-container</code> › <code>.brand-logo</code> · <code>.logo-text</code> · <code>.logo-version</code></td><td>CI LOGO</td><td><dl className="ds-vals"><dt>워드마크</dt><dd>제품 이름이 들어 있는 로고 그림과 버전</dd><dt>심볼 + 텍스트</dt><dd>심볼 그림, 글자로 쓴 제품 이름, 버전</dd><dt>심볼</dt><dd>심볼 그림만. 제품 이름은 <code>aria-label</code>로 붙입니다.</dd></dl></td></tr>
+<tr className="ds-only-ootb"><td><b>LNB 레일</b></td><td><code>.main-menu.main-menu--tabs</code> › <code>.rail-tool</code> · <code>.rail-tab</code></td><td>LNB/Rail: Windchill</td><td>화면 왼쪽의 좁은 막대입니다. 위에 펼치기와 고정 버튼, 그 아래에 세로 글자 탭을 둡니다. 펼친 탭에는 <code>aria-expanded="true"</code>를 붙입니다.</td></tr>
+<tr className="ds-only-ootb"><td><b>사이드 패널</b></td><td><code>.browse-panel</code> › <code>.tab--box</code> · <code>.browse-panel__tools</code> · <code>.side-card</code></td><td>Side panel/Search</td><td>LNB 레일의 탭을 누르면 펼쳐집니다. 위에서부터 탭, 아이콘 버튼 줄, 바로가기 목록이 있습니다.</td></tr>
+<tr className="ds-only-default"><td><b>LNB 레일</b></td><td><code>.main-menu</code> › <code>nav</code> › <code>li</code> › <code>.menu_icon_box</code> + <code>span</code></td><td>LNB/Rail · LNB/Rail item</td><td>화면 왼쪽의 너비 60px 메뉴입니다. 아이콘 아래에 이름을 두고, 이름이 길면 두 줄까지 보입니다. 현재 화면의 메뉴에는 <code>aria-current="page"</code>를 붙입니다.</td></tr>
+<tr className="ds-only-default"><td><b>LNB 서브 패널</b></td><td><code>.main-sub</code> › <code>.main-sub-header</code> · <code>.main-sub-tabs</code> · <code>.main-sub-content</code></td><td>LNB/Sub panel</td><td>LNB 레일 옆의 너비 215px 패널입니다. 제목과 닫기, 메뉴 · 폴더 탭, 내용이 있습니다. 닫으면 <code>.is-closed</code>를 붙입니다.</td></tr>
+<tr className="ds-only-default"><td><b>서브 메뉴</b></td><td><code>.ui-submenu</code> › <code>.ui-submenu-flat</code> · <code>.ui-submenu-group</code></td><td>LNB/Sub menu item</td><td>LNB 서브 패널의 메뉴 목록입니다. 2단계 메뉴와, 접고 펴는 3단계 메뉴가 있습니다. 현재 화면의 메뉴에는 왼쪽 끝에 짧은 막대가 붙습니다.</td></tr>
+<tr className="ds-only-default"><td><b>폴더 트리</b></td><td><code>.tree</code> › <code>.tree__item</code><span className="ds-muted">role="tree" · "treeitem"</span></td><td>LNB/Sub panel › Folder tree</td><td>LNB 서브 패널과 상세 화면 왼쪽에 쓰는 폴더 목록입니다. 한 단계 내려갈 때마다 16px 들여 씁니다. 선택한 폴더는 옅은 브랜드 바탕에 반굵은 글자입니다.</td></tr>
+<tr className="ds-only-ootb"><td><b>페이지 헤더</b></td><td><code>.page-head</code> › <code>.page-title-area</code> · <code>.favorite-icon</code></td><td>Page header</td><td>상세 화면 맨 위의 문서 이름입니다. 즐겨찾기와 브레드크럼을 같은 줄에 둘 수도 있습니다.</td></tr>
+<tr className="ds-only-default"><td><b>푸터</b></td><td><code>.gnb-footer</code></td><td>없음</td><td>화면 맨 아래 한 줄입니다.</td></tr>
 </tbody>
 </table>
 </Section>
-<Section title="Do · Don't">
+<Section title="Do · Don't" brands={['default', 'assistant', 'mobility']}>
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="전체 상태" en="States" desc="Hovered · Pressed · Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
 <Card of={S.전체_상태} brands={['assistant', 'mobility']} title="GNB · 패널 버튼" />
-<Card of={S.메뉴_상태} title="상태" desc="LNB 레일, 서브 메뉴, 3단계 메뉴의 상태입니다." />
+<Card of={S.글자_탭_상태} brands={['ootb']} title="LNB 레일" />
+<Card of={S.메뉴_상태} brands={['default', 'assistant', 'mobility']} title="상태" desc="LNB 레일, 서브 메뉴, 3단계 메뉴의 상태입니다." />
 <Card of={S.사용자_메뉴_상태} brands={['assistant', 'mobility']} title="사용자 메뉴" desc="메뉴 항목마다의 상태입니다." />
 </Section>
-<Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
+<Section brands={['default', 'assistant', 'mobility']} title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>
 <Controls of={S.Playground} />
 </Card>

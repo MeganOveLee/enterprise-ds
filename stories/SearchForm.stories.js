@@ -1,6 +1,8 @@
 // Blocks/Search Form: 문서 화면은 SearchForm.mdx. 검색 조건 영역 = 섹션 헤더(.seach_arm) + 조건 영역(.pro_table > .form-grid-2.form-grid--6)
 // 문서 = 방식별 섹션: A 칸 여러 줄(기본 · 접고 펴기) · B 조건 버튼 한 줄 바(기본 · 필터 더 보기) · 고급 검색(조건 그룹). 한 행에 조건 최대 6칸. 동작은 ./_search.js
 // A · B 기본 본보기 = 칸 · 버튼마다 상태를 다르게 둔 그림 + 번호 표시(data-no). 번호별 이름 · 클래스 표(해부표)는 SearchForm.mdx 기본 카드 아래 (Figma 🧱 Blocks 「Search Form」과 같은 구성)
+import { matrix } from './_matrix.js';
+import { enablePseudo } from './_pseudo.js';
 import './_flow.css';
 import { wireSearchDetail, EXPAND_LABEL, EXPAND_COUNT } from './_search.js';
 import { lnbSvg } from './_lnbicons.js';
@@ -205,3 +207,26 @@ const criteria = () => '<section class="product" style="padding:0"><div class="s
   '</div>' + crTemplate() + '</div>' +
   '<div class="criteria-actions"><button type="button" class="btn btn--primary btn--filled">' + ico(SEARCH) + '검색</button><button type="button" class="btn btn--secondary btn--outlined">이 검색 저장</button></div></div></section>';
 export const 조건_그룹 = { parameters: optSrc(criteria()), render: () => stageBar(criteria(), 560) };
+
+// ── 최근 검색: 앞서 검색한 조건을 한 줄씩. 행을 누르면 같은 조건으로 다시 검색하고, 연필은 조건을 고쳐 검색 ──
+const HIST_EDIT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M13 20h7"/></svg>';
+const HIST = [
+  ['공지사항', '키워드=공지사항; 유형=문서, 문제 보고서, 변경 요청, 변경 공지, 부품'],
+  ['브레이크 캘리퍼', '키워드=브레이크 캘리퍼; 유형=부품'],
+  ['DOC-2610', '키워드=DOC-2610; 유형=문서; 수정한 날짜=최근 30일'],
+];
+const histItem = ([name, text], { on = false, ps = '', linkPs = '' } = {}) => '<li class="search-history__item' + ps + '"><a class="search-history__link' + linkPs + '" href="#" title="' + text + '"' + (on ? ' aria-current="true"' : '') + '>' + text + '</a>' +
+  '<button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="' + name + ' 검색 조건 편집">' + HIST_EDIT + '</button></li>';
+const histList = (items) => '<ul class="search-history" aria-label="최근 검색">' + items.join('') + '</ul>';
+const histShow = (code) => ({ parameters: { controls: { disable: true }, docs: { source: { language: 'html', code } } }, render: () => {
+  const el = document.createElement('div'); el.style.maxWidth = '390px'; el.innerHTML = code;
+  el.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); el.querySelectorAll('a').forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); });
+  return el;
+} });
+
+export const 최근_검색 = histShow(histList(HIST.map((r, i) => histItem(r, { on: i === 0 }))));
+export const 최근_검색_상태 = { parameters: { controls: { disable: true } }, render: () => {
+  enablePseudo();
+  const one = (o) => '<div style="width:300px;text-align:left">' + histList([histItem(HIST[0], o)]) + '</div>';
+  return matrix(['최근 검색 행'], [['Default', [one()]], ['Hovered', [one({ ps: ' ps-hover', linkPs: ' ps-hover' })]], ['Focused', [one({ linkPs: ' ps-focus-visible' })]], ['Current', [one({ on: true })]]]);
+} };

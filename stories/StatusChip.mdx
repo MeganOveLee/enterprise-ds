@@ -7,7 +7,7 @@ import * as S from './StatusChip.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Data Display" title="Status Chip" lead="문서나 프로젝트의 상태를 짧은 글자와 색으로 표시하는 칩입니다." />
-<Section title="모양" desc="상태 이름 앞에 점을 둡니다. 제품에 따라 테두리가 있거나 없습니다.">
+<Section desc="상태 이름 앞에 점을 둡니다. 제품에 따라 테두리가 있거나 없습니다.">
 <Card of={S.작업_현황} brands={['default', 'assistant', 'mobility']} title="작업 상태" desc="PLM 웹에서 사용합니다. 예시는 문서와 도면의 결재 단계입니다." basis="Atlassian Lozenge subtle" />
 <Card of={S.테두리} brands={['ootb', 'assistant', 'mobility']} title="수명 주기 상태" desc="Windchill OOTB에서 사용합니다. 행마다 바탕이 다른 표에서도 칩의 경계가 보입니다. .status-chip--outlined를 붙입니다." />
 </Section>
@@ -21,7 +21,7 @@ import * as S from './StatusChip.stories.js';
 <tr><td><b>모양</b></td><td><code>.status-chip</code><span className="ds-muted">높이 20</span></td><td>상태 이름 앞에 점을 둡니다. 색을 구분하기 어려워도 상태는 글자로 알 수 있습니다. 높이는 20px입니다.</td></tr>
 <tr><td><b>상태</b></td><td><code>--neutral</code> · <code>--info</code> · <code>--warning</code> · <code>--success</code> · <code>--danger</code> · <code>--closed</code></td><td>대기 · 진행 · 확인 필요 · 완료 · 문제 · 종료의 여섯 가지입니다. 클래스를 붙이지 않으면 대기입니다. 같은 상태는 모든 화면에서 같은 색을 씁니다. 각 상태의 뜻은 아래 「전체 상태」에 있습니다.</td></tr>
 <tr><td><b>종료</b></td><td><code>--closed</code></td><td>취소나 폐기처럼 더 쓰지 않는 상태입니다. 대기와 구분되도록 바탕 없이 테두리만 둡니다.</td></tr>
-<tr><td><b>바뀜</b></td><td><code>.is-changed</code> · <code>dsMotion.pop</code></td><td>결재 · 승인 · 반려 직후 칩이 한 번 커졌다 돌아옵니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a>에 있습니다.</td></tr>
+<tr><td><b>바뀜</b></td><td><code>.is-changed</code> · <code>dsMotion.pop</code></td><td>결재 · 승인 · 반려 직후 칩이 한 번 커졌다 돌아옵니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Foundation › Motion</a>에 있습니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--radius-chip</code><br/><code>.status-chip--outlined</code></td><td><p className="ds-vals__note">모서리와 테두리입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>rounded</dd><dt>Windchill OOTB</dt><dd>0, 테두리 추가</dd><dt>LLM 어시스턴트</dt><dd>rounded</dd></dl></td></tr>
 </tbody>
 </table>

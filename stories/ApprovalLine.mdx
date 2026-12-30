@@ -19,10 +19,9 @@ import * as S from './ApprovalLine.stories.js';
 <Card of={S.저장한_결재선_불러오기} brands={['default', 'assistant', 'mobility']} title="저장한 결재선 불러오기" en="From a template" desc="결재선 Template 탭에서 하나를 골라 [적용]을 누르면 결재선이 한 번에 채워집니다." />
 <Card of={S.Template_이름_입력} brands={['default', 'assistant', 'mobility']} title="Template 저장" en="Save as template" desc="지금 결재선을 이름을 붙여 저장합니다." />
 </Section>
-<Section title="결재 진행: 한 줄" desc="상세 팝업 위쪽에서 결재가 어디까지 왔는지 보입니다." brands={['ootb', 'assistant', 'mobility']}>
+<Section title="결재 진행: 한 줄" desc="상세 팝업 위쪽에서 결재가 어디까지 왔는지 보입니다." brands={['assistant', 'mobility']}>
 <Card of={S.시안_가로_단계} brands={['assistant', 'mobility']} title="진행 중" desc="끝난 단계와 지금 단계, 남은 단계를 순서대로 둡니다." />
 <Card of={S.시안_가로_단계_반려} brands={['assistant', 'mobility']} title="반려" en="Rejected" desc="반려한 단계는 빨강으로 바뀌고, 그 뒤 단계는 대기로 남습니다." />
-<Card of={S.단계_이름_한_줄} brands={['ootb', 'assistant', 'mobility']} title="등록 단계" en="Step labels" desc="역할과 상태 없이 단계 이름만 보일 때 사용합니다." />
 </Section>
 <Section title="결재 진행: 타임라인" desc="단계마다 의견과 시각까지 함께 볼 때 사용합니다." brands={['default', 'assistant', 'mobility']}>
 <Card of={S.시안_세로_타임라인} brands={['default', 'assistant', 'mobility']} title="진행 중" desc="위에서 아래로 단계를 잇습니다. 폭이 좁은 화면에도 맞습니다." />
@@ -42,7 +41,6 @@ import * as S from './ApprovalLine.stories.js';
 <tr><td><b>끄는 동안</b></td><td><code>.is-drop-target</code> · <code>tr.is-drag-source</code> · <code>tr.is-drop-slot</code> · <code>.pick-ghost</code></td><td><dl className="ds-vals"><dt>놓을 수 있는 자리</dt><dd>테두리가 브랜드색으로 바뀝니다.</dd><dt>끌고 있는 행</dt><dd>제자리에서 흐려집니다.</dd><dt>놓일 자리</dt><dd>빈 행이 생깁니다.</dd><dt>마우스 옆</dt><dd>이름을 적은 칩이 따라옵니다.</dd></dl></td></tr>
 <tr><td><b>결재 진행 흐름</b></td><td><code>.approval-flow</code><br/><code>.approval-flow__step</code></td><td>단계마다 표식, 역할, 이름, 상태를 둡니다. 세로로 놓을 때는 <code>.approval-flow--vertical</code>을 붙입니다.</td></tr>
 <tr><td><b>단계 상태</b></td><td><code>.is-done</code> · <code>.is-current</code> + <code>aria-current="step"</code> · <code>.is-rejected</code></td><td><dl className="ds-vals"><dt>끝난 단계</dt><dd>채운 표식에 체크</dd><dt>현재 단계</dt><dd>브랜드색 고리</dd><dt>반려 단계</dt><dd>빨간 표식과 글자</dd></dl></td></tr>
-<tr><td><b>단계 이름 한 줄</b></td><td><code>.approval-flow.approval-flow--label</code></td><td>단계 이름만 둡니다. 단계마다 너비가 같아서 단계가 둘뿐이어도 왼쪽부터 같은 간격으로 놓입니다.</td></tr>
 <tr><td><b>결재선 Template</b></td><td><code>.pick-tpl</code> · <code>.btn--destructive</code></td><td>저장해 둔 결재선 목록과 고른 결재선의 내용을 위아래로 둡니다.</td></tr>
 <tr><td><b>순서</b></td><td><code>tbody[data-ds-reorder]</code> · <code>.reorder-handle</code></td><td>순서가 중요한 합의와 승인에서는 행 앞 손잡이를 끌거나 Alt + ↑ ↓ 키로 순서를 바꿉니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--color-bg-brand</code></td><td><p className="ds-vals__note">현재 단계를 표시하는 색입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>파랑</dd><dt>Windchill OOTB</dt><dd>청록</dd><dt>LLM 어시스턴트</dt><dd>파랑</dd></dl></td></tr>

@@ -175,6 +175,58 @@ export const 사용자_메뉴_상태 = {
   },
 };
 
+// ── Windchill 배치: 글자 탭 레일(.main-menu--tabs) · 사이드 패널(.browse-panel) · 헤더 바. 레일은 화면 왼쪽에 있고, 탭을 누르면 레일 왼쪽으로 패널이 펼쳐진다(Figma 「LNB/Rail: Windchill」)
+const sel = (label, opts, pick) => '<select class="select" aria-label="' + label + '">' + opts.map((o) => '<option' + (o === pick ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+const WI = { clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>', doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>', folder: '<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>' };
+const TAB_ICON = {
+  sidebar: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
+  pin: '<path d="M12 17v5M9 10.8V6h6v4.8l2 2.2V15H7v-2z"/>',
+  files: '<path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/>',
+  box: '<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+  folderOpen: '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.2 10H20a2 2 0 0 1 1.9 2.5l-1.5 6a2 2 0 0 1-1.9 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/>',
+  more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+};
+const railTab = (t, open) => '<button type="button" class="rail-tab" aria-expanded="' + !!open + '">' + t + '</button>';
+const tabRail = (open = '') =>
+  '<aside class="main-menu main-menu--tabs" aria-label="사이드바 탭">' +
+  '<button type="button" class="rail-tool" aria-label="사이드바 펼치기">' + svg(TAB_ICON.sidebar, 16) + '</button>' +
+  '<button type="button" class="rail-tool" aria-label="레일 고정">' + svg(TAB_ICON.pin, 16) + '</button>' +
+  railTab('검색(S)', open === '검색') + '<span class="rail-tab-sep" aria-hidden="true"></span>' + railTab('찾아보기(W)', open === '찾아보기') +
+  '<span class="rail-fill"></span>' + railTab('탐색기', open === '탐색기') + '</aside>';
+const SIDE_TOOLS = [[WI.clock, '최근'], [WI.list, '목록'], [TAB_ICON.files, '사본'], [WI.doc, '문서'], [TAB_ICON.box, '부품'], [WI.folder, '폴더'], [TAB_ICON.folderOpen, '열린 폴더'], [I.star, '즐겨찾기'], [lnbSvg('part', 16), '설정'], [TAB_ICON.more, '더 보기']];
+const browsePanel = () =>
+  '<aside class="browse-panel" aria-label="찾아보기"><div class="browse-panel__frame">' +
+  '<div class="tab tab--box"><ul role="tablist" aria-label="사이드바"><li role="tab" aria-selected="false">검색(S)</li><li role="tab" aria-selected="true" class="is-active">찾아보기(W)</li></ul></div>' +
+  '<div class="browse-panel__body"><div class="browse-panel__tools">' +
+  SIDE_TOOLS.map(([ic, t], i) => '<button type="button" class="btn btn--secondary btn--transparent btn--icon btn--sm"' + (i === 0 ? ' aria-pressed="true"' : '') + ' aria-label="' + t + '">' + (ic.startsWith('<svg') ? ic : svg(ic, 16)) + '</button>').join('') +
+  '</div><section class="side-card"><h3 class="side-card__head">바로가기</h3><div class="side-card__body"><ul class="ui-submenu-list">' +
+  ['공지사항', '내 작업', '체크 아웃된 작업', '최근 수정한 문서', '부품 목록', '문서 목록'].map((t, i) => '<li><a href="#"' + (i === 1 ? ' aria-current="page"' : '') + '>' + t + '</a></li>').join('') +
+  '</ul></div></section></div></div></aside>';
+const headerBar = () =>
+  '<header class="gnb"><div class="logo-container">' + lnbLogo('', 'brand-logo') + '<span class="logo-text">Enterprise PLM</span><span class="logo-version">v1.0</span></div>' +
+  '<div class="header-actions">' +
+  '<div class="menu-container"><button type="button" class="menu-toggle menu-toggle--alert" aria-label="알림 1건">' + svg(TAB_ICON.bell, 20) + '<span class="count">1</span></button></div>' +
+  '<div class="menu-container">' + sel('작업 범위', ['브레이크 캘리퍼 외 2', '전장 부품 외 1']) + '</div>' +
+  '<div class="menu-container"><input class="input" aria-label="검색" placeholder="검색..."></div>' +
+  '<div class="menu-container"><button type="button" class="btn btn--secondary btn--outlined" aria-haspopup="true" aria-expanded="false">빠른 링크' + svg(I.down, 14) + '</button></div>' +
+  '</div></header>';
+const H = 420;
+const tall = (h) => h.replace('<aside class="main-menu main-menu--tabs"', '<aside style="height:' + H + 'px" class="main-menu main-menu--tabs"');
+const pageTitle = '<div class="page-head"><div class="page-title-area"><h2>공지사항</h2></div></div>';
+export const 페이지_제목 = { parameters: { docs: { source: { code: pageTitle } } }, render: () => frame(pageTitle) };
+export const 헤더_바 = { parameters: { docs: { source: { code: headerBar() } } }, render: () => frame(headerBar()) };
+export const 글자_탭_레일 = { parameters: { docs: { source: { code: tabRail() } } }, render: () => '<div style="display:flex">' + tall(tabRail()) + '</div>' };
+export const 사이드_패널 = { parameters: { docs: { source: { code: browsePanel() + '\n' + tabRail('찾아보기') } } }, render: () => '<div style="display:flex;height:' + H + 'px;max-width:640px">' + browsePanel() + tall(tabRail('찾아보기')) + '</div>' };
+export const 글자_탭_상태 = {
+  parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: '<!-- 펼친 탭 = aria-expanded="true". Hovered · Focused 는 마우스 · 키보드에 따라 CSS가 표시 -->' } } },
+  render: () => {
+    enablePseudo();
+    const one = (x, open, name) => '<aside class="main-menu main-menu--tabs" aria-label="글자 탭 예시: ' + name + '" style="height:auto;display:inline-flex">' + railTab('검색(S)', open).replace('class="rail-tab"', 'class="rail-tab' + x + '"') + '</aside>';
+    return matrix(['글자 탭'], [['Default', [one('', false, 'Default')]], ['Hovered', [one(' ps-hover', false, 'Hovered')]], ['Focused', [one(' ps-focus-visible', false, 'Focused')]], ['Expanded', [one('', true, 'Expanded')]]]);
+  },
+};
+
 // LNB 레일 · 서브 메뉴 상태: Hovered · Focused 는 정지 화면 클래스(.ps-*)
 export const 메뉴_상태 = {
   parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: '<!-- 지금 화면 = a 에 aria-current="page". Hovered · Focused 는 마우스 · 키보드에 따라 CSS가 표시 -->' } } },

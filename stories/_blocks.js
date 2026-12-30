@@ -5,7 +5,6 @@ import { Story, Source } from '@storybook/addon-docs/blocks';
 import { addons } from 'storybook/preview-api';
 import componentsCss from '../css/components.css?raw';
 import mobilityBlocksCss from '../css/blocks/mobility.css?raw';
-import ootbBlocksCss from '../css/blocks/ootb.css?raw';
 import assistantBlocksCss from '../css/blocks/assistant.css?raw';
 
 const h = React.createElement;
@@ -37,16 +36,18 @@ export const PageHead = ({ eyebrow, title, lead, children }) => {
 
 // 제목 옆 영어 라벨(en)은 그리지 않는다: 제목을 영어로 되풀이하는 부연 설명이라서. mdx의 en 속성은 남겨 둔다
 // 제품별 문서: 앱에 없는 부품은 그 제품 문서에서 뺀다. Section · Card 는 brands, 표의 행은 .ds-not-llm · .ds-only-llm · .ds-only-default · .ds-only-ootb, 예시를 내린 줄은 .ds-no-example
+const LeadContext = React.createContext(false);
 export const PLM = ['default', 'ootb'];
 export const LLM = ['assistant'];
 export const Section = ({ title, desc, brands, children }) => {
   const brand = useBrand();
   if (brands && !brands.includes(brand)) return null;
-  return h('section', { className: 'ds-sec' },
-    h('header', { className: 'ds-sec__head' },
-      h('h2', null, title),
-      desc ? h('p', { className: 'ds-sec__desc' }, desc) : null),
-    h('div', { className: 'ds-sec__body' }, children));
+  // 제목 없는 섹션 = 문서 맨 앞 예시. 페이지 제목이 이미 있어 「예시」 같은 제목을 두지 않고, 카드 제목이 섹션 제목(h2)이 된다
+  return h('section', { className: 'ds-sec' + (title ? '' : ' ds-sec--lead') },
+    title || desc ? h('header', { className: 'ds-sec__head' },
+      title ? h('h2', null, title) : null,
+      desc ? h('p', { className: 'ds-sec__desc' }, desc) : null) : null,
+    h('div', { className: 'ds-sec__body' }, h(LeadContext.Provider, { value: !title }, children)));
 };
 
 // 고르는 기준 · 제품별 적용 방법: 자기 것 하나만 골라 읽는 두 ~ 네 개를 가로로 나란히 둔다. 비교할 줄이 셋을 넘으면 표를 쓴다
@@ -108,7 +109,7 @@ const useBrand = () => {
 // 선택자 하나에 든 클래스가 모두 미리보기에 있을 때만 고른다(.tab.is-active 는 .tab 이 있을 때만). 열 때 한 번 계산
 const CSS_SHEETS = (() => {
   const out = [];
-  [['css/components.css', componentsCss], ['css/blocks/mobility.css', mobilityBlocksCss], ['css/blocks/ootb.css', ootbBlocksCss], ['css/blocks/assistant.css', assistantBlocksCss]].forEach(([file, text]) => {
+  [['css/components.css', componentsCss], ['css/blocks/mobility.css', mobilityBlocksCss], ['css/blocks/assistant.css', assistantBlocksCss]].forEach(([file, text]) => {
     try { const sh = new CSSStyleSheet(); sh.replaceSync(text); out.push([file, sh]); } catch (e) { /* 읽지 못하면 그 파일은 건너뜀 */ }
   });
   return out;
@@ -153,11 +154,12 @@ const CodeCss = ({ of, cardRef }) => {   // 「코드 · CSS」 한 줄: 펼치�
 export const Card = ({ of, title: name, desc, tag, why, basis, brands, code = true, children }) => {
   const brand = useBrand();
   const ref = React.useRef(null);
+  const lead = React.useContext(LeadContext);
   if (brands && !brands.includes(brand)) return null;
   const title = name && typeof name === 'object' ? name[brand] || name.default : name;
   return h('section', { className: 'ds-card', ref },
     title ? h('header', { className: 'ds-card__head' },
-      h('h3', { className: 'ds-card__title' }, title, tag ? h('span', { className: 'ds-card__tag' }, tag) : null),
+      h(lead ? 'h2' : 'h3', { className: 'ds-card__title' }, title, tag ? h('span', { className: 'ds-card__tag' }, tag) : null),
       desc ? h('p', { className: 'ds-card__desc' }, desc) : null,
       why ? h('p', { className: 'ds-card__why' }, h('span', { className: 'ds-card__why-head' }, '추천하는 이유'), why) : null,
       basis ? h('p', { className: 'ds-card__basis' }, h('b', null, '근거'), ' ', basis) : null) : null,

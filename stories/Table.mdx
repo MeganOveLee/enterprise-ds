@@ -7,7 +7,7 @@ import * as S from './Table.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Data Display" title="Table" lead="검색 결과나 관련 객체처럼 같은 형식의 데이터를 행으로 늘어놓는 표입니다." />
-<Section title="예시" brands={LLM} desc="대화에 나오는 표는 모두 같은 모양입니다. 행에는 가로선만 두고, 세로선은 헤더 셀 사이에만 짧게 둡니다.">
+<Section brands={LLM} desc="대화에 나오는 표는 모두 같은 모양입니다. 행에는 가로선만 두고, 세로선은 헤더 셀 사이에만 짧게 둡니다.">
 <Card of={S.LLM_목록} title="목록" desc="제목 옆에 개수를 적습니다. 번호를 누르면 상세 결과가 열립니다. 값은 한 줄로 두고, 넘치면 말줄임표로 줄입니다." />
 <Card of={S.LLM_관련_표} title="관련 표" desc="상세 결과 아래에 연결된 문서나 부품을 보일 때 사용합니다. 제목 줄에 [문서 연결]을, 행 끝에 [연결 해제]를 둡니다." />
 <Card of={S.LLM_고르는_표} title="고르는 표" desc="문서 연결 창에서 연결할 문서를 고를 때 사용합니다. 이미 연결된 문서는 흐리게 표시하고 이름 뒤에 「연결됨」을 붙입니다. 선택한 개수는 창 아래 왼쪽에 회색 글자로 적습니다." />
@@ -83,7 +83,7 @@ import * as S from './Table.stories.js';
 <tr className="ds-only-default"><td><b>왼쪽 열 고정</b></td><td><code>data-ds-freeze="3"</code></td><td>왼쪽부터 고정할 열의 개수를 적습니다. 가로로 스크롤하는 <code>.table_list--scroll-x</code>와 함께 씁니다.</td></tr>
 <tr className="ds-only-default"><td><b>트리 표</b></td><td><code>.tree-cell</code> › <code>.tree-cell__toggle</code><span className="ds-muted">role="treegrid" · aria-level · aria-expanded</span></td><td>단계마다 16px씩 들여 씁니다. 단계는 셀의 <code>--tree-level</code>에 0부터 적습니다. 하위 행이 없으면 화살표 자리를 비워 둡니다.</td></tr>
 <tr className="ds-not-llm"><td><b>열 너비 조절</b></td><td><code>data-ds-resize</code> · <code>.grid-resize</code><span className="ds-muted">js/table.js</span></td><td>헤더 셀 오른쪽 끝을 끌어 너비를 바꿉니다. No. 열, 체크 열, 마지막 열은 바꾸지 않습니다. 표 패널에 넣은 표는 <code>.table-panel__scroll</code>로 감싸, 넓힌 만큼 표만 가로로 스크롤되게 합니다. 키보드는 ← → 키를 씁니다. 바꾼 너비를 기억하는 일은 화면 코드가 맡습니다.</td></tr>
-<tr className="ds-only-default"><td><b>움직임</b></td><td><code>tr.is-flash</code> · <code>tbody[data-ds-reorder]</code><span className="ds-muted">js/motion.js</span></td><td>저장하거나 추가한 행은 바탕이 한 번 표시됩니다. 순서를 바꿀 수 있는 표는 행 앞 손잡이로 끌거나 Alt + ↑ ↓ 키로 옮깁니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a>에 있습니다.</td></tr>
+<tr className="ds-only-default"><td><b>움직임</b></td><td><code>tr.is-flash</code> · <code>tbody[data-ds-reorder]</code><span className="ds-muted">js/motion.js</span></td><td>저장하거나 추가한 행은 바탕이 한 번 표시됩니다. 순서를 바꿀 수 있는 표는 행 앞 손잡이로 끌거나 Alt + ↑ ↓ 키로 옮깁니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Foundation › Motion</a>에 있습니다.</td></tr>
 <tr className="ds-only-llm"><td><b>표 상자</b></td><td><code>.table-panel</code> › <code>.table-panel__head</code></td><td>제목 줄과 표를 한 상자로 묶습니다. 제목과 개수는 <code>.table-panel__title</code>, 오른쪽 버튼은 <code>.table-panel__actions</code>에 둡니다.</td></tr>
 <tr className="ds-only-llm"><td><b>헤더와 행</b></td><td><code>th</code> · <code>td</code></td><td>헤더는 34px, 행은 30px이고 글자는 12px입니다. 헤더 셀 사이의 짧은 세로선을 끌면 열 너비가 바뀝니다.</td></tr>
 <tr className="ds-only-llm"><td><b>링크</b></td><td><code>.grid-custom-rows-link</code></td><td>번호 열에만 겁니다. 누르면 상세 결과가 대화에 나옵니다.</td></tr>

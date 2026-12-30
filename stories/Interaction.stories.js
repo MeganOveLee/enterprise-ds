@@ -1,5 +1,5 @@
-// Foundation/Interaction: 문서 화면은 Interaction.mdx. 누른 결과 · 바뀐 곳을 알려 주는 한 번짜리 움직임 (DS-ADR-041 · DS-ADR-053)
-// 개요 격자 둘: 개요_격자 = 한 번 움직이는 것(이 문서 안에서만 되풀이해 보임), 되풀이_격자 = 처리가 끝날 때까지 되풀이하는 것(설명은 Motion)
+// Foundation/Motion 의 예시(한 번 움직이는 것 · 되풀이하는 것): 문서 화면은 Motion.mdx. 누른 결과 · 바뀐 곳을 알려 주는 한 번짜리 움직임 (DS-ADR-041 · DS-ADR-053)
+// 개요 격자 둘: 개요_격자 = 한 번 움직이는 것(이 문서 안에서만 되풀이해 보임), 되풀이_격자 = 처리가 끝날 때까지 되풀이하는 것
 // 예시마다 실제 컴포넌트 마크업 + 누르면 움직이는 짧은 스크립트(제품은 화면 스크립트가 dsMotion 을 부름)
 // 동작 줄이기 설정이면 움직이지 않고 결과만 보임(js/motion.js · components.css 「인터랙션」). 시간 · 곡선 토큰은 Foundation › Motion
 import { doDont } from './_dodont.js';
@@ -8,9 +8,9 @@ import * as L from './_loops.js';
 const html = (code) => ({ docs: { source: { language: 'html', code } } });
 
 export default {
-  title: '공통/Foundation/Interaction',
+  title: '공통/Foundation/Motion',
   id: 'foundation-interaction',   // 메뉴 자리가 바뀌어도 주소는 그대로
-  tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Interaction.mdx
+  tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Motion.mdx
   parameters: { docs: { source: { language: 'html' } } },
 };
 
@@ -304,18 +304,18 @@ export const 개요_격자 = {
   render: () => ixGrid(IX),
 };
 
-// 되풀이하는 움직임: 설명과 예시는 Foundation/Motion 과 컴포넌트 문서에 있고, 여기서는 한 화면에서 견줌
-const MOTION = ['Foundation › Motion', 'foundation-motion--docs'];
+// 되풀이하는 움직임: 자세한 설명은 컴포넌트 문서에 있고, 여기서는 한 화면에서 견줌
+const LOADING = ['Feedback › Loading', 'feedback-loading--docs'];
 const LOOPS = [
   { name: '답변 기다리는 점', kind: '기다림', tells: '질문을 받았고 답을 만드는 중입니다. 점 셋이 자리를 바꾸며 돕니다.', use: 'LLM 어시스턴트 답변 · 도구 실행 줄', code: '.dots-loader--flip', html: L.answerDots, more: ['LLM 어시스턴트 › Answer', 'assistant-answer--docs'] },
   { name: '편집 중 점', kind: '상태', tells: '다른 사람이 같은 문서를 편집하고 있습니다. 점 셋이 차례로 진해집니다.', use: '편집 창 제목 뒤', code: '.edit-presence__dots', html: L.editDots, more: ['Blocks › Save Conflict', 'blocks-save-conflict--docs'] },
-  { name: '처리 중 글자', kind: '기다림', tells: '몇 초 걸리는 처리가 진행 중입니다. 안내 문구에 빛이 지나갑니다.', use: 'BOM 비교 계산 · 일괄 처리 · 답변 생성', code: '.text-shimmer', html: L.shimmerText, more: MOTION },
+  { name: '처리 중 글자', kind: '기다림', tells: '몇 초 걸리는 처리가 진행 중입니다. 안내 문구에 빛이 지나갑니다.', use: 'BOM 비교 계산 · 일괄 처리 · 답변 생성', code: '.text-shimmer', html: L.shimmerText, more: LOADING },
   { name: '스켈레톤', kind: '기다림', tells: '내용을 불러오는 중입니다. 내용이 놓일 자리에 빛이 지나갑니다.', use: '목록 · 카드 · 상세 화면의 첫 로딩', code: '.skeleton-title · .skeleton-line · .skeleton-block', html: L.skeleton, more: ['Feedback › Skeleton', 'feedback-skeleton--docs'] },
-  { name: '단계 목록', kind: '기다림', tells: '여러 단계 가운데 어디까지 왔는지입니다. 지금 단계는 고리가 돌고 이름에 빛이 지나갑니다.', use: '일괄 등록 · BOM 비교 · 배포', code: '.steps__item.is-current', html: L.stepList, more: MOTION },
-  { name: '첨부 올리는 중', kind: '기다림', tells: '파일을 올리는 중입니다. 채운 부분 안에서 흰 띠가 지나갑니다.', use: '첨부 업로더', code: '.fileList progress', html: L.uploading, more: MOTION },
+  { name: '단계 목록', kind: '기다림', tells: '여러 단계 가운데 어디까지 왔는지입니다. 지금 단계는 고리가 돌고 이름에 빛이 지나갑니다.', use: '일괄 등록 · BOM 비교 · 배포', code: '.steps__item.is-current', html: L.stepList, more: LOADING },
+  { name: '첨부 올리는 중', kind: '기다림', tells: '파일을 올리는 중입니다. 채운 부분 안에서 흰 띠가 지나갑니다.', use: '첨부 업로더', code: '.fileList progress', html: L.uploading },
   { name: '스피너', kind: '기다림', tells: '처리 중입니다. 고리가 돕니다.', use: '버튼 · 셀 · 영역', code: '.spinner', html: L.spinner, more: ['Feedback › Loading', 'feedback-loading--docs'] },
-  { name: '로고 로더', kind: '기다림', tells: '페이지 전체를 처음 불러오는 중입니다. 심볼 조각 다섯이 차례로 맞물립니다.', use: '로그인 직후 · 화면 전환', code: '.brand-loader', html: L.logoLoader, more: MOTION },
-  { name: '지연 경고', kind: '경고', tells: '일정이 늦어졌습니다. 막대 다섯 개가 두 번 깜빡이고 쉽니다.', use: '프로젝트 상세의 진행 현황', code: '.status-segments--delay', html: L.delay, more: MOTION },
+  { name: '로고 로더', kind: '기다림', tells: '페이지 전체를 처음 불러오는 중입니다. 심볼 조각 다섯이 차례로 맞물립니다.', use: '로그인 직후 · 화면 전환', code: '.brand-loader', html: L.logoLoader, more: LOADING },
+  { name: '지연 경고', kind: '경고', tells: '일정이 늦어졌습니다. 막대 다섯 개가 두 번 깜빡이고 쉽니다.', use: '프로젝트 상세의 진행 현황', code: '.status-segments--delay', html: L.delay, more: ['Feedback › Progress', 'feedback-progress--docs'] },
 ];
 export const 되풀이_격자 = {
   parameters: html('<!-- 이 문서 개요 전용 미리보기 -->'),

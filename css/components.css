@@ -2279,6 +2279,13 @@ body.dark-mode .resumable:not(.center) .fileList .file-item { background: var(--
  * 높이 = 옆 입력칸(--size-input)에 맞춰 세로 가운데. 항목 사이 = 각 항목 오른쪽 16(마지막 0), 칸보다 넓으면 다음 줄(줄 사이 4): 기존 시스템 검색 폼 라디오 묶음 값 */
 :is(.radio-group, .checkbox-group) { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--spacing-4); min-height: var(--size-input); }
 :is(.radio-group, .checkbox-group) > :last-child { margin-right: 0; }
+/* 아이콘이 있는 체크박스: 체크박스와 이름 사이에 아이콘 16. 항목이 많으면 .checkbox-grid 로 묶고, 열 수는 너비에 맞춰 바뀜
+ *   <fieldset class="checkbox-grid"><legend class="sr-only">유형</legend>
+ *     <label class="checkbox"><input type="checkbox"><span class="checkbox__icon" aria-hidden="true">(svg)</span>문서</label> … </fieldset> */
+.checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--spacing-8) var(--spacing-16); margin: 0; padding: 0; border: 0; min-width: 0; }
+.checkbox-grid > .checkbox { align-items: center; margin-right: 0; font-size: var(--body-sm); }
+.checkbox__icon { display: inline-flex; flex: none; color: var(--color-icon-base); }
+.checkbox__icon svg { width: 16px; height: 16px; }
 .checkbox input[type="checkbox"],
 .checkSelect .option input[type="checkbox"] {
     appearance: none;
@@ -6191,6 +6198,20 @@ tr[aria-expanded="false"] .tree-cell__toggle svg { transform: rotate(-90deg); }
 .filter-pop__apply { margin-left: auto; }   /* [모두 지우기] 왼쪽 · [적용] 오른쪽 끝 */
 body.dark-mode .filter-pop { background-color: var(--color-bg-muted); }   /* 떠 있는 층 = 다중 선택 목록 · 달력과 같은 바탕 */
 
+/* Search Form 최근 검색 목록 .search-history: 앞서 검색한 조건을 한 줄씩. 줄을 누르면 같은 조건으로 다시 검색하고, 연필은 조건을 고쳐 검색
+ *   <ul class="search-history" aria-label="최근 검색">
+ *     <li class="search-history__item"><a class="search-history__link" href="…" title="조건 전체">키워드=공지사항; 유형=문서</a>
+ *       <button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="공지사항 검색 조건 편집">(연필 svg)</button></li>
+ *   지금 결과를 보고 있는 줄 = 링크에 aria-current="true" */
+.search-history { margin: 0; padding: 0; list-style: none; border: var(--border-width-sm) solid var(--color-border-base); background: var(--color-bg-base); }
+.search-history__item { display: flex; align-items: center; gap: var(--spacing-8); padding: var(--spacing-2) var(--spacing-8); }
+.search-history__item + .search-history__item { border-top: var(--border-width-sm) solid var(--color-border-base); }
+.search-history__item:is(:hover, .ps-hover) { background: var(--color-bg-row-alt); }
+.search-history__link { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--body-sm); line-height: var(--size-btn); color: var(--color-text-base); text-decoration: none; }
+.search-history__link:is(:hover, .ps-hover) { text-decoration: underline; }
+.search-history__link:is(:focus-visible, .ps-focus-visible) { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+.search-history__link[aria-current="true"] { color: var(--color-text-brand); font-weight: var(--font-weight-semibold); }
+
 /* Search Form 조건 그룹(고급 검색): 속성 · 연산자 · 값으로 조건 줄을 쌓고, 그룹 안 조건을 「및 · 또는」으로 잇는다. 그룹 안에 하위 그룹을 둘 수 있다(PLM 고급 검색 「조건」, js/filter-panel.js)
  *   <p class="criteria-expr">( 등록자 = '김도윤' 및 … )</p>
  *   <div class="criteria-group">
@@ -7057,14 +7078,15 @@ body.dark-mode .grid-table--light th:not(.is-highlight):is(:has(.grid-resize:foc
 .main-menu--tabs .rail-tool svg { width: 16px; height: 16px; }
 .main-menu--tabs .rail-tab {
     display: flex; align-items: center; justify-content: center;
-    padding: var(--spacing-4) 1px; border: 0; border-radius: var(--radius-sm); background: transparent; cursor: pointer;
+    align-self: stretch; margin: 0 calc(-1 * var(--spacing-4));   /* 탭 면이 레일 폭을 꽉 채움 */
+    padding: var(--spacing-4) 1px; border: 0; border-radius: 0; background: transparent; cursor: pointer;
     color: var(--color-text-gnb);
     font-family: var(--font-family-base); font-size: var(--body-sm); font-weight: var(--font-weight-medium); line-height: var(--line-height-base);
     writing-mode: vertical-rl; text-orientation: sideways; white-space: nowrap;   /* 글자를 위에서 아래로 눕혀 읽는 탭 (Figma: 90도 돌린 글자) */
     transition: background-color var(--duration-fast), color var(--duration-fast);
 }
 .main-menu--tabs .rail-tool:hover, .main-menu--tabs .rail-tab:hover { background: var(--color-bg-lnb-hover); color: var(--color-text-brand); }
-.main-menu--tabs .rail-tab[aria-expanded="true"] { background: var(--color-bg-lnb-active); color: var(--color-text-lnb-active); font-weight: var(--font-weight-semibold); }   /* 펼친 탭 = 아이콘 레일 고른 칸과 같은 면 · 글자 (색만으로 구분하지 않게 굵게) */
+.main-menu--tabs .rail-tab[aria-expanded="true"] { background: var(--color-bg-base); color: var(--color-text-brand); font-weight: var(--font-weight-semibold); }   /* 펼친 탭 = 옆에 열린 패널과 같은 흰 면으로 이어짐 (색만으로 구분하지 않게 굵게) */
 .main-menu--tabs .rail-tool:focus-visible, .main-menu--tabs .rail-tab:focus-visible { outline: 2px solid transparent; outline-offset: -2px; box-shadow: inset 0 0 0 1px var(--color-border-focus), inset 0 0 0 4px var(--color-focus-ring); }
 .main-menu--tabs .rail-tab-sep { width: var(--spacing-16); height: 0; border-top: var(--border-width-sm) solid var(--color-border-lnb); }
 .main-menu--tabs .rail-fill { flex: 1 1 0; min-height: 0; }
@@ -7094,7 +7116,12 @@ body.dark-mode .grid-table--light th:not(.is-highlight):is(:has(.grid-resize:foc
     font-size: var(--heading-xs); font-weight: var(--font-weight-semibold); line-height: var(--line-height-base); color: var(--color-text-base);
 }
 .side-card__body { border: var(--border-width-sm) solid var(--color-border-base); border-top: 0; }
-.side-card__body .ui-submenu-list { margin: 0; padding: 0; }
+.side-card__body .ui-submenu-list { margin: 0; padding: 0; border-left: 0; }
+.side-card__body .ui-submenu-list > li > a { margin: 0; }
+.side-card__body .ui-submenu-list > li > a:is(.in, .active, [aria-current="page"])::before { left: 0; }
+/* 아이콘 오른쪽 위에 겹치는 알림 수: <button class="menu-toggle menu-toggle--alert">(종 svg)<span class="count">1</span></button> */
+.menu-toggle.menu-toggle--alert { position: relative; width: 24px; height: 24px; }
+.menu-toggle--alert .count { position: absolute; top: -4px; right: -6px; min-width: 14px; height: 14px; padding: 0 3px; font-size: 10px; line-height: 14px; background: var(--color-bg-interactive-danger); color: var(--color-text-on-color); }
 
 /* ── 필터 칩 .filter-chip: 목록이나 차트에 보일 항목을 고름. 고르면 aria-pressed="true"
  *   <button type="button" class="filter-chip filter-chip--progress" aria-pressed="false"><i aria-hidden="true"></i>진행 중 2</button> */

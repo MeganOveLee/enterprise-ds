@@ -9,10 +9,18 @@ const FIGMA = 'https://www.figma.com/design/99ff5JQYQPCdY3xRBWHHlO/?node-id=8111
 const ICON = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%224%204%2056%2056%22%20id%3D%22figma%22%3E%3Cpath%20fill%3D%22%23161616%22%20fill-rule%3D%22evenodd%22%20d%3D%22m60%2C12c0-4.42-3.58-8-8-8H12c-4.42%2C0-8%2C3.58-8%2C8v40c0%2C4.42%2C3.58%2C8%2C8%2C8h40c4.42%2C0%2C8-3.58%2C8-8V12h0Z%22%3E%3C/path%3E%3Cpath%20fill%3D%22%230cc2ff%22%20fill-rule%3D%22evenodd%22%20d%3D%22m39.01%2C25.01c3.87%2C0%2C7.01%2C3.14%2C7.01%2C7.01s-3.14%2C7.01-7.01%2C7.01-7.01-3.14-7.01-7.01%2C3.14-7.01%2C7.01-7.01h0Z%22%3E%3C/path%3E%3Cpath%20fill%3D%22%23ff7568%22%20fill-rule%3D%22evenodd%22%20d%3D%22m46%2C18c0-3.87-3.13-7-7-7h-14.02c-3.87%2C0-7%2C3.13-7%2C7s3.13%2C7%2C7%2C7h14.02c3.87%2C0%2C7-3.13%2C7-7h0Z%22%3E%3C/path%3E%3Cpath%20fill%3D%22%23af5bff%22%20fill-rule%3D%22evenodd%22%20d%3D%22m31.99%2C25.01h-7.01c-1.86%2C0-3.64.74-4.95%2C2.05-1.31%2C1.31-2.05%2C3.09-2.05%2C4.95s.74%2C3.64%2C2.05%2C4.95c1.31%2C1.31%2C3.09%2C2.05%2C4.95%2C2.05h7.01v-14h0Z%22%3E%3C/path%3E%3Cpath%20fill%3D%22%23ff4611%22%20fill-rule%3D%22evenodd%22%20d%3D%22m31.99%2C11h-7.01c-1.86%2C0-3.64.74-4.95%2C2.05-1.31%2C1.31-2.05%2C3.09-2.05%2C4.95s.74%2C3.64%2C2.05%2C4.95c1.31%2C1.31%2C3.09%2C2.05%2C4.95%2C2.05h7.01v-14h0Z%22%3E%3C/path%3E%3Cpath%20fill%3D%22%2300e681%22%20fill-rule%3D%22evenodd%22%20d%3D%22m32%2C38.99h-7.01c-1.86%2C0-3.64.74-4.95%2C2.05-1.31%2C1.31-2.05%2C3.09-2.05%2C4.95s.74%2C3.64%2C2.05%2C4.95c1.31%2C1.31%2C3.09%2C2.05%2C4.95%2C2.05h0c1.86%2C0%2C3.64-.74%2C4.95-2.05%2C1.31-1.31%2C2.05-3.09%2C2.05-4.95v-7h0Z%22%3E%3C/path%3E%3C/svg%3E';
 const h = React.createElement;
 
-/** 옛 주소 이어 주기: State 는 스토리 없는 문서라 주소를 고정할 수 없어 메뉴를 나눌 때 주소가 바뀌었다 */
+/** 옛 주소 이어 주기: 다른 문서로 합친 문서의 주소를 합친 문서로 보낸다 */
+const MOVED = {
+  '/docs/foundation-state--docs': '/docs/공통-foundation-state--docs',   // 스토리 없는 문서라 주소를 고정할 수 없어 메뉴를 나눌 때 바뀜
+  '/docs/foundation-interaction--docs': '/docs/foundation-motion--docs',
+  '/docs/windchill-search-history--docs': '/docs/blocks-search-form--docs',
+  '/docs/windchill-type-check--docs': '/docs/form-selection-controls--docs',
+  '/docs/assistant-send-button--docs': '/docs/assistant-composer--docs',
+};
 try {
   const url = new URL(window.location.href);
-  if (url.searchParams.get('path') === '/docs/foundation-state--docs') { url.searchParams.set('path', '/docs/공통-foundation-state--docs'); window.history.replaceState(null, '', url); }
+  const to = MOVED[url.searchParams.get('path')];
+  if (to) { url.searchParams.set('path', to); window.history.replaceState(null, '', url); }
 } catch (e) { /* 주소를 못 읽으면 그대로 */ }
 
 addons.register('ds-figma-link', () => {
@@ -35,9 +43,10 @@ addons.register('ds-figma-link', () => {
 
 /** 제품 · 화면 모드: 제품을 고르면 브랜드 색 · 왼쪽 메뉴 · 소개 예시가 함께 바뀐다
  * 기본 도구 막대(preview.js globalTypes toolbar)는 쓰지 않고 여기서 그린다. 모바일 앱(Mobility)은 공개 스토리북에서 닫아 둠 */
+// root = 그 제품에서만 쓰는 부품을 모은 메뉴. LLM 어시스턴트만 있다. 다른 제품은 공통 부품으로 만들고, 쓰는 방법을 공통 문서의 예시로 둔다
 const PRODUCTS = [
-  { value: 'default', title: 'PLM 웹 · Default', root: 'PLM 웹' },
-  { value: 'ootb', title: 'Windchill · OOTB', root: 'Windchill' },
+  { value: 'default', title: 'PLM 웹 · Default' },
+  { value: 'ootb', title: 'Windchill · OOTB' },
   { value: 'assistant', title: 'LLM 어시스턴트', root: 'LLM 어시스턴트' },
 ];
 const productOf = (brand) => PRODUCTS.find((p) => p.value === brand) || PRODUCTS[0];
@@ -47,8 +56,8 @@ const ASSISTANT_COMMON = ['Form/Button', 'Form/Input', 'Form/Selection Controls'
   'Overlay/Dropdown Menu', 'Data Display/Table', 'Data Display/Splitter', 'Feedback/Loading', 'Feedback/Skeleton', 'Feedback/Tooltip'].map((t) => '공통/' + t);
 // 그 제품 화면에 없는 부품의 문서는 그 제품 메뉴에서 뺀다. 다른 제품을 고르면 다시 보인다
 const NOT_IN = {
-  default: ['Overlay/Dropdown Menu', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter'],
-  ootb: ['Blocks/BOM Compare', 'Blocks/Dashboard', 'Blocks/Item Picker', 'Blocks/Save Conflict', 'Overlay/Modal',
+  default: ['Overlay/Dropdown Menu', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter', 'Navigation/Steps'],
+  ootb: ['Blocks/Approval Line', 'Blocks/BOM Compare', 'Blocks/Dashboard', 'Blocks/Item Picker', 'Blocks/Register Form', 'Blocks/Save Conflict', 'Overlay/Modal',
     'Data Display/Card', 'Feedback/Loading', 'Feedback/Tooltip', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter'],
 };
 const isShown = (title, brand) => {

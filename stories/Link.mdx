@@ -7,7 +7,7 @@ import * as S from './Link.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Navigation" title="Link" lead={<>다른 화면이나 상세 내용으로 이동하는 텍스트 링크입니다.<span className="ds-not-llm"> 표 안 링크, 본문 링크, 브레드크럼이 있습니다.</span></>} />
-<Section title="예시">
+<Section>
 <Card of={S.본문_링크} brands={[]} title="본문 링크" desc="상세 정보나 폼 옆처럼 링크가 몇 개뿐인 곳에 사용합니다. 평소에는 굵은 브랜드색 글자이고, 마우스를 올리면 밑줄이 생깁니다." basis="DS-ADR-027" />
 <Card of={S.시안_늘_밑줄} brands={['ootb', 'assistant', 'mobility']} title="문장 안 링크" desc="안내나 도움말처럼 문장에 링크가 섞일 때 사용합니다. 색만으로 구분하지 않게 항상 밑줄을 긋습니다." basis="WCAG 1.4.1 · GOV.UK Links" />
 <Card of={S.그리드_링크} title="표 안 링크" desc="표 안 링크는 모두 브랜드색 글자와 밑줄로 표시합니다. 선택한 행에서는 글자가 한 단계 진해집니다." basis="Cloudscape Link · SAP Fiori Link" />

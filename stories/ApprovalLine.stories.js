@@ -256,10 +256,3 @@ const FLOW_REJECTED = '<ol class="approval-flow" aria-label="결재 진행">' + 
 const TIMELINE_REJECTED = '<ol class="approval-flow approval-flow--vertical" aria-label="결재 진행">' + REJECTED.map((s) => step(s, true)).join('') + '</ol>';
 export const 시안_가로_단계_반려 = { parameters: optSrc(FLOW_REJECTED), render: () => replayable(FLOW_REJECTED, 'sb-field--steps') };
 export const 시안_세로_타임라인_반려 = { parameters: optSrc(TIMELINE_REJECTED), render: () => replayable(TIMELINE_REJECTED, 'sb-field') };
-
-// 단계 이름 한 줄(.approval-flow--label, DS-ADR-066): 등록 창처럼 역할 · 상태 없이 단계 이름만 둘 때
-const LABEL_STEPS = [['done', '속성 설정'], ['current', '첨부 파일'], ['', '결재선 지정'], ['', '확인']];
-const FLOW_LABEL = '<ol class="approval-flow approval-flow--label" aria-label="등록 단계">' + LABEL_STEPS.map(([s, name]) =>
-  '<li class="approval-flow__step' + (s ? ' is-' + s : '') + '"' + (s === 'current' ? ' aria-current="step"' : '') + '><span class="approval-flow__mark" aria-hidden="true">' + (s === 'done' ? OPT_CHECK : '') + '</span>' +
-  '<span class="approval-flow__name">' + name + '</span></li>').join('') + '</ol>';
-export const 단계_이름_한_줄 = { parameters: optSrc(FLOW_LABEL), render: () => replayable(FLOW_LABEL, 'sb-field--wide') };

@@ -7,7 +7,7 @@ import * as S from './BomCompare.stories.js';
 <Unstyled>
 <div className="ds-page">
 <PageHead eyebrow="Blocks" title="BOM Compare" lead="두 BOM을 좌우에 놓고 차이를 비교하는 화면입니다. 부품 관리 메뉴의 BOM 조회 › BOM 비교에서 엽니다." />
-<Section title="예시" brands={['default', 'assistant', 'mobility']}>
+<Section brands={['default', 'assistant', 'mobility']}>
 <Card of={S.두_BOM_비교} brands={['default', 'assistant', 'mobility']} title="나란한 두 표" desc="양쪽에서 품목과 버전을 고르고 [검색]을 누릅니다. 같은 품목은 같은 높이에 놓이고, 차이가 있는 행은 옅은 빨강 바탕입니다." />
 <Card of={S.차이만_보기} brands={['assistant', 'mobility']} title="차이만 보기" desc="조회 옵션에서 「같음」을 끄면 차이가 있는 행만 남습니다." />
 <Card of={S.시안_한_표_비교} brands={['assistant', 'mobility']} title="한 표 비교" desc="화면이 좁아 두 표를 나란히 둘 수 없을 때 사용합니다. 바뀐 수량은 「기준 → 비교」 순서로 적습니다." />
@@ -23,7 +23,7 @@ import * as S from './BomCompare.stories.js';
 <tr><td><b>열 헤더</b></td><td><code>.ui-compare__find</code> · <code>.compare-legend</code></td><td>[찾기]는 보이는 표 안에서 품목 번호를 찾습니다. 기준 쪽에는 범례를, 비교 쪽에는 [필터 초기화]를 둡니다.</td></tr>
 <tr><td><b>표</b></td><td><code>.grid-table</code> · <code>.compare-row--similar</code> · <code>.compare-row--unassigned</code> · <code>.compare-cell</code></td><td>같은 품목은 양쪽에서 같은 행에 둡니다. 한쪽에만 있는 품목은 반대쪽을 빈 행으로 둡니다. 「비교」 열에는 결과를 글자로 적습니다.</td></tr>
 <tr><td><b>비교 결과</b></td><td><code>--color-bg-danger-subtle</code> · <code>--color-border-danger</code></td><td><dl className="ds-vals"><dt>같음</dt><dd>품목 번호 · 버전 · 수량이 모두 같습니다. 표시하지 않습니다.</dd><dt>수량 다름</dt><dd>품목 번호와 버전은 같고 수량만 다릅니다.</dd><dt>한쪽에만 있음</dt><dd>반대쪽에 같은 품목이 없습니다.</dd></dl><p className="ds-vals__note">차이가 있는 두 경우는 옅은 빨강 바탕으로 표시합니다.</p></td></tr>
-<tr><td><b>이동 표시</b></td><td><code>[data-ds-next-diff]</code> · <code>dsMotion.nextDiff</code></td><td>[찾기]나 [다음 차이]로 옮겨 간 행의 테두리가 한 번 깜빡입니다. 몇 번째 차이인지 「차이 2 / 3」으로 적습니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a>에 있습니다.</td></tr>
+<tr><td><b>이동 표시</b></td><td><code>[data-ds-next-diff]</code> · <code>dsMotion.nextDiff</code></td><td>[찾기]나 [다음 차이]로 옮겨 간 행의 테두리가 한 번 깜빡입니다. 몇 번째 차이인지 「차이 2 / 3」으로 적습니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Foundation › Motion</a>에 있습니다.</td></tr>
 </tbody>
 </table>
 <p className="ds-sec__desc ds-after">그리드 라이브러리로 만든 표에도 같은 클래스를 행에 붙이면 같은 모양이 됩니다. Figma UI Kit의 Blocks 페이지의 「BOM Compare」와 같은 구성입니다.</p>

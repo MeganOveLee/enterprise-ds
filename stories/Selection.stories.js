@@ -39,6 +39,13 @@ export const 부분_선택 = {
   },
 };
 
+// 아이콘이 있는 체크박스: 유형처럼 그림으로 먼저 알아보는 항목. 아이콘은 이 저장소에서 그린 것
+const typeSvg = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const DOC = '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>', PART = '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>', CHANGE = '<path d="M4 9h13l-3-3M20 15H7l3 3"/>', ISSUE = '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>';
+const TYPES = [['문서', DOC, true], ['부품', PART, true], ['문제 보고서', ISSUE], ['변경 요청', CHANGE], ['변경 공지', CHANGE], ['변경 임무', CHANGE]];
+const ICON_LIST = '<fieldset class="checkbox-grid"><legend class="sr-only">유형</legend>\n  ' + TYPES.map(([name, icon, on]) => '<label class="checkbox"><input type="checkbox"' + (on ? ' checked' : '') + '><span class="checkbox__icon" aria-hidden="true">' + typeSvg(icon) + '</span>' + name + '</label>').join('\n  ') + '\n</fieldset>';
+export const 아이콘_체크박스 = { parameters: html([ICON_LIST]), render: () => '<div style="max-width:390px">' + ICON_LIST + '</div>' };
+
 export const Radio = {
   args: { label: '긴급' },
   render: (a) => `<div class="radio-group" role="radiogroup" aria-label="처리 구분">${rd('g1', '정규', ' checked')}${rd('g1', a.label, opt(a))}</div>`,

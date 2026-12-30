@@ -6,10 +6,10 @@ import * as S from './Tabs.stories.js';
 
 <Unstyled>
 <div className="ds-page">
-<PageHead eyebrow="Navigation" title="Tabs" lead={<>같은 영역의 내용을 나누어 표시하는 탭입니다. 밑줄 탭, 상자 탭, 세그먼트 탭이 있습니다. 상세 팝업의 팝업 탭(<a className="ds-link" href="./?path=/docs/overlay-popup-window--docs" target="_top">Popup Window</a>)과 LNB 서브 패널 탭(<a className="ds-link" href="./?path=/docs/navigation-app-shell--docs" target="_top">App Shell</a>)이 있습니다.</>} />
-<Section title="밑줄 탭" desc="탭마다 내용이 다른 상세 팝업이나 패널에 사용합니다.">
+<PageHead eyebrow="Navigation" title="Tabs" lead="같은 영역의 내용을 나누어 표시하는 탭입니다." />
+<Section brands={['default', 'assistant', 'mobility']} title="밑줄 탭" desc="탭마다 내용이 다른 상세 팝업이나 패널에 사용합니다.">
 <Card of={S.팝업_탭} brands={['default', 'assistant', 'mobility']} title="팝업 탭" desc="상세 팝업의 탭입니다. 탭을 누르거나 ← → 키로 바꿉니다." />
-<Card of={S.패널_탭} brands={['ootb', 'assistant', 'mobility']} title="패널 탭" desc="LNB 서브 패널 헤더 아래에서 메뉴와 폴더를 바꿉니다." />
+<Card of={S.패널_탭} brands={['default', 'assistant', 'mobility']} title="패널 탭" desc="LNB 서브 패널 헤더 아래에서 메뉴와 폴더를 바꿉니다." />
 <Card of={S.탭이_많을_때} brands={['assistant', 'mobility']} title="탭이 많을 때" desc="탭이 한 줄에 다 들어가지 않으면 양 끝에 이전 · 다음 버튼이 생깁니다." />
 </Section>
 <Section title="상자 탭">
@@ -24,7 +24,7 @@ import * as S from './Tabs.stories.js';
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
 <tr><td><b>팝업 탭</b></td><td><code>.pop .tab</code> › <code>ul</code> › <code>li</code><span className="ds-muted">.pop 안에서만</span></td><td>상세 팝업의 제목 아래에 둡니다. 오른쪽 <code>.tab-actions</code>에는 결재 요청 · 수정 · 삭제 버튼을 둡니다.</td></tr>
-<tr><td><b>패널 탭</b></td><td><code>.main-sub-tabs</code> › <code>.sub-tab</code><span className="ds-muted">button</span></td><td>LNB 서브 패널에서 메뉴와 폴더를 바꿉니다. 탭 너비는 모두 같습니다. 탭이 하나뿐이면 <code>.is-single</code>로 숨깁니다.</td></tr>
+<tr className="ds-only-default"><td><b>패널 탭</b></td><td><code>.main-sub-tabs</code> › <code>.sub-tab</code><span className="ds-muted">button</span></td><td>LNB 서브 패널에서 메뉴와 폴더를 바꿉니다. 탭 너비는 모두 같습니다. 탭이 하나뿐이면 <code>.is-single</code>로 숨깁니다.</td></tr>
 <tr><td><b>선택됨</b></td><td><code>.is-active</code> · <code>aria-selected="true"</code></td><td>굵은 브랜드색 글자와 아래 3px 선으로 표시합니다. 스크린 리더도 알 수 있도록 클래스와 속성을 함께 바꿉니다.</td></tr>
 <tr><td><b>넘침</b></td><td><code>js/tabs.js</code> › <code>.tab-scroll</code><span className="ds-muted">팝업 탭 · 넘칠 때 .is-overflow</span></td><td>탭이 한 줄에 다 들어가지 않으면 양 끝에 이전 · 다음 버튼이 생기고 탭 목록만 옆으로 밀립니다. 선택한 탭은 항상 보이는 자리로 옮겨 옵니다.</td></tr>
 <tr><td><b>접근성</b></td><td><code>role="tablist"</code> · <code>role="tab"</code> · <code>tabindex</code></td><td>선택한 탭에만 <code>tabindex="0"</code>을 주고 나머지는 <code>-1</code>로 둡니다. <code>li</code>로 만든 탭도 이 속성들이 있어야 키보드로 옮길 수 있습니다.</td></tr>
@@ -32,7 +32,7 @@ import * as S from './Tabs.stories.js';
 <tr><td><b>함께 쓸 때</b></td><td><code>.tab</code><br/><code>.tab--pill</code></td><td>화면이나 패널 전체를 바꾸면 밑줄 탭이나 상자 탭을, 그 안에서 같은 목록을 나눠 보면 세그먼트 탭을 씁니다. 두 가지를 함께 쓸 때는 세그먼트 탭을 아래에 둡니다.</td></tr>
 <tr><td><b>상자 탭</b></td><td><code>.tab.tab--box</code></td><td>선택한 탭은 흰 바탕에 굵은 글자이고 위에 굵은 브랜드 선이 있습니다. 나머지는 회색 바탕입니다.</td></tr>
 <tr><td><b>닫기 · 더하기</b></td><td><code>.tab--box li.has-close</code> › <code>.tab__close</code> · <code>li.tab__add</code> › <code>.tab__add-btn</code></td><td>상자 탭에서 탭 이름 오른쪽에 ×, 탭 줄 끝에 +를 둡니다. 버튼 이름은 「공지사항 탭 닫기」처럼 어느 탭인지 알 수 있게 붙입니다.</td></tr>
-<tr><td><b>밑줄 이동</b></td><td><code>.tab-indicator</code><span className="ds-muted">js/tabs.js</span></td><td>다른 탭을 선택하면 밑줄이 그 탭 아래로 이동합니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-interaction--docs" target="_top">Foundation › Interaction</a>에 있습니다.</td></tr>
+<tr><td><b>밑줄 이동</b></td><td><code>.tab-indicator</code><span className="ds-muted">js/tabs.js</span></td><td>다른 탭을 선택하면 밑줄이 그 탭 아래로 이동합니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Foundation › Motion</a>에 있습니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--radius-btn</code></td><td><p className="ds-vals__note">세그먼트 탭의 모서리입니다. 선택한 탭의 색은 제품의 브랜드 색입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>4px</dd><dt>Windchill OOTB</dt><dd>0</dd><dt>LLM 어시스턴트</dt><dd>4px</dd></dl></td></tr>
 </tbody>
 </table>
@@ -41,10 +41,10 @@ import * as S from './Tabs.stories.js';
 <Section title="Do · Don't">
 <Card of={S.사용_지침} code={false} />
 </Section>
-<Section title="전체 상태" en="States" desc="Hovered와 Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
-<Card of={S.전체_상태} title="상태" />
+<Section brands={['default', 'assistant', 'mobility']} title="전체 상태" en="States" desc="Hovered와 Focused는 비교하기 쉽게 고정해 표시한 것입니다.">
+<Card of={S.전체_상태} brands={['default', 'assistant', 'mobility']} title="상태" />
 </Section>
-<Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
+<Section brands={['default', 'assistant', 'mobility']} title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
 <Card of={S.Playground}>
 <Controls of={S.Playground} />
 </Card>

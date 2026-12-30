@@ -1,4 +1,4 @@
-// PLM 웹/Drawing Register: 문서 화면은 DrawingRegister.mdx. 도면 검색에서 여는 도면 등록 창 (Figma 🧱 Blocks 「Drawing Register」와 같은 구성)
+// Blocks/Register Form: 문서 화면은 DrawingRegister.mdx. 예시는 도면 검색에서 여는 도면 등록 창
 // 섹션 = 접는 섹션 상자(Accordion), 첨부 = 업로더(.resumable), 경로 = .ui-field-addon(읽기 전용 필드 + [선택])
 // 필드는 보여 주기용으로 5개만(경로 · 도면 명 영문/한글 · CAD 구분 · 제품군 + 설명)
 import { overlay, shot, MARK, wireSections, toggleIcon } from './_flow.js';
@@ -34,7 +34,7 @@ const field = (u, key, label, control, { req = false, col2 = false, err = '' } =
   const ctl = control(id, (req ? ' aria-required="true"' : '') + (err ? ' aria-invalid="true" aria-describedby="' + id + '-err"' : '')) + (err ? '<span class="field-error-msg" id="' + id + '-err">' + err + '</span>' : '');
   return '<div class="ff-field' + (col2 ? ' col-2' : '') + '"><label class="search-label" for="' + id + '">' + label + (req ? REQ : '') + '</label><div class="td">' + ctl + '</div></div>';
 };
-const text = (value = '', ph = '') => (id, a) => '<input class="input" id="' + id + '"' + a + (value ? ' value="' + value + '"' : '') + (ph ? ' placeholder="' + ph + '"' : '') + '>';
+const text = (value = '', ph = '') => (id, a) => '<input class="input" id="' + id + '"' + (value ? ' value="' + value + '"' : '') + a + (value ? ' value="' + value + '"' : '') + (ph ? ' placeholder="' + ph + '"' : '') + '>';
 const pick = (opts, value = '') => (id, a) => '<select class="select" id="' + id + '"' + a + '><option value="">선택</option>' + opts.map((o) => '<option' + (o === value ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
 
 // ── 업로더: 바(안내 · 여러 개면 [전체 삭제]) + 놓는 자리([파일 선택] 포함) + 파일 목록. one = 주 파일 하나(전체 삭제 없음) ──
@@ -100,9 +100,8 @@ const list = () => '<div class="main-content"><div class="searchLayout"><div cla
   '</tbody></table></div></div></div></div></div>';
 
 export default {
-  title: 'PLM 웹/Drawing Register',
-  id: 'screens-drawing-register',   // 메뉴 자리가 바뀌어도 주소는 그대로   // 블록이 아니라 화면(등록 창): 블록 이름은 UI 기능으로(검색 조건 · 결재선 · BOM 비교 표)
-  globals: { brand: 'default' },   // 제품 화면은 브랜드를 고정한다
+  title: '공통/Blocks/Register Form',
+  id: 'screens-drawing-register',   // 메뉴 자리와 이름이 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 DrawingRegister.mdx
   parameters: { controls: { disable: true }, docs: { source: { language: 'html' } } },
 };
@@ -126,7 +125,7 @@ const mini = (inner) => '<div style="width:100%;overflow:hidden;border:1px solid
 const two = (a, b) => '<div class="pro_table"><div class="form-grid-2">' + a + b + '</div></div>';
 const ddAlert = '<div class="alert alert--danger" role="status"><span class="alert__icon">' + svg(I.danger) + '</span><div class="alert__body"><strong class="alert__title">필수 항목을 모두 입력해 주십시오</strong></div></div>';
 let dd = 0;
-const ddField = (label, err, req = true) => { const id = 'dd-dr-' + (++dd); return '<div class="ff-field"><label class="search-label" for="' + id + '">' + label + (req ? REQ : '') + '</label><div class="td"><input class="input" id="' + id + '"' +
+const ddField = (label, err, req = true, value = '') => { const id = 'dd-dr-' + (++dd); return '<div class="ff-field"><label class="search-label" for="' + id + '">' + label + (req ? REQ : '') + '</label><div class="td"><input class="input" id="' + id + '"' + (value ? ' value="' + value + '"' : '') +
   (err ? ' aria-invalid="true" aria-describedby="' + id + '-e"' : '') + '>' + (err ? '<span class="field-error-msg" id="' + id + '-e">' + err + '</span>' : '') + '</div></div>'; };
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
@@ -136,8 +135,8 @@ export const 사용_지침 = {
       dont: [mini(ddAlert + two(ddField('도면 명(영문)', ''), ddField('제품군', ''))),
         'Alert만 띄우면 어느 필드가 비었는지 필드에 남지 않습니다.'] },
     { title: '검사하는 필드에는 모두 필수 표시를 둡니다',
-      do: [mini(two(ddField('도면 명(영문)', ''), ddField('제품군', ''))), '[저장] 때 검사하는 필드에는 모두 필수 표시(*)를 둡니다.'],
-      dont: [mini(two(ddField('도면 명(영문)', ''), ddField('제품군', '', false))), '일부 필드에만 표시하면 저장해 보기 전에는 무엇이 필수인지 알 수 없습니다.'] },
+      do: [mini(two(ddField('도면 명(영문)', '', true, 'CALIPER ASSY'), ddField('제품군', '제품군을 선택해 주십시오'))), '[저장]할 때 검사하는 필드에는 모두 필수 표시(*)를 둡니다.'],
+      dont: [mini(two(ddField('도면 명(영문)', '', true, 'CALIPER ASSY'), ddField('제품군', '제품군을 선택해 주십시오', false))), '필수 표시가 없던 필드에서 저장이 막히면, 사용자는 저장해 본 뒤에야 필수 항목인 것을 압니다.'] },
   ]),
 };
 
