@@ -146,6 +146,10 @@
   /* 오른쪽 목차(stories/_blocks.js Toc): 왼쪽 세로선에 지금 보는 제목만 진하게 */
   .ds-toc { position: fixed; top: 48px; width: 176px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13px; line-height: 1.5; }
   .ds-toc[hidden] { display: none; }
+  /* 문서와 목차(간격 32 + 폭 176)를 한 덩어리로 가운데에 둔다. 창이 좁아지면 문서가 왼쪽으로 붙고, 더 좁아지면 문서 폭이 줄어든다
+   * 미리보기 폭이 1240보다 좁으면 문서 폭이 1000 아래로 내려가므로 목차를 숨기고 자리를 돌려준다 */
+  @media (min-width: 1240px) { .sbdocs-wrapper:has(.ds-toc:not(.ds-toc--none)) { padding-right: 228px; } }
+  @media (max-width: 1239.98px) { .ds-toc { display: none; } }
   .ds-toc__title { margin: 0 0 8px; padding-left: 14px; font-weight: 600; color: #1f2328; }
   .ds-toc ul { margin: 0; padding: 0; list-style: none; border-left: 1px solid #d0d7de; }
   .ds-toc li { margin: 0; }

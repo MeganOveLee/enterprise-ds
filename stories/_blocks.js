@@ -25,8 +25,9 @@ const useThemeWithoutStory = () => React.useEffect(() => {
   channel.on('globalsUpdated', onGlobals);
   return () => channel.off('globalsUpdated', onGlobals);
 }, []);
-// 오른쪽 목차: 지금 제품에서 보이는 제목(h2 · h3)을 모은다. 옆 여백이 좁으면 그리지 않는다. 미리보기 안 제목은 뺀다
-const TOC_WIDTH = 176, TOC_GAP = 32;
+// 오른쪽 목차: 지금 제품에서 보이는 제목(h2 · h3)을 모은다. 미리보기 안 제목은 뺀다
+// 목차 자리는 문서 틀이 오른쪽에 비워 둔다(preview-head.html 의 .sbdocs-wrapper). 창이 좁아 숨기는 것도 거기서 한다
+const TOC_GAP = 32;
 const Toc = () => {
   const ref = React.useRef(null);
   const [items, setItems] = React.useState([]);
@@ -42,7 +43,7 @@ const Toc = () => {
       const next = heads().map((e) => ({ text: e.firstChild ? e.firstChild.textContent : '', sub: e.tagName === 'H3' }));
       setItems((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next));
       const r = page.getBoundingClientRect();
-      setLeft(r.right + TOC_GAP + TOC_WIDTH < document.documentElement.clientWidth ? r.right + TOC_GAP : null);
+      setLeft(r.right + TOC_GAP);
       const tops = heads().map((e) => e.getBoundingClientRect().top);
       const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       setOn(end ? tops.length - 1 : Math.max(0, tops.filter((t) => t < 120).length - 1));
@@ -62,7 +63,7 @@ const Toc = () => {
     e.setAttribute('tabindex', '-1'); e.focus({ preventScroll: true });
     window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 48, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
-  return h('nav', { ref, className: 'ds-toc', 'aria-label': '목차', hidden: left === null || items.length < 3, style: { left: left || 0 } },
+  return h('nav', { ref, className: 'ds-toc' + (items.length < 3 ? ' ds-toc--none' : ''), 'aria-label': '목차', hidden: left === null || items.length < 3, style: { left: left || 0 } },
     h('p', { className: 'ds-toc__title' }, '목차'),
     h('ul', null, items.map((t, i) => h('li', { key: i }, h('button', { type: 'button', className: 'ds-toc__item' + (t.sub ? ' ds-toc__item--sub' : ''), 'aria-current': i === on ? 'true' : undefined, onClick: () => go(i) }, t.text)))));
 };
