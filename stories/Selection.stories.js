@@ -19,12 +19,17 @@ export default {
     disabled: { control: 'boolean', description: '비활성: `disabled`' },
   },
   args: { label: '결재 포함', checked: false, disabled: false },
-  parameters: { docs: { source: { language: 'html' } } },
+  parameters: { docs: { source: { language: 'html', transform: (code, ctx) => wc(ctx, code) } } },   // 「코드」에도 Windchill 이름이 나오게
 };
+
+// Windchill OOTB: 확정 화면에 있는 이름을 쓴다(고급 검색의 컨텍스트, 변경 공지 등록의 정보 전파, 공지사항 등록의 중요, 홈의 새 홈)
+const isOotb = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'ootb';
+const WC_LABEL = [['처리 구분', '중요'], ['메일 알림 받지 않기', '그룹으로 표시 안 함'], ['메일 알림 받기', '그룹으로 표시'], ['결재 포함', '정보 전파'], ['자동 저장', '새 홈'], ['정규', '예'], ['>저장<', '>마침<']];
+const wc = (ctx, out) => isOotb(ctx) ? WC_LABEL.reduce((t, [a, b]) => t.split(a).join(b), out) : out;
 
 // ── 예시 ──
 export const Checkbox = {
-  render: (a) => '<div class="checkbox-group" role="group" aria-label="포함 항목">' + ck(a.label, opt(a)) + ck('첨부 파일 포함', ' checked') + ck('이력 포함') + '</div>',
+  render: (a, ctx) => isOotb(ctx) ? '<div class="checkbox-group" role="group" aria-label="컨텍스트">' + ck('모든 컨텍스트', ' checked') + ck('내 즐겨찾기 컨텍스트') + '</div>' : '<div class="checkbox-group" role="group" aria-label="포함 항목">' + ck(a.label, opt(a)) + ck('첨부 파일 포함', ' checked') + ck('이력 포함') + '</div>',
 };
 
 const TREE = (all) => '<div style="display:grid;gap:8px">' + ck('전체 선택', all) +
@@ -48,10 +53,11 @@ export const 아이콘_체크박스 = { parameters: html([ICON_LIST]), render: (
 
 export const Radio = {
   args: { label: '긴급' },
-  render: (a) => `<div class="radio-group" role="radiogroup" aria-label="처리 구분">${rd('g1', '정규', ' checked')}${rd('g1', a.label, opt(a))}</div>`,
+  render: (a, ctx) => isOotb(ctx) ? '<div class="radio-group" role="radiogroup" aria-label="중요">' + rd('g1', '정의되지 않음', ' checked') + rd('g1', '예') + rd('g1', '아니요') + '</div>'
+    : `<div class="radio-group" role="radiogroup" aria-label="처리 구분">${rd('g1', '정규', ' checked')}${rd('g1', a.label, opt(a))}</div>`,
 };
 
-export const Switch = { args: { label: '자동 저장' }, render: (a) => sw(a.label, opt(a)) };
+export const Switch = { args: { label: '자동 저장' }, render: (a, ctx) => wc(ctx, sw(a.label, opt(a))) };
 
 // ── Do · Don't (① ② ③): 미리보기만 ──
 const saveForm = (ctl) => '<div class="sb-row" style="gap:12px">' + ctl + '<button type="button" class="btn btn--primary btn--filled">저장</button></div>';
@@ -62,7 +68,7 @@ const longOpts = (name, stack) => '<div style="width:100%;max-width:340px;text-a
 const isLlm = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'assistant';   // 앱에 없는 토글 스위치 · 부분 선택을 뺀다
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
-  render: (_, ctx) => doDont([
+  render: (_, ctx) => wc(ctx, doDont([
     { title: '라벨은 긍정형으로 작성합니다',
       do: [ck('메일 알림 받기', ' checked'), '라벨은 선택했을 때 일어나는 일을 긍정형으로 씁니다.'],
       dont: [ck('메일 알림 받지 않기'), '부정형 라벨은 선택하면 꺼지는 것이라, 뜻을 한 번 더 뒤집어 읽어야 합니다.'] },
@@ -74,7 +80,7 @@ export const 사용_지침 = {
     { title: '저장 버튼이 있는 폼에는 체크박스를 씁니다',
       do: [saveForm(ck('결재 포함')), '저장을 눌러야 적용되는 값은 체크박스로 받습니다.'],
       dont: [saveForm(sw('결재 포함')), '토글 스위치는 누르는 즉시 적용되는 것으로 읽힙니다.'] },
-  ].slice(0, isLlm(ctx) ? 1 : undefined)),
+  ].filter((_, i) => isLlm(ctx) ? i === 0 : isOotb(ctx) ? i !== 1 : true))),   // Windchill 화면에는 이름이 긴 라디오 묶음이 없어 둘째 쌍을 뺀다
 };
 
 // ── 전체 상태 ──
@@ -106,8 +112,8 @@ export const 전체_상태 = {
       row('Checked · Disabled', 'd', ' disabled checked'),
     ];
     const el = document.createElement('div');
-    el.innerHTML = isLlm(ctx) ? matrix(['.checkbox', '.radio'], rows.filter((r) => !r[0].startsWith('Indeterminate')).map(([n, c]) => [n, c.slice(0, 2)]), { full: true })
-      : matrix(['.checkbox', '.radio', '.switch'], rows, { full: true });
+    el.innerHTML = wc(ctx, isLlm(ctx) ? matrix(['.checkbox', '.radio'], rows.filter((r) => !r[0].startsWith('Indeterminate')).map(([n, c]) => [n, c.slice(0, 2)]), { full: true })
+      : matrix(['.checkbox', '.radio', '.switch'], rows, { full: true }));
     el.querySelectorAll('[data-ind]').forEach((i) => { i.indeterminate = true; });
     return el;
   },
@@ -117,7 +123,7 @@ export const 전체_상태 = {
 export const Playground = {
   argTypes: { kind: { control: 'inline-radio', options: ['checkbox', 'radio', 'switch'], description: '종류: `.checkbox` · `.radio` · `.switch`' } },
   args: { kind: 'checkbox' },
-  render: (a) => (a.kind === 'radio'
+  render: (a, ctx) => wc(ctx, a.kind === 'radio'
     ? '<div role="radiogroup" aria-label="처리 구분">' + rd('pg', a.label, opt(a)) + '</div>'
     : (a.kind === 'switch' ? sw : ck)(a.label, opt(a))),
 };

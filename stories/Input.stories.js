@@ -34,10 +34,19 @@ export default {
     placeholder: { control: 'text', description: 'placeholder: 입력 전 안내 글자' },
   },
   args: { kind: 'input', state: 'default', value: '', placeholder: '부품 번호 입력' },
-  parameters: { docs: { source: { language: 'html' } } },
+  parameters: { docs: { source: { language: 'html', transform: (code, ctx) => wc(ctx, code) } } },   // 「코드」에도 Windchill 이름이 나오게
 };
 
 // ── 예시 ──
+// Windchill OOTB: 확정 화면(공지사항 · 변경 공지 등록, 고급 검색, 홈의 표)에 있는 필드 이름으로 바꾼다
+const isOotb = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'ootb';
+const WC_LABEL = [['라벨은 필드 위에 둡니다', '라벨을 placeholder로 대신하지 않습니다'], ['라벨(.search-label)을 필드 위에 두고', '라벨(.search-label)을 따로 두고'],
+  ['문서 명을 입력해 주십시오', '제목을 입력해 주십시오'], ['문서 분류를 선택해 주십시오', '유형을 선택해 주십시오'], ['문서 명', '제목'],
+  ['문서 번호 입력', '번호 입력'], ['예: DOC-2610-0013', '예: 0000000042'], ['문서 번호', '번호'], ['DOC-2610', '0000000042'], ['문서 찾기', '번호 찾기'],
+  ['/제품 문서/설계 문서', '공지사항'], ['문서 분류', '유형'],
+  ['부품 번호 입력', '테이블에서 검색'], ['부품 찾기', '검색'], ['>부품<', '>표 검색<'], ['부품 번호', '번호'],
+  ['상세 화면 · 결재가 끝난 문서', '등록 창의 제품 · 유형'], ['변경 사유', '진행 사유'], ['작업현황', '상태'], ['>승인<', '>완료됨<'], ['>반려<', '>취소됨<']];
+const wc = (ctx, out) => isOotb(ctx) ? WC_LABEL.reduce((t, [a, b]) => t.split(a).join(b), out) : out;
 const isLlm = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'assistant';   // 앱에 없는 종류 · 상태를 뺀다
 const KIND = [
   field({ kind: 'input', state: 'default', value: '', placeholder: '부품 번호 입력' }),
@@ -83,7 +92,7 @@ const CLEAR = [
 ];
 export const 지우기 = {
   parameters: html(CLEAR),
-  render: () => '<div style="max-width:480px">' + CLEAR.join('') + '</div>',
+  render: (_, ctx) => wc(ctx, '<div style="max-width:480px">' + CLEAR.join('') + '</div>'),
 };
 
 // ── 칸 뒤 아이콘 버튼 · 묶음 제목 (DS-ADR-056) ──
@@ -96,7 +105,7 @@ const ACTION = [
 ];
 export const 칸_뒤_버튼 = {
   parameters: html(ACTION),
-  render: () => '<div style="max-width:480px">' + ACTION.join('') + '</div>',
+  render: (_, ctx) => wc(ctx, '<div style="max-width:480px">' + ACTION.join('') + '</div>'),
 };
 
 const GROUPS = [['최근 본 보기', ['내 작업', '이번 주 변경']], ['모든 보기', ['전체', '작업 중', '승인']]];
@@ -129,14 +138,14 @@ export const 묶음_제목 = {
 
 export const Locked = {
   parameters: html(LOCKED),
-  render: () => matrix(['비활성', '읽기 전용'], [
+  render: (_, ctx) => wc(ctx, matrix(['비활성', '읽기 전용'], [
     ['미리보기', LOCKED],
     ['속성', [code('disabled'), code('readonly')]],
     ['쓰임', [
       note('지금 입력할 수 없는 필드: 조건이 맞으면 활성<br>Tab 순서에서 빠지고, 값은 제출되지 않습니다'),
       note('값을 표시만 하는 필드: 상세 화면 · 결재가 끝난 문서<br>Tab으로 이동해 값을 복사할 수 있고, 값은 제출됩니다'),
     ]],
-  ], { full: true }),
+  ], { full: true })),
 };
 
 // ── 셀렉트 목록: js/select.js 가 select 를 같은 목록(.ui-select)으로 바꿈. 왼쪽 = 눌러 보기, 오른쪽 = 열린 모습(정지 화면) ──
@@ -166,14 +175,14 @@ const SEL_SRC = [
 ];
 export const 선택_목록 = {
   parameters: html(SEL_SRC),
-  render: () => {
+  render: (_, ctx) => {
     const el = document.createElement('div');
-    el.innerHTML = matrix(['눌러 보기', '열린 모습'], [
+    el.innerHTML = wc(ctx, matrix(['눌러 보기', '열린 모습'], [
       ['미리보기', ['<div class="form-grid-2" style="grid-template-columns:1fr;width:220px;text-align:left"><div class="ff-field"><label class="search-label" for="in-sel-live">작업현황</label><div class="td">' +
         '<select class="select" id="in-sel-live">' + SEL_OPTS.map((o) => '<option>' + o + '</option>').join('') + '</select></div></div></div>',
         '<div class="form-grid-2" style="grid-template-columns:1fr;width:220px;min-height:208px;text-align:left"><div class="ff-field"><span class="search-label" id="in-sel-open-lb">작업현황</span><div class="td">' + openList('in-sel-open', 2, 3) + '</div></div></div>']],
       ['쓰임', [note('누르거나 ↓ · Enter로 열고, ↑↓로 옮겨 Enter로 고릅니다<br>Esc를 누르면 고르지 않고 닫힙니다<br>글자를 입력하면 그 글자로 시작하는 항목으로 갑니다'), note('고른 항목은 옅은 브랜드 바탕이고 오른쪽에 ✓가 붙습니다')]],
-    ], { full: true });
+    ], { full: true }));
     setTimeout(() => { const sel = el.querySelector('#in-sel-live'); if (sel && window.buildCustomSelect) window.buildCustomSelect(sel); }, 0);
     return el;
   },
@@ -187,7 +196,7 @@ const pair = (a, b) => '<div style="display:grid;gap:12px">' + a + b + '</div>';
 const rawLabel = (label, ctl, id) => '<div class="form-grid-2" style="grid-template-columns:1fr;width:220px;text-align:left"><div class="ff-field"><label class="search-label" for="' + id + '">' + label + '</label><div class="td">' + ctl + '</div></div></div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
-  render: () => doDont([
+  render: (_, ctx) => wc(ctx, doDont([
     { title: '라벨은 필드 위에 둡니다',
       do: [ff('문서 번호', '<input class="input" id="dd-no" placeholder="예: DOC-2610-0013">', 'dd-no'),
         '라벨(.search-label)을 필드 위에 두고 for · id로 연결합니다. placeholder는 입력 예시에만 씁니다.'],
@@ -209,7 +218,7 @@ export const 사용_지침 = {
       dont: [pair(ff('문서 명', '<input class="input" id="dd-nm2" aria-invalid="true">', 'dd-nm2'),
           ff('문서 분류', '<input class="input" id="dd-nm3" aria-describedby="dd-nm3-err"><span class="field-error-msg" id="dd-nm3-err">문서 분류를 선택해 주십시오</span>', 'dd-nm3')),
         '테두리만 있으면 무엇을 고칠지 알 수 없고, 문구만 있으면 어느 필드의 오류인지 찾기 어렵습니다.'] },
-  ]),
+  ])),
 };
 
 export const 전체_상태 = {
@@ -231,7 +240,7 @@ export const 전체_상태 = {
     const val = { input: 'BRK-20417', lg: 'kim.minsu', select: '설계 변경', textarea: '홀 위치 2mm 이동' };
     const ph = { input: '부품 번호 입력', lg: '아이디', select: '', textarea: '변경 사유' };
     // 열 = 종류. 큰 필드(.input--lg) = Figma Text Field Size=Large
-    const kinds = isLlm(ctx) ? ['input', 'select'] : ['input', 'lg', 'select', 'textarea'];
+    const kinds = isLlm(ctx) ? ['input', 'select'] : isOotb(ctx) ? ['input', 'select', 'textarea'] : ['input', 'lg', 'select', 'textarea'];   // Windchill 화면에는 큰 필드가 없다
     const head = { input: '.input', lg: '.input.input--lg', select: '.select', textarea: '.textarea' };
     const na = '<span class="sb-h">없음</span>';
     const rows = st.map(([name, state, v, cls]) =>
@@ -276,6 +285,10 @@ const OPT_A = ['<div class="form-grid-2">',
   optPair('in-a-no', '문서 번호', '<input class="input" id="in-a-no" placeholder="문서 번호 입력" value="DOC-2610">'),
   optPair('in-a-kind', '문서 분류', '<select class="select" id="in-a-kind">' + KINDS2 + '</select>'), '</div>'];
 export const 시안_윤곽_칸 = { parameters: html(OPT_A), render: () => '<div class="sb-field--wide">' + OPT_A.join('') + '</div>' };
+// Windchill 등록 창: 라벨이 필드 왼쪽(.ff-field--inline). 읽기 전용인 유형, 필수인 제목
+const wcField = (id, lab, ctl, req) => '<div class="ff-field ff-field--inline"><label class="search-label" for="' + id + '">' + lab + (req ? '<span class="required" aria-hidden="true"></span>' : '') + '</label><div class="td">' + ctl + '</div></div>';
+const WC_BASIC = [wcField('in-wc-type', '유형', '<input class="input" id="in-wc-type" readonly value="공지사항">', true), wcField('in-wc-title', '제목', '<input class="input" id="in-wc-title" aria-required="true">', true)];
+export const Windchill_기본 = { parameters: html(WC_BASIC), render: () => '<div style="max-width:560px">' + WC_BASIC.join('') + '</div>' };
 // 걸린 조건(DS-ADR-085): 표를 거르는 셀렉트에 data-ds-filter. 첫 값(전체)이 아니면 select.js가 상자에 .is-applied
 const FILTER_OPTS = ['전체', '미결', '진행 중', '완료'];
 const filterSel = (pick) => '<select class="select" data-ds-filter aria-label="보기">' + FILTER_OPTS.map((o) => '<option' + (o === pick ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
@@ -316,7 +329,7 @@ const VIEWBOX = [
 ];
 export const 내용_보기_상자 = {
   parameters: html(VIEWBOX),
-  render: () => '<div style="max-width:560px">' + VIEWBOX.join('') + '</div>',
+  render: (_, ctx) => wc(ctx, '<div style="max-width:560px">' + VIEWBOX.join('') + '</div>'),
 };
 
 // 여러 줄 입력(.textarea): 라벨은 위, rows 로 처음 높이를 정함

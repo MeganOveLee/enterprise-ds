@@ -1,15 +1,20 @@
 // Data Display/Status Chip: 문서 화면은 StatusChip.mdx. 색 = DS 상태 토큰(bg-*-subtle + text-*-bold), 종료는 테두리(DS-ADR-056)
 import { matrix } from './_matrix.js';
+import { windchill, isOotb } from './_windchill.js';
 import { doDont } from './_dodont.js';
 
 const chip = (tone, label) => '<span class="status-chip' + (tone ? ' status-chip--' + tone : '') + '">' + label + '</span>';
 const row = (items) => '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' + items.join('') + '</div>';
 
+// Windchill OOTB: 수명 주기 상태 이름을 쓴다
+const WC = windchill([[/승인(?!됨| 중)/g, '승인됨'], [/반려(?!됨)/g, '반려됨'], [/폐기(?!됨)/g, '폐기됨'], ['결재 대기', '검토 중'], ['검토 의견 반영 후 재상신 대기', '검토 의견을 반영한 뒤 다시 검토 대기']]);
+
 export default {
   title: '공통/Data Display/Status Chip',
   id: 'data-display-status-chip',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 StatusChip.mdx
-  parameters: { docs: { source: { language: 'html' } } },
+  decorators: [WC.decorator],
+  parameters: { docs: { source: { language: 'html', transform: WC.transform } } },
 };
 
 // ── 예시 ──

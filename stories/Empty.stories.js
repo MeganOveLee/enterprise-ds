@@ -24,6 +24,8 @@ export default {
 };
 
 export const 아직_없음 = { render: () => frame(empty({ type: 'empty', title: '등록된 설계 변경 요청이 없습니다', desc: '새 요청을 등록하면 이 목록에 표시됩니다.', actions: btn('요청 등록', 'primary', 'filled') })) };
+// Windchill 사이드 패널 「내가 작성한 검색」: 상자 안에 그림과 한 줄만 둔다. 사용자가 여기서 만들 수 있는 것이 없어 버튼이 없다
+export const Windchill_검색_없음 = { render: () => frame(empty({ mod: 'empty--card', type: 'empty', title: '오늘 실행된 검색이 없습니다' }), '390px') };
 export const 검색_결과_없음 = { render: () => frame(empty({ type: 'empty', title: '조건에 맞는 문서가 없습니다', desc: '기간을 넓히거나 구분을 \'전체\'로 바꿔 주십시오.', actions: btn('검색 조건 초기화', 'secondary', 'transparent') })) };
 export const 네트워크_오류 = { render: () => frame(empty({ mod: 'empty--error', type: 'network', title: '네트워크에 연결되지 않았습니다', desc: '연결을 확인한 뒤 다시 시도해 주십시오.', actions: btn('다시 시도') })) };
 export const 서버_오류 = { render: () => frame(empty({ mod: 'empty--error', type: 'error', title: '목록을 불러오지 못했습니다', desc: '잠시 후 다시 시도해 주십시오. 계속되면 관리자에게 오류 코드를 알려 주십시오.', code: 'E-5021', actions: btn('다시 시도') + '<a href="#" class="text-link no-arrow">관리자에게 문의</a>' })) };

@@ -31,6 +31,10 @@ const iconExpand = ({ open = false, extra = '', disabled = false } = {}) =>
 const toggleBtn = ({ on = false, extra = '', disabled = false } = {}) =>
   iconBtn({ shape: 'transparent', label: '즐겨찾기', glyph: STAR, extra: 'btn--favorite' + (extra ? ' ' + extra : ''), attrs: ' aria-pressed="' + on + '"', disabled });   // 켜짐 = 노란 채움 별
 
+const isOotb = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'ootb';   // Windchill 화면에 있는 버튼 이름으로 바꾸고, 화면에 없는 버튼(엑셀 · 큰 버튼)을 뺀다
+// 상태 표 · Do · Don't의 버튼 이름: Windchill 등록 창은 [뒤로] [다음] [마침] [취소]를 쓴다
+const WC_LABEL = [['선택한 문서를 결재 요청합니다', '입력한 내용으로 등록을 마칩니다'], ['임시 저장', '다음'], ['결재 요청', '마침'], ['등록 · 저장 · 검색', '마침 · 검색'], ['>등록<', '>마침<'], ['>저장<', '>마침<'], ['>조회<', '>다음<']];
+const wc = (ctx, out) => isOotb(ctx) ? WC_LABEL.reduce((t, [a, b]) => t.split(a).join(b), out) : out;
 const isLlm = (ctx) => !!ctx && !!ctx.globals && ctx.globals.brand === 'assistant';   // 앱에 없는 버튼(엑셀 · 큰 버튼 · 즐겨찾기 · 펼침)을 뺀다
 const note = (t) => '<span class="sb-note">' + t + '</span>';
 const code = (t) => '<code>' + t + '</code>';
@@ -40,7 +44,7 @@ export default {
   title: '공통/Form/Button',
   id: 'form-button',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Button.mdx
-  render: (args) => btn(args),
+  render: (args, ctx) => wc(ctx, btn(args)),
   argTypes: {
     label: { control: 'text', description: '버튼 글자' },
     emphasis: { control: 'inline-radio', options: ['primary', 'secondary', 'destructive'], description: '중요도: `.btn--{중요도}`' },
@@ -50,7 +54,7 @@ export default {
     loading: { control: 'boolean', description: '처리 중: `.is-loading` + `aria-busy="true"`' },
   },
   args: { label: '저장', emphasis: 'primary', shape: 'filled', icon: false, disabled: false, loading: false },
-  parameters: { docs: { source: { language: 'html' } } },
+  parameters: { docs: { source: { language: 'html', transform: (code, ctx) => wc(ctx, code) } } },   // 「코드」에도 Windchill 이름이 나오게
 };
 
 // ── 예시 ──
@@ -93,11 +97,13 @@ export const 아래_고정_줄 = {
 const EMPHASIS = [btn({ label: '저장' }), btn({ emphasis: 'secondary', label: '조회' }), btn({ emphasis: 'destructive', label: '삭제' })];
 export const Emphasis = {
   parameters: html(EMPHASIS),
-  render: () => matrix(['primary', 'secondary', 'destructive'], [
+  render: (_, ctx) => wc(ctx, matrix(['primary', 'secondary', 'destructive'], [
     ['미리보기', EMPHASIS],
     ['클래스', [code('.btn--primary'), code('.btn--secondary'), code('.btn--destructive')]],
-    ['쓰임', [note('핵심 동작: 등록 · 저장 · 확인<br>한 영역에 하나만'), note('보조 동작: 조회 · 취소 · 닫기 · 초기화'), note('되돌릴 수 없는 동작: 삭제')]],
-  ], { full: true }),
+    ['쓰임', isOotb(ctx)
+      ? [note('핵심 동작: 마침 · 검색<br>한 영역에 하나만'), note('보조 동작: 뒤로 · 다음 · 취소 · 찾아보기'), note('되돌릴 수 없는 동작: 삭제')]
+      : [note('핵심 동작: 등록 · 저장 · 확인<br>한 영역에 하나만'), note('보조 동작: 조회 · 취소 · 닫기 · 초기화'), note('되돌릴 수 없는 동작: 삭제')]],
+  ], { full: true })),
 };
 
 const STYLE = [btn({ label: '저장' }), btn({ shape: 'outlined', label: '저장' }), btn({ shape: 'transparent', label: '저장' })];
@@ -170,6 +176,41 @@ export const 업무_동작 = {
   render: () => matrix(['버튼', '클래스', '쓰임'], ACTIONS.map(([name, where, b, cls]) => [name, [b, code(cls), note(where)]]), { full: true }),
 };
 
+// Windchill OOTB: 확정 화면(홈 · 등록 창 · 사이드 패널)에 있는 동작만
+const HELP_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01"/></svg>';
+const WC_ACTIONS = [
+  ['마침 · 검색', '창이나 검색 영역의 핵심 동작 하나', btn({ label: '마침' }), '.btn--primary.btn--filled'],
+  ['뒤로 · 다음 · 이 검색 저장', '핵심 동작 옆의 보조 동작', btn({ emphasis: 'secondary', shape: 'outlined', label: '다음' }), '.btn--secondary.btn--outlined'],
+  ['찾아보기', '표 안에서 파일을 고르는 동작', btn({ emphasis: 'secondary', shape: 'outlined', label: '찾아보기', extra: 'btn--sm' }), '.btn--secondary.btn--outlined.btn--sm'],
+  ['작업 · 사용자 정의', '누르면 메뉴가 열리는 버튼', raw('btn--secondary btn--outlined', '작업 ' + CHEV, ' aria-haspopup="menu" aria-expanded="false"'), '.btn--secondary.btn--outlined'],
+  ['취소', '그만두는 동작', btn({ emphasis: 'secondary', shape: 'transparent', label: '취소' }), '.btn--secondary.btn--transparent'],
+  ['도움말', '아이콘만, 이름은 aria-label', raw('btn--secondary btn--transparent btn--icon', HELP_ICON, ' aria-label="도움말"'), '.btn--secondary.btn--transparent.btn--icon'],
+];
+export const Windchill_동작 = {
+  parameters: html(WC_ACTIONS.map((a) => a[2])),
+  render: () => matrix(['버튼', '클래스', '쓰임'], WC_ACTIONS.map(([name, where, b, cls]) => [name, [b, code(cls), note(where)]]), { full: true }),
+};
+// 등록 창 아래 버튼 줄: 뒤로 · 다음 · 마침 · 취소 순서. 첫 단계에서는 [뒤로]를 비활성으로 둔다
+const WC_GROUP = [
+  btn({ emphasis: 'secondary', shape: 'outlined', label: '뒤로', disabled: true }),
+  btn({ emphasis: 'secondary', shape: 'outlined', label: '다음' }),
+  btn({ label: '마침' }),
+  btn({ emphasis: 'secondary', shape: 'transparent', label: '취소' }),
+];
+export const Windchill_묶음 = {
+  parameters: html(['<div class="button_group">'].concat(WC_GROUP.map((b) => '  ' + b), ['</div>'])),
+  render: () => '<div class="sb-row" style="justify-content:flex-end"><div class="button_group">' + WC_GROUP.join('') + '</div></div>',
+};
+const WC_SIZE = [btn({ emphasis: 'secondary', shape: 'outlined', label: '찾아보기', extra: 'btn--sm' }), btn({ emphasis: 'secondary', shape: 'outlined', label: '다음' })];
+export const Windchill_크기 = {
+  parameters: html(WC_SIZE),
+  render: () => matrix(['작은 버튼', '기본'], [
+    ['미리보기', WC_SIZE],
+    ['클래스', [code('.btn--sm'), note('클래스 없음')]],
+    ['쓰임', [note('표 안의 버튼'), note('대부분의 버튼')]],
+  ], { full: true }),
+};
+
 // LLM 어시스턴트: 앱에 있는 동작만
 const LLM_ACTIONS = [
   ['저장 · 보내기', '설정이나 창의 주 동작 하나', btn({ label: '저장' }), '.btn--primary.btn--filled'],
@@ -200,7 +241,7 @@ const grp = (h) => '<div class="button_group">' + h + '</div>';
 const box = (h) => '<div style="width:140px;padding:6px 0;outline:1px dashed var(--color-border-strong);outline-offset:4px">' + h + '</div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
-  render: (_, ctx) => doDont([
+  render: (_, ctx) => wc(ctx, doDont([
     { title: '핵심 동작 하나만 강조합니다',
       do: [grp(btn({ label: '취소', emphasis: 'secondary', shape: 'transparent' }) + btn({ label: '임시 저장', emphasis: 'secondary', shape: 'outlined' }) + btn({ label: '등록' })),
         'primary는 영역의 핵심 동작(등록 · 저장 · 검색) 하나에만 씁니다. 나머지는 secondary입니다.'],
@@ -225,7 +266,7 @@ export const 사용_지침 = {
         '필드가 몇 개뿐인 폼(로그인)의 주 동작 하나에 큰 입력 필드(.input--lg)와 함께 씁니다. 휴대폰 화면에서는 아래 고정 줄(.btn-bar)의 주 동작에 씁니다.'],
       dont: [grp(btn({ label: '취소', emphasis: 'secondary', shape: 'transparent' }) + btn({ label: '임시 저장', emphasis: 'secondary', shape: 'outlined' }) + '<button type="button" class="btn btn--primary btn--filled btn--lg">등록</button>'),
         '나란히 놓인 버튼 가운데 하나만 크게 쓰지 않습니다.'] },
-  ].slice(isLlm(ctx) ? 1 : 0, isLlm(ctx) ? 2 : undefined)),
+  ].slice(isLlm(ctx) ? 1 : 0, isLlm(ctx) ? 2 : isOotb(ctx) ? 3 : undefined))),
 };
 
 export const AllStates = {
@@ -246,8 +287,8 @@ export const AllStates = {
     }
     // 엑셀 버튼: 올림 · 누름은 전용 초록 단계, 포커스 · 비활성 · 처리 중은 다른 버튼과 같은 규칙
     const xl = (cls = '', dis = false, load = false) => '<button type="button" class="btn btn--excel' + (load ? ' is-loading' : '') + (cls ? ' ' + cls : '') + '"' + (dis ? ' disabled' : '') + (load ? ' aria-busy="true"' : '') + '>' + (load ? SPIN + '처리 중' : SHEET + 'Excel') + '</button>';
-    if (!isLlm(ctx)) rows.push(['excel', PS.map((p) => xl(p)).concat([xl('', true), xl('', false, true)])]);
-    return matrix(STATES.concat(['Loading']), rows, { full: true });
+    if (!isLlm(ctx) && !isOotb(ctx)) rows.push(['excel', PS.map((p) => xl(p)).concat([xl('', true), xl('', false, true)])]);
+    return wc(ctx, matrix(STATES.concat(['Loading']), rows, { full: true }));
   },
 };
 
@@ -292,7 +333,7 @@ export const IconStates = {
     const icon = [['primary', 'filled'], ['primary', 'outlined'], ['primary', 'transparent'], ['secondary', 'filled'], ['secondary', 'outlined'], ['secondary', 'transparent']]
       .map(([e, s]) => ['아이콘만<br>' + e + ' · ' + s, set((o) => iconBtn({ emphasis: e, shape: s, ...o }), true)]);
     const set5 = (make) => PS.map((p) => make({ extra: p })).concat([make({ disabled: true })]);
-    if (isLlm(ctx)) return matrix(STATES.concat(['Loading']), icon, { full: true });
+    if (isLlm(ctx) || isOotb(ctx)) return matrix(STATES.concat(['Loading']), icon, { full: true });
     // 글자가 있는 접고 펴기 버튼(최소 폭 150)은 칸이 넓은 별도 표로: 처리 중 열이 없음
     return matrix(STATES.concat(['Loading']), icon.concat([
       ['켜고 끄기 · 꺼짐', set((o) => toggleBtn({ on: false, ...o }))],

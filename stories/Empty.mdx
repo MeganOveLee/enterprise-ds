@@ -8,7 +8,8 @@ import * as S from './Empty.stories.js';
 <div className="ds-page">
 <PageHead eyebrow="Feedback" title="Empty" lead="보여 줄 데이터가 없을 때 이유와 다음에 할 일을 알리는 영역입니다." />
 <Section>
-<Card of={S.아직_없음} title="아직 없음" en="Nothing yet" desc="사용자가 만들 수 있는 데이터가 아직 하나도 없을 때 사용합니다." />
+<Card of={S.Windchill_검색_없음} brands={['ootb']} title="아직 없음" en="Nothing yet" desc="사이드 패널의 저장된 검색처럼 목록이 비어 있을 때 사용합니다. 여기서 바로 만들 수 없는 데이터라 버튼을 두지 않습니다." />
+<Card of={S.아직_없음} brands={['default', 'assistant', 'mobility']} title="아직 없음" en="Nothing yet" desc="사용자가 만들 수 있는 데이터가 아직 하나도 없을 때 사용합니다." />
 <Card of={S.검색_결과_없음} brands={['default', 'assistant', 'mobility']} title="검색 결과 없음" en="No results" desc="조건에 맞는 결과가 없을 때 사용합니다." />
 <Card of={S.네트워크_오류} brands={['assistant', 'mobility']} title="네트워크 오류" en="Offline" desc="사용자의 인터넷 연결에 문제가 있을 때 사용합니다." />
 <Card of={S.서버_오류} brands={['assistant', 'mobility']} title="서버 오류" en="Error" desc="서버에서 실패했을 때 사용합니다. 다시 시도해도 안 될 수 있어 문의할 방법과 오류 코드를 함께 둡니다." />
@@ -20,21 +21,21 @@ import * as S from './Empty.stories.js';
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
 <tr><td><b>구조</b></td><td><code>.empty</code><span className="ds-muted">__icon · __title · __desc · __code · __actions</span></td><td>그림, 제목, 설명, 오류 코드, 버튼 순서로 둡니다. 오류 코드와 버튼은 필요할 때만 씁니다.</td></tr>
-<tr><td><b>유형</b></td><td>없음</td><td><dl className="ds-vals"><dt>아직 없음</dt><dd>문서나 부품처럼 사용자가 만드는 데이터입니다. [등록] 버튼을 둡니다.</dd><dt>데이터 없음</dt><dd>결재할 문서나 알림처럼 사용자가 만들지 않는 데이터입니다. 언제 채워지는지 알립니다.</dd><dt>검색 결과 없음</dt><dd>조건을 넓혀 보라고 알리고 [검색 조건 초기화]를 둡니다.</dd><dt>네트워크 오류</dt><dd>연결을 확인하라고 알리고 [다시 시도]를 둡니다.</dd><dt>서버 오류</dt><dd>[다시 시도]와 [문의], 오류 코드를 둡니다.</dd></dl></td></tr>
+<tr><td><b>유형</b></td><td>없음</td><td><dl className="ds-vals"><dt>아직 없음</dt><dd>문서나 부품처럼 사용자가 만드는 데이터입니다. [등록] 버튼을 둡니다.</dd><dt>데이터 없음</dt><dd><span className="ds-not-ootb">결재할 문서나 알림처럼</span><span className="ds-only-ootb">저장된 검색이나 알림처럼</span> 사용자가 만들지 않는 데이터입니다. 언제 채워지는지 알립니다.</dd><dt>검색 결과 없음</dt><dd>조건을 넓혀 보라고 알리고 [검색 조건 초기화]를 둡니다.</dd><dt>네트워크 오류</dt><dd>연결을 확인하라고 알리고 [다시 시도]를 둡니다.</dd><dt>서버 오류</dt><dd>[다시 시도]와 [문의], 오류 코드를 둡니다.</dd></dl></td></tr>
 <tr><td><b>오류</b></td><td><code>.empty--error</code></td><td>네트워크 오류와 서버 오류에 붙입니다. 선으로 그린 그림을 쓰는 경우 빨강으로 바뀝니다.</td></tr>
 <tr><td><b>배치</b></td><td><code>.empty--card</code><br/><code>.empty--page</code></td><td><dl className="ds-vals"><dt>기본</dt><dd>영역이나 표 아래</dd><dt>.empty--card</dt><dd>카드 안. 그림이 작고 버튼을 두지 않습니다.</dd><dt>.empty--page</dt><dd>페이지 전체. 그림이 큽니다.</dd></dl></td></tr>
 <tr><td><b>일러스트</b></td><td><code>.empty__icon.ds-art</code> › <code>.ds-art__solid</code> · <code>.ds-art__line</code><span className="ds-muted">솔리드 · 라인</span></td><td>면으로 그린 솔리드와 선으로 그린 라인이 있습니다. 세 제품은 모두 솔리드를 씁니다.</td></tr>
 </tbody>
 </table>
 </Section>
-<Section title="Do · Don't">
+<Section title="Do · Don't" brands={['default', 'assistant', 'mobility']}>
 <Card of={S.사용_지침} code={false} />
 </Section>
 <Section title="전체 상태" en="States" desc="두 가지 그림과 배치별 크기를 모았습니다." brands={['assistant', 'mobility']}>
 <Card of={S.두_모양} brands={['assistant', 'mobility']} title="솔리드 · 라인" en="Solid · Line" desc="유형마다 솔리드와 라인 그림입니다. 지금 세 제품은 모두 솔리드를 씁니다." />
 <Card of={S.배치별_크기} brands={['assistant', 'mobility']} title="배치별 크기" en="Size" desc="앞 숫자는 솔리드의 너비, 뒤 숫자는 라인의 크기입니다. 단위는 px입니다." />
 </Section>
-<Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다.">
+<Section title="Playground" desc="아래 표에서 값을 바꾸면 미리보기와 「코드 · CSS」가 함께 바뀝니다." brands={['default', 'assistant', 'mobility']}>
 <Card of={S.Playground}>
 <Controls of={S.Playground} />
 </Card>

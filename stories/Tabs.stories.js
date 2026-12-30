@@ -3,6 +3,7 @@
 // 여기 스토리는 누르면 탭이 바뀌는 짧은 스크립트를 붙여 눌러 볼 수 있게 함(제품은 탭 로더 스크립트)
 // 팝업 탭이 넘치면 js/tabs.js 가 ◀ ▶ 를 붙임: 그린 뒤 window.dsTabsInit(영역)
 import { matrix } from './_matrix.js';
+import { windchill, isOotb } from './_windchill.js';
 import { enablePseudo } from './_pseudo.js';
 import { doDont } from './_dodont.js';
 
@@ -50,11 +51,15 @@ const wire = (root) => {
 const tabsInit = (el) => { if (window.dsTabsInit) window.dsTabsInit(el); return el; };
 const live = (html, maxW = '720px') => { const el = document.createElement('div'); el.style.maxWidth = maxW; el.innerHTML = html; return tabsInit(wire(el)); };
 
+// Windchill OOTB: 공지사항 상세의 탭 이름을 쓴다
+const WC = windchill([['설계 변경 요청', '새 탭 1'], ['도면 검토', '새 탭 2'], ['공지사항', '세부내용']]);
+
 export default {
+  decorators: [WC.decorator],
   title: '공통/Navigation/Tabs',
   id: 'navigation-tabs',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Tabs.mdx
-  parameters: { docs: { source: { language: 'html' } } },
+  parameters: { docs: { source: { language: 'html', transform: WC.transform } } },
 };
 
 // ── 예시 ──
@@ -130,8 +135,15 @@ const ddDetail = () => '<div class="pop" style="align-self:flex-start;height:aut
   '<div style="padding:12px 16px;color:var(--color-text-muted);font-size:var(--body-sm)">문서 DOC-2026-0012의 기본 정보</div></div>';
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
-  render: () => {
+  render: (_, ctx) => {
     const el = document.createElement('div');
+    // Windchill 화면에는 LNB 서브 패널과 밑줄 탭이 없어 첫 쌍만 보인다
+    if (isOotb(ctx)) {
+      el.innerHTML = doDont([{ title: '탭 이름은 짧은 명사로 짓습니다',
+        do: [ddPop(['세부내용', '첨부 파일']), '탭 이름은 짧은 명사로 짓습니다(예: 「세부내용」 「첨부 파일」).'],
+        dont: [ddPop(['세부내용 모두 보기', '첨부된 파일 목록']), '「첨부된 파일 목록」처럼 문장형 이름을 쓰지 않습니다. 탭 줄이 길어져 넘칩니다.'] }]);
+      return tabsInit(el);
+    }
     el.innerHTML = doDont([
       // 근거:  ① (Carbon · Atlassian Tabs: 탭 이름은 짧게)
       { title: '탭 이름은 짧은 명사로 짓습니다',
@@ -154,6 +166,11 @@ export const 사용_지침 = {
 const PILL = ['<div class="tab tab--pill">', '  <ul role="tablist" aria-label="이용 내역">',
   ...['전체', '이번 달', '지난달'].map((t, i) => '    <li role="tab" tabindex="' + (i ? -1 : 0) + '" aria-selected="' + !i + '"' + (i ? '' : ' class="is-active"') + '>' + t + '</li>'),
   '  </ul>', '</div>'];
+// Windchill 사이드 패널: 검색 탭 안에서 검색 기록과 고급 검색을 바꾼다
+const WC_PILL = ['<div class="tab tab--pill">', '  <ul role="tablist" aria-label="검색">',
+  ...['검색 기록 및 저장된 검색', '고급 검색'].map((t, i) => '    <li role="tab" tabindex="' + (i ? -1 : 0) + '" aria-selected="' + !i + '"' + (i ? '' : ' class="is-active"') + '>' + t + '</li>'),
+  '  </ul>', '</div>'];
+export const Windchill_세그먼트_탭 = { parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: WC_PILL.join('\n') } } }, render: () => live(WC_PILL.join(''), '480px') };
 export const 시안_알약_탭 = { parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: PILL.join('\n') } } }, render: () => live(PILL.join(''), '480px') };
 
 // ── 상자 탭: 탭 상자(.tab-box) 안에서 칸마다 테두리를 두른 탭. 고른 탭 = 흰 면 + 위 굵은 브랜드 선 (DS-ADR-058) ──

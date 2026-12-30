@@ -2,6 +2,7 @@
 // 제품 목록 그리드는 상용 그리드 라이브러리가 그림: .grid-table 은 같은 그리드 토큰으로 그리는 HTML 표(라이브러리 없이 쓰는 목록 · 문서 · 화면 예시)
 // 값 = 헤더 행 34 · 행 30 · 글자 12 · 세로선 · 얼룩 행 · 가운데 정렬, 긴 글만 왼쪽: components.css 주석
 import { matrix } from './_matrix.js';
+import { windchill, isOotb } from './_windchill.js';
 import { enablePseudo } from './_pseudo.js';
 import { doDont } from './_dodont.js';
 import { emptyArt } from './_illustrations.js';
@@ -31,11 +32,15 @@ const table = (rows, head = true) => '<table class="grid-table">' + COLS + (head
 const wrap = (t, w = '760px') => '<div style="max-width:' + w + '"><div class="table_list"><div class="list">' + t + '</div></div></div>';
 const html = (code) => ({ controls: { disable: true }, docs: { source: { language: 'html', code } } });
 
+// Windchill OOTB: 홈 화면 표의 열 이름과 객체 이름을 쓴다
+const WC = windchill([['문서 번호', '번호'], ['문서 명', '이름'], ['작업현황', '상태'], [/DOC-2610-00(\d\d)/g, '00000000$1'], ['브레이크 캘리퍼 조립 사양서', '고전압 배터리 팩'], ['하우징 재질 변경 검토 보고서', '배터리 시스템'], ['커넥터 핀 배열 설계 기준', '구동 모터 데이터시트'], ['브래킷 체결 토크 시험 성적서', '차체 및 섀시'], ['방열판 핀 간격 해석 자료', '서스펜션 어셈블리']]);
+
 export default {
   title: '공통/Data Display/Table',
   id: 'data-display-table',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Table.mdx
-  parameters: { docs: { source: { language: 'html' } } },
+  decorators: [WC.decorator],
+  parameters: { docs: { source: { language: 'html', transform: WC.transform } } },
 };
 
 // ── 예시: 문서 검색 결과처럼. 섹션 헤더(.seach_arm) + 표, 두 번째 행 선택 ──

@@ -2,6 +2,7 @@
 // 문서 = 방식별 섹션: A 칸 여러 줄(기본 · 접고 펴기) · B 조건 버튼 한 줄 바(기본 · 필터 더 보기) · 고급 검색(조건 그룹). 한 행에 조건 최대 6칸. 동작은 ./_search.js
 // A · B 기본 본보기 = 칸 · 버튼마다 상태를 다르게 둔 그림 + 번호 표시(data-no). 번호별 이름 · 클래스 표(해부표)는 SearchForm.mdx 기본 카드 아래 (Figma 🧱 Blocks 「Search Form」과 같은 구성)
 import { matrix } from './_matrix.js';
+import { windchill, isOotb } from './_windchill.js';
 import { enablePseudo } from './_pseudo.js';
 import './_flow.css';
 import { wireSearchDetail, EXPAND_LABEL, EXPAND_COUNT } from './_search.js';
@@ -19,11 +20,15 @@ const dp = (label, value = '') => '<div class="ui-datepicker"><button type="butt
   '<input class="ui-datepicker__input" aria-label="' + label + '" placeholder="YYYY-MM-DD" value="' + value + '" data-ds-clear></div>';
 const range = (label, a = '', b = '') => '<div class="ui-datepicker-range">' + dp(label + ' 시작', a) + '<span class="ui-datepicker-range__sep">~</span>' + dp(label + ' 끝', b) + '</div>';
 
+// Windchill OOTB: 고급 검색 조건에 홈 화면 표의 열 이름을 쓴다
+const WC = windchill([['설계 문서|시험 문서|회의록|검토 보고서|도면', '문서|부품|문제 보고서|변경 요청|변경 공지'], ['문서 명', '이름'], ['문서 분류', '유형'], ['등록자', '수정자'], ['김도윤', 'wcadmin'], ['문서 번호', '번호'], ['DOC-2610', '0000000042'], ['작업현황', '상태'], [/승인(?!됨| 중)/g, '승인됨'], ['등록일', '최종 수정 날짜']]);
+
 export default {
+  decorators: [WC.decorator],
   title: '공통/Blocks/Search Form',
   id: 'blocks-search-form',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs', 'device-web'],   // 쓰는 기기 = PLM 웹 (DS-ADR-055), 메뉴에는 문서 한 장만, 문서는 SearchForm.mdx
-  parameters: { controls: { disable: true }, docs: { source: { language: 'html' } } },
+  parameters: { controls: { disable: true }, docs: { source: { language: 'html', transform: WC.transform } } },
 };
 
 let uid = 0;

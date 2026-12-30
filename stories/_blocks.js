@@ -1,7 +1,7 @@
 // 문서(MDX) 블록: 페이지 머리 · 섹션 · 예시 카드. 모양은 .storybook/preview-head.html 의 .ds-* 규칙
 // 카드 = 머리(제목 · 설명) + 미리보기(스토리) + 「코드 · CSS」 한 줄(접힘). 제목이 없으면 머리를 그리지 않는다
 import React from 'react';
-import { Story, Source } from '@storybook/addon-docs/blocks';
+import { Story, Source, useOf } from '@storybook/addon-docs/blocks';
 import { addons } from 'storybook/preview-api';
 import componentsCss from '../css/components.css?raw';
 import mobilityBlocksCss from '../css/blocks/mobility.css?raw';
@@ -178,6 +178,10 @@ const pickRules = (rules, used, pad) => {
 };
 const CodeCss = ({ of, cardRef }) => {   // 「코드 · CSS」 한 줄: 펼치면 코드(HTML)와 이 예시가 쓰는 CSS가 함께 나온다
   const [code, setCode] = React.useState('');
+  // 스토리가 코드를 직접 적어 둔 경우 스토리북은 transform 을 건너뛴다. 제품에 따라 예시 글자를 바꾸는 문서(_windchill.js)는 여기서 같은 변환을 건다
+  const brand = useBrand();
+  const src = (((useOf(of, ['story']).story || {}).parameters || {}).docs || {}).source || {};
+  const swapped = src.code !== undefined && src.transform ? src.transform(src.code, { globals: { brand } }) : null;
   const onToggle = (e) => {
     if (!e.currentTarget.open || code) return;
     const root = cardRef.current && cardRef.current.querySelector('.ds-card__body');
@@ -190,7 +194,7 @@ const CodeCss = ({ of, cardRef }) => {   // 「코드 · CSS」 한 줄: 펼치�
     setCode(parts.length ? parts.join('\n\n') : '/* 이 예시는 컴포넌트 CSS 규칙을 쓰지 않습니다 */');
   };
   return h('details', { className: 'ds-card__code ds-card__code--css', onToggle }, h('summary', null, '코드 · CSS'),
-    h('p', { className: 'ds-card__code-label' }, '코드'), h(Source, { of }),
+    h('p', { className: 'ds-card__code-label' }, '코드'), swapped !== null && swapped !== src.code ? h(Source, { code: swapped, language: src.language || 'html' }) : h(Source, { of }),
     h('p', { className: 'ds-card__code-label' }, '이 예시가 쓰는 CSS'),
     code ? h(Source, { code, language: 'css' }) : null);
 };

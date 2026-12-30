@@ -1,5 +1,6 @@
 // Feedback/Alert: 문서 화면은 Alert.mdx. 여기 스토리는 MDX 카드 안에 들어가는 예시 · 전체 상태 · Playground
 import { matrix } from './_matrix.js';
+import { windchill, isOotb } from './_windchill.js';
 import { doDont } from './_dodont.js';
 
 // 상태 아이콘 = Figma Icons 세트와 같은 모양(16 격자, 선 1): info · check · alert-triangle · x-circle · x
@@ -24,11 +25,15 @@ const alert = ({ status = 'info', title = '', desc = '', list = null, close = fa
   '</div>';
 const stack = (items, w = '640px') => '<div style="display:flex;flex-direction:column;gap:8px;max-width:' + w + '">' + items.join('') + '</div>';
 
+// Windchill OOTB: 공지사항 등록 창의 필드 이름과 버튼 이름을 쓴다
+const WC = windchill([['문서 명을 입력해 주십시오', '제목을 입력해 주십시오'], ['문서 구분을 선택해 주십시오', '게시 시작일을 입력해 주십시오'], ['문서 명', '제목'], ['문서 구분', '게시 시작일'], ['검색 결과는 최근 1년 문서만 표시됩니다', '필수 필드를 모두 입력해 주십시오'], ['기간을 바꾸면 이전 문서도 검색할 수 있습니다.', '별표가 붙은 필드를 확인해 주십시오.'], ['결재선이 지정되지 않았습니다', '필수 필드가 비어 있습니다'], ['결재선을 지정한 뒤 다시 요청해 주십시오.', '별표가 붙은 필드를 입력한 뒤 다시 [마침]을 눌러 주십시오.'], ['결재선을 지정해야 결재를 요청할 수 있는데,', '필수 필드를 입력해야 등록할 수 있는데,'], ['저장하지 못했습니다', '등록하지 못했습니다'], ['다시 저장해 주십시오', '다시 [마침]을 눌러 주십시오']]);
+
 export default {
   title: '공통/Feedback/Alert',
   id: 'feedback-alert',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Alert.mdx
-  parameters: { docs: { source: { language: 'html' } } },
+  decorators: [WC.decorator],
+  parameters: { docs: { source: { language: 'html', transform: WC.transform } } },
 };
 
 // ── 예시 ──

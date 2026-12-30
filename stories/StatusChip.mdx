@@ -21,7 +21,7 @@ import * as S from './StatusChip.stories.js';
 <tr><td><b>모양</b></td><td><code>.status-chip</code><span className="ds-muted">높이 20</span></td><td>상태 이름 앞에 점을 둡니다. 색을 구분하기 어려워도 상태는 글자로 알 수 있습니다. 높이는 20px입니다.</td></tr>
 <tr><td><b>상태</b></td><td><code>--neutral</code> · <code>--info</code> · <code>--warning</code> · <code>--success</code> · <code>--danger</code> · <code>--closed</code></td><td>대기 · 진행 · 확인 필요 · 완료 · 문제 · 종료의 여섯 가지입니다. 클래스를 붙이지 않으면 대기입니다. 같은 상태는 모든 화면에서 같은 색을 씁니다. 각 상태의 뜻은 아래 「전체 상태」에 있습니다.</td></tr>
 <tr><td><b>종료</b></td><td><code>--closed</code></td><td>취소나 폐기처럼 더 쓰지 않는 상태입니다. 대기와 구분되도록 바탕 없이 테두리만 둡니다.</td></tr>
-<tr><td><b>바뀜</b></td><td><code>.is-changed</code> · <code>dsMotion.pop</code></td><td>결재 · 승인 · 반려 직후 칩이 한 번 커졌다 돌아옵니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Foundation › Motion</a>에 있습니다.</td></tr>
+<tr><td><b>바뀜</b></td><td><code>.is-changed</code> · <code>dsMotion.pop</code></td><td><span className="ds-not-ootb">결재 · 승인 · 반려 직후</span><span className="ds-only-ootb">상태가 바뀐 직후</span> 칩이 한 번 커졌다 돌아옵니다. 움직임은 <a className="ds-link" href="./?path=/docs/foundation-motion--docs" target="_top">Foundation › Motion</a>에 있습니다.</td></tr>
 <tr><td><b>제품마다 다른 값</b></td><td><code>--radius-chip</code><br/><code>.status-chip--outlined</code></td><td><p className="ds-vals__note">모서리와 테두리입니다.</p><dl className="ds-vals"><dt>PLM 웹</dt><dd>rounded</dd><dt>Windchill OOTB</dt><dd>0, 테두리 추가</dd><dt>LLM 어시스턴트</dt><dd>rounded</dd></dl></td></tr>
 </tbody>
 </table>

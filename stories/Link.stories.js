@@ -3,6 +3,7 @@
 // 본문 링크(.text-link): 표 밖 상세 정보 · 폼 안 글자 링크, 끝 「↗」= 다른 창. 내려받기는 .no-arrow
 // 브레드크럼(.breadcrumb) 규칙은 이 문서, GNB · 페이지 헤더 안 배치는 App Shell 문서
 import { matrix } from './_matrix.js';
+import { windchill, isOotb } from './_windchill.js';
 import { enablePseudo } from './_pseudo.js';
 import { doDont } from './_dodont.js';
 
@@ -14,11 +15,15 @@ const tlink = (t, extra = '') => '<a href="#" class="text-link' + (extra ? ' ' +
 const html = (lines) => ({ controls: { disable: true }, docs: { source: { language: 'html', code: lines.join('\n') } } });
 const note = (t) => '<span class="sb-note">' + t + '</span>';
 
+// Windchill OOTB: 홈 화면 표의 열 이름과 번호 모양을 쓴다
+const WC = windchill([['DOC-2610-0012', '0000000042'], ['DOC-2610-0013', '0000000043'], ['B.2', 'A.2'], ['문서 번호 · 품번', '번호'], ['문서 번호', '번호'], ['문서 명', '이름'], ['브레이크 캘리퍼 조립 사양서', '고전압 배터리 팩 시험'], ['하우징 재질 변경 검토 보고서', '구동 모터 데이터시트']]);
+
 export default {
   title: '공통/Navigation/Link',
   id: 'navigation-link',   // 메뉴 자리가 바뀌어도 주소는 그대로
   tags: ['!dev', '!autodocs'],   // 메뉴에는 문서 한 장만, 문서는 Link.mdx
-  parameters: { docs: { source: { language: 'html' } } },
+  decorators: [WC.decorator],
+  parameters: { docs: { source: { language: 'html', transform: WC.transform } } },
 };
 
 // ── 예시 ──

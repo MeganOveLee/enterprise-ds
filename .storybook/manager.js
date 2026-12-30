@@ -16,6 +16,7 @@ const MOVED = {
   '/docs/windchill-search-history--docs': '/docs/blocks-search-form--docs',
   '/docs/windchill-type-check--docs': '/docs/form-selection-controls--docs',
   '/docs/assistant-send-button--docs': '/docs/assistant-composer--docs',
+  '/docs/navigation-steps--docs': '/docs/overlay-popup-window--docs',   // 단계 줄은 등록 창 안에서만 쓰여 Popup Window 문서의 예시로 옮김
 };
 try {
   const url = new URL(window.location.href);
@@ -56,9 +57,10 @@ const ASSISTANT_COMMON = ['Form/Button', 'Form/Input', 'Form/Selection Controls'
   'Overlay/Dropdown Menu', 'Data Display/Table', 'Data Display/Splitter', 'Feedback/Loading', 'Feedback/Skeleton', 'Feedback/Tooltip'].map((t) => '공통/' + t);
 // 그 제품 화면에 없는 부품의 문서는 그 제품 메뉴에서 뺀다. 다른 제품을 고르면 다시 보인다
 const NOT_IN = {
-  default: ['Overlay/Dropdown Menu', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter', 'Navigation/Steps'],
+  default: ['Overlay/Dropdown Menu', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter', 'Navigation/Steps'],   // Steps 는 어느 제품 메뉴에도 내지 않는다: Popup Window 의 예시
   ootb: ['Form/Multi Select', 'Navigation/Pagination', 'Feedback/고르는 법', 'Feedback/Progress', 'Feedback/Skeleton', 'Feedback/Toast', 'Blocks/Approval Line', 'Blocks/BOM Compare', 'Blocks/Dashboard', 'Blocks/Item Picker', 'Blocks/Register Form', 'Blocks/Save Conflict', 'Overlay/Modal',
-    'Data Display/Card', 'Feedback/Loading', 'Feedback/Tooltip', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter'],
+    'Data Display/Card', 'Feedback/Loading', 'Feedback/Tooltip', 'Form/Filter Chip', 'Form/Zoom Control', 'Data Display/Splitter',
+    'Navigation/Steps', 'Data Display/Accordion', 'Form/고르는 법'],   // 단계 줄 = Popup Window 의 예시, 접기 = Table 「목록 화면」의 제목 줄, 고르는 법 = Windchill 에 없는 부품까지 안내
 };
 const isShown = (title, brand) => {
   const root = rootOf(title);
