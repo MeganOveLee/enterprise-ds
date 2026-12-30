@@ -1,6 +1,6 @@
 {
   "file": "Enterprise DS v1.0 · Foundation",
-  "exportedAt": "2026-12-24T13:04:00.000Z",
+  "exportedAt": "2026-12-30T07:39:35.801Z",
   "collections": [
     {
       "name": ".Primitive : Colors",
@@ -2915,6 +2915,44 @@
               "alias": ".Primitive : Typography/font style/normal/regular"
             }
           }
+        },
+        {
+          "name": "chart/in-progress-light",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/teal/500"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/teal/500"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/blue/500"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Colors/teal/500"
+            }
+          }
+        },
+        {
+          "name": "chart/in-progress-dark",
+          "type": "COLOR",
+          "web": null,
+          "values": {
+            "Default": {
+              "alias": ".Primitive : Colors/teal/400"
+            },
+            "Mobility": {
+              "alias": ".Primitive : Colors/teal/400"
+            },
+            "OOTB": {
+              "alias": ".Primitive : Colors/blue/400"
+            },
+            "LLM Assistant": {
+              "alias": ".Primitive : Colors/teal/400"
+            }
+          }
         }
       ]
     },
@@ -4441,7 +4479,7 @@
               "alias": "Brand/brand/500"
             },
             "Dark": {
-              "alias": "Brand/brand/500"
+              "alias": "Brand/brand/400"
             }
           }
         },
@@ -5592,6 +5630,32 @@
             },
             "Dark": {
               "alias": "Brand/brand/200"
+            }
+          }
+        },
+        {
+          "name": "chart/in-progress",
+          "type": "COLOR",
+          "web": "var(--chart-in-progress)",
+          "values": {
+            "Light": {
+              "alias": "Brand/chart/in-progress-light"
+            },
+            "Dark": {
+              "alias": "Brand/chart/in-progress-dark"
+            }
+          }
+        },
+        {
+          "name": "chart/overdue",
+          "type": "COLOR",
+          "web": "var(--chart-overdue)",
+          "values": {
+            "Light": {
+              "alias": ".Primitive : Colors/orange/500"
+            },
+            "Dark": {
+              "alias": ".Primitive : Colors/orange/400"
             }
           }
         }
