@@ -68,11 +68,11 @@ export const 모서리 = {
       ['input', 'md', '입력 필드 · 셀렉트 · 여러 줄 입력 · 날짜 · 다중 선택'],
       ['checkbox', 'sm', '체크박스'],
       ['chip', 'rounded', '상태 칩 · 버전 표시'],
-      ['item', 'sm', '목록과 메뉴의 행'],
+      ['item', 'sm', '목록과 메뉴의 행 · 펼친 목록 · 달력'],
       ['card', 'lg', '카드 · Alert · Toast'],
       ['panel', 'md', '검색 조건 · 등록 창 섹션 · 첨부'],
       ['table', 'none', '목록 표'],
-      ['popover', 'md', '달력 · 드롭다운 · Tooltip · Modal'],
+      ['popover', 'md', 'Tooltip · Modal · 상단 메뉴'],
       ['skeleton', 'sm', '스켈레톤의 줄과 블록'],
     ].map(([n, base, use]) => `
       <div class="fd-row fd-row--center fd-item">

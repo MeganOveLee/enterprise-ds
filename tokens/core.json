@@ -692,7 +692,7 @@
   },
   "radius-item": {
     "$value": "{radius-sm}",
-    "$description": "목록 · 메뉴 안의 행과 셀렉트의 펼친 목록: 카드 목록 · 파일 행 · 드롭다운 항목"
+    "$description": "목록 · 메뉴 안의 행과 펼친 목록: 카드 목록 · 파일 행 · 드롭다운 항목 · 셀렉트 · 동작 메뉴 · 달력 상자"
   },
   "radius-card": {
     "$value": "{radius-lg}",
@@ -708,7 +708,7 @@
   },
   "radius-popover": {
     "$value": "{radius-md}",
-    "$description": "떠 있는 층: 달력 · 드롭다운 · GNB 메뉴 (셀렉트 · 다중 선택의 펼친 목록은 radius-item)"
+    "$description": "떠 있는 층: 창 · 툴팁 · GNB 메뉴"
   },
   "radius-skeleton": {
     "$value": "{radius-sm}",

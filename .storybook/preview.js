@@ -13,6 +13,37 @@ import '../css/blocks/ootb.css';   // Windchill 전용 부품: 다른 제품은 
 import '../css/blocks/assistant.css';   // LLM 어시스턴트 전용 부품: 다른 제품은 링크하지 않음
 import './fonts.css';
 
+/** 예시를 눌러 볼 수 있게: 제품에서는 화면 스크립트가 같은 일을 함. 예시가 스스로 연결한 토글은 건드리지 않음 */
+const toggleOf = (e) => e.target.closest && e.target.closest('.section-toggle');
+const panelOf = (b) => {
+  const id = b.getAttribute('aria-controls');
+  if (id) return document.getElementById(id);
+  const next = b.closest('.seach_arm')?.nextElementSibling;
+  return next && next.matches('.pro_table, .table_list, .resumable') ? next : null;
+};
+let before = null;
+document.addEventListener('click', (e) => { before = toggleOf(e)?.getAttribute('aria-expanded') ?? null; }, true);
+document.addEventListener('click', (e) => {
+  const b = toggleOf(e), panel = b && panelOf(b);
+  if (!panel || b.getAttribute('aria-expanded') !== before) return;
+  const open = before !== 'true', path = b.querySelector('path');
+  b.setAttribute('aria-expanded', String(open));
+  b.setAttribute('aria-label', (b.getAttribute('aria-label') || '').replace(/ (접기|펼치기)$/, open ? ' 접기' : ' 펼치기'));
+  if (path && !b.matches('.section-toggle--chevron')) path.setAttribute('d', open ? 'M6 12h12' : 'M12 5v14M5 12h14');
+  panel.hidden = !open;
+});
+// 표의 체크 열: 체크한 행에 선택 상태(.is-selected)를 붙이고, 헤더의 전체 선택과 맞춤
+document.addEventListener('change', (e) => {
+  const cell = e.target.matches?.('input[type="checkbox"]') && e.target.closest('.grid-table :is(th, td).is-lead');
+  if (!cell) return;
+  const table = cell.closest('table'), all = table.querySelector('thead .is-lead input[type="checkbox"]');
+  const boxes = [...table.querySelectorAll('tbody td.is-lead input[type="checkbox"]:not(:disabled)')];
+  if (e.target === all) boxes.forEach((b) => { b.checked = all.checked; });
+  boxes.forEach((b) => { const tr = b.closest('tr'); tr.classList.toggle('is-selected', b.checked); tr.setAttribute('aria-selected', String(b.checked)); });
+  const n = boxes.filter((b) => b.checked).length;
+  if (all) { all.checked = n > 0 && n === boxes.length; all.indeterminate = n > 0 && n < boxes.length; }
+});
+
 /** 브랜드 = <html class="theme-*">, 다크 = <body class="dark-mode">: 실제 화면과 같은 스위치 */
 const withTheme = (Story, ctx) => {
   const { brand, mode } = ctx.globals;

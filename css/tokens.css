@@ -230,11 +230,11 @@
   --radius-input: var(--radius-md);           /* 입력칸 계열: .input · .select · .textarea · 날짜 · 다중 선택 · 트리 검색 · 읽기 전용. 한 줄에 놓이는 버튼과 같은 모서리 (DS-ADR-108) */
   --radius-checkbox: var(--radius-sm);        /* 체크박스 표식 (라디오는 원형이라 제외) */
   --radius-chip: var(--radius-rounded);       /* 칩 = Figma Chip · Status chip: 버전 표시 등. Badge(점 · 숫자)는 도형이라 역할 없음 (DS-ADR-020) */
-  --radius-item: var(--radius-sm);            /* 목록 · 메뉴 안의 행과 셀렉트의 펼친 목록: 카드 목록 · 파일 행 · 드롭다운 항목 */
+  --radius-item: var(--radius-sm);            /* 목록 · 메뉴 안의 행과 펼친 목록: 카드 목록 · 파일 행 · 드롭다운 항목 · 셀렉트 · 동작 메뉴 · 달력 상자 */
   --radius-card: var(--radius-lg);            /* 카드 · 스켈레톤 카드 */
   --radius-panel: var(--radius-md);           /* 화면 안 영역 박스: 그리드 목록 · 검색 폼 · 왼쪽 패널 · 첨부 영역 */
   --radius-table: var(--radius-none);         /* 표 틀(.table_list): 각진 틀 + 옅은 머리 표의 브랜드 윗선이 모서리까지 곧게 (TD-345) */
-  --radius-popover: var(--radius-md);         /* 떠 있는 층: 달력 · 드롭다운 · GNB 메뉴 (셀렉트 · 다중 선택의 펼친 목록은 radius-item) */
+  --radius-popover: var(--radius-md);         /* 떠 있는 층: 창 · 툴팁 · GNB 메뉴 */
   --radius-skeleton: var(--radius-sm);        /* 스켈레톤 조각(줄 · 제목 · 블록) */
   --spacing-0: 0;
   --spacing-2: 2px;

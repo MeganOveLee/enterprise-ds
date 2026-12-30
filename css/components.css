@@ -3014,7 +3014,7 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
     z-index: var(--z-index-popover);
     width: max(250px, 19em);   /* 250 = Figma Calendar. 글자를 키운 브랜드(Mobility)는 요일 일곱 칸이 넘치지 않게 글자 크기를 따라 넓어짐 */
     background: var(--color-bg-base);
-    border-radius: var(--radius-popover);
+    border-radius: var(--radius-item);   /* 셀렉트의 펼친 목록과 같은 모서리 */
     box-shadow: var(--shadow-popover);   /* 떠 있는 층. 구 0 12px 32px 12% + 0 2px 8px 8% */
     font-family: var(--font-family-base);
     font-size: var(--body-sm);
@@ -3207,7 +3207,7 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
     box-sizing: border-box;
     background: var(--color-bg-base);
     border: 1px solid var(--color-border-base);
-    border-radius: var(--radius-popover);
+    border-radius: var(--radius-item);   /* 셀렉트의 펼친 목록과 같은 모서리 */
     box-shadow: var(--shadow-popover);   /* 구 0 8px 16px 12% */
     z-index: calc(var(--z-index-popover) + 1);
     overflow-y: auto;
@@ -3379,6 +3379,7 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
     border-top: none;
     border-radius: 0 0 var(--radius-panel) var(--radius-panel);
 }
+.seach_arm:has(.section-toggle) + :is(.pro_table, .table_list, .resumable)[hidden] { display: none; }   /* 접은 내용: 표 틀 · 업로더의 display 가 hidden 을 덮지 않게 */
 body.dark-mode .seach_arm:has(.section-toggle) + :is(.pro_table, .table_list, .resumable) { background: var(--color-bg-base) !important; border-color: var(--color-border-base) !important; }   /* 다크 .pro_table 규칙보다 세게 */
 .seach_arm:has(.section-toggle) + :is(.pro_table, .table_list, .resumable) .field-error-msg { color: var(--color-text-danger-bold); }
 body.dark-mode .seach_arm:has(.section-toggle) .section-toggle[aria-expanded="true"]::before { border-color: var(--color-icon-muted); }
@@ -6717,7 +6718,7 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
     box-sizing: border-box;
     background-color: var(--color-bg-base);
     border: 1px solid var(--color-border-base);
-    border-radius: var(--radius-popover);
+    border-radius: var(--radius-item);   /* 셀렉트의 펼친 목록과 같은 모서리 */
     box-shadow: var(--shadow-popover);
     font-family: var(--font-family-base);
 }
