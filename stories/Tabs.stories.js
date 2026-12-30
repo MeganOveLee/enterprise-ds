@@ -52,7 +52,7 @@ const tabsInit = (el) => { if (window.dsTabsInit) window.dsTabsInit(el); return 
 const live = (html, maxW = '720px') => { const el = document.createElement('div'); el.style.maxWidth = maxW; el.innerHTML = html; return tabsInit(wire(el)); };
 
 // Windchill OOTB: 공지사항 상세의 탭 이름을 쓴다
-const WC = windchill([['설계 변경 요청', '새 탭 1'], ['도면 검토', '새 탭 2'], ['공지사항', '세부내용']]);
+const WC = windchill([]);
 
 export default {
   decorators: [WC.decorator],
@@ -187,10 +187,15 @@ const CLOSABLE = ['<section class="tab-box">', '  <div class="tab tab--box">', '
     '<button type="button" class="tab__close" aria-label="' + t + ' 탭 닫기">' + CLOSE_ICON + '</button></li>'),
   '      <li class="tab__add" role="presentation"><button type="button" class="tab__add-btn" aria-label="탭 추가">' + ADD_ICON + '</button></li>',
   '    </ul>', '  </div>', '  <div class="tab-box__panel" role="tabpanel">탭 내용</div>', '</section>'];
-export const 닫을_수_있는_탭 = {
-  parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: CLOSABLE.join('\n') } } },
-  render: () => {
-    const el = live(CLOSABLE.join(''), '720px');
+// Windchill 상세 화면: 처음부터 있는 탭(세부내용 · 첨부 파일)은 닫을 수 없고, 사용자가 더한 탭에만 닫기가 붙는다
+const WC_TABS = [['세부내용', false], ['첨부 파일', false], ['새 탭 1', true], ['새 탭 2', true]];
+const WC_CLOSABLE = ['<section class="tab-box">', '  <div class="tab tab--box">', '    <ul role="tablist" aria-label="공지사항">',
+  ...WC_TABS.map(([t, close], i) => '      <li role="tab" tabindex="' + (i === 1 ? 0 : -1) + '" aria-selected="' + (i === 1) + '" class="' + [close ? 'has-close' : '', i === 1 ? 'is-active' : ''].filter(Boolean).join(' ') + '">' + t +
+    (close ? '<button type="button" class="tab__close" aria-label="' + t + ' 탭 닫기">' + CLOSE_ICON + '</button>' : '') + '</li>'),
+  '      <li class="tab__add" role="presentation"><button type="button" class="tab__add-btn" aria-label="탭 추가">' + ADD_ICON + '</button></li>',
+  '    </ul>', '  </div>', '  <div class="tab-box__panel" role="tabpanel">탭 내용</div>', '</section>'];
+const closable = (src) => () => {
+    const el = live(src.join(''), '720px');
     el.addEventListener('click', (e) => {
       const b = e.target.closest('.tab__close'); if (!b) return;
       e.stopPropagation();
@@ -199,8 +204,9 @@ export const 닫을_수_있는_탭 = {
       if (was && next) { next.classList.add('is-active'); next.setAttribute('aria-selected', 'true'); next.tabIndex = 0; next.focus(); }
     }, true);
     return el;
-  },
 };
+export const 닫을_수_있는_탭 = { parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: CLOSABLE.join('\n') } } }, render: closable(CLOSABLE) };
+export const Windchill_닫을_수_있는_탭 = { parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: WC_CLOSABLE.join('\n') } } }, render: closable(WC_CLOSABLE) };
 
 
 // ── 탭 안의 탭: 팝업 탭(1단계) 아래 세그먼트 탭(2단계). 밑줄 탭을 두 번 겹치지 않음 ──

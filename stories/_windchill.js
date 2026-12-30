@@ -6,8 +6,10 @@ const one = (t, a, b, whole) => (a instanceof RegExp ? t.replace(a, b)
   : t.split(a).join(b));
 const isWhole = (a) => typeof a === 'string' && a.startsWith('>') && a.endsWith('<');
 const ATTRS = ['aria-label', 'placeholder', 'title', 'value'];
-export const windchill = (pairs) => {
-  const inCode = (t) => pairs.reduce((s, [a, b]) => (a instanceof RegExp ? s.replace(a, b) : s.split(a).join(b)), t);
+// outlineChips: Windchill 표는 줄마다 바탕이 달라 상태 칩에 테두리(.status-chip--outlined)를 붙인다
+export const windchill = (pairs, { outlineChips = false } = {}) => {
+  const chipCode = (t) => (outlineChips ? t.replace(/class="status-chip (?![^"]*status-chip--outlined)([^"]*)"/g, 'class="status-chip $1 status-chip--outlined"') : t);
+  const inCode = (t) => chipCode(pairs.reduce((s, [a, b]) => (a instanceof RegExp ? s.replace(a, b) : s.split(a).join(b)), t));
   const inText = (t) => pairs.reduce((s, [a, b]) => one(s, a, b, isWhole(a)), t);
   const inNode = (root) => {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -19,6 +21,7 @@ export const windchill = (pairs) => {
       });
       if ((el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.value) { const v = inText(el.value); if (v !== el.value) el.value = v; }
     });
+    if (outlineChips) root.querySelectorAll('.status-chip:not(.status-chip--outlined)').forEach((c) => c.classList.add('status-chip--outlined'));
     return root;
   };
   return {

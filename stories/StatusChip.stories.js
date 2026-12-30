@@ -7,7 +7,7 @@ const chip = (tone, label) => '<span class="status-chip' + (tone ? ' status-chip
 const row = (items) => '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' + items.join('') + '</div>';
 
 // Windchill OOTB: 수명 주기 상태 이름을 쓴다
-const WC = windchill([[/승인(?!됨| 중)/g, '승인됨'], [/반려(?!됨)/g, '반려됨'], [/폐기(?!됨)/g, '폐기됨'], ['결재 대기', '검토 중'], ['검토 의견 반영 후 재상신 대기', '검토 의견을 반영한 뒤 다시 검토 대기']]);
+const WC = windchill([[/승인(?!됨| 중)/g, '승인됨'], [/반려(?!됨)/g, '반려됨'], [/폐기(?!됨)/g, '폐기됨'], ['결재 대기', '검토 중'], ['검토 의견 반영 후 재상신 대기', '검토 의견을 반영한 뒤 다시 검토 대기'], ['홈 카드', '홈 화면']], { outlineChips: true });
 
 export default {
   title: '공통/Data Display/Status Chip',

@@ -53,7 +53,11 @@ const GNB = '<header class="gnb"><div style="display:flex;align-items:center">' 
 const HEAD = '<div class="page-head" style="margin:0">' + crumbs(['Home', '문서 관리', '문서 검색']) + '</div>';
 export const 위치_표시 = {
   parameters: html([crumbs(['Home', '문서 관리', '문서 검색'])]),
-  render: () => matrix(['GNB 안', '페이지 헤더 안'], [
+  // Windchill 화면에는 GNB 안 브레드크럼이 없다: 페이지 위쪽 줄에만 둔다
+  render: (_, ctx) => isOotb(ctx) ? matrix(['페이지 위쪽 줄'], [
+    ['미리보기', ['<div style="padding:12px 16px;background:var(--color-bg-subtle)">' + HEAD + '</div>']],
+    ['쓰임', [note('흐린 글자, 현재 화면만 진하게')]],
+  ], { full: true }) : matrix(['GNB 안', '페이지 헤더 안'], [
     ['미리보기', ['<div style="border:1px solid var(--color-border-base);border-radius:var(--radius-card);overflow:hidden">' + GNB + '</div>', '<div style="padding:12px 16px;background:var(--color-bg-subtle)">' + HEAD + '</div>']],
     ['쓰임', [note('항목이 모두 같은 글자이고, 현재 화면은 aria-current로 알립니다'), note('흐린 글자, 현재 화면만 진하게')]],
   ], { full: true }),
