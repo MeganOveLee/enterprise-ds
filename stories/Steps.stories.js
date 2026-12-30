@@ -11,7 +11,7 @@ const FLOW_LABEL = '<ol class="approval-flow approval-flow--label" aria-label="�
 export default {
   title: '공통/Navigation/Steps',
   id: 'navigation-steps',
-  tags: ['!dev', '!autodocs', 'device-web'],   // 메뉴에 내지 않는다(.storybook/manager.js NOT_IN). 예시는 PopupWindow.mdx 가 가져다 쓴다
+  tags: ['!dev', '!autodocs', 'device-web'],   // 문서 화면이 없다. 예시는 PopupWindow.mdx 가 가져다 쓴다
   parameters: { controls: { disable: true }, docs: { source: { language: 'html' } } },
 };
 
