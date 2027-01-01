@@ -162,8 +162,8 @@
     "$value": "{neutral-900}"
   },
   "color-text-label": {
-    "$value": "{brand-300}",
-    "$description": "다크는 brand-800(잉크)이 배경에 묻혀서 밝은 단계로. 400은 카드 위 3.5 → 300 (5.5, DS-ADR-014)"
+    "$value": "{color-text-label-dark}",
+    "$description": "라벨: 다크 칸을 읽음"
   },
   "color-text-brand": {
     "$value": "{brand-300}",

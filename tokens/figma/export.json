@@ -1,6 +1,6 @@
 {
   "file": "Enterprise DS v1.0 · Foundation",
-  "exportedAt": "2026-12-30T07:39:35.801Z",
+  "exportedAt": "2027-01-01T11:46:56.110Z",
   "collections": [
     {
       "name": ".Primitive : Colors",
@@ -2953,6 +2953,25 @@
               "alias": ".Primitive : Colors/teal/400"
             }
           }
+        },
+        {
+          "name": "color/text/label-dark",
+          "type": "COLOR",
+          "web": "var(--color-text-label-dark)",
+          "values": {
+            "Default": {
+              "alias": "Brand/brand/300"
+            },
+            "Mobility": {
+              "alias": "Brand/brand/300"
+            },
+            "OOTB": {
+              "alias": "Brand/neutral/200"
+            },
+            "LLM Assistant": {
+              "alias": "Brand/brand/300"
+            }
+          }
         }
       ]
     },
@@ -4155,7 +4174,7 @@
               "alias": "Brand/color/text/label-light"
             },
             "Dark": {
-              "alias": "Brand/brand/300"
+              "alias": "Brand/color/text/label-dark"
             }
           }
         },

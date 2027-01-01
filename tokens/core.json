@@ -1217,7 +1217,11 @@
   },
   "color-text-label": {
     "$value": "{neutral-750}",
-    "$description": "폼 라벨(.search-label · .detail-dl dt) 단일 출처. 값보다 앞서지 않게 중립 진회색 · 중간 굵기(DS-ADR-099). 브랜드색 라벨을 쓰는 브랜드는 브랜드 파일에서 덮음. 다크는 dark.json 값"
+    "$description": "폼 라벨(.search-label · .detail-dl dt) 단일 출처. 값보다 앞서지 않게 중립 진회색 · 중간 굵기(DS-ADR-099). 브랜드색 라벨을 쓰는 브랜드는 브랜드 파일에서 덮음. 다크는 아래 다크 칸"
+  },
+  "color-text-label-dark": {
+    "$value": "{brand-300}",
+    "$description": "다크 칸: brand-800(잉크)이 배경에 묻혀서 밝은 단계로. 400은 카드 위 3.5 → 300 (5.5, DS-ADR-014). 라벨에 브랜드색을 쓰지 않는 브랜드는 브랜드 파일에서 덮음"
   },
   "color-text-brand": {
     "$value": "{brand-500}",

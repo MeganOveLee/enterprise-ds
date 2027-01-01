@@ -106,11 +106,15 @@
     "$extensions": {
       "eds": {
         "before": [
-          "/* --- 폼 라벨 (DS-ADR-059): Windchill 폼 라벨처럼 진한 기본 글자. 다크는 tokens.css 다크 값 그대로 ---------- */"
+          "/* --- 폼 라벨 (DS-ADR-059): Windchill 폼 라벨처럼 진한 기본 글자. 다크도 다크 기본 글자 단계 ---------- */"
         ]
       }
     },
     "$description": "라벨 = 기본 글자색(브랜드색 라벨은 Default의 기존 시스템 규칙)"
+  },
+  "color-text-label-dark": {
+    "$value": "{neutral-200}",
+    "$description": "다크 칸: 다크 기본 글자(--color-text-base 다크 값)와 같은 단계"
   },
   "radius-btn": {
     "$value": "0",
