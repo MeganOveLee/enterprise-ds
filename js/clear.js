@@ -13,7 +13,7 @@
  */
 (function () {
     'use strict';
-    var X = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+    var X = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle class="field-clear__dot" cx="8" cy="8" r="8"/><path class="field-clear__x" d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2"/></svg>';
     var SCOPE = '[data-ds-clear], .mainTable input.input[type="text"], .mainTable input.input:not([type]), .mainTable .ui-datepicker__input';
 
     function nameOf(input) {

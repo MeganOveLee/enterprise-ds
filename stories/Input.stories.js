@@ -95,7 +95,7 @@ export const 지우기 = {
   render: (_, ctx) => wc(ctx, '<div style="max-width:480px">' + CLEAR.join('') + '</div>'),
 };
 // Do · Don't 그림용: 읽기 전용 칸에는 스크립트가 붙이지 않아 Don't 는 버튼을 직접 그림
-const CLEAR_X = '<button type="button" class="field-clear" aria-label="문서 분류 지우기"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg></button>';
+const CLEAR_X = '<button type="button" class="field-clear" aria-label="문서 분류 지우기"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle class="field-clear__dot" cx="8" cy="8" r="8"/><path class="field-clear__x" d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2"/></svg></button>';
 
 // ── 칸 뒤 아이콘 버튼 · 묶음 제목 (DS-ADR-056) ──
 const SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>';
