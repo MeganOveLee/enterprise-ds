@@ -1849,6 +1849,10 @@ body.dark-mode .pop .contents .pro_table:not(:has(.form-grid-2)):not(.seach_arm:
 .pop-section__actions { display: flex; align-items: center; gap: var(--spacing-4); margin-left: auto; }
 .pop-section__body { padding-bottom: var(--spacing-24); }
 .pop-section__body[hidden] { display: none; }
+/* 접은 구역만 머리에 바탕(panel-header). 펼친 구역은 바탕 없음. 바탕과 구역 사이 선은 본문 좌우 끝까지 */
+.pop-body > .pop-section { margin-inline: calc(-1 * var(--spacing-24)); padding-inline: var(--spacing-24); }
+.pop-body > .pop-section > .pop-section__head { margin-inline: calc(-1 * var(--spacing-24)); padding-inline: var(--spacing-24); }
+.pop-section__head:has(> .section-toggle[aria-expanded="false"]) { background: var(--color-bg-panel-header); }
 
 /* 제목 뒤 개수 .heading-count (TD-345): 제목과 같은 크기 · 보통 굵기 · 옅은 글자, 괄호는 CSS가 붙임. 「검색 결과 (14/16)」
  *   <h4 class="pop-section__title">검색 결과<span class="heading-count">14/16</span></h4>
@@ -3377,7 +3381,7 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
 .table-panel:has(> .table-panel__head > .section-toggle--chevron[aria-expanded="false"]) > :not(.table-panel__head) { display: none; }
 .table-panel:has(> .table-panel__head > .section-toggle--chevron[aria-expanded="false"]) > .table-panel__head { border-bottom-color: transparent; }
 
-/* 접는 섹션 = 머리 + 내용이 한 상자: 상세 화면 · 등록 창(.pop) 공통 (DS-ADR-068). 머리 바탕은 panel-header, 아래 선으로 내용과 나누고, 내용은 흰 바탕.
+/* 접는 섹션 = 머리 + 내용이 한 상자: 상세 화면 · 등록 창(.pop) 공통 (DS-ADR-068). 펼치면 머리 · 내용 모두 흰 바탕에 선으로 나누고, 접은 머리만 panel-header 바탕 (.pop-section 과 같은 규칙).
  * 근거 = 3.1 최종 코드(결재 상세 카드: 회색 머리 + 아래 선 + 흰 내용, 등록 · 검색 창: 머리 아래 선) · 기존 시스템 캡처 09(회색 머리 아래 흰 표).
  *        카드 · 패널 머리와 같은 규칙(DS-ADR-057 .table-panel__head). 접히면 머리 단독 상자.
  * 내용 = 폼(.pro_table) · 표(.table_list) · 첨부(.resumable). 읽기 전용 칸(bg-readonly)은 흰 내용 위에서 회색 칸으로 구분된다.
@@ -3389,13 +3393,14 @@ body.dark-mode .form-disabled--subtle .ui-datepicker:has(.ui-datepicker__input:d
 .pop form .seach_arm:has(.section-toggle) {
     margin: var(--spacing-12) 0 0;
     padding: var(--spacing-12) var(--spacing-16);
-    background: var(--color-bg-panel-header);
+    background: var(--color-bg-base);
     border: var(--border-width-sm) solid var(--color-border-base);
     border-radius: var(--radius-panel) var(--radius-panel) 0 0;   /* 아래 선 = 머리와 내용 구분 */
 }
 .seach_arm:has(.section-toggle[aria-expanded="false"]),
 .pop .seach_arm:has(.section-toggle[aria-expanded="false"]),
 .pop form .seach_arm:has(.section-toggle[aria-expanded="false"]) {
+    background: var(--color-bg-panel-header);
     border-radius: var(--radius-panel);
 }
 .seach_arm:has(.section-toggle) + :is(.pro_table, .table_list, .resumable),
