@@ -111,7 +111,8 @@ const ddCard = (inner) => ddArea(`<p style="margin:0;padding:12px 16px;border-bo
     <div class="loading" role="status" aria-live="polite" style="min-height:104px">${inner}</div>`);
 export const 사용_지침 = {
   parameters: { controls: { disable: true } },
-  render: () => doDont([
+  // PLM 웹 화면에는 로고 로더가 없어 ③ 을 뺀다
+  render: (_, ctx) => doDont([
     // ① 영역 로딩 = 그 영역에만 덮개
     { title: '영역 로딩은 해당 영역에만 덮개를 둡니다',
       do: [miniPage('table'),
@@ -125,12 +126,12 @@ export const 사용_지침 = {
       dont: [`<button type="button" class="btn btn--secondary btn--transparent">취소</button><button type="button" class="btn btn--primary btn--filled">저장</button>${spin('sm')}`,
         '버튼 옆에 스피너를 두면 어느 동작이 처리 중인지 알기 어렵고, 버튼을 다시 누를 수 있습니다.'] },
     // ③ 로고 로더 = 페이지 전체 첫 로딩에만
-    { title: '로고 로더는 페이지 전체 첫 로딩에만 사용합니다',
+    ctx?.globals?.brand && ctx.globals.brand !== 'default' && { title: '로고 로더는 페이지 전체 첫 로딩에만 사용합니다',
       do: [ddCard(`${spin()}<span class="sr-only">불러오는 중</span>`),
         '표 · 카드 안 로딩은 스피너로 표시합니다.'],
       dont: [ddCard(`${brandLoader()}<span class="sr-only">불러오는 중</span>`),
         '표 · 카드 안에 로고를 두면 페이지 전체를 다시 불러오는 것처럼 보입니다.'] },
-  ]),
+  ].filter(Boolean)),
 };
 
 // ── Playground ──
