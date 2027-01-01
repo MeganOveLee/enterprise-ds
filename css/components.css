@@ -6903,7 +6903,12 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
  * 본문 모양은 읽기 전용 .textarea 그대로(DS-ADR-017). 크게 여는 동작은 화면이 맡는다 */
 .view-box { position: relative; }
 .view-box > .textarea { display: block; width: 100%; box-sizing: border-box; min-height: calc(var(--size-input) * 4); padding-inline-end: calc(var(--size-btn) + var(--spacing-24)); }
-.view-box__expand { position: absolute; inset-block-start: var(--spacing-4); inset-inline-end: var(--spacing-24); }   /* 24 = 세로 스크롤바 폭을 비운 자리 */
+.view-box__expand { position: absolute; inset-block-start: var(--spacing-4); inset-inline-end: var(--spacing-4); }
+/* 글이 길어 세로 스크롤바가 생기면 스크롤바 길이를 버튼 아래에서 시작: 버튼 자리를 늘 비워 두지 않아도 겹치지 않음 */
+.view-box > .textarea::-webkit-scrollbar-track { margin-block-start: calc(var(--size-btn) + var(--spacing-4) * 2); }
+@supports not selector(::-webkit-scrollbar) {
+    .view-box__expand { inset-inline-end: var(--spacing-24); }   /* 파이어폭스는 스크롤바 길이를 못 바꿔 폭을 비워 둠 */
+}
 
 /* 표 패널: 머리(접기 + 제목 + 거르기) · 도구 줄 · 표 · 바닥(선택 개수)을 한 상자로. 안쪽 표는 .grid-table
  *   <section class="table-panel">
