@@ -119,7 +119,7 @@ export const 처리_끝_체크 = {
 
 // 7 다음 차이로: [다음 차이]가 다음 비교 결과 줄로 내려가고 그 줄이 한 번 테두리로 깜빡임
 const PARTS = [['BRK-20417-01', '캘리퍼 바디', '1', '1'], ['BRK-20417-02', '피스톤 Ø54', '2', '2'], ['BRK-20417-03', '피스톤 실', '2', '2'], ['BRK-20417-04', '더스트 부트', '2', '2'],
-  ['BRK-20417-05', '블리더 스크루', '1', '1'], ['BRK-20417-06', '패드 스프링', '2', '4'], ['BRK-20417-07', '가이드 핀', '2', '2'], ['BRK-20417-08', '핀 부트', '2', '2'],
+  ['BRK-20417-05', '패드 스프링', '2', '4'], ['BRK-20417-06', '블리더 스크루', '1', '1'], ['BRK-20417-07', '가이드 핀', '2', '2'], ['BRK-20417-08', '핀 부트', '2', '2'],
   ['BRK-20417-09', '브래킷', '1', '1'], ['BRK-20417-10', '볼트 M12', '2', '없음'], ['BRK-20417-11', '와셔', '4', '4'], ['BRK-20417-12', '패드 센서', '없음', '1']];
 const diffRow = ([n, t, a, b]) => {
   const one = a === '없음' || b === '없음';
@@ -242,7 +242,7 @@ const IX = [
       const fin = () => { b.classList.remove('is-loading'); b.removeAttribute('aria-busy'); b.classList.add('is-done'); b.innerHTML = CHECK_SVG + '저장됨'; };
       return { play: () => { back(); b.classList.add('is-loading'); b.setAttribute('aria-busy', 'true'); b.innerHTML = '<span class="spinner" aria-hidden="true"></span>저장 중'; later(x, fin, 800); later(x, back, 2400); }, end: fin }; } },
   { name: '다음 차이', kind: '길 안내', tells: '다음 차이가 있는 행입니다. 옮겨 간 행이 한 번 테두리로 깜빡이고 포커스가 해당 행으로 갑니다.', use: 'BOM Compare · 개정 비교', code: '[data-ds-next-diff] · dsMotion.nextDiff(표)',
-    html: miniTable([PARTS[3], PARTS[5], PARTS[8], PARTS[9]].map(([, t, a, b]) => { const one = a === '없음' || b === '없음'; const cls = a === b ? '' : one ? ' class="compare-row--unassigned"' : ' class="compare-row--similar"'; return '<tr' + cls + '><td class="is-left">' + t + '</td><td>' + a + ' → ' + b + '</td><td class="compare-cell">' + (a === b ? '' : one ? '한쪽에만' : '수량 다름') + '</td></tr>'; }).join('')) + '<span class="sb-ix__pos" data-pos>차이 1 / 2</span>',
+    html: miniTable([PARTS[3], PARTS[4], PARTS[9], PARTS[8]].map(([, t, a, b]) => { const one = a === '없음' || b === '없음'; const cls = a === b ? '' : one ? ' class="compare-row--unassigned"' : ' class="compare-row--similar"'; return '<tr' + cls + '><td class="is-left">' + t + '</td><td>' + a + ' → ' + b + '</td><td class="compare-cell">' + (a === b ? '' : one ? '한쪽에만' : '수량 다름') + '</td></tr>'; }).join('')) + '<span class="sb-ix__pos" data-pos>차이 1 / 2</span>',
     make: (s, x) => { const diffs = [...s.querySelectorAll('.compare-row--similar, .compare-row--unassigned')]; const pos = s.querySelector('[data-pos]'); let at = -1;
       return { play: () => { at = (at + 1) % diffs.length; const r = diffs[at]; diffs.forEach((d) => d.classList.remove('is-hit')); void r.offsetWidth; r.classList.add('is-hit'); pos.textContent = '차이 ' + (at + 1) + ' / ' + diffs.length; later(x, () => r.classList.remove('is-hit'), 1700); } }; } },
   { name: '끌어 순서 바꾸기', kind: '길 안내', tells: '놓을 자리입니다. 선이 생기고 나머지 행이 비켜 줍니다. 키보드는 손잡이에서 Alt + ↑ ↓입니다.', use: 'Approval Line 결재선 · 편집 표 행 순서', code: '[data-ds-reorder] · .reorder-handle',
