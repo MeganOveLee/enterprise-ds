@@ -118,6 +118,7 @@ export const Playground = {
 const ddPanel = (tabs) => '<div class="main-sub" style="align-self:flex-start;height:auto;width:240px;border:1px solid var(--color-border-base);border-radius:var(--radius-card);overflow:hidden"><div class="main-sub-header"><h3>문서 관리</h3></div>' + tabs +
   '<div style="padding:16px;color:var(--color-text-muted);font-size:var(--body-sm)">패널 내용</div></div>';
 const ddPop = (tabs) => '<div class="pop" style="align-self:flex-start;height:auto;min-width:0;width:100%;overflow:visible">' + popTabs(tabs, 0, { actions: false }) + '</div>';
+const ddBox = (tabs) => '<div class="tab tab--box" style="align-self:flex-start;width:100%"><ul role="tablist" aria-label="상세">' + tabs.map((t, i) => '<li role="tab" tabindex="' + (i ? -1 : 0) + '" aria-selected="' + !i + '"' + (i ? '' : ' class="is-active"') + '>' + t + '</li>').join('') + '</ul></div>';
 // ⓑ: 같은 이름이 두 곳(서브 메뉴 · 탭)에 있는 것을 점선으로 표시(문서 미리보기 전용 표시)
 const DUP = 'outline:2px dashed var(--color-border-danger);outline-offset:2px';
 const SUBMENU = ['문서 검색', '문서 등록', '문서 양식'];
@@ -137,11 +138,11 @@ export const 사용_지침 = {
   parameters: { controls: { disable: true } },
   render: (_, ctx) => {
     const el = document.createElement('div');
-    // Windchill 화면에는 LNB 서브 패널과 밑줄 탭이 없어 첫 쌍만 보인다
+    // Windchill 화면에는 LNB 서브 패널과 밑줄 탭이 없어 첫 쌍만, 상자 탭으로 보인다
     if (isOotb(ctx)) {
       el.innerHTML = doDont([{ title: '탭 이름은 짧은 명사로 짓습니다',
-        do: [ddPop(['세부내용', '첨부 파일']), '탭 이름은 짧은 명사로 짓습니다(예: 「세부내용」 「첨부 파일」).'],
-        dont: [ddPop(['세부내용 모두 보기', '첨부된 파일 목록']), '「첨부된 파일 목록」처럼 문장형 이름을 쓰지 않습니다. 탭 줄이 길어져 넘칩니다.'] }]);
+        do: [ddBox(['세부내용', '첨부 파일']), '탭 이름은 짧은 명사로 짓습니다(예: 「세부내용」 「첨부 파일」).'],
+        dont: [ddBox(['세부내용 모두 보기', '첨부된 파일 목록']), '「첨부된 파일 목록」처럼 문장형 이름을 쓰지 않습니다. 탭 줄이 길어져 넘칩니다.'] }]);
       return tabsInit(el);
     }
     el.innerHTML = doDont([

@@ -203,6 +203,18 @@ const browsePanel = () =>
   '</div><section class="side-card"><h3 class="side-card__head">바로가기</h3><div class="side-card__body"><ul class="ui-submenu-list">' +
   ['공지사항', '내 작업', '체크 아웃된 작업', '최근 수정한 문서', '부품 목록', '문서 목록'].map((t, i) => '<li><a href="#"' + (i === 1 ? ' aria-current="page"' : '') + '>' + t + '</a></li>').join('') +
   '</ul></div></section></div></div></aside>';
+// 검색 탭을 펼친 패널: 상자 탭 아래 세그먼트 탭(.tab--pill)으로 검색 기록과 고급 검색을 바꾸고, 그 아래 최근 검색 목록(.search-history)
+const SIDE_HIST = [['공지사항', '키워드=공지사항; 유형=문서, 문제 보고서, 변경 요청, 변경 공지, 부품'], ['브레이크 캘리퍼', '키워드=브레이크 캘리퍼; 유형=부품'], ['DOC-2610', '키워드=DOC-2610; 유형=문서; 수정한 날짜=최근 30일']];
+const HIST_PEN = '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M13 20h7"/>';
+const searchPanel = () =>
+  '<aside class="browse-panel" aria-label="검색"><div class="browse-panel__frame">' +
+  '<div class="tab tab--box"><ul role="tablist" aria-label="사이드바"><li role="tab" aria-selected="true" class="is-active">검색(S)</li><li role="tab" aria-selected="false">찾아보기(W)</li></ul></div>' +
+  '<div class="browse-panel__body">' +
+  '<div class="tab tab--pill"><ul role="tablist" aria-label="검색"><li role="tab" tabindex="0" aria-selected="true" class="is-active">검색 기록 및 저장된 검색</li><li role="tab" tabindex="-1" aria-selected="false">고급 검색</li></ul></div>' +
+  '<ul class="search-history" aria-label="최근 검색">' +
+  SIDE_HIST.map(([name, text], i) => '<li class="search-history__item"><a class="search-history__link" href="#" title="' + text + '"' + (i === 0 ? ' aria-current="true"' : '') + '>' + text + '</a>' +
+    '<button type="button" class="btn btn--secondary btn--transparent btn--icon" aria-label="' + name + ' 검색 조건 편집">' + svg(HIST_PEN, 16) + '</button></li>').join('') +
+  '</ul></div></div></aside>';
 const headerBar = () =>
   '<header class="gnb"><div class="logo-container">' + lnbLogo('', 'brand-logo') + '<span class="logo-text">Enterprise PLM</span><span class="logo-version">v1.0</span></div>' +
   '<div class="header-actions">' +
@@ -218,6 +230,7 @@ export const 페이지_제목 = { parameters: { docs: { source: { code: pageTitl
 export const 헤더_바 = { parameters: { docs: { source: { code: headerBar() } } }, render: () => frame(headerBar()) };
 export const 글자_탭_레일 = { parameters: { docs: { source: { code: tabRail() } } }, render: () => '<div style="display:flex">' + tall(tabRail()) + '</div>' };
 export const 사이드_패널 = { parameters: { docs: { source: { code: browsePanel() + '\n' + tabRail('찾아보기') } } }, render: () => '<div style="display:flex;height:' + H + 'px;max-width:640px">' + browsePanel() + tall(tabRail('찾아보기')) + '</div>' };
+export const 사이드_패널_검색 = { parameters: { docs: { source: { code: searchPanel() + '\n' + tabRail('검색') } } }, render: () => '<div style="display:flex;height:' + H + 'px;max-width:640px">' + searchPanel() + tall(tabRail('검색')) + '</div>' };
 export const 글자_탭_상태 = {
   parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: '<!-- 펼친 탭 = aria-expanded="true". Hovered · Focused 는 마우스 · 키보드에 따라 CSS가 표시 -->' } } },
   render: () => {
