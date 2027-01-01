@@ -18,7 +18,7 @@ export const wireSearchDetail = (root) => {
         else if (el.tagName === 'SELECT') { if (el.selectedIndex > 0) n++; }
         else if (el.value && el.value.trim()) n++;
       });
-      count.textContent = n ? String(n) : '';
+      count.textContent = n ? n + '개 적용' : '';
       count.hidden = !n;
       const open = b.getAttribute('aria-expanded') === 'true';
       b.setAttribute('aria-label', open ? '상세 검색 접기' : '상세 검색 펼치기' + (n ? ', 걸린 조건 ' + n + '개' : ''));
