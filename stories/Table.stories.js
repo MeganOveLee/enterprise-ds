@@ -290,12 +290,30 @@ const APPR = [
   ['승인', '이서연', '설계 1팀', 'sylee', '', ['', '대기']],
 ];
 const APPR_COLS = '<colgroup><col style="width:48px"><col style="width:44px"><col style="width:96px"><col style="width:104px"><col><col style="width:104px"><col style="width:150px"><col style="width:96px"></colgroup>';
-const apprTable = (cls) => '<div class="table_list"><div class="list"><table class="grid-table' + (cls ? ' ' + cls : '') + '">' + APPR_COLS +
-  '<thead><tr><th class="is-lead">No.</th><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th>' + gth('구분') + gth('이름') + gth('부서') + gth('아이디') + gth('결재일', 'ascending') + gth('결재') + '</tr></thead><tbody>' +
-  APPR.map((r, i) => '<tr' + (i === 2 ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead">' + (i + 1) + '</td><td class="is-lead is-lead-end">' + ck(r[1] + ' ' + r[0] + ' 선택', i === 2) + '</td>' +
+// cls 없음 = 검색 결과 표: 정렬(결재일) · 열 메뉴 · 열 너비 조절을 한 표에서 눌러 봄
+const apprSorted = (dir) => [...APPR].sort((a, b) => (!a[4] || !b[4] ? (a[4] ? -1 : 1) : (a[4] < b[4] ? -1 : 1) * (dir === 'ascending' ? 1 : -1)));
+const apprTable = (cls, dir = 'ascending') => '<div class="table_list' + (cls ? '' : ' table_list--scroll-x') + '"><div class="list"><table class="grid-table' + (cls ? ' ' + cls : '') + '"' + (cls ? '' : ' data-ds-resize') + '>' + APPR_COLS +
+  '<thead><tr><th class="is-lead">No.</th><th class="is-lead is-lead-end">' + ck('전체 선택') + '</th>' + gth('구분') + gth('이름') + gth('부서') + gth('아이디') + gth('결재일', dir) + gth('결재') + '</tr></thead><tbody>' +
+  apprSorted(dir).map((r, i) => '<tr' + (i === 2 ? ' class="is-selected" aria-selected="true"' : '') + '><td class="is-lead">' + (i + 1) + '</td><td class="is-lead is-lead-end">' + ck(r[1] + ' ' + r[0] + ' 선택', i === 2) + '</td>' +
     '<td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td><span class="status-chip' + (r[5][0] ? ' status-chip--' + r[5][0] : '') + '">' + r[5][1] + '</span></td></tr>').join('') +
   '</tbody></table></div></div>';
-export const 머리_짙게_앞_열 = { parameters: optSrc(apprTable('')), render: () => '<div class="sb-field--table">' + apprTable('') + '</div>' };
+export const 머리_짙게_앞_열 = {
+  parameters: optSrc(apprTable('')),
+  render: () => {
+    const el = document.createElement('div'); el.className = 'sb-field--table';
+    let dir = 'ascending';
+    const draw = () => { el.innerHTML = apprTable('', dir); if (window.dsTableInit) window.dsTableInit(el); };
+    const flip = (e) => {
+      const th = e.target.closest('th.is-sortable');
+      if (!th || th.title !== '결재일' || e.target.closest('.grid-col-menu, .grid-resize')) return;
+      e.preventDefault(); dir = dir === 'ascending' ? 'descending' : 'ascending'; draw(); el.querySelector('th[aria-sort]').focus();
+    };
+    el.addEventListener('click', flip);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') flip(e); });
+    draw();
+    return el;
+  },
+};
 // ── 열 필터 · 걸린 조건 · 왼쪽 열 고정 (DS-ADR-104 · 106, js/table.js) ──
 // 필터 = 머리 바로 아래 줄, 데이터 열은 모두 채움. 건 값은 머리 바로 위 칩 줄에 모임. 줄을 거르는 일은 화면 몫이라 예시는 ds-filter-change 를 받아 줄을 숨김
 const PARTS = [

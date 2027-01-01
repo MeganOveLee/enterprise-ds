@@ -17,15 +17,15 @@ import * as S from './Table.stories.js';
 </Section>
 <Section title="화면별 모양" desc="표가 놓이는 화면에 따라 헤더 색과 글자 맞춤이 다릅니다." brands={['default', 'ootb']}>
 <Card of={S.Windchill_목록} brands={['ootb']} title="목록 화면" desc="제목 줄에 접기 버튼과 보기 선택, 전체 개수를 둡니다. 행을 선택하면 표 아래에 개수가 나옵니다." />
-<Card of={S.머리_짙게_앞_열} brands={['default']} title="검색 결과" desc="화면에서 가장 중요한 표에 사용합니다. 헤더에 바탕색을 두고, No. 열과 체크 열은 흰 바탕으로 두고, 그 오른쪽에 두 줄 선을 그어 나머지 열과 구분합니다." basis="DS-ADR-091" />
+<Card of={S.머리_짙게_앞_열} brands={['default']} title="검색 결과" desc="화면에서 가장 중요한 표에 사용합니다. 헤더에 바탕색을 두고, No. 열과 체크 열은 흰 바탕으로 두고, 그 오른쪽에 두 줄 선을 그어 나머지 열과 구분합니다. 헤더를 누르면 정렬되고, 마우스를 올리면 열 메뉴 버튼이 나타납니다. 헤더 셀의 오른쪽 끝을 끌면 열 너비가 바뀝니다. 「결재일」을 눌러 볼 수 있습니다." basis="DS-ADR-091 · AG Grid" />
 <Card of={S.머리_옅게_브랜드_선} brands={['default']} title="팝업 창의 표" desc="팝업 창, 상세 탭, 폼 안의 표에 사용합니다. 맨 위에 브랜드색 선을 두고, 헤더는 흰 바탕에 굵은 브랜드색 글자입니다. .grid-table--light를 붙입니다." basis="DS-ADR-091" />
 </Section>
 <Section title="열" brands={['default', 'ootb']}>
-<Card of={S.머리_정렬과_열_메뉴} brands={PLM} title="정렬" desc="헤더를 누르면 그 열로 정렬되고 화살표가 한 방향으로 바뀝니다. 헤더에 마우스를 올리면 열 메뉴 버튼이 나타납니다. 「최종 수정 날짜」를 눌러 볼 수 있습니다." />
+<Card of={S.머리_정렬과_열_메뉴} brands={['ootb']} title="정렬" desc="헤더를 누르면 그 열로 정렬되고 화살표가 한 방향으로 바뀝니다. 헤더에 마우스를 올리면 열 메뉴 버튼이 나타납니다. 「최종 수정 날짜」를 눌러 볼 수 있습니다." />
 <Card of={S.열_필터와_걸린_조건} brands={['default']} title="열 필터" desc="열마다 헤더 아래에 필터를 둡니다. 적용한 조건은 헤더 위에 칩으로 모입니다. 칩 끝의 「열」은 검색 조건이 아니라 열 필터에서 고른 값이라는 뜻입니다. ×로 하나씩 빼거나 [모두 해제]로 한 번에 지웁니다." basis={<><a className="ds-link" href="https://app.notion.com/p/43fa8196682d81bb860edd7bc9ee0376" target="_blank" rel="noreferrer">DS-ADR-104 ↗</a> · <a className="ds-link" href="https://app.notion.com/p/43fa8196682d81b6b65eff7fb9a84032" target="_blank" rel="noreferrer">106 ↗</a></>} />
 <Card of={S.왼쪽_열_고정} brands={['default']} title="왼쪽 열 고정" desc="열이 많아 가로로 스크롤해야 할 때 사용합니다. 왼쪽 열을 고정하면 오른쪽 끝을 볼 때도 어느 부품인지 알 수 있습니다." />
 <Card of={S.트리_표} brands={['default']} title="트리 표" desc="BOM처럼 행에 상위와 하위가 있을 때 사용합니다. 부품 번호 앞의 화살표를 누르면 하위 부품이 접힙니다." basis="WAI-ARIA APG Treegrid" />
-<Card of={S.너비_조절_짧은_선} brands={['default']} title="열 너비 조절" desc="헤더 셀의 오른쪽 끝을 끌면 열 너비가 바뀝니다. 마우스를 올리면 헤더 셀의 바탕색이 바뀌고, 끌 수 있는 자리에 선이 나타납니다." basis="AG Grid" />
+<Card of={S.너비_조절_짧은_선} brands={[]} title="열 너비 조절" desc="헤더 셀의 오른쪽 끝을 끌면 열 너비가 바뀝니다. 마우스를 올리면 헤더 셀의 바탕색이 바뀌고, 끌 수 있는 자리에 선이 나타납니다." basis="AG Grid" />
 <Card of={S.강조_열} brands={[]} title="강조 열" desc="꼭 봐야 하는 열 하나를 노랑으로 표시할 때 사용합니다. 선택한 행에서는 선택 바탕이 보입니다." basis="Centric 8 표" />
 </Section>
 <Section title="행 선택" desc="선택한 개수와 동작을 표시하는 자리가 화면마다 다릅니다." brands={['default', 'ootb']}>
