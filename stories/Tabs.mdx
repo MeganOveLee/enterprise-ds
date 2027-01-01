@@ -9,7 +9,7 @@ import * as S from './Tabs.stories.js';
 <PageHead eyebrow="Navigation" title="Tabs" lead="같은 영역의 내용을 나누어 표시하는 탭입니다." />
 <Section brands={['default', 'assistant', 'mobility']} title="밑줄 탭" desc="탭마다 내용이 다른 상세 팝업이나 패널에 사용합니다.">
 <Card of={S.팝업_탭} brands={['default', 'assistant', 'mobility']} title="팝업 탭" desc="상세 팝업의 탭입니다. 탭을 누르거나 ← → 키로 바꿉니다." />
-<Card of={S.패널_탭} brands={['default', 'assistant', 'mobility']} title="패널 탭" desc="LNB 서브 패널 헤더 아래에서 메뉴와 폴더를 바꿉니다." />
+<Card of={S.패널_탭} brands={['assistant', 'mobility']} title="패널 탭" desc="LNB 서브 패널 헤더 아래에서 메뉴와 폴더를 바꿉니다." />
 <Card of={S.탭이_많을_때} brands={['assistant', 'mobility']} title="탭이 많을 때" desc="탭이 한 줄에 다 들어가지 않으면 양 끝에 이전 · 다음 버튼이 생깁니다." />
 </Section>
 <Section title="상자 탭">
@@ -26,7 +26,6 @@ import * as S from './Tabs.stories.js';
 <thead><tr><th>구분</th><th>클래스 · 속성</th><th>설명</th></tr></thead>
 <tbody>
 <tr className="ds-not-ootb"><td><b>팝업 탭</b></td><td><code>.pop .tab</code> › <code>ul</code> › <code>li</code><span className="ds-muted">.pop 안에서만</span></td><td>상세 팝업의 제목 아래에 둡니다. 오른쪽 <code>.tab-actions</code>에는 결재 요청 · 수정 · 삭제 버튼을 둡니다.</td></tr>
-<tr className="ds-only-default"><td><b>패널 탭</b></td><td><code>.main-sub-tabs</code> › <code>.sub-tab</code><span className="ds-muted">button</span></td><td>LNB 서브 패널에서 메뉴와 폴더를 바꿉니다. 탭 너비는 모두 같습니다. 탭이 하나뿐이면 <code>.is-single</code>로 숨깁니다.</td></tr>
 <tr><td><b>선택됨</b></td><td><code>.is-active</code> · <code>aria-selected="true"</code></td><td><span className="ds-not-ootb">굵은 브랜드색 글자와 아래 3px 선으로 표시합니다. </span><span className="ds-only-ootb">흰 바탕과 굵은 글자, 위쪽 브랜드색 선으로 표시합니다. </span>스크린 리더도 알 수 있도록 클래스와 속성을 함께 바꿉니다.</td></tr>
 <tr className="ds-not-ootb"><td><b>넘침</b></td><td><code>js/tabs.js</code> › <code>.tab-scroll</code><span className="ds-muted">팝업 탭 · 넘칠 때 .is-overflow</span></td><td>탭이 한 줄에 다 들어가지 않으면 양 끝에 이전 · 다음 버튼이 생기고 탭 목록만 옆으로 밀립니다. 선택한 탭은 항상 보이는 자리로 옮겨 옵니다.</td></tr>
 <tr><td><b>접근성</b></td><td><code>role="tablist"</code> · <code>role="tab"</code> · <code>tabindex</code></td><td>선택한 탭에만 <code>tabindex="0"</code>을 주고 나머지는 <code>-1</code>로 둡니다. <code>li</code>로 만든 탭도 이 속성들이 있어야 키보드로 옮길 수 있습니다.</td></tr>

@@ -81,36 +81,38 @@ export const 탭이_많을_때 = {
 // ── 전체 상태: Hovered = 옅은 브랜드 바탕(LNB 메뉴와 같음), Focused = 안쪽 포커스 테두리(LNB 레일과 같음). 선택한 탭도 같은 규칙 ──
 export const 전체_상태 = {
   parameters: { controls: { disable: true }, docs: { source: { language: 'html', code: '<!-- 선택된 탭 = .is-active + aria-selected="true" · Hovered · Focused 는 CSS가 표시 -->' } } },
-  render: () => {
+  render: (_, ctx) => {
     enablePseudo();
+    const plm = !ctx || !ctx.globals || !ctx.globals.brand || ctx.globals.brand === 'default';
     const one = (x, active) => '<div class="pop" style="height:auto;min-width:0;overflow:visible;background:transparent"><div class="tab" style="padding:0;border:0"><ul role="tablist">' +
       '<li role="tab" tabindex="0" aria-selected="' + active + '" class="' + (active ? 'is-active' : '') + x + '">첨부 파일</li></ul></div></div>';
     const two = (x, active) => '<div class="main-sub-tabs" role="tablist" style="border:0;width:96px"><button type="button" role="tab" aria-selected="' + active + '" class="sub-tab' + (active ? ' is-active' : '') + x + '">폴더</button></div>';
-    return matrix(['팝업 탭', '패널 탭'], [
+    const rows = [
       ['Default', [one('', false), two('', false)]],
       ['Hovered', [one(' ps-hover', false), two(' ps-hover', false)]],
       ['Focused', [one(' ps-focus-visible', false), two(' ps-focus-visible', false)]],
       ['Selected', [one('', true), two('', true)]],
       ['Selected · Hovered', [one(' ps-hover', true), two(' ps-hover', true)]],
       ['Selected · Focused', [one(' ps-focus-visible', true), two(' ps-focus-visible', true)]],
-    ]);
+    ];
+    // PLM 웹에는 패널 탭이 없어 팝업 탭 열만 보인다
+    return matrix(plm ? ['팝업 탭'] : ['팝업 탭', '패널 탭'], rows.map(([name, cells]) => [name, plm ? cells.slice(0, 1) : cells]));
   },
 };
 
 // ── Playground ──
 export const Playground = {
   argTypes: {
-    kind: { control: 'inline-radio', options: ['팝업 탭', '패널 탭'], description: '자리: `.pop .tab` · `.main-sub-tabs`' },
     tabs: { control: 'object', description: '탭 이름' },
     active: { control: { type: 'number', min: 0, max: 9 }, description: '선택된 탭(0부터): `.is-active` + `aria-selected="true"`' },
     actions: { control: 'boolean', description: '팝업 탭 오른쪽 버튼: `.tab-actions`' },
   },
-  args: { kind: '팝업 탭', tabs: POP_TABS, active: 0, actions: true },
-  parameters: { docs: { source: { transform: (_, { args }) => (args.kind === '패널 탭' ? panelTabs(args.tabs, args.active) : popTabs(args.tabs, args.active, { actions: args.actions })) } } },
+  args: { tabs: POP_TABS, active: 0, actions: true },
+  parameters: { docs: { source: { transform: (_, { args }) => popTabs(args.tabs, args.active, { actions: args.actions }) } } },
   render: (a) => {
     const tabs = a.tabs && a.tabs.length ? a.tabs : POP_TABS;
     const i = Math.min(Math.max(0, a.active), tabs.length - 1);
-    return a.kind === '패널 탭' ? live(panelFrame(panelTabs(tabs, i)), 'var(--size-sidebar)') : live(popFrame(popTabs(tabs, i, { actions: a.actions })));
+    return live(popFrame(popTabs(tabs, i, { actions: a.actions })));
   },
 };
 
@@ -145,20 +147,21 @@ export const 사용_지침 = {
         dont: [ddBox(['세부내용 모두 보기', '첨부된 파일 목록']), '「첨부된 파일 목록」처럼 문장형 이름을 쓰지 않습니다. 탭 줄이 길어져 넘칩니다.'] }]);
       return tabsInit(el);
     }
+    const plmWeb = !ctx || !ctx.globals || !ctx.globals.brand || ctx.globals.brand === 'default';
     el.innerHTML = doDont([
       // 근거:  ① (Carbon · Atlassian Tabs: 탭 이름은 짧게)
       { title: '탭 이름은 짧은 명사로 짓습니다',
         do: [ddPop(['기본 정보', '첨부 파일', '결재 이력']), '탭 이름은 짧은 명사로 짓습니다(예: 「기본 정보」 「첨부 파일」).'],
         dont: [ddPop(['문서 기본 정보 보기', '첨부된 파일 목록', '결재 진행 이력 확인']), '「첨부된 파일 목록」처럼 문장형 이름을 쓰지 않습니다. 탭 줄이 길어져 넘칩니다.'] },
       // 근거: Tabs.mdx 구성 「패널 탭: 탭이 하나뿐이면 .is-single로 탭 줄을 숨깁니다」
-      { title: '탭이 하나면 탭 줄을 숨깁니다',
+      !plmWeb && { title: '탭이 하나면 탭 줄을 숨깁니다',
         do: [ddPanel(panelTabs(['메뉴']).replace('class="main-sub-tabs"', 'class="main-sub-tabs is-single"')), '탭이 하나뿐이면 .is-single로 탭 줄을 숨깁니다.'],
         dont: [ddPanel(panelTabs(['메뉴'])), '고를 것이 없는 탭 한 칸을 남겨 두지 않습니다.'] },
       // 근거: Tabs.mdx 머리 설명 「같은 영역의 내용을 나누어 표시」 · 화면 이동은 LNB 서브 패널의 서브 메뉴(.ui-submenu): 그림 =  B
       { title: '같은 창 안의 내용을 바꿀 때만 사용합니다',
         do: [ddDetail(), '한 문서 안의 내용을 나눌 때 씁니다. 상세 팝업의 제목 아래에 둡니다.'],
         dont: [ddScreen(), 'LNB 서브 메뉴에 있는 화면 이동 메뉴를 화면 안 탭으로 또 두지 않습니다.'] },
-    ]);
+    ].filter(Boolean));
     return tabsInit(el);
   },
 };

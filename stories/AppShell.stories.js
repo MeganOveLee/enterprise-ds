@@ -70,16 +70,20 @@ const tree = () => '<ul class="tree" role="tree" aria-label="문서 폴더">' + 
   '<li class="tree__item" role="treeitem"' + (open !== undefined ? ' aria-expanded="' + open + '"' : '') + (on ? ' aria-selected="true"' : '') + ' style="--tree-level:' + lv + '">' +
   '<span class="tree__caret">' + (open !== undefined ? svg(open ? I.down : I.next, 12) : '') + '</span>' +
   folderIcon(!!open) + t + '</li>').join('') + '</ul>';
-const panel = (tabX = '', cls = '', h = 360) =>
+// PLM 웹 서브 패널에는 탭이 없다: 메뉴를 위에, 폴더 트리를 아래에 둔다
+const PLM_MENU = '<div class="ui-submenu"><ul><li class="ui-submenu-flat"><a href="#" aria-current="page">문서 검색</a></li><li class="ui-submenu-flat"><a href="#">문서 일괄 등록</a></li></ul></div>';
+const isPlmWeb = (ctx) => !ctx || !ctx.globals || !ctx.globals.brand || ctx.globals.brand === 'default';
+const panelFor = (ctx) => panel('', '', 420, !isPlmWeb(ctx));
+const panel = (tabX = '', cls = '', h = 360, tabs = true) =>
   '<aside class="main-sub' + cls + '" aria-label="문서 관리 메뉴" style="height:' + h + 'px">' +
   '<div class="main-sub-header"><h3>문서 관리</h3><button type="button" class="sub-close" aria-label="메뉴 닫기">' + svg(I.close, 16) + '</button></div>' +
-  '<div class="main-sub-tabs" role="tablist"><button type="button" class="sub-tab" role="tab" aria-selected="false">메뉴</button><button type="button" class="sub-tab is-active' + tabX + '" role="tab" aria-selected="true">폴더</button></div>' +
-  '<div class="main-sub-content"><div class="tree-section" style="margin-top:0;border-top:0"><div class="tree-controls">' +
+  (tabs ? '<div class="main-sub-tabs" role="tablist"><button type="button" class="sub-tab" role="tab" aria-selected="false">메뉴</button><button type="button" class="sub-tab is-active' + tabX + '" role="tab" aria-selected="true">폴더</button></div>' : '') +
+  '<div class="main-sub-content">' + (tabs ? '<div class="tree-section" style="margin-top:0;border-top:0">' : PLM_MENU + '<div class="tree-section">') + '<div class="tree-controls">' +
   '<select class="select" aria-label="제품군"><option>전체 제품군</option><option>제동 부품</option></select>' +
   '<div class="tree-search-wrap">' + svg(I.search, 12) + '<input class="tree-search-input" aria-label="폴더 검색" placeholder="폴더 검색"></div></div>' +
   tree() +
   '</div></div></aside>';
-export const 보조_메뉴_패널 = { parameters: { docs: { source: { code: panel() } } }, render: () => '<div style="display:flex">' + panel() + '</div>' };
+export const 보조_메뉴_패널 = { parameters: { docs: { source: { transform: (_, ctx) => panelFor(ctx) } } }, render: (_, ctx) => '<div style="display:flex">' + panelFor(ctx) + '</div>' };
 export const 바닥 = { render: () => frame('<footer class="gnb-footer">© 2026 Enterprise PLM</footer>') };
 
 // ── LNB 레일 · 서브 메뉴 ──
