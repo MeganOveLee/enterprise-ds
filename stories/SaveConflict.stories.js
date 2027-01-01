@@ -5,6 +5,7 @@ import { shot } from './_flow.js';
 
 const svg = (d, s = 16) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const LOCK = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
+const CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
 const CHEV = '<path d="M6 9l6 6 6-6"/>';
 const btn = (t, cls, attr = '') => '<button type="button" class="btn ' + cls + '"' + attr + '>' + t + '</button>';
 
@@ -16,11 +17,12 @@ const ROWS = [
   ['BRK-20425', '블리더 스크루', '조임 토크 표기 단위 통일', '최민지', '작성'],
   ['BRK-20430', '더스트 부트', '재질 EPDM 대체 가능 여부 회신', '이준호', '작성'],
 ];
-const EDITS = { 1: '고온 시험 조건 150℃ · 200℃ 추가', 3: '조임 토크 표기 단위 N·m로 통일' };
+// 흰 줄(3행)과 회색 줄(2행)에 하나씩 둔다
+const EDITS = { 1: '고온 시험 조건 150℃ · 200℃ 추가', 2: '소음 개선용 형상 변경안 확정' };
 const SR = '<span class="sr-only"> 수정됨</span>';
 let uid = 0;
 
-const banner = () => '<div class="alert alert--banner alert--neutral" role="status"><span class="alert__icon">' + svg(LOCK, 20) + '</span><div class="alert__body">' +
+const banner = () => '<div class="alert alert--banner alert--warning" role="status"><span class="alert__icon">' + svg(LOCK, 20) + '</span><div class="alert__body">' +
   '<span class="alert__title">읽기 전용으로 열었습니다</span><span class="alert__desc">김도윤 님이 이 문서를 편집하고 있습니다. 편집이 끝나면 [새로 고침]으로 최신 내용을 불러와 편집할 수 있습니다.</span></div></div>';
 const presence = (id) => '<span class="edit-presence__wrap"><button type="button" class="edit-presence" aria-expanded="false" aria-controls="' + id + '">' +
   '<span class="edit-presence__dots" aria-hidden="true"><i></i><i></i><i></i></span>김도윤 님이 편집하는 중 · 3분 전<span class="edit-presence__chev" aria-hidden="true">' + svg(CHEV) + '</span></button>' +
@@ -46,6 +48,12 @@ const dialog = () => {
     '<div class="modal__body"><p id="' + id + '-desc">김도윤 님이 10:41에 이 문서를 저장했습니다. 내가 수정한 행 2개는 아직 저장되지 않았습니다. 최신 내용을 불러오거나, 최신 내용 위에 내 변경을 다시 넣을 수 있습니다.</p></div>' +
     '<div class="modal__footer">' + btn('새로 불러오기', 'btn--secondary btn--outlined') + btn('내 변경 다시 넣기', 'btn--primary btn--filled') + '</div></div></div>';
 };
+
+// 다른 사람이 편집 중: 팝업 창으로 열고, 알림 배너는 창 헤더 바로 아래에 창 폭 전체로 둔다
+const popTop = (id) => '<div class="top"><div class="top-title-area"><h3>캘리퍼 체결 사양 변경</h3><span class="detail-code">ECR-2026-031</span>' + presence(id) + '</div>' +
+  '<div class="top-btn-area">' + btn('편집', 'btn--secondary btn--outlined', ' aria-disabled="true"') + btn('새로 고침', 'btn--secondary btn--transparent') +
+  '<button type="button" class="pop-close" aria-label="닫기">' + svg(CLOSE, 16) + '</button></div></div>';
+const lockedPop = () => '<div class="pop sc-pop">' + popTop('sc-who-' + (++uid)) + banner() + '<div class="sc-pop__body">' + table(true) + '</div></div>';
 
 // 눌러 보기: 편집 중 표시 펼치기 · 값을 고치면 행 표시와 저장 버튼의 행 수가 바뀜
 const wire = (root) => {
@@ -75,6 +83,6 @@ export default {
 };
 const W = 1040;
 const state = (code, view, h) => ({ parameters: { docs: { source: { code: code() } } }, render: () => wire(shot(view(), W, h)) });
-export const 편집_중 = state(() => banner() + '\n' + head(true, 'who'), () => body(true), 380);
+export const 편집_중 = state(() => '<div class="pop">\n  ' + popTop('who') + '\n  ' + banner() + '\n  …\n</div>', lockedPop, 380);
 export const 저장_충돌 = state(dialog, () => body(false) + dialog(), 380);
 export const 수정한_행 = state(() => table(false), () => body(false), 330);
