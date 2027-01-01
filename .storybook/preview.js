@@ -32,6 +32,25 @@ document.addEventListener('click', (e) => {
   panel.hidden = !open;
 });
 
+/** 문서에서 열어 둔 툴팁(.is-open)은 다른 버튼에 마우스를 올리거나 Tab으로 옮기면 잠시 닫음: 두 툴팁이 겹치지 않게. 벗어나면 다시 엶 */
+const holdPinnedTips = (wrap) => {
+  let held = [];
+  const release = () => { held.forEach((t) => t.classList.add('is-open')); held = []; };
+  const enter = (e) => {
+    const host = e.target.closest && e.target.closest('.has-tooltip');
+    if (!host) return;
+    release();
+    held = [...wrap.querySelectorAll('.tooltip.is-open')].filter((t) => !host.contains(t));
+    held.forEach((t) => t.classList.remove('is-open'));
+  };
+  const leave = (e) => {
+    const host = e.target.closest && e.target.closest('.has-tooltip');
+    if (host && !host.contains(e.relatedTarget)) release();
+  };
+  wrap.addEventListener('pointerover', enter); wrap.addEventListener('focusin', enter);
+  wrap.addEventListener('pointerout', leave); wrap.addEventListener('focusout', leave);
+};
+
 /** 브랜드 = <html class="theme-*">, 다크 = <body class="dark-mode">: 실제 화면과 같은 스위치 */
 const withTheme = (Story, ctx) => {
   const { brand, mode } = ctx.globals;
@@ -43,6 +62,7 @@ const withTheme = (Story, ctx) => {
   const wrap = document.createElement('div');
   wrap.className = 'sb-ds';
   if (typeof out === 'string') wrap.innerHTML = out; else wrap.appendChild(out);
+  holdPinnedTips(wrap);
   // 체크 열이 있는 표 = 행 선택(js/table.js)
   wrap.querySelectorAll('.grid-table').forEach((t) => { if (t.querySelector('tbody td.is-lead input[type="checkbox"]')) t.setAttribute('data-ds-select', ''); });
   // 열 너비를 정한 표 = 열 너비 조절(js/table.js)
