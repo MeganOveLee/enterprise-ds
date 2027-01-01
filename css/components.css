@@ -6914,6 +6914,9 @@ body.dark-mode .status-chip--bold:is(.status-chip--success, .status-chip--warnin
 .view-box { position: relative; }
 .view-box > .textarea { display: block; width: 100%; box-sizing: border-box; min-height: calc(var(--size-input) * 4); padding-inline-end: calc(var(--size-btn) + var(--spacing-24)); }
 .view-box__expand { position: absolute; inset-block-start: var(--spacing-4); inset-inline-end: var(--spacing-4); }
+/* 스크롤바 모양은 팝업 창과 같게(폭 10). 폭 · 손잡이를 함께 정해야 아래 track 여백이 적용됨 */
+.view-box > .textarea::-webkit-scrollbar { width: 10px; }
+.view-box > .textarea::-webkit-scrollbar-thumb { background-color: var(--color-scrollbar-thumb); background-clip: padding-box; border: 2px solid transparent; border-radius: var(--radius-rounded); }
 /* 글이 길어 세로 스크롤바가 생기면 스크롤바 길이를 버튼 아래에서 시작: 버튼 자리를 늘 비워 두지 않아도 겹치지 않음 */
 .view-box > .textarea::-webkit-scrollbar-track { margin-block-start: calc(var(--size-btn) + var(--spacing-4) * 2); }
 @supports not selector(::-webkit-scrollbar) {
