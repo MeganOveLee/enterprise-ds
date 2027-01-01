@@ -71,7 +71,7 @@ export const 기본 = {
 
 // ── 결과 0건: 헤더 행은 그대로, 표 아래 빈 상태(검색 결과 없음 = 기본 .empty + [검색 조건 초기화]), 내보내기는 누를 수 없음 ──
 // 일러스트 = 그림 자산(솔리드 · 라인, 브랜드 파일이 고름). 표 헤더 행 바로 아래라 작은 크기(.grid-table + .empty)
-const EMPTY_HIT = (actions = true) => '<div class="empty" role="status">' + emptyArt('empty') + '<p class="empty__title">조건에 맞는 문서가 없습니다</p>' +
+const EMPTY_HIT = (actions = true) => '<div class="empty" role="status">' + emptyArt('search') + '<p class="empty__title">조건에 맞는 문서가 없습니다</p>' +
   '<p class="empty__desc">기간을 넓히거나 작업현황을 \'전체\'로 바꿔 주십시오.</p>' +
   (actions ? '<div class="empty__actions"><button type="button" class="btn btn--secondary btn--transparent">검색 조건 초기화</button></div>' : '') + '</div>';
 const ZERO = resultHead(0) +

@@ -5,7 +5,7 @@ import { matrix } from './_matrix.js';
 import { doDont } from './_dodont.js';
 
 const btn = (t, k = 'secondary', s = 'outlined') => `<button type="button" class="btn btn--${k} btn--${s}">${t}</button>`;
-// type = 'empty'(데이터 없음) · 'file'(파일 없음) · 'network'(네트워크 오류) · 'error'(서버 오류)
+// type = 'empty'(데이터 없음) · 'search'(검색 결과 없음) · 'file'(파일 없음) · 'network'(네트워크 오류) · 'error'(서버 오류)
 const empty = ({ type, title, desc, actions = '', code = '', mod = '' }) =>
   `<div class="empty${mod ? ' ' + mod : ''}" role="status">
     ${emptyArt(type)}
@@ -26,7 +26,7 @@ export default {
 export const 아직_없음 = { render: () => frame(empty({ type: 'empty', title: '등록된 설계 변경 요청이 없습니다', desc: '새 요청을 등록하면 이 목록에 표시됩니다.', actions: btn('요청 등록', 'primary', 'filled') })) };
 // Windchill 사이드 패널 「내가 작성한 검색」: 상자 안에 그림과 한 줄만 둔다. 사용자가 여기서 만들 수 있는 것이 없어 버튼이 없다
 export const Windchill_검색_없음 = { render: () => frame(empty({ mod: 'empty--card', type: 'empty', title: '오늘 실행된 검색이 없습니다' }), '390px') };
-export const 검색_결과_없음 = { render: () => frame(empty({ type: 'empty', title: '조건에 맞는 문서가 없습니다', desc: '기간을 넓히거나 구분을 \'전체\'로 바꿔 주십시오.', actions: btn('검색 조건 초기화', 'secondary', 'transparent') })) };
+export const 검색_결과_없음 = { render: () => frame(empty({ type: 'search', title: '조건에 맞는 문서가 없습니다', desc: '기간을 넓히거나 구분을 \'전체\'로 바꿔 주십시오.', actions: btn('검색 조건 초기화', 'secondary', 'transparent') })) };
 export const 네트워크_오류 = { render: () => frame(empty({ mod: 'empty--error', type: 'network', title: '네트워크에 연결되지 않았습니다', desc: '연결을 확인한 뒤 다시 시도해 주십시오.', actions: btn('다시 시도') })) };
 export const 서버_오류 = { render: () => frame(empty({ mod: 'empty--error', type: 'error', title: '목록을 불러오지 못했습니다', desc: '잠시 후 다시 시도해 주십시오. 계속되면 관리자에게 오류 코드를 알려 주십시오.', code: 'E-5021', actions: btn('다시 시도') + '<a href="#" class="text-link no-arrow">관리자에게 문의</a>' })) };
 export const 페이지 = { render: () => `<div style="max-width:720px;height:420px;overflow:hidden;border:1px solid var(--color-border-base);border-radius:var(--radius-card);display:flex;flex-direction:column">${empty({ mod: 'empty--page', type: 'empty', title: '참여 중인 프로젝트가 없습니다', desc: '프로젝트에 배정되면 이 화면에 표시됩니다.' }).replace('class="empty empty--page"', 'class="empty empty--page" style="min-height:100%;flex:1"')}</div>` };
@@ -49,7 +49,7 @@ export const 사용_지침 = {
         '이유와 다음 동작이 없으면 기다려야 하는지 직접 만들어야 하는지 알 수 없습니다.'] },
     // ①-2 검색한 뒤 비었으면 검색 결과 없음: 조건을 넓히는 안내 + [검색 조건 초기화]. 그림 위 줄 = 검색 조건(맥락)
     { title: '검색한 뒤에는 「검색 결과 없음」을 표시합니다',
-      do: [ddFrame(searchCtx + empty({ type: 'empty', title: '조건에 맞는 문서가 없습니다', desc: '기간을 넓히거나 작업현황을 \'전체\'로 바꿔 주십시오.', actions: btn('검색 조건 초기화', 'secondary', 'transparent') })),
+      do: [ddFrame(searchCtx + empty({ type: 'search', title: '조건에 맞는 문서가 없습니다', desc: '기간을 넓히거나 작업현황을 \'전체\'로 바꿔 주십시오.', actions: btn('검색 조건 초기화', 'secondary', 'transparent') })),
         '검색 결과가 비면 조건을 넓히도록 안내하고 [검색 조건 초기화]를 둡니다.'],
       dont: [ddFrame(searchCtx + empty({ type: 'empty', title: '등록된 문서가 없습니다', desc: '새 문서를 등록하면 이 목록에 표시됩니다.', actions: btn('문서 등록', 'primary', 'filled') })),
         '검색 결과 자리에 아직 없음 문구 · [등록]을 두면 조건 때문에 비었는지, 실제로 없는지 알 수 없습니다.'] },
@@ -63,7 +63,7 @@ export const 사용_지침 = {
 };
 
 // ── 전체 상태: 두 모양 · 배치별 크기. 감싸는 .ds-art 없이 그려 브랜드와 상관없이 둘 다 보임 ──
-const TYPES = [['empty', '데이터 없음', ''], ['network', '네트워크 오류', 'empty--error'], ['error', '서버 오류', 'empty--error']];
+const TYPES = [['empty', '데이터 없음', ''], ['search', '검색 결과 없음', ''], ['network', '네트워크 오류', 'empty--error'], ['error', '서버 오류', 'empty--error']];
 const cell = (mod, art, style = '') => `<div class="empty${mod ? ' ' + mod : ''}" style="padding:0;min-height:0${style}"><span class="empty__icon">${art}</span></div>`;
 export const 두_모양 = {
   parameters: { controls: { disable: true }, docs: { source: { code: '<!-- 마크업은 늘 두 모양을 함께 둠: 브랜드 파일이 하나만 보이게 함 -->\n<span class="empty__icon ds-art">\n  <svg class="ds-art__solid empty-illo" …>…</svg>   <!-- 솔리드: 유형마다 다른 그림 -->\n  <svg class="ds-art__line" …>…</svg>              <!-- 라인: 선 픽토그램 -->\n</span>' } } },
@@ -86,7 +86,7 @@ export const 배치별_크기 = {
 // ── Playground ──
 const PG = {
   '데이터 없음': ['empty', '', '등록된 설계 변경 요청이 없습니다', '새 요청을 등록하면 이 목록에 표시됩니다.', '', btn('요청 등록', 'primary', 'filled')],
-  '검색 결과 없음': ['empty', '', '조건에 맞는 문서가 없습니다', '기간을 넓히거나 구분을 \'전체\'로 바꿔 주십시오.', '', btn('검색 조건 초기화', 'secondary', 'transparent')],
+  '검색 결과 없음': ['search', '', '조건에 맞는 문서가 없습니다', '기간을 넓히거나 구분을 \'전체\'로 바꿔 주십시오.', '', btn('검색 조건 초기화', 'secondary', 'transparent')],
   '네트워크 오류': ['network', 'empty--error', '네트워크에 연결되지 않았습니다', '연결을 확인한 뒤 다시 시도해 주십시오.', '', btn('다시 시도')],
   '서버 오류': ['error', 'empty--error', '목록을 불러오지 못했습니다', '잠시 후 다시 시도해 주십시오.', 'E-5021', btn('다시 시도') + '<a href="#" class="text-link no-arrow">관리자에게 문의</a>'],
 };
