@@ -83,17 +83,19 @@ export const 라벨_고르는_칸 = {
   render: () => '<div class="sb-field--wide">' + LABEL_FOCUS.join('') + '</div>',
 };
 
-// 지우기(×): 조회 조건 칸에 값이 있을 때만(DS-ADR-042). data-ds-clear 를 달면 js/clear.js 가 버튼을 붙임. 편집 폼 · 읽기 전용 칸에는 붙지 않음
+// 지우기(×): 조회 조건 칸에 값이 있을 때만(DS-ADR-042). data-ds-clear 를 달면 js/clear.js 가 버튼을 붙임
 const CLEAR = [
   '<div class="form-grid-2">',
   '  <div class="ff-field"><label class="search-label" for="in-clear-no">문서 번호</label><div class="td"><input class="input" id="in-clear-no" value="DOC-2610" data-ds-clear></div></div>',
-  '  <div class="ff-field"><label class="search-label" for="in-clear-ro">문서 분류</label><div class="td"><input class="input" id="in-clear-ro" value="/제품 문서/설계 문서" readonly data-ds-clear></div></div>',
+  '  <div class="ff-field"><label class="search-label" for="in-clear-name">문서 명</label><div class="td"><input class="input" id="in-clear-name" placeholder="문서 명 입력" data-ds-clear></div></div>',
   '</div>',
 ];
 export const 지우기 = {
   parameters: html(CLEAR),
   render: (_, ctx) => wc(ctx, '<div style="max-width:480px">' + CLEAR.join('') + '</div>'),
 };
+// Do · Don't 그림용: 읽기 전용 칸에는 스크립트가 붙이지 않아 Don't 는 버튼을 직접 그림
+const CLEAR_X = '<button type="button" class="field-clear" aria-label="문서 분류 지우기"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg></button>';
 
 // ── 칸 뒤 아이콘 버튼 · 묶음 제목 (DS-ADR-056) ──
 const SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>';
@@ -218,6 +220,11 @@ export const 사용_지침 = {
       dont: [pair(ff('문서 명', '<input class="input" id="dd-nm2" aria-invalid="true">', 'dd-nm2'),
           ff('문서 분류', '<input class="input" id="dd-nm3" aria-describedby="dd-nm3-err"><span class="field-error-msg" id="dd-nm3-err">문서 분류를 선택해 주십시오</span>', 'dd-nm3')),
         '테두리만 있으면 무엇을 고칠지 알 수 없고, 문구만 있으면 어느 필드의 오류인지 찾기 어렵습니다.'] },
+    { title: '읽기 전용 필드에는 ×를 붙이지 않습니다',
+      do: [ff('문서 분류', '<input class="input" id="dd-ro1" value="/제품 문서/설계 문서" readonly>', 'dd-ro1'),
+        '읽기 전용 필드와 등록 폼의 필드는 값만 보입니다. ×는 조회 조건 필드에 붙입니다.'],
+      dont: [ff('문서 분류', '<span class="field-clear-wrap"><input class="input" id="dd-ro2" value="/제품 문서/설계 문서" readonly>' + CLEAR_X + '</span>', 'dd-ro2'),
+        '지울 수 없는 값에 ×가 있으면 지울 수 있는 것처럼 읽힙니다.'] },
   ])),
 };
 
